@@ -103,7 +103,7 @@ public final class Structures {
         if (!st.light.isAir()) {
             for (int i = 0; i < 4; i++) {
                 int ox = (i % 2 == 0 ? 1 : -1) * (radius - 2), oz = (i < 2 ? 1 : -1) * (radius - 2);
-                set(w, c.add(ox, 0, oz), Blocks.POLISHED_ANDESITE_WALL.getDefaultState());
+                set(w, c.add(ox, 0, oz), Blocks.ANDESITE_WALL.getDefaultState());
                 set(w, c.add(ox, 1, oz), st.light);
             }
         }
