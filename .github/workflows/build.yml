@@ -27,6 +27,10 @@ jobs:
           echo "args=-Pyarn_mappings=$Y -Pfabric_version=$A -Ploader_version=$L" >> $GITHUB_OUTPUT
       - name: Build
         run: gradle build --stacktrace ${{ steps.v.outputs.args }}
+      - name: Run in-game tests on a real server
+        run: |
+          mkdir -p build/gametest && echo "eula=true" > build/gametest/eula.txt
+          gradle runGametest ${{ steps.v.outputs.args }}
       - uses: actions/upload-artifact@v4
         with:
           name: fracture-smp

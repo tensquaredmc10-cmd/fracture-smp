@@ -4,12 +4,21 @@
   "version": "${version}",
   "name": "Fracture SMP",
   "description": "A 13-arc hardcore story and PvP mod. Empires rise, empires fall, and you only get one life.",
-  "authors": ["tensquaredmc10"],
+  "authors": [
+    "tensquaredmc10"
+  ],
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.fracturesmp.FractureMod"],
-    "client": ["com.fracturesmp.client.FractureClient"]
+    "main": [
+      "com.fracturesmp.FractureMod"
+    ],
+    "client": [
+      "com.fracturesmp.client.FractureClient"
+    ],
+    "fabric-gametest": [
+      "com.fracturesmp.test.FractureGameTests"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.0",
