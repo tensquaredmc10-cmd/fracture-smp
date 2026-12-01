@@ -1,0 +1,688 @@
+package com.fracturesmp.entity;
+
+import com.fracturesmp.story.Characters;
+import com.fracturesmp.story.StoryDirector;
+import com.fracturesmp.story.StoryState;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LightningEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.TntEntity;
+import net.minecraft.entity.ai.goal.SwimGoal;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.ArrowEntity;
+import net.minecraft.entity.projectile.PersistentProjectileEntity;
+import net.minecraft.entity.projectile.TridentEntity;
+import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
+import net.minecraft.entity.projectile.thrown.PotionEntity;
+import net.minecraft.component.type.PotionContentsComponent;
+import net.minecraft.item.AxeItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.potion.Potions;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.potion.Potion;
+import net.minecraft.registry.tag.DamageTypeTags;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Hand;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.Heightmap;
+import net.minecraft.world.World;
+
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * A story fighter that plays by the same rules as a player: same weapons, cooldowns, armour,
+ * totems and reach. It wins with technique (crits, strafing, shield breaking, pearls, mace dives,
+ * totem baiting, potions, crossbows, tridents, TNT) and adapts to the hero's habits.
+ */
+public class FighterEntity extends HostileEntity {
+    private static final TrackedData<String> SKIN = DataTracker.registerData(FighterEntity.class, TrackedDataHandlerRegistry.STRING);
+
+    // identity
+    public String charId = "raider";
+    public String tier = "grunt";
+    public String kit = "sword";
+    public boolean hostile = true;
+    public boolean passive = false;
+    public boolean yields = false;
+    public boolean surrendered = false;
+    public int level = 1;
+
+    // resources
+    public int totemStock = 0;
+    public int pearls = 0;
+    public int healPotions = 0;
+    public int splashPotions = 0;
+    public boolean prefersShield = false;
+
+    // abilities
+    public boolean canPearl, canMace, canPotion, canCrossbow, canTrident, canTnt, canMedic, dodgesDives, followsPearls, axeBreaker;
+
+    // weapons
+    private ItemStack primary = ItemStack.EMPTY;
+    private ItemStack axe = ItemStack.EMPTY;
+    private ItemStack mace = ItemStack.EMPTY;
+    private ItemStack crossbow = ItemStack.EMPTY;
+    private ItemStack trident = ItemStack.EMPTY;
+
+    // runtime
+    private int attackCooldown, pearlCd = 40, potionCd = 60, diveCd = 60, shotCd = 30, tntCd = 80, throwCd = 60, healCd = 0, lightningCd = 200;
+    private int swapDelay = -1, drinking = 0, burstTicks = 0, inReachTicks = 0, diveImmune = 0, strafeDir = 1, strafeSwitch = 0;
+    private Vec3d pendingTeleport = null;
+    private int teleportTicks = 0;
+    private float lastTargetHealth = 20f;
+    private float lastTargetAbsorption = 0f;
+    private Vec3d lastTargetPos = null;
+    private boolean diving = false;
+
+    public FighterEntity(EntityType<? extends HostileEntity> type, World world) {
+        super(type, world);
+        this.experiencePoints = 0;
+        this.setPersistent();
+        for (EquipmentSlot slot : EquipmentSlot.values()) this.setEquipmentDropChance(slot, 0.0F);
+    }
+
+    public static DefaultAttributeContainer.Builder createAttributes() {
+        return HostileEntity.createHostileAttributes()
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 20.0)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.33)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 1.0)
+                .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0);
+    }
+
+    @Override
+    protected void initDataTracker(DataTracker.Builder builder) {
+        super.initDataTracker(builder);
+        builder.add(SKIN, "steve");
+    }
+
+    public String getSkin() {
+        return this.dataTracker.get(SKIN);
+    }
+
+    public void setSkin(String skin) {
+        this.dataTracker.set(SKIN, skin);
+    }
+
+    @Override
+    protected void initGoals() {
+        this.goalSelector.add(0, new SwimGoal(this));
+    }
+
+    @Override
+    protected boolean isDisallowedInPeaceful() {
+        return false;
+    }
+
+    @Override
+    public boolean canPickUpLoot() {
+        return false;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENTITY_PLAYER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.ENTITY_PLAYER_DEATH;
+    }
+
+    // ------------------------------------------------------------------ setup
+
+    /** Called once when the story spawns this fighter. */
+    public void setup(String charId, String tier, String kit, boolean hostile, boolean yields, int level, int arc, ServerPlayerEntity hero, StoryState state) {
+        this.charId = charId;
+        this.tier = tier;
+        this.kit = kit;
+        this.hostile = hostile;
+        this.yields = yields;
+        this.level = level;
+        this.setSkin(Characters.skin(charId));
+        boolean named = !Characters.generic(charId);
+        this.setCustomName(Characters.styledName(charId));
+        this.setCustomNameVisible(named || "champion".equals(tier));
+        Kits.apply(this, kit, tier, arc, hero);
+
+        // Adapt to how the hero fights (gets sharper with every rematch).
+        if (state != null) {
+            if (state.habitCount("block") > 20 && !"grunt".equals(tier)) axeBreaker = true;
+            if (state.habitCount("mace") > 4 && !"grunt".equals(tier)) dodgesDives = true;
+            if (state.habitCount("pearl") > 5 && pearls > 0) followsPearls = true;
+        }
+        if (!this.getMainHandStack().isEmpty()) primary = this.getMainHandStack().copy();
+        if (axeBreaker && axe.isEmpty() && !"grunt".equals(tier)) axe = new ItemStack("champion".equals(tier) ? Items.NETHERITE_AXE : Items.DIAMOND_AXE);
+        this.setHealth(this.getMaxHealth());
+    }
+
+    public void giveAxe(ItemStack stack) { this.axe = stack; this.axeBreaker = true; }
+    public void giveMace(ItemStack stack) { this.mace = stack; this.canMace = true; }
+    public void giveCrossbow(ItemStack stack) { this.crossbow = stack; this.canCrossbow = true; }
+    public void giveTrident(ItemStack stack) { this.trident = stack; this.canTrident = true; }
+    public void setPrimary(ItemStack stack) { this.primary = stack.copy(); this.equipStack(EquipmentSlot.MAINHAND, stack); }
+
+    // ------------------------------------------------------------------ surrender / damage
+
+    @Override
+    public boolean damage(DamageSource source, float amount) {
+        boolean forced = source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY);
+        if (passive && !forced) return false;
+        if (surrendered && !forced) return false;
+        if (yields && !forced && totemStock <= 0 && !getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)
+                && getHealth() - amount <= 3.0F && !getWorld().isClient) {
+            surrender();
+            return false;
+        }
+        boolean hurt = super.damage(source, amount);
+        if (hurt && drinking > 0) drinking = 0; // a hit interrupts drinking, like a player
+        return hurt;
+    }
+
+    public void surrender() {
+        surrendered = true;
+        setTarget(null);
+        getNavigation().stop();
+        stopUsingItem();
+        equipStack(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        setHealth(Math.max(getHealth(), 4.0F));
+        addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 20 * 600, 0, false, false));
+        if (getWorld() instanceof ServerWorld sw) {
+            sw.spawnParticles(ParticleTypes.WHITE_ASH, getX(), getY() + 1, getZ(), 30, 0.4, 0.6, 0.4, 0.01);
+            StoryDirector.onSurrender(sw.getServer(), this);
+        }
+    }
+
+    @Override
+    public boolean handleFallDamage(float fallDistance, float damageMultiplier, DamageSource damageSource) {
+        if (diveImmune > 0) {
+            diveImmune = 0;
+            diving = false;
+            return false;
+        }
+        return super.handleFallDamage(fallDistance, damageMultiplier, damageSource);
+    }
+
+    // ------------------------------------------------------------------ the brain
+
+    @Override
+    protected void mobTick() {
+        super.mobTick();
+        if (!(getWorld() instanceof ServerWorld sw)) return;
+        tickTimers();
+
+        if (pendingTeleport != null && --teleportTicks <= 0) {
+            requestTeleport(pendingTeleport.x, pendingTeleport.y, pendingTeleport.z);
+            sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.HOSTILE, 1f, 1f);
+            pendingTeleport = null;
+            fallDistance = 0;
+        }
+
+        if (passive || surrendered) {
+            getNavigation().stop();
+            return;
+        }
+
+        manageOffhand();
+
+        LivingEntity t = findTarget(sw);
+        setTarget(t);
+        if (t == null) {
+            if (canMedic) medicTick(sw, null);
+            return;
+        }
+        double dist = distanceTo(t);
+        getLookControl().lookAt(t, 40f, 40f);
+        lookAtEntity(t, 30f, 30f);
+
+        recordHabits(sw, t);
+        detectTotemPop(t);
+        if (followsPearls && lastTargetPos != null && t.getPos().distanceTo(lastTargetPos) > 8 && pearls > 0 && pearlCd <= 0) {
+            pearlTo(sw, t, false); // chase a pearl like a real player
+        }
+        lastTargetPos = t.getPos();
+
+        if (canMedic) medicTick(sw, t);
+
+        // Drinking a potion: stand and drink, exactly 32 ticks like a player.
+        if (drinking > 0) {
+            getNavigation().stop();
+            if (--drinking == 0) {
+                addStatusEffect(new StatusEffectInstance(StatusEffects.INSTANT_HEALTH, 1, 1));
+                if ("champion".equals(tier)) addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 20 * 30, 0));
+                equipStack(EquipmentSlot.MAINHAND, primary.copy());
+                sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_GENERIC_DRINK, SoundCategory.HOSTILE, 1f, 1f);
+            }
+            return;
+        }
+
+        // Low health: escape with a pearl, or back off and drink.
+        if (getHealth() < 8 && pearls > 0 && pearlCd <= 0 && totemStock <= 1) {
+            pearlAway(sw, t);
+            return;
+        }
+        if (getHealth() < 10 && healPotions > 0 && dist > 5 && healCd <= 0) {
+            healPotions--;
+            healCd = 200;
+            drinking = 32;
+            equipStack(EquipmentSlot.MAINHAND, PotionContentsComponent.createStack(Items.POTION, Potions.HEALING));
+            return;
+        }
+
+        // Dodge a falling mace user (adaptive counter to the hero's mace habit).
+        if (dodgesDives && t.fallDistance > 2.5F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5) {
+            Vec3d away = getPos().subtract(t.getPos()).multiply(1, 0, 1).normalize().multiply(0.7);
+            setVelocity(away.x, 0.25, away.z);
+            velocityModified = true;
+        }
+
+        // Ranged and utility options.
+        if (canCrossbow && dist > 7 && dist < 32 && shotCd <= 0) shootCrossbow(sw, t, dist);
+        if (canTrident && dist > 6 && dist < 24 && throwCd <= 0) throwTrident(sw, t, dist);
+        if (canPotion && splashPotions > 0 && dist > 3.5 && dist < 9 && potionCd <= 0) throwSplash(sw, t, dist);
+        if (canPearl && pearls > 0 && dist > 14 && pearlCd <= 0) pearlTo(sw, t, true);
+        if (canMace && isOnGround() && dist > 3.5 && dist < 10 && diveCd <= 0) maceDive(sw, t);
+        if (canTnt && dist < 12 && dist > 3 && tntCd <= 0) throwTnt(sw, t);
+        if (canTrident && sw.isThundering() && lightningCd <= 0 && dist < 20) callLightning(sw, t);
+
+        // Weapon choice: axe against a raised shield, crossbow at range, main weapon up close.
+        ItemStack want = primary;
+        if (t.isBlocking() && !axe.isEmpty()) want = axe;
+        else if (diving && !mace.isEmpty()) want = mace;
+        else if (canCrossbow && dist > 7 && !crossbow.isEmpty()) want = crossbow;
+        if (!ItemStack.areItemsEqual(getMainHandStack(), want) && !want.isEmpty()) equipStack(EquipmentSlot.MAINHAND, want.copy());
+
+        // Shield: raise between hits, lower to swing.
+        if (getOffHandStack().isOf(Items.SHIELD)) {
+            boolean raise = dist < 5 && attackCooldown > 5 && !diving;
+            if (raise && !isUsingItem()) setCurrentHand(Hand.OFF_HAND);
+            else if (!raise && isUsingItem() && getActiveHand() == Hand.OFF_HAND) stopUsingItem();
+        }
+
+        // Movement: sprint in, then strafe and circle once in range.
+        if (dist > 2.8) {
+            getNavigation().startMovingTo(t, 1.15);
+        } else {
+            getNavigation().stop();
+            if (--strafeSwitch <= 0) {
+                strafeSwitch = 15 + random.nextInt(25);
+                strafeDir = random.nextBoolean() ? 1 : -1;
+            }
+            getMoveControl().strafeTo(dist < 2.0 ? -0.3F : 0.35F, 0.55F * strafeDir);
+        }
+
+        // Crit timing: jump so the swing lands while falling.
+        boolean critMode = !"grunt".equals(tier) || random.nextInt(3) == 0;
+        if (critMode && isOnGround() && dist < 3.6 && attackCooldown <= 6 && attackCooldown >= 3 && !isTouchingWater()) {
+            getJumpControl().setActive();
+        }
+
+        // Swing.
+        if (inReach(t)) inReachTicks++;
+        else inReachTicks = 0;
+        int reaction = Math.max(2, 7 - level);
+        boolean falling = !isOnGround() && getVelocity().y < 0;
+        boolean timingOk = falling || !critMode || attackCooldown < -6 || burstTicks > 0;
+        if (attackCooldown <= 0 && inReachTicks >= reaction && timingOk && canSee(t)) {
+            if (isUsingItem()) stopUsingItem();
+            swingHand(Hand.MAIN_HAND);
+            tryAttack(t);
+            attackCooldown = weaponCooldown();
+            if (burstTicks > 0) attackCooldown = Math.max(8, attackCooldown - 4);
+        }
+    }
+
+    private void tickTimers() {
+        attackCooldown--;
+        pearlCd--;
+        potionCd--;
+        diveCd--;
+        shotCd--;
+        tntCd--;
+        throwCd--;
+        healCd--;
+        lightningCd--;
+        if (burstTicks > 0) burstTicks--;
+        if (diveImmune > 0) {
+            diveImmune--;
+            if (isOnGround() && diveImmune < 70) {
+                diving = false;
+            }
+        }
+    }
+
+    private LivingEntity findTarget(ServerWorld sw) {
+        LivingEntity cur = getTarget();
+        if (cur != null && cur.isAlive() && valid(cur) && squaredDistanceTo(cur) < 48 * 48) return cur;
+        Box box = getBoundingBox().expand(40);
+        List<LivingEntity> list = sw.getEntitiesByClass(LivingEntity.class, box, e -> e != this && e.isAlive() && valid(e));
+        return list.stream().min(Comparator.comparingDouble(this::squaredDistanceTo)).orElse(null);
+    }
+
+    private boolean valid(LivingEntity e) {
+        if (e instanceof PlayerEntity p) return hostile && !p.isSpectator() && !p.isCreative();
+        if (e instanceof FighterEntity f) return !f.passive && !f.surrendered && f.hostile != this.hostile;
+        return false;
+    }
+
+    private double horizontalDistance(Entity e) {
+        double dx = e.getX() - getX(), dz = e.getZ() - getZ();
+        return Math.sqrt(dx * dx + dz * dz);
+    }
+
+    /** Player reach: 3 blocks from the eyes to the nearest point of the target's hitbox. */
+    private boolean inReach(LivingEntity t) {
+        Box b = t.getBoundingBox();
+        Vec3d eye = getEyePos();
+        double cx = MathHelper.clamp(eye.x, b.minX, b.maxX);
+        double cy = MathHelper.clamp(eye.y, b.minY, b.maxY);
+        double cz = MathHelper.clamp(eye.z, b.minZ, b.maxZ);
+        double dx = eye.x - cx, dy = eye.y - cy, dz = eye.z - cz;
+        return dx * dx + dy * dy + dz * dz <= 9.0;
+    }
+
+    private int weaponCooldown() {
+        ItemStack w = getMainHandStack();
+        if (w.isOf(Items.MACE)) return 34;
+        if (w.getItem() instanceof AxeItem) return w.isOf(Items.NETHERITE_AXE) || w.isOf(Items.DIAMOND_AXE) ? 20 : 23;
+        if (w.isOf(Items.TRIDENT)) return 23;
+        if (w.isEmpty()) return 5;
+        return 13; // swords
+    }
+
+    // ------------------------------------------------------------------ offhand: shield vs totem
+
+    private void manageOffhand() {
+        ItemStack off = getOffHandStack();
+        boolean wantTotem = totemStock > 0 && (!prefersShield || getHealth() < 9);
+        if (wantTotem && !off.isOf(Items.TOTEM_OF_UNDYING)) {
+            if (swapDelay < 0) swapDelay = 7 + random.nextInt(6); // the swap window players bait
+            else if (--swapDelay <= 0) {
+                if (isUsingItem() && getActiveHand() == Hand.OFF_HAND) stopUsingItem();
+                equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                totemStock--;
+                swapDelay = -1;
+            }
+        } else if (!wantTotem && prefersShield && off.isEmpty()) {
+            equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        }
+    }
+
+    // ------------------------------------------------------------------ melee
+
+    @Override
+    public boolean tryAttack(Entity target) {
+        if (!(getWorld() instanceof ServerWorld sw)) return false;
+        float dmg = (float) getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE);
+        DamageSource src = getDamageSources().mobAttack(this);
+        ItemStack weapon = getMainHandStack();
+        dmg = net.minecraft.enchantment.EnchantmentHelper.getDamage(sw, weapon, target, src, dmg);
+        boolean crit = fallDistance > 0.0F && !isOnGround() && !isTouchingWater() && !weapon.isOf(Items.MACE);
+        if (crit) dmg *= 1.5F;
+        boolean maceSmash = weapon.isOf(Items.MACE) && fallDistance > 1.5F;
+        if (maceSmash) {
+            float f = fallDistance;
+            dmg += f <= 3 ? 4 * f : f <= 8 ? 12 + 2 * (f - 3) : 22 + (f - 8);
+        }
+        boolean hit = target.damage(src, dmg);
+        if (hit) {
+            if (target instanceof LivingEntity living) {
+                float kb = isSprinting() ? 0.9F : 0.45F;
+                living.takeKnockback(kb, MathHelper.sin(getYaw() * 0.017453292F), -MathHelper.cos(getYaw() * 0.017453292F));
+            }
+            if (crit) sw.spawnParticles(ParticleTypes.CRIT, target.getX(), target.getBodyY(0.5), target.getZ(), 12, 0.3, 0.3, 0.3, 0.2);
+            if (maceSmash) {
+                sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, SoundCategory.HOSTILE, 1f, 1f);
+                fallDistance = 0;
+                setVelocity(getVelocity().x * 0.2, 0.35, getVelocity().z * 0.2);
+                velocityModified = true;
+            }
+            onAttacking(target);
+        }
+        return hit;
+    }
+
+    private void detectTotemPop(LivingEntity t) {
+        float h = t.getHealth();
+        float abs = t.getAbsorptionAmount();
+        if (lastTargetHealth <= 3.0F && h >= 1.0F && abs >= 3.0F && lastTargetAbsorption < 1.0F) {
+            burstTicks = 60; // totem popped: punish the swap window
+            attackCooldown = Math.min(attackCooldown, 2);
+        }
+        lastTargetHealth = h;
+        lastTargetAbsorption = abs;
+    }
+
+    private void recordHabits(ServerWorld sw, LivingEntity t) {
+        if (!(t instanceof ServerPlayerEntity p) || age % 20 != 0) return;
+        StoryState s = StoryState.get(sw.getServer());
+        if (p.isBlocking()) s.habit("block");
+        if (p.fallDistance > 3 && p.getMainHandStack().isOf(Items.MACE)) s.habit("mace");
+    }
+
+    // ------------------------------------------------------------------ techniques
+
+    private void pearlTo(ServerWorld sw, LivingEntity t, boolean behind) {
+        Vec3d look = t.getRotationVec(1f).multiply(1, 0, 1).normalize();
+        Vec3d spot = behind ? t.getPos().subtract(look.multiply(2.5)) : t.getPos().add(random.nextDouble() * 4 - 2, 0, random.nextDouble() * 4 - 2);
+        throwPearl(sw, spot);
+    }
+
+    private void pearlAway(ServerWorld sw, LivingEntity t) {
+        Vec3d away = getPos().subtract(t.getPos()).multiply(1, 0, 1);
+        if (away.lengthSquared() < 0.01) away = new Vec3d(1, 0, 0);
+        away = away.normalize().multiply(14 + random.nextInt(6));
+        throwPearl(sw, getPos().add(away));
+    }
+
+    private void throwPearl(ServerWorld sw, Vec3d spot) {
+        int x = MathHelper.floor(spot.x), z = MathHelper.floor(spot.z);
+        sw.getChunk(x >> 4, z >> 4);
+        int y = sw.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+        if (Math.abs(y - getY()) > 12) y = (int) getY();
+        Vec3d dest = new Vec3d(x + 0.5, y, z + 0.5);
+        pearls--;
+        pearlCd = 80;
+        EnderPearlEntity pearl = new EnderPearlEntity(EntityType.ENDER_PEARL, sw);
+        pearl.setPosition(getX(), getEyeY() - 0.1, getZ());
+        pearl.setItem(new ItemStack(Items.ENDER_PEARL));
+        Vec3d d = dest.subtract(getPos());
+        pearl.setVelocity(d.x, d.y + d.horizontalLength() * 0.35, d.z, 1.5F, 0.5F);
+        sw.spawnEntity(pearl);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_ENDER_PEARL_THROW, SoundCategory.HOSTILE, 0.8F, 0.6F);
+        pendingTeleport = dest;
+        teleportTicks = Math.max(6, (int) (d.length() / 1.3));
+    }
+
+    private void maceDive(ServerWorld sw, LivingEntity t) {
+        if (mace.isEmpty()) return;
+        Vec3d d = t.getPos().subtract(getPos());
+        double h = Math.max(0.1, d.horizontalLength());
+        double speed = Math.min(0.9, h / 9.0);
+        setVelocity(d.x / h * speed, 1.45, d.z / h * speed);
+        velocityModified = true;
+        diving = true;
+        diveImmune = 80;
+        diveCd = 120 - level * 8;
+        equipStack(EquipmentSlot.MAINHAND, mace.copy());
+        sw.spawnParticles(ParticleTypes.GUST, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_WIND_CHARGE_WIND_BURST, SoundCategory.HOSTILE, 1f, 1f);
+    }
+
+    private void shootCrossbow(ServerWorld sw, LivingEntity t, double dist) {
+        shotCd = 25;
+        ArrowEntity arrow = new ArrowEntity(sw, this, new ItemStack(Items.ARROW), crossbow.isEmpty() ? null : crossbow);
+        arrow.pickupType = PersistentProjectileEntity.PickupPermission.DISALLOWED;
+        double dx = t.getX() - getX();
+        double dy = t.getBodyY(0.4) - arrow.getY();
+        double dz = t.getZ() - getZ();
+        double inaccuracy = Math.max(0.5, 3.0 - level * 0.5);
+        arrow.setVelocity(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.06, dz, 3.15F, (float) inaccuracy);
+        arrow.setDamage(arrow.getDamage() + ("champion".equals(tier) ? 1.5 : 0.5));
+        sw.spawnEntity(arrow);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_CROSSBOW_SHOOT, SoundCategory.HOSTILE, 1f, 1f);
+    }
+
+    private void throwTrident(ServerWorld sw, LivingEntity t, double dist) {
+        throwCd = 70;
+        TridentEntity tr = new TridentEntity(sw, this, trident.isEmpty() ? new ItemStack(Items.TRIDENT) : trident.copy());
+        tr.pickupType = PersistentProjectileEntity.PickupPermission.DISALLOWED;
+        double dx = t.getX() - getX();
+        double dy = t.getBodyY(0.33) - tr.getY();
+        double dz = t.getZ() - getZ();
+        tr.setVelocity(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.15, dz, 2.5F, (float) Math.max(1, 4 - level));
+        sw.spawnEntity(tr);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_TRIDENT_THROW, SoundCategory.HOSTILE, 1f, 1f);
+    }
+
+    private void callLightning(ServerWorld sw, LivingEntity t) {
+        lightningCd = 240;
+        LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(sw);
+        if (bolt == null) return;
+        bolt.refreshPositionAfterTeleport(t.getX() + random.nextInt(3) - 1, t.getY(), t.getZ() + random.nextInt(3) - 1);
+        sw.spawnEntity(bolt);
+    }
+
+    private void throwSplash(ServerWorld sw, LivingEntity t, double dist) {
+        potionCd = 100;
+        splashPotions--;
+        RegistryEntry<Potion> potion;
+        if ("assassin".equals(kit)) potion = Potions.STRONG_POISON;
+        else if (t.hasStatusEffect(StatusEffects.SLOWNESS) || random.nextBoolean()) potion = "champion".equals(tier) ? Potions.STRONG_HARMING : Potions.HARMING;
+        else potion = Potions.SLOWNESS;
+        throwPotionAt(sw, t, potion);
+    }
+
+    private void throwPotionAt(ServerWorld sw, LivingEntity t, RegistryEntry<Potion> potion) {
+        PotionEntity p = new PotionEntity(sw, this);
+        p.setItem(PotionContentsComponent.createStack(Items.SPLASH_POTION, potion));
+        Vec3d v = t.getVelocity();
+        double dx = t.getX() + v.x - getX();
+        double dy = t.getEyeY() - 1.1 - getY();
+        double dz = t.getZ() + v.z - getZ();
+        double h = Math.sqrt(dx * dx + dz * dz);
+        p.setPitch(p.getPitch() + 20.0F);
+        p.setVelocity(dx, dy + h * 0.2, dz, 0.75F, 6.0F);
+        sw.spawnEntity(p);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_SPLASH_POTION_THROW, SoundCategory.HOSTILE, 1f, 0.8F + random.nextFloat() * 0.4F);
+    }
+
+    private void throwTnt(ServerWorld sw, LivingEntity t) {
+        tntCd = 100 - level * 6;
+        TntEntity tnt = new TntEntity(sw, getX(), getEyeY(), getZ(), this);
+        Vec3d d = t.getPos().subtract(getPos());
+        tnt.setVelocity(d.x * 0.09, 0.35, d.z * 0.09);
+        tnt.setFuse(40);
+        sw.spawnEntity(tnt);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_TNT_PRIMED, SoundCategory.HOSTILE, 1f, 1f);
+    }
+
+    /** Ivy-style support: splash healing on the hero and allies. */
+    private void medicTick(ServerWorld sw, LivingEntity enemy) {
+        if (potionCd > 0) return;
+        Box box = getBoundingBox().expand(10);
+        List<LivingEntity> friends = sw.getEntitiesByClass(LivingEntity.class, box, e -> e.isAlive() && e != this
+                && ((e instanceof PlayerEntity p && !p.isSpectator()) || (e instanceof FighterEntity f && f.hostile == this.hostile)));
+        for (LivingEntity f : friends) {
+            if (f.getHealth() < f.getMaxHealth() * 0.6F) {
+                potionCd = 160;
+                throwPotionAt(sw, f, Potions.STRONG_HEALING);
+                return;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ save / load
+
+    @Override
+    public void writeCustomDataToNbt(NbtCompound nbt) {
+        super.writeCustomDataToNbt(nbt);
+        NbtCompound f = new NbtCompound();
+        f.putString("char", charId);
+        f.putString("tier", tier);
+        f.putString("kit", kit);
+        f.putString("skin", getSkin());
+        f.putBoolean("hostile", hostile);
+        f.putBoolean("passive", passive);
+        f.putBoolean("yields", yields);
+        f.putBoolean("surrendered", surrendered);
+        f.putInt("level", level);
+        f.putInt("totems", totemStock);
+        f.putInt("pearls", pearls);
+        f.putInt("heals", healPotions);
+        f.putInt("splash", splashPotions);
+        f.putBoolean("shield", prefersShield);
+        f.putBoolean("cPearl", canPearl);
+        f.putBoolean("cMace", canMace);
+        f.putBoolean("cPotion", canPotion);
+        f.putBoolean("cCross", canCrossbow);
+        f.putBoolean("cTrident", canTrident);
+        f.putBoolean("cTnt", canTnt);
+        f.putBoolean("cMedic", canMedic);
+        f.putBoolean("dodge", dodgesDives);
+        f.putBoolean("follow", followsPearls);
+        f.putBoolean("axeBreaker", axeBreaker);
+        nbt.put("Fighter", f);
+    }
+
+    @Override
+    public void readCustomDataFromNbt(NbtCompound nbt) {
+        super.readCustomDataFromNbt(nbt);
+        NbtCompound f = nbt.getCompound("Fighter");
+        charId = f.getString("char");
+        tier = f.getString("tier");
+        kit = f.getString("kit");
+        setSkin(f.getString("skin").isEmpty() ? "steve" : f.getString("skin"));
+        hostile = f.getBoolean("hostile");
+        passive = f.getBoolean("passive");
+        yields = f.getBoolean("yields");
+        surrendered = f.getBoolean("surrendered");
+        level = f.getInt("level");
+        totemStock = f.getInt("totems");
+        pearls = f.getInt("pearls");
+        healPotions = f.getInt("heals");
+        splashPotions = f.getInt("splash");
+        prefersShield = f.getBoolean("shield");
+        canPearl = f.getBoolean("cPearl");
+        canMace = f.getBoolean("cMace");
+        canPotion = f.getBoolean("cPotion");
+        canCrossbow = f.getBoolean("cCross");
+        canTrident = f.getBoolean("cTrident");
+        canTnt = f.getBoolean("cTnt");
+        canMedic = f.getBoolean("cMedic");
+        dodgesDives = f.getBoolean("dodge");
+        followsPearls = f.getBoolean("follow");
+        axeBreaker = f.getBoolean("axeBreaker");
+        primary = getMainHandStack().copy();
+        if (axeBreaker) axe = new ItemStack(Items.DIAMOND_AXE);
+        if (canMace) mace = new ItemStack(Items.MACE);
+        if (canCrossbow) crossbow = new ItemStack(Items.CROSSBOW);
+        if (canTrident) trident = new ItemStack(Items.TRIDENT);
+    }
+
+    public Text label() {
+        return Characters.styledName(charId).append(Text.literal("").formatted(Formatting.RESET));
+    }
+}

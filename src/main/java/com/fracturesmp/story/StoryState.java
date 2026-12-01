@@ -1,0 +1,298 @@
+package com.fracturesmp.story;
+
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtList;
+import net.minecraft.nbt.NbtString;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.PersistentState;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/** Everything the story remembers, saved with the world. Choices carry over through all 13 arcs. */
+public class StoryState extends PersistentState {
+    public static final PersistentState.Type<StoryState> TYPE =
+            new PersistentState.Type<>(StoryState::new, StoryState::fromNbt, null);
+
+    public static StoryState get(MinecraftServer server) {
+        return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE, "fracture_story");
+    }
+
+    // progress
+    public boolean started;
+    public boolean finished;
+    public UUID hero;
+    public BlockPos anchor = BlockPos.ORIGIN;
+    public int arc = 1;
+    public int step = 0;
+    public boolean entered;
+    public int timer;
+    public String ending = "";
+
+    // scores
+    public final Map<String, Integer> trust = new HashMap<>();
+    public int fear, renown, crown, namedKills;
+    public final Set<String> flags = new HashSet<>();
+    public final Set<String> dead = new HashSet<>();
+    public final Map<String, Integer> habits = new HashMap<>();
+    public final Map<String, Integer> meetings = new HashMap<>();
+
+    // live world links
+    public final Map<String, BlockPos> places = new HashMap<>();
+    public final List<UUID> fightHostiles = new ArrayList<>();
+    public final List<UUID> fightAllies = new ArrayList<>();
+    public final Map<String, UUID> surrendered = new HashMap<>();
+    public final Map<String, UUID> npcs = new HashMap<>();
+    public final List<BlockPos> destroyTargets = new ArrayList<>();
+    public final List<Secret> secrets = new ArrayList<>();
+    public final List<Relay> relays = new ArrayList<>();
+    public final Set<UUID> fallenPlayers = new HashSet<>();
+    public final Map<String, UUID> rescue = new HashMap<>();
+    public int rescued;
+
+    public static class Secret {
+        public BlockPos pos;
+        public String item;
+        public String name;
+        public List<String> ops = new ArrayList<>();
+        public int arc;
+    }
+
+    public static class Relay {
+        public UUID owner;
+        public BlockPos pos;
+    }
+
+    // ---------- helpers ----------
+
+    public int trust(String who) {
+        return trust.getOrDefault(who, 0);
+    }
+
+    public void addTrust(String who, int delta) {
+        trust.put(who, Math.max(-100, Math.min(100, trust(who) + delta)));
+        markDirty();
+    }
+
+    public boolean alive(String who) {
+        return !dead.contains(who);
+    }
+
+    public int count(String prefix) {
+        int n = 0;
+        for (String f : flags) if (f.startsWith(prefix)) n++;
+        return n;
+    }
+
+    public void habit(String key) {
+        habits.merge(key, 1, Integer::sum);
+        markDirty();
+    }
+
+    public int habitCount(String key) {
+        return habits.getOrDefault(key, 0);
+    }
+
+    /** Wipes the story so a new run can begin. */
+    public void clear() {
+        started = false;
+        finished = false;
+        hero = null;
+        anchor = BlockPos.ORIGIN;
+        arc = 1;
+        step = 0;
+        entered = false;
+        timer = 0;
+        ending = "";
+        trust.clear();
+        fear = renown = crown = namedKills = 0;
+        flags.clear();
+        dead.clear();
+        habits.clear();
+        meetings.clear();
+        places.clear();
+        fightHostiles.clear();
+        fightAllies.clear();
+        surrendered.clear();
+        npcs.clear();
+        destroyTargets.clear();
+        secrets.clear();
+        relays.clear();
+        fallenPlayers.clear();
+        rescue.clear();
+        rescued = 0;
+        markDirty();
+    }
+
+    // ---------- saving ----------
+
+    @Override
+    public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
+        nbt.putBoolean("started", started);
+        nbt.putBoolean("finished", finished);
+        if (hero != null) nbt.putUuid("hero", hero);
+        nbt.putLong("anchor", anchor.asLong());
+        nbt.putInt("arc", arc);
+        nbt.putInt("step", step);
+        nbt.putBoolean("entered", entered);
+        nbt.putInt("timer", timer);
+        nbt.putString("ending", ending);
+        nbt.put("trust", writeIntMap(trust));
+        nbt.putInt("fear", fear);
+        nbt.putInt("renown", renown);
+        nbt.putInt("crown", crown);
+        nbt.putInt("namedKills", namedKills);
+        nbt.put("flags", writeStrings(flags));
+        nbt.put("dead", writeStrings(dead));
+        nbt.put("habits", writeIntMap(habits));
+        nbt.put("meetings", writeIntMap(meetings));
+        NbtCompound placesNbt = new NbtCompound();
+        places.forEach((k, v) -> placesNbt.putLong(k, v.asLong()));
+        nbt.put("places", placesNbt);
+        nbt.put("fightHostiles", writeUuids(fightHostiles));
+        nbt.put("fightAllies", writeUuids(fightAllies));
+        nbt.put("surrendered", writeUuidMap(surrendered));
+        nbt.put("npcs", writeUuidMap(npcs));
+        nbt.put("rescue", writeUuidMap(rescue));
+        nbt.putInt("rescued", rescued);
+        nbt.put("fallen", writeUuids(new ArrayList<>(fallenPlayers)));
+        NbtList targets = new NbtList();
+        for (BlockPos p : destroyTargets) {
+            NbtCompound t = new NbtCompound();
+            t.putLong("p", p.asLong());
+            targets.add(t);
+        }
+        nbt.put("destroy", targets);
+        NbtList sec = new NbtList();
+        for (Secret s : secrets) {
+            NbtCompound t = new NbtCompound();
+            t.putLong("pos", s.pos.asLong());
+            t.putString("item", s.item);
+            t.putString("name", s.name);
+            t.putInt("arc", s.arc);
+            t.put("ops", writeStrings(s.ops));
+            sec.add(t);
+        }
+        nbt.put("secrets", sec);
+        NbtList rel = new NbtList();
+        for (Relay r : relays) {
+            NbtCompound t = new NbtCompound();
+            t.putUuid("owner", r.owner);
+            t.putLong("pos", r.pos.asLong());
+            rel.add(t);
+        }
+        nbt.put("relays", rel);
+        return nbt;
+    }
+
+    public static StoryState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
+        StoryState s = new StoryState();
+        s.started = nbt.getBoolean("started");
+        s.finished = nbt.getBoolean("finished");
+        if (nbt.containsUuid("hero")) s.hero = nbt.getUuid("hero");
+        s.anchor = BlockPos.fromLong(nbt.getLong("anchor"));
+        s.arc = Math.max(1, nbt.getInt("arc"));
+        s.step = nbt.getInt("step");
+        s.entered = nbt.getBoolean("entered");
+        s.timer = nbt.getInt("timer");
+        s.ending = nbt.getString("ending");
+        readIntMap(nbt.getCompound("trust"), s.trust);
+        s.fear = nbt.getInt("fear");
+        s.renown = nbt.getInt("renown");
+        s.crown = nbt.getInt("crown");
+        s.namedKills = nbt.getInt("namedKills");
+        readStrings(nbt.getList("flags", NbtElement.STRING_TYPE), s.flags);
+        readStrings(nbt.getList("dead", NbtElement.STRING_TYPE), s.dead);
+        readIntMap(nbt.getCompound("habits"), s.habits);
+        readIntMap(nbt.getCompound("meetings"), s.meetings);
+        NbtCompound placesNbt = nbt.getCompound("places");
+        for (String k : placesNbt.getKeys()) s.places.put(k, BlockPos.fromLong(placesNbt.getLong(k)));
+        readUuids(nbt.getList("fightHostiles", NbtElement.COMPOUND_TYPE), s.fightHostiles);
+        readUuids(nbt.getList("fightAllies", NbtElement.COMPOUND_TYPE), s.fightAllies);
+        readUuidMap(nbt.getCompound("surrendered"), s.surrendered);
+        readUuidMap(nbt.getCompound("npcs"), s.npcs);
+        readUuidMap(nbt.getCompound("rescue"), s.rescue);
+        s.rescued = nbt.getInt("rescued");
+        List<UUID> fallen = new ArrayList<>();
+        readUuids(nbt.getList("fallen", NbtElement.COMPOUND_TYPE), fallen);
+        s.fallenPlayers.addAll(fallen);
+        NbtList targets = nbt.getList("destroy", NbtElement.COMPOUND_TYPE);
+        for (int i = 0; i < targets.size(); i++) s.destroyTargets.add(BlockPos.fromLong(targets.getCompound(i).getLong("p")));
+        NbtList sec = nbt.getList("secrets", NbtElement.COMPOUND_TYPE);
+        for (int i = 0; i < sec.size(); i++) {
+            NbtCompound t = sec.getCompound(i);
+            Secret x = new Secret();
+            x.pos = BlockPos.fromLong(t.getLong("pos"));
+            x.item = t.getString("item");
+            x.name = t.getString("name");
+            x.arc = t.getInt("arc");
+            List<String> ops = new ArrayList<>();
+            Set<String> tmp = new HashSet<>();
+            NbtList opsNbt = t.getList("ops", NbtElement.STRING_TYPE);
+            for (int j = 0; j < opsNbt.size(); j++) ops.add(opsNbt.getString(j));
+            x.ops = ops;
+            s.secrets.add(x);
+        }
+        NbtList rel = nbt.getList("relays", NbtElement.COMPOUND_TYPE);
+        for (int i = 0; i < rel.size(); i++) {
+            NbtCompound t = rel.getCompound(i);
+            Relay r = new Relay();
+            r.owner = t.getUuid("owner");
+            r.pos = BlockPos.fromLong(t.getLong("pos"));
+            s.relays.add(r);
+        }
+        return s;
+    }
+
+    private static NbtCompound writeIntMap(Map<String, Integer> map) {
+        NbtCompound c = new NbtCompound();
+        map.forEach(c::putInt);
+        return c;
+    }
+
+    private static void readIntMap(NbtCompound c, Map<String, Integer> out) {
+        for (String k : c.getKeys()) out.put(k, c.getInt(k));
+    }
+
+    private static NbtList writeStrings(Iterable<String> values) {
+        NbtList list = new NbtList();
+        for (String v : values) list.add(NbtString.of(v));
+        return list;
+    }
+
+    private static void readStrings(NbtList list, Set<String> out) {
+        for (int i = 0; i < list.size(); i++) out.add(list.getString(i));
+    }
+
+    private static NbtList writeUuids(List<UUID> ids) {
+        NbtList list = new NbtList();
+        for (UUID id : ids) {
+            NbtCompound c = new NbtCompound();
+            c.putUuid("id", id);
+            list.add(c);
+        }
+        return list;
+    }
+
+    private static void readUuids(NbtList list, List<UUID> out) {
+        for (int i = 0; i < list.size(); i++) out.add(list.getCompound(i).getUuid("id"));
+    }
+
+    private static NbtCompound writeUuidMap(Map<String, UUID> map) {
+        NbtCompound c = new NbtCompound();
+        map.forEach(c::putUuid);
+        return c;
+    }
+
+    private static void readUuidMap(NbtCompound c, Map<String, UUID> out) {
+        for (String k : c.getKeys()) out.put(k, c.getUuid(k));
+    }
+}

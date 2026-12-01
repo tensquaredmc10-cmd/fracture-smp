@@ -1,0 +1,47 @@
+package com.fracturesmp.item;
+
+import com.fracturesmp.FractureMod;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.text.Text;
+import net.minecraft.util.Rarity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public final class ModItems {
+    private ModItems() {}
+
+    private static final List<Item> ALL = new ArrayList<>();
+
+    public static final Item STASIS_CORE = reg("stasis_core", new StasisCoreItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item CART_LAUNCHER = reg("cart_launcher", new CartLauncherItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item SCULK_RELAY = reg("sculk_relay", new SculkRelayItem(new Item.Settings().maxCount(16).rarity(Rarity.UNCOMMON)));
+    public static final Item BREACH_RIG = reg("breach_rig", new BreachRigItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item RAILGUN = reg("railgun", new RailgunItem(new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
+    public static final Item SHULKER_ARSENAL = reg("shulker_arsenal", new ArsenalItem(new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
+    public static final Item ORBITAL_MARKER = reg("orbital_marker", new OrbitalMarkerItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC)));
+    public static final Item NUKE_STRIKE = reg("nuke_strike", new NukeItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC)));
+    public static final Item LORE_PAGE = reg("lore_page", new LorePageItem(new Item.Settings().maxCount(1)));
+    public static final Item VAULT_KEY = reg("vault_key", new Item(new Item.Settings().maxCount(5).rarity(Rarity.RARE)));
+    public static final Item RAILGUN_PART = reg("railgun_part", new Item(new Item.Settings().maxCount(16)));
+    public static final Item CROWN_LEDGER = reg("crown_ledger", new Item(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+
+    private static Item reg(String name, Item item) {
+        Registry.register(Registries.ITEM, FractureMod.id(name), item);
+        ALL.add(item);
+        return item;
+    }
+
+    public static void register() {
+        Registry.register(Registries.ITEM_GROUP, FractureMod.id("main"), FabricItemGroup.builder()
+                .icon(() -> new ItemStack(ORBITAL_MARKER))
+                .displayName(Text.translatable("itemGroup.fracture.main"))
+                .entries((context, entries) -> ALL.forEach(entries::add))
+                .build());
+    }
+}

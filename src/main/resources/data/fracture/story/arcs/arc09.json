@@ -1,0 +1,303 @@
+{
+ "title": "The Edge",
+ "region": [
+  900,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 9",
+   "sub": "The Edge",
+   "pause": 80
+  },
+  {
+   "type": "dialogue",
+   "speaker": "mara",
+   "lines": [
+    "My notes from Reset #4. The emperor built orbital strike cannons at the world's rim.",
+    "Whoever holds them can erase any base on the map. Every empire is racing there now."
+   ],
+   "choices": [],
+   "if": "alive:mara"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Rumours spread: orbital cannons at the Edge, 900 blocks east. Every empire is racing there."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "glitch",
+   "name": "edge_field",
+   "size": 40,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "edge_tower",
+   "size": 50,
+   "style": "edge",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Race to the Edge, 900 blocks east",
+   "radius": 14,
+   "height": 8,
+   "place": "edge_tower"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "fleet",
+     "tier": "elite",
+     "kit": "trident",
+     "count": 1,
+     "yield": false,
+     "if": "!flag:fleet_joined"
+    }
+   ],
+   "allies": [
+    {
+     "char": "fleet",
+     "tier": "elite",
+     "kit": "trident",
+     "if": "flag:fleet_joined"
+    }
+   ],
+   "hint": "Every empire got here at once. Hold the base of the tower.",
+   "win": [],
+   "place": "edge_tower",
+   "offset": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Climb the cannon tower",
+   "radius": 6,
+   "height": 4,
+   "place": "edge_tower.top"
+  },
+  {
+   "type": "secret",
+   "name": "Cannon Control Room",
+   "structure": "ruin",
+   "size": 1,
+   "style": "spawn",
+   "items": [
+    "fracture:orbital_marker",
+    "fracture:vault_key",
+    "fracture:lore_page#8",
+    "minecraft:tnt*64"
+   ],
+   "do": [
+    "page:8",
+    "flag:key_4"
+   ],
+   "place": "edge_tower.top",
+   "offset": [
+    -4,
+    0,
+    -4
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "alive:draxis",
+   "then": "draxis_sky",
+   "else": "no_draxis"
+  },
+  {
+   "type": "label",
+   "name": "draxis_sky"
+  },
+  {
+   "type": "chat",
+   "speaker": "draxis",
+   "text": "The cannons are Ironvale's. Come and take them.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "A sky duel. Draxis dives from above with his mace.",
+   "win": [],
+   "place": "edge_tower.top"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "draxis",
+   "lines": [
+    "You earned the cannons. I'll say that much."
+   ],
+   "choices": [
+    {
+     "text": "Spare him.",
+     "do": [
+      "spare:draxis",
+      "trust:draxis:+15",
+      "renown:+5"
+     ]
+    },
+    {
+     "text": "Throw him off the tower.",
+     "do": [
+      "kill:draxis",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "cannon"
+  },
+  {
+   "type": "label",
+   "name": "no_draxis"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ironvale",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Ironvale's new champion holds the top.",
+   "win": [],
+   "place": "edge_tower.top"
+  },
+  {
+   "type": "label",
+   "name": "cannon"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "The cannon controls are warm. They still work.",
+    "One shot could end an empire."
+   ],
+   "choices": [
+    {
+     "text": "Fire on Ironvale's capital.",
+     "do": [
+      "flag:fired_cannon_capital",
+      "flag:fired_ironvale",
+      "fear:+40",
+      "crown:+10",
+      "renown:-15"
+     ]
+    },
+    {
+     "text": "Fire on Sunreach's capital.",
+     "do": [
+      "flag:fired_cannon_capital",
+      "flag:fired_sunreach",
+      "fear:+40",
+      "crown:+10",
+      "renown:-15",
+      "kill:sola"
+     ]
+    },
+    {
+     "text": "Destroy the cannons.",
+     "do": [
+      "flag:cannons_destroyed",
+      "renown:+20",
+      "take:fracture:orbital_marker"
+     ]
+    },
+    {
+     "text": "Give them to Draxis.",
+     "do": [
+      "flag:cannons_given",
+      "flag:cannons_draxis",
+      "trust:draxis:+30",
+      "take:fracture:orbital_marker"
+     ],
+     "if": "alive:draxis"
+    },
+    {
+     "text": "Give them to Sola.",
+     "do": [
+      "flag:cannons_given",
+      "flag:cannons_sola",
+      "trust:sola:+30",
+      "take:fracture:orbital_marker"
+     ],
+     "if": "alive:sola"
+    }
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "flag:fired_cannon_capital",
+   "then": "fired",
+   "else": "end"
+  },
+  {
+   "type": "label",
+   "name": "fired"
+  },
+  {
+   "type": "chat",
+   "text": "A capital has been erased. Thousands of blocks of history, gone.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "weather:thunder"
+   ]
+  },
+  {
+   "type": "label",
+   "name": "end"
+  }
+ ]
+}

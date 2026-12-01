@@ -1,0 +1,81 @@
+package com.fracturesmp.story;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.server.command.CommandManager;
+import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+
+public final class FractureCommands {
+    private FractureCommands() {}
+
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
+                CommandManager.literal("fracture")
+                        .then(CommandManager.literal("start").executes(ctx -> {
+                            ServerPlayerEntity p = ctx.getSource().getPlayerOrThrow();
+                            StoryState s = StoryState.get(ctx.getSource().getServer());
+                            if (s.started && !s.finished) {
+                                ctx.getSource().sendError(Text.literal("The story is already running. Ops can use /fracture reset."));
+                                return 0;
+                            }
+                            StoryDirector.start(ctx.getSource().getServer(), p);
+                            return 1;
+                        }))
+                        .then(CommandManager.literal("status").executes(ctx -> status(ctx.getSource())))
+                        .then(CommandManager.literal("dialogue").executes(ctx -> {
+                            StoryDirector.resendDialogue();
+                            return 1;
+                        }))
+                        .then(CommandManager.literal("choose").then(CommandManager.argument("n", IntegerArgumentType.integer(1, 9)).executes(ctx -> {
+                            StoryDirector.onChoice(ctx.getSource().getPlayerOrThrow(), IntegerArgumentType.getInteger(ctx, "n") - 1);
+                            return 1;
+                        })))
+                        .then(CommandManager.literal("echo").executes(ctx -> {
+                            StoryState s = StoryState.get(ctx.getSource().getServer());
+                            if (s.started && !s.finished) {
+                                ctx.getSource().sendError(Text.literal("Your story isn't over yet."));
+                                return 0;
+                            }
+                            s.clear();
+                            ctx.getSource().sendFeedback(() -> Text.literal("You wake again. Run /fracture start to begin a new life (use a fresh world for the full experience).").formatted(Formatting.DARK_PURPLE), true);
+                            return 1;
+                        }))
+                        .then(CommandManager.literal("skip").requires(src -> src.hasPermissionLevel(2)).executes(ctx -> {
+                            StoryDirector.skipStep(ctx.getSource().getServer());
+                            ctx.getSource().sendFeedback(() -> Text.literal("Skipped a story step."), true);
+                            return 1;
+                        }))
+                        .then(CommandManager.literal("arc").requires(src -> src.hasPermissionLevel(2))
+                                .then(CommandManager.argument("n", IntegerArgumentType.integer(1, 13)).executes(ctx -> {
+                                    int n = IntegerArgumentType.getInteger(ctx, "n");
+                                    StoryDirector.jumpToArc(ctx.getSource().getServer(), n);
+                                    ctx.getSource().sendFeedback(() -> Text.literal("Jumped to Arc " + n + "."), true);
+                                    return 1;
+                                })))
+                        .then(CommandManager.literal("reset").requires(src -> src.hasPermissionLevel(2)).executes(ctx -> {
+                            StoryState.get(ctx.getSource().getServer()).clear();
+                            ctx.getSource().sendFeedback(() -> Text.literal("Story reset."), true);
+                            return 1;
+                        }))));
+    }
+
+    private static int status(ServerCommandSource src) {
+        StoryState s = StoryState.get(src.getServer());
+        if (!s.started) {
+            src.sendFeedback(() -> Text.literal("No story running. Use /fracture start.").formatted(Formatting.GRAY), false);
+            return 1;
+        }
+        String[] lines = {
+                "Arc " + s.arc + " / 13" + (s.finished ? "  (ended: " + s.ending + ")" : ""),
+                "Fear " + s.fear + "   Renown " + s.renown + "   Crown " + s.crown,
+                "Named kills: " + s.namedKills + "   Dead: " + String.join(", ", s.dead),
+                "Lore pages " + s.count("page_") + "/13   Vault keys " + s.count("key_") + "/5   Secrets " + s.count("secret_"),
+                "Trust: " + s.trust
+        };
+        for (String l : lines) src.sendFeedback(() -> Text.literal(l).formatted(Formatting.GOLD), false);
+        return 1;
+    }
+}

@@ -1,0 +1,449 @@
+{
+ "title": "The Hollow Engine",
+ "region": [
+  300,
+  300
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 12",
+   "sub": "The Hollow Engine",
+   "pause": 80
+  },
+  {
+   "type": "chat",
+   "text": "A whole Ashlands region is gone. Eaten down to the void.",
+   "pause": 50
+  },
+  {
+   "type": "chat",
+   "text": "For the first time, the world border is SHRINKING.",
+   "pause": 50
+  },
+  {
+   "type": "chat",
+   "speaker": "wick",
+   "text": "You all kept fighting over the board. I'm just taking the board away.",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:No empire can stop this alone. You need a coalition."
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "alive:draxis && renown>=25 && fear<70 || alive:draxis && trust:draxis>=30",
+   "then": "join_draxis",
+   "else": "skip_draxis"
+  },
+  {
+   "type": "label",
+   "name": "join_draxis"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:coal_draxis",
+    "msg:Draxis joins the coalition."
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "after_draxis"
+  },
+  {
+   "type": "label",
+   "name": "skip_draxis"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Draxis will not fight beside you."
+   ]
+  },
+  {
+   "type": "label",
+   "name": "after_draxis"
+  },
+  {
+   "type": "if",
+   "cond": "alive:sola && renown>=25 && fear<70 || alive:sola && trust:sola>=30",
+   "then": "join_sola",
+   "else": "skip_sola"
+  },
+  {
+   "type": "label",
+   "name": "join_sola"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:coal_sola",
+    "msg:Queen Sola joins the coalition."
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "after_sola"
+  },
+  {
+   "type": "label",
+   "name": "skip_sola"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Queen Sola will not fight beside you."
+   ]
+  },
+  {
+   "type": "label",
+   "name": "after_sola"
+  },
+  {
+   "type": "if",
+   "cond": "alive:corr && renown>=25 && fear<70 || alive:corr && trust:corr>=30",
+   "then": "join_corr",
+   "else": "skip_corr"
+  },
+  {
+   "type": "label",
+   "name": "join_corr"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:coal_corr",
+    "msg:Marshal Corr joins the coalition."
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "after_corr"
+  },
+  {
+   "type": "label",
+   "name": "skip_corr"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Marshal Corr will not fight beside you."
+   ]
+  },
+  {
+   "type": "label",
+   "name": "after_corr"
+  },
+  {
+   "type": "if",
+   "cond": "alive:brine && renown>=25 && fear<70 || alive:brine && trust:brine>=30",
+   "then": "join_brine",
+   "else": "skip_brine"
+  },
+  {
+   "type": "label",
+   "name": "join_brine"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:coal_brine",
+    "msg:Captain Brine joins the coalition."
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "after_brine"
+  },
+  {
+   "type": "label",
+   "name": "skip_brine"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Captain Brine will not fight beside you."
+   ]
+  },
+  {
+   "type": "label",
+   "name": "after_brine"
+  },
+  {
+   "type": "if",
+   "cond": "alive:mara && renown>=25 && fear<70 || alive:mara && trust:mara>=30",
+   "then": "join_mara",
+   "else": "skip_mara"
+  },
+  {
+   "type": "label",
+   "name": "join_mara"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:coal_mara",
+    "msg:Mara joins the coalition."
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "after_mara"
+  },
+  {
+   "type": "label",
+   "name": "skip_mara"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Mara will not fight beside you."
+   ]
+  },
+  {
+   "type": "label",
+   "name": "after_mara"
+  },
+  {
+   "type": "secret",
+   "name": "Reset #2 Vault",
+   "structure": "vault",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:nuke_strike",
+    "fracture:vault_key",
+    "fracture:lore_page#9"
+   ],
+   "do": [
+    "page:9",
+    "flag:key_5"
+   ],
+   "at": [
+    0,
+    -16,
+    30
+   ],
+   "region": [
+    300,
+    0
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Mara's map shows a sealed Reset #2 vault under the Glass Bridge in the Ashlands."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "engine",
+   "name": "engine",
+   "size": 18,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Assault the Hollow Engine (south-east)",
+   "radius": 20,
+   "height": 8,
+   "place": "engine"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "count": 3,
+     "yield": false
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "if": "flag:coal_draxis"
+    },
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "if": "flag:coal_sola"
+    },
+    {
+     "char": "corr",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "if": "flag:coal_corr"
+    },
+    {
+     "char": "brine",
+     "tier": "champion",
+     "kit": "trident",
+     "if": "flag:coal_brine"
+    },
+    {
+     "char": "mara",
+     "tier": "champion",
+     "kit": "assassin",
+     "if": "flag:coal_mara"
+    },
+    {
+     "char": "ivy",
+     "tier": "elite",
+     "kit": "medic",
+     "if": "alive:ivy && trust:ivy>=0"
+    }
+   ],
+   "hint": "Phase 1: break the Engine's defenders.",
+   "win": [],
+   "place": "engine"
+  },
+  {
+   "type": "chat",
+   "speaker": "riven",
+   "text": "Third time. I know everything you do now.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "riven",
+     "tier": "champion",
+     "kit": "copy",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Phase 2: Riven, adapted to every fight you've had.",
+   "win": [],
+   "place": "engine"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:riven_met_3",
+    "escape:riven"
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "wick",
+   "text": "Don't you get it? Nothing here lasts. I'm just being honest about it.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "wick",
+     "tier": "champion",
+     "kit": "tnt",
+     "count": 1,
+     "yield": false
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Phase 3: Wick. TNT everywhere. Keep moving.",
+   "win": [],
+   "place": "engine"
+  },
+  {
+   "type": "secret",
+   "name": "Engine Core Chest",
+   "structure": "ruin",
+   "size": 2,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#10",
+    "minecraft:totem_of_undying*2"
+   ],
+   "do": [
+    "page:10"
+   ],
+   "place": "engine",
+   "offset": [
+    -12,
+    0,
+    -12
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Wick is dead. The Engine is still humming, eating the world chunk by chunk.",
+    "Four cores of crying obsidian keep it alive."
+   ],
+   "choices": [
+    {
+     "text": "Shut it down.",
+     "do": [],
+     "goto": "shutdown"
+    },
+    {
+     "text": "Let it run. Let everything end.",
+     "do": [
+      "flag:engine_running"
+     ],
+     "goto": "ashes"
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "ashes"
+  },
+  {
+   "type": "ending",
+   "id": "ashes"
+  },
+  {
+   "type": "label",
+   "name": "shutdown"
+  },
+  {
+   "type": "destroy",
+   "hint": "Destroy the 4 Engine cores (crying obsidian on the pillars)"
+  },
+  {
+   "type": "chat",
+   "text": "The Hollow Engine falls silent. The border stops shrinking.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+15"
+   ]
+  }
+ ]
+}

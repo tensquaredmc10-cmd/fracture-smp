@@ -1,0 +1,154 @@
+package com.fracturesmp.story;
+
+import com.fracturesmp.entity.FighterEntity;
+import com.fracturesmp.item.LorePageItem;
+import com.fracturesmp.item.Strikes;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import net.minecraft.entity.Entity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.Registries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Story operations. Examples: "flag:x", "unflag:x", "trust:ivy:+10", "fear:+5", "renown:-5", "crown:+10",
+ * "kill:orrin", "spare:talon", "give:fracture:railgun", "give:minecraft:tnt*16", "take:fracture:railgun_part*3",
+ * "msg:text", "weather:thunder", "bombard:16:12", "ending:ashes", "page:4", "despawn:kael".
+ */
+public final class Ops {
+    private Ops() {}
+
+    public static void run(MinecraftServer server, StoryState s, JsonArray ops) {
+        for (JsonElement e : ops) run(server, s, e.getAsString());
+    }
+
+    public static void run(MinecraftServer server, StoryState s, List<String> ops) {
+        for (String op : ops) run(server, s, op);
+    }
+
+    public static void run(MinecraftServer server, StoryState s, String op) {
+        String[] p = op.split(":", 2);
+        String key = p[0];
+        String arg = p.length > 1 ? p[1] : "";
+        ServerWorld world = server.getOverworld();
+        switch (key) {
+            case "flag" -> s.flags.add(arg);
+            case "unflag" -> s.flags.remove(arg);
+            case "trust" -> {
+                String[] t = arg.split(":");
+                s.addTrust(t[0], Integer.parseInt(t[1].replace("+", "")));
+            }
+            case "fear" -> s.fear = clamp(s.fear + Integer.parseInt(arg.replace("+", "")));
+            case "renown" -> s.renown = clamp(s.renown + Integer.parseInt(arg.replace("+", "")));
+            case "crown" -> s.crown = clamp(s.crown + Integer.parseInt(arg.replace("+", "")));
+            case "kill" -> kill(server, s, arg);
+            case "spare" -> spare(server, s, arg, false);
+            case "escape" -> spare(server, s, arg, true);
+            case "despawn" -> despawn(server, s, arg);
+            case "give" -> {
+                ServerPlayerEntity hero = server.getPlayerManager().getPlayer(s.hero);
+                if (hero != null) {
+                    ItemStack stack = stack(arg);
+                    if (!hero.giveItemStack(stack)) hero.dropItem(stack, false);
+                }
+            }
+            case "take" -> {
+                ServerPlayerEntity hero = server.getPlayerManager().getPlayer(s.hero);
+                ItemStack want = stack(arg);
+                if (hero != null) com.fracturesmp.item.Abilities.take(hero, want.getItem(), want.getCount());
+            }
+            case "page" -> s.flags.add("page_" + arg);
+            case "msg" -> server.getPlayerManager().broadcast(Text.literal(arg).formatted(Formatting.GRAY, Formatting.ITALIC), false);
+            case "server" -> server.getPlayerManager().broadcast(Text.literal("[Fracture] ").formatted(Formatting.DARK_RED)
+                    .append(Text.literal(arg).formatted(Formatting.RED)), false);
+            case "weather" -> {
+                switch (arg) {
+                    case "thunder" -> world.setWeather(0, 20 * 600, true, true);
+                    case "rain" -> world.setWeather(0, 20 * 600, true, false);
+                    default -> world.setWeather(20 * 600, 0, false, false);
+                }
+            }
+            case "bombard" -> {
+                String[] b = arg.split(":");
+                BlockPos c = StoryDirector.regionCenter(world, s);
+                Strikes.bombard(world, c, Integer.parseInt(b[0]), b.length > 1 ? Integer.parseInt(b[1]) : 10);
+            }
+            case "ending" -> Endings.run(server, s, arg);
+            default -> com.fracturesmp.FractureMod.LOG.warn("Unknown story op: {}", op);
+        }
+        s.markDirty();
+    }
+
+    private static int clamp(int v) {
+        return Math.max(0, Math.min(100, v));
+    }
+
+    /** "fracture:lore_page#3", "minecraft:tnt*16" */
+    public static ItemStack stack(String spec) {
+        int count = 1;
+        int page = -1;
+        String id = spec;
+        if (id.contains("*")) {
+            count = Integer.parseInt(id.substring(id.indexOf('*') + 1));
+            id = id.substring(0, id.indexOf('*'));
+        }
+        if (id.contains("#")) {
+            page = Integer.parseInt(id.substring(id.indexOf('#') + 1));
+            id = id.substring(0, id.indexOf('#'));
+        }
+        if (id.equals("fracture:lore_page") && page > 0) return LorePageItem.page(page);
+        Item item = Registries.ITEM.get(Identifier.of(id));
+        return new ItemStack(item, count);
+    }
+
+    private static FighterEntity find(MinecraftServer server, StoryState s, String who) {
+        ServerWorld world = server.getOverworld();
+        UUID id = s.surrendered.get(who);
+        if (id == null) id = s.npcs.get(who);
+        if (id == null) return null;
+        Entity e = world.getEntity(id);
+        return e instanceof FighterEntity f ? f : null;
+    }
+
+    private static void kill(MinecraftServer server, StoryState s, String who) {
+        if (s.alive(who) && !Characters.generic(who)) {
+            s.namedKills++;
+            server.getPlayerManager().broadcast(Characters.styledName(who).append(Text.literal(" is dead. They will not come back.").formatted(Formatting.DARK_GRAY)), false);
+        }
+        s.dead.add(who);
+        FighterEntity f = find(server, s, who);
+        if (f != null) {
+            f.surrendered = false;
+            f.passive = false;
+            f.kill();
+        }
+        s.surrendered.remove(who);
+        s.npcs.remove(who);
+    }
+
+    private static void spare(MinecraftServer server, StoryState s, String who, boolean escape) {
+        FighterEntity f = find(server, s, who);
+        if (f != null) {
+            ServerWorld w = server.getOverworld();
+            w.spawnParticles(escape ? ParticleTypes.PORTAL : ParticleTypes.CLOUD, f.getX(), f.getY() + 1, f.getZ(), 40, 0.3, 0.6, 0.3, 0.05);
+            f.discard();
+        }
+        s.surrendered.remove(who);
+        s.npcs.remove(who);
+    }
+
+    private static void despawn(MinecraftServer server, StoryState s, String who) {
+        spare(server, s, who, false);
+    }
+}

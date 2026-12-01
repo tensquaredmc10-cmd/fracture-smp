@@ -1,0 +1,46 @@
+package com.fracturesmp.story;
+
+import com.google.gson.JsonObject;
+import net.minecraft.network.packet.s2c.play.SubtitleS2CPacket;
+import net.minecraft.network.packet.s2c.play.TitleFadeS2CPacket;
+import net.minecraft.network.packet.s2c.play.TitleS2CPacket;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+
+/** Plays an ending: title card, epilogue, final server message. */
+public final class Endings {
+    private Endings() {}
+
+    public static void run(MinecraftServer server, StoryState s, String id) {
+        if (s.finished) return;
+        JsonObject e = StoryData.ending(id);
+        String title = e == null ? id : Json.str(e, "title", id);
+        s.ending = id;
+        s.finished = true;
+        s.markDirty();
+        for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+            p.networkHandler.sendPacket(new TitleFadeS2CPacket(20, 140, 40));
+            p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal(title).formatted(Formatting.GOLD)));
+            p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal("Ending " + Json.str(e, "number", "?") + " of 14").formatted(Formatting.GRAY)));
+        }
+        server.getPlayerManager().broadcast(Text.literal("========== " + title + " ==========").formatted(Formatting.GOLD, Formatting.BOLD), false);
+        if (e != null) for (String line : Json.lines(e, "lines")) server.getPlayerManager().broadcast(Text.literal(line).formatted(Formatting.YELLOW), false);
+        if ("fallen".equals(id)) recap(server, s);
+        if (e != null && e.has("server")) server.getPlayerManager().broadcast(Text.literal("[Fracture] " + Json.str(e, "server", "")).formatted(Formatting.DARK_RED), false);
+        server.getPlayerManager().broadcast(Text.literal("Your story is over. Run /fracture echo to begin again as an Echo.").formatted(Formatting.DARK_GRAY), false);
+        Echo.record(s);
+    }
+
+    private static void recap(MinecraftServer server, StoryState s) {
+        String[] lines = {
+                "You reached Arc " + s.arc + ".",
+                "Named players killed by your hand: " + s.namedKills,
+                "Characters dead: " + s.dead.size(),
+                "Fear " + s.fear + "  Renown " + s.renown + "  Crown " + s.crown,
+                "Secrets found: " + s.count("secret_") + "   Lore pages: " + s.count("page_") + "/13   Vault keys: " + s.count("key_") + "/5"
+        };
+        for (String l : lines) server.getPlayerManager().broadcast(Text.literal("  " + l).formatted(Formatting.GRAY), false);
+    }
+}

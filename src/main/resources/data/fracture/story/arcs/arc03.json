@@ -1,0 +1,442 @@
+{
+ "title": "Empire",
+ "region": [
+  0,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 3",
+   "sub": "Empire",
+   "pause": 80
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "throne",
+   "size": 14,
+   "style": "throne",
+   "at": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "dead:orrin",
+   "then": "after_throne"
+  },
+  {
+   "type": "reach",
+   "hint": "Storm the Spawn Throne",
+   "radius": 6,
+   "height": 8,
+   "place": "throne"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "orrin",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "covenant_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Orrin's last stand. His guards hold a shield wall.",
+   "win": [],
+   "place": "throne"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "orrin",
+   "lines": [
+    "So this is how the Covenant ends.",
+    "Kill me, and the people cheer. Spare me, and they will never quite trust you."
+   ],
+   "choices": [
+    {
+     "text": "Kill Orrin.",
+     "do": [
+      "kill:orrin",
+      "fear:+10",
+      "crown:+5"
+     ]
+    },
+    {
+     "text": "Spare him. He'll advise me.",
+     "do": [
+      "spare:orrin",
+      "flag:orrin_advisor",
+      "trust:orrin:+20",
+      "renown:+5"
+     ]
+    },
+    {
+     "text": "Leave him to the mob.",
+     "do": [
+      "kill:orrin",
+      "renown:-5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "after_throne"
+  },
+  {
+   "type": "chat",
+   "text": "The Covenant has fallen. The border grows.",
+   "pause": 50
+  },
+  {
+   "type": "chat",
+   "text": "New region: the Ashlands, 300 blocks east.",
+   "pause": 50
+  },
+  {
+   "type": "dialogue",
+   "speaker": "draxis",
+   "lines": [
+    "Spawn's open. Good. Ironvale takes what's open.",
+    "You fight well. Ride with Ironvale, and you'll never fight alone."
+   ],
+   "choices": []
+  },
+  {
+   "type": "dialogue",
+   "speaker": "sola",
+   "lines": [
+    "Don't listen to the brute. Sunreach pays better than Ironvale bleeds.",
+    "Join us, and trade will make you untouchable."
+   ],
+   "choices": [
+    {
+     "text": "Join Ironvale.",
+     "do": [
+      "flag:side_ironvale",
+      "trust:draxis:+20",
+      "trust:sola:-15"
+     ]
+    },
+    {
+     "text": "Join Sunreach.",
+     "do": [
+      "flag:side_sunreach",
+      "trust:sola:+20",
+      "trust:draxis:-15"
+     ]
+    },
+    {
+     "text": "Found my own faction.",
+     "do": [
+      "flag:side_own",
+      "crown:+15",
+      "trust:draxis:-5",
+      "trust:sola:-5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "!flag:side_own",
+   "then": "go_ash"
+  },
+  {
+   "type": "collect",
+   "hint": "Your faction needs a banner. Bring a white banner",
+   "item": "minecraft:white_banner",
+   "count": 1,
+   "take": false
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "claim_vault",
+   "size": 5,
+   "style": "spawn",
+   "at": [
+    -40,
+    0,
+    -30
+   ],
+   "region": [
+    300,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Plant your banner at an Ashlands vault",
+   "radius": 6,
+   "height": 8,
+   "place": "claim_vault"
+  },
+  {
+   "type": "do",
+   "do": [
+    "take:minecraft:white_banner",
+    "flag:faction_founded",
+    "crown:+5"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Your banner rises over the ash. Three wanderers kneel and join you."
+   ]
+  },
+  {
+   "type": "label",
+   "name": "go_ash"
+  },
+  {
+   "type": "secret",
+   "name": "Collapsed Railway",
+   "structure": "railway",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:cart_launcher",
+    "fracture:lore_page#3",
+    "minecraft:tnt*8"
+   ],
+   "do": [
+    "page:3"
+   ],
+   "at": [
+    40,
+    0,
+    45
+   ],
+   "region": [
+    300,
+    0
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "bridge",
+   "name": "glass_bridge",
+   "size": 10,
+   "style": "ash",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    300,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the Glass Bridge in the Ashlands",
+   "radius": 24,
+   "height": 12,
+   "place": "glass_bridge"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 3,
+     "yield": false,
+     "if": "flag:side_ironvale"
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "count": 3,
+     "yield": false,
+     "if": "flag:side_sunreach"
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false,
+     "if": "flag:side_own"
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "count": 2,
+     "yield": false,
+     "if": "flag:side_own"
+    },
+    {
+     "char": "raider",
+     "tier": "grunt",
+     "kit": "sword",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "if": "flag:side_ironvale"
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "if": "flag:side_sunreach"
+    },
+    {
+     "char": "raider",
+     "tier": "grunt",
+     "kit": "sword",
+     "if": "flag:faction_founded"
+    }
+   ],
+   "hint": "The Glass Bridge battle. A TNT cart down the old railway can collapse the span.",
+   "win": [],
+   "place": "glass_bridge"
+  },
+  {
+   "type": "if",
+   "cond": "flag:side_ironvale",
+   "then": "duel_sola",
+   "else": "duel_draxis"
+  },
+  {
+   "type": "label",
+   "name": "duel_sola"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Queen Sola: crossbow volleys, splash potions, fast totem swaps.",
+   "win": [],
+   "place": "glass_bridge",
+   "offset": [
+    22,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "sola",
+   "lines": [
+    "Enough. Sunreach can still be useful to you.",
+    "Let me live, and the trade roads stay open."
+   ],
+   "choices": [
+    {
+     "text": "Spare her. Sign a treaty.",
+     "do": [
+      "spare:sola",
+      "renown:+10",
+      "trust:sola:+10"
+     ]
+    },
+    {
+     "text": "Kill her.",
+     "do": [
+      "kill:sola",
+      "fear:+15",
+      "crown:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "treaty"
+  },
+  {
+   "type": "label",
+   "name": "duel_draxis"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Draxis: wind-charge launches and mace smashes from height. Don't stand still.",
+   "win": [],
+   "place": "glass_bridge",
+   "offset": [
+    -22,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "draxis",
+   "lines": [
+    "Ha... you hit like Ironvale.",
+    "Kill me, or shake my hand. Either is honest."
+   ],
+   "choices": [
+    {
+     "text": "Shake his hand.",
+     "do": [
+      "spare:draxis",
+      "renown:+10",
+      "trust:draxis:+10"
+     ]
+    },
+    {
+     "text": "Kill him.",
+     "do": [
+      "kill:draxis",
+      "fear:+15",
+      "crown:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "treaty"
+  },
+  {
+   "type": "chat",
+   "text": "A treaty is signed in the ash. The powers split the map.",
+   "pause": 50
+  }
+ ]
+}

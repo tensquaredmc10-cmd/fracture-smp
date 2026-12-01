@@ -1,0 +1,302 @@
+{
+ "title": "Syndicate",
+ "region": [
+  0,
+  -300
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 4",
+   "sub": "Syndicate",
+   "pause": 80
+  },
+  {
+   "type": "chat",
+   "text": "Ironvale Lieutenant was slain by",
+   "pause": 50
+  },
+  {
+   "type": "chat",
+   "text": "Sunreach Treasurer was slain by",
+   "pause": 50
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "Three leaders dead this week. No killer in the messages. Just... nothing.",
+    "People say it's the Syndicate. Invisible killers living under the world.",
+    "Someone has to go down there."
+   ],
+   "choices": [
+    {
+     "text": "I'll go.",
+     "do": [
+      "renown:+5",
+      "trust:ivy:+5"
+     ]
+    },
+    {
+     "text": "Name a price first.",
+     "do": [
+      "crown:+5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "room",
+   "name": "undervault",
+   "size": 12,
+   "style": "deep",
+   "at": [
+    0,
+    -30,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Find the Undervault shaft north of spawn, then climb down",
+   "radius": 10,
+   "height": 6,
+   "place": "undervault"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "assassin",
+     "count": 4,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Invisible assassins. Watch for particles, listen for footsteps, splash them to reveal.",
+   "win": [],
+   "place": "undervault"
+  },
+  {
+   "type": "secret",
+   "name": "Syndicate Listening Room",
+   "structure": "vault",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:sculk_relay*4",
+    "fracture:vault_key",
+    "fracture:lore_page#4"
+   ],
+   "do": [
+    "page:4",
+    "flag:key_2"
+   ],
+   "at": [
+    30,
+    -30,
+    25
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Somewhere east of the main chamber, sculk is humming behind a wall."
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "alive:hexel && flag:hexel_captured || alive:hexel && flag:joined_hexel",
+   "then": "mole_hexel"
+  },
+  {
+   "type": "if",
+   "cond": "alive:garrick",
+   "then": "mole_garrick",
+   "else": "mole_clerk"
+  },
+  {
+   "type": "label",
+   "name": "mole_hexel"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:mole_hexel"
+   ]
+  },
+  {
+   "type": "npc",
+   "char": "hexel",
+   "kit": "sword",
+   "place": "undervault",
+   "offset": [
+    4,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "hexel",
+   "lines": [
+    "Fine. Yes. I sold them the tunnel maps.",
+    "Everyone sells something down here."
+   ],
+   "choices": [
+    {
+     "text": "Execute her.",
+     "do": [
+      "kill:hexel",
+      "fear:+10"
+     ]
+    },
+    {
+     "text": "Make her a double agent.",
+     "do": [
+      "flag:double_agent",
+      "trust:hexel:+10",
+      "crown:+5",
+      "despawn:hexel"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "nobody"
+  },
+  {
+   "type": "label",
+   "name": "mole_garrick"
+  },
+  {
+   "type": "npc",
+   "char": "garrick",
+   "kit": "sword",
+   "place": "undervault",
+   "offset": [
+    4,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "garrick",
+   "lines": [
+    "The Covenant fell. A man needs work.",
+    "The Syndicate pays in diamonds."
+   ],
+   "choices": [
+    {
+     "text": "Execute him.",
+     "do": [
+      "kill:garrick",
+      "fear:+10"
+     ]
+    },
+    {
+     "text": "Make him a double agent.",
+     "do": [
+      "flag:double_agent",
+      "crown:+5",
+      "despawn:garrick"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "nobody"
+  },
+  {
+   "type": "label",
+   "name": "mole_clerk"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The mole was a Sunreach clerk. He swallowed a poison potion before you could ask anything."
+   ]
+  },
+  {
+   "type": "label",
+   "name": "nobody"
+  },
+  {
+   "type": "build",
+   "structure": "room",
+   "name": "dark_hall",
+   "size": 10,
+   "style": "dark",
+   "at": [
+    0,
+    -34,
+    45
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Go deeper: find Nobody's hall (a second shaft, 45 blocks south of the first)",
+   "radius": 10,
+   "height": 6,
+   "place": "dark_hall"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "mara",
+     "tier": "champion",
+     "kit": "assassin",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Nobody: invisible, poison, backstabs. Light the room and listen.",
+   "win": [],
+   "place": "dark_hall"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "mara",
+   "lines": [
+    "You found me. Nobody ever finds me.",
+    "My name is Mara. I survived Reset #4. Do you know what that means?",
+    "Resets aren't accidents. Someone wants us to break."
+   ],
+   "choices": [
+    {
+     "text": "Destroy the Syndicate. Walk away, Mara.",
+     "do": [
+      "spare:mara",
+      "flag:syndicate_destroyed",
+      "renown:+15",
+      "trust:mara:+5"
+     ]
+    },
+    {
+     "text": "The Syndicate works for me now.",
+     "do": [
+      "spare:mara",
+      "flag:syndicate_mine",
+      "crown:+15",
+      "trust:mara:+10"
+     ]
+    },
+    {
+     "text": "Kill Mara.",
+     "do": [
+      "kill:mara",
+      "fear:+15"
+     ]
+    }
+   ]
+  }
+ ]
+}

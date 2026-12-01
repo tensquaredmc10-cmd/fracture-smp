@@ -1,0 +1,260 @@
+{
+ "title": "The Forge",
+ "region": [
+  0,
+  360
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 8",
+   "sub": "The Forge",
+   "pause": 80
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "forge",
+   "size": 10,
+   "style": "forge",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Find Tess Kardo's forge, far to the south",
+   "radius": 6,
+   "height": 8,
+   "place": "forge"
+  },
+  {
+   "type": "npc",
+   "char": "tess",
+   "kit": "sword",
+   "place": "forge",
+   "offset": [
+    0,
+    0,
+    -4
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "You're the one everyone's afraid of. Good. Afraid people pay.",
+    "Swords end fights. Machines end wars.",
+    "I can build you a railgun. I need three parts from the Reset #3 ruins."
+   ],
+   "choices": [
+    {
+     "text": "Deal.",
+     "do": [
+      "trust:tess:+10"
+     ]
+    },
+    {
+     "text": "Why should I trust you?",
+     "do": [
+      "trust:tess:-5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "ruin_a",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:railgun_part"
+   ],
+   "at": [
+    60,
+    0,
+    20
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "ruin_b",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:railgun_part"
+   ],
+   "at": [
+    -50,
+    0,
+    45
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "ruin_c",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:railgun_part"
+   ],
+   "at": [
+    10,
+    0,
+    80
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Tess marks three ruins on your map: east, south-west and far south of the forge."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Ruin 1 (east of the forge)",
+   "radius": 4,
+   "height": 8,
+   "place": "ruin_a"
+  },
+  {
+   "type": "reach",
+   "hint": "Ruin 2 (south-west of the forge)",
+   "radius": 4,
+   "height": 8,
+   "place": "ruin_b"
+  },
+  {
+   "type": "reach",
+   "hint": "Ruin 3 (far south of the forge)",
+   "radius": 4,
+   "height": 8,
+   "place": "ruin_c"
+  },
+  {
+   "type": "collect",
+   "hint": "Railgun parts",
+   "item": "fracture:railgun_part",
+   "count": 3,
+   "take": false
+  },
+  {
+   "type": "reach",
+   "hint": "Bring the parts back to Tess",
+   "radius": 6,
+   "height": 8,
+   "place": "forge"
+  },
+  {
+   "type": "do",
+   "do": [
+    "take:fracture:railgun_part*3",
+    "give:fracture:railgun",
+    "give:minecraft:tnt*16"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "There. 4 TNT a shot. Hold it, let it charge, then let go.",
+    "One more thing: what do we do with the design?"
+   ],
+   "choices": [
+    {
+     "text": "Share it with my allies.",
+     "do": [
+      "flag:railgun_shared",
+      "trust:tess:+15",
+      "renown:+5"
+     ]
+    },
+    {
+     "text": "Nobody else gets one.",
+     "do": [
+      "flag:railgun_secret",
+      "crown:+10",
+      "trust:tess:-10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:tess"
+   ]
+  },
+  {
+   "type": "secret",
+   "name": "Forge Vault",
+   "structure": "vault",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#7",
+    "minecraft:totem_of_undying*2"
+   ],
+   "do": [
+    "page:7"
+   ],
+   "place": "forge",
+   "offset": [
+    0,
+    -10,
+    18
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Tess mutters about an old vault sealed under the forge floor."
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "riven",
+   "text": "Nice toy. I'll take it.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "riven",
+     "tier": "champion",
+     "kit": "copy",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Riven wears your exact kit and fights like you. Change your habits.",
+   "win": [],
+   "place": "forge"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:riven_met_1"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "riven",
+   "lines": [
+    "Not bad. Not yet.",
+    "I'm what you'd be without anyone."
+   ],
+   "choices": [],
+   "do": [
+    "escape:riven"
+   ]
+  }
+ ]
+}

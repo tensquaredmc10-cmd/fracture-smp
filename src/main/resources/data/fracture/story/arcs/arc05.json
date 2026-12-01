@@ -1,0 +1,191 @@
+{
+ "title": "The Burning of Spawn",
+ "region": [
+  0,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 5",
+   "sub": "The Burning of Spawn",
+   "pause": 80
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "summit",
+   "size": 16,
+   "style": "throne",
+   "at": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Every leader is meeting at the summit at spawn",
+   "radius": 6,
+   "height": 8,
+   "place": "summit"
+  },
+  {
+   "type": "chat",
+   "speaker": "sola",
+   "text": "To peace. However long it lasts.",
+   "pause": 60,
+   "if": "alive:sola"
+  },
+  {
+   "type": "chat",
+   "speaker": "draxis",
+   "text": "To peace. Ironvale will keep it honest.",
+   "pause": 60,
+   "if": "alive:draxis"
+  },
+  {
+   "type": "npc",
+   "char": "ivy",
+   "kit": "sword",
+   "place": "summit",
+   "offset": [
+    3,
+    0,
+    2
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "Every leader in one place. Peace, finally.",
+    "...Do you hear that? Fireworks?"
+   ],
+   "choices": []
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:ivy"
+   ]
+  },
+  {
+   "type": "chat",
+   "text": "Elytra bombers spotted over spawn.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "bombard:18:25"
+   ]
+  },
+  {
+   "type": "rescue",
+   "place": "summit",
+   "limit": 2,
+   "seconds": 45,
+   "targets": [
+    {
+     "char": "ivy",
+     "at": [
+      12,
+      0,
+      8
+     ]
+    },
+    {
+     "char": "sola",
+     "at": [
+      -12,
+      0,
+      -6
+     ]
+    },
+    {
+     "char": "mara",
+     "at": [
+      8,
+      0,
+      -13
+     ]
+    },
+    {
+     "char": "orrin",
+     "at": [
+      -10,
+      0,
+      12
+     ]
+    },
+    {
+     "char": "draxis",
+     "at": [
+      0,
+      0,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "crater",
+   "name": "crater",
+   "size": 9,
+   "style": "spawn",
+   "place": "summit"
+  },
+  {
+   "type": "secret",
+   "name": "Arena Ruins",
+   "structure": "ruin",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:breach_rig",
+    "fracture:lore_page#5",
+    "minecraft:wind_charge*16",
+    "minecraft:mace"
+   ],
+   "do": [
+    "page:5"
+   ],
+   "place": "summit",
+   "offset": [
+    -14,
+    0,
+    -14
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:In the ruins of the old arena, something mechanical is still hissing."
+   ]
+  },
+  {
+   "type": "wait",
+   "ticks": 200
+  },
+  {
+   "type": "chat",
+   "text": "The bombers' orders have been found. They are signed with YOUR name.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "fear:+10",
+    "renown:-10",
+    "flag:framed"
+   ]
+  },
+  {
+   "type": "chat",
+   "text": "Reset #5, Season 1 complete.",
+   "pause": 50
+  }
+ ]
+}

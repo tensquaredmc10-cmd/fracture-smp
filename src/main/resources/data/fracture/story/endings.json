@@ -1,0 +1,154 @@
+{
+ "liberator": {
+  "number": "1",
+  "title": "The Liberator",
+  "selectable": true,
+  "cond": "true",
+  "choice": "Leave the throne empty and break the switch.",
+  "lines": [
+   "You leave the throne empty and smash the reset switch.",
+   "Survivors rebuild spawn as a free town. Nobody rules it. Nobody taxes it."
+  ],
+  "server": "Reset #5 will not end."
+ },
+ "tyrant": {
+  "number": "2",
+  "title": "The Tyrant",
+  "selectable": true,
+  "cond": "crown>=50 && fear>=40",
+  "choice": "Sit on the throne. Lock the switch.",
+  "lines": [
+   "You sit on the throne and lock the switch beneath it.",
+   "Every surviving player kneels or is banned. The border stops growing: there is no empire left to fall but yours."
+  ],
+  "server": "Empire remaining: 1."
+ },
+ "council": {
+  "number": "3",
+  "title": "The Council",
+  "selectable": true,
+  "cond": "alivecount:draxis,sola,corr,kael,orrin,brine,mara,hexel>=4",
+  "choice": "Call the surviving leaders to share power.",
+  "lines": [
+   "Four or more leaders sign a shared charter at the Core.",
+   "Each one keeps a vault key. No one can reset the world alone."
+  ]
+ },
+ "heir": {
+  "number": "4",
+  "title": "The Puppeteer's Heir",
+  "selectable": true,
+  "cond": "flag:kael_partner && alive:kael",
+  "choice": "Put a puppet on the throne and rule from the shadows with Kael.",
+  "lines": [
+   "You and Kael put a puppet on the throne and rule from the observatory.",
+   "Your first book is written that night: 'I know what you care about.'"
+  ]
+ },
+ "ashes": {
+  "number": "5",
+  "title": "Ashes",
+  "selectable": false,
+  "lines": [
+   "The Hollow Engine eats the last chunk.",
+   "Everyone, you included, falls into the void."
+  ],
+  "server": "Fracture has no world left to break."
+ },
+ "exile": {
+  "number": "6",
+  "title": "The Exile",
+  "selectable": true,
+  "cond": "alive:ivy && trust:ivy>=40",
+  "choice": "Walk past the Edge with Ivy and never come back.",
+  "lines": [
+   "You and Ivy walk past the Edge into the glitched lands.",
+   "The empires fight on without you."
+  ]
+ },
+ "lawman": {
+  "number": "7",
+  "title": "The Lawman",
+  "selectable": true,
+  "cond": "flag:mandate_kept && flag:lawman",
+  "choice": "Let the Mandate rule forever.",
+  "lines": [
+   "The Mandate wins forever. PvP disappears from Fracture.",
+   "The server is safe, peaceful, and slowly emptying."
+  ]
+ },
+ "outlaw": {
+  "number": "8",
+  "title": "The Outlaw King",
+  "selectable": true,
+  "cond": "flag:outlaw && !flag:mandate_kept",
+  "choice": "Rule the lawless server where strength is the only law.",
+  "lines": [
+   "The Mandate falls and the Iron Jail burns.",
+   "You rule a server where strength is the only law."
+  ]
+ },
+ "last_player": {
+  "number": "9",
+  "title": "Last Player Standing",
+  "selectable": true,
+  "cond": "alivecount:kael,ivy,orrin,hexel,draxis,sola,mara,brine,tess,corr<=0",
+  "choice": "Stand alone at the Core.",
+  "lines": [
+   "Every named character is dead, many by your hand.",
+   "You stand alone at the Core. There is nobody left to rule."
+  ],
+  "server": "1 player online."
+ },
+ "fallen": {
+  "number": "10",
+  "title": "Fallen",
+  "selectable": false,
+  "lines": [
+   "You died. Hardcore ends your story where you fell."
+  ]
+ },
+ "reset": {
+  "number": "11",
+  "title": "Secret Ending: The Reset",
+  "selectable": true,
+  "cond": "keys>=5",
+  "choice": "Turn all five vault keys and pull the switch.",
+  "lines": [
+   "You turn all five vault keys and pull the switch.",
+   "Reset #6 begins. You start it as the founder, the first emperor... the next wall to fall."
+  ],
+  "server": "Welcome to Fracture. Reset #6."
+ },
+ "witness": {
+  "number": "12",
+  "title": "Secret Ending: The Witness",
+  "selectable": true,
+  "cond": "named_kills==0",
+  "choice": "Walk away from the throne without ever having killed.",
+  "lines": [
+   "You never killed a single named player.",
+   "Ansel's terminal unlocks one last message, only for you: 'You were the one the test was for.'"
+  ]
+ },
+ "mirror": {
+  "number": "13",
+  "title": "Secret Ending: The Mirror",
+  "selectable": false,
+  "lines": [
+   "You lower your weapon. Riven takes your place, your name and your ending.",
+   "You watch the rest of the story from spectator mode."
+  ]
+ },
+ "architect": {
+  "number": "14",
+  "title": "Secret Ending: The Architect",
+  "selectable": false,
+  "lines": [
+   "Ansel hands you the terminal.",
+   "Shut it down, keep it running, or build something better. Fracture is yours now.",
+   "This is the true ending."
+  ],
+  "server": "New Architect registered."
+ }
+}

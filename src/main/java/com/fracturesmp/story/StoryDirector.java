@@ -1,0 +1,649 @@
+package com.fracturesmp.story;
+
+import com.fracturesmp.entity.FighterEntity;
+import com.fracturesmp.entity.ModEntities;
+import com.fracturesmp.item.Strikes;
+import com.fracturesmp.net.DialoguePayload;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.entity.ChestBlockEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.item.ItemStack;
+import net.minecraft.network.packet.s2c.play.SubtitleS2CPacket;
+import net.minecraft.network.packet.s2c.play.TitleFadeS2CPacket;
+import net.minecraft.network.packet.s2c.play.TitleS2CPacket;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.Registries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.Heightmap;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Runs the story script one step at a time. Steps: title, chat, say, dialogue, wait, build, secret, fight,
+ * collect, reach, npc, rescue, destroy, do, if, goto, label, ending, ending_select.
+ */
+public final class StoryDirector {
+    private StoryDirector() {}
+
+    private static int pendingChoice = Integer.MIN_VALUE;
+    private static boolean dialogueSent = false;
+    private static final List<JsonObject> shownChoices = new ArrayList<>();
+    private static int ticks = 0;
+
+    // =================================================================== main loop
+
+    public static void tick(MinecraftServer server) {
+        ticks++;
+        Strikes.tick(server);
+        StoryState s = StoryState.get(server);
+        if (ticks % 20 == 0) {
+            tickSecrets(server, s);
+            tickRelays(server, s);
+        }
+        if (!s.started || s.finished) return;
+        ServerPlayerEntity hero = server.getPlayerManager().getPlayer(s.hero);
+        if (hero == null || !hero.isAlive()) return;
+        ServerWorld world = server.getOverworld();
+        if (hero.getServerWorld() != world) {
+            if (ticks % 100 == 0) hero.sendMessage(Text.literal("The story waits for you in the Overworld.").formatted(Formatting.GRAY), true);
+            return;
+        }
+        for (int guard = 0; guard < 40; guard++) {
+            if (s.finished) return;
+            if (s.arc > StoryData.arcCount()) {
+                Endings.run(server, s, "liberator");
+                return;
+            }
+            JsonArray steps = StoryData.steps(s.arc);
+            if (s.step >= steps.size()) {
+                endArc(server, world, s);
+                return;
+            }
+            JsonObject step = steps.get(s.step).getAsJsonObject();
+            String type = Json.str(step, "type", "do");
+            if (!s.entered && !"if".equals(type) && step.has("if") && !Conditions.test(s, Json.str(step, "if", "true"))) {
+                go(s, s.step + 1); // this step doesn't apply to the choices made so far
+                continue;
+            }
+            if (!s.entered) {
+                s.entered = true;
+                s.timer = 0;
+                s.markDirty();
+                enter(server, world, s, hero, step, type);
+            }
+            Integer next = update(server, world, s, hero, step, type);
+            if (next == null) return;
+            go(s, next < 0 ? s.step + 1 : next);
+        }
+    }
+
+    private static void go(StoryState s, int index) {
+        s.step = index;
+        s.entered = false;
+        s.timer = 0;
+        dialogueSent = false;
+        pendingChoice = Integer.MIN_VALUE;
+        s.markDirty();
+    }
+
+    // =================================================================== entering a step
+
+    private static void enter(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step, String type) {
+        switch (type) {
+            case "title" -> {
+                for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+                    p.networkHandler.sendPacket(new TitleFadeS2CPacket(15, 70, 20));
+                    p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal(Json.str(step, "text", "")).formatted(Formatting.GOLD, Formatting.BOLD)));
+                    p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal(Json.str(step, "sub", "")).formatted(Formatting.YELLOW)));
+                }
+                w.playSound(null, hero.getX(), hero.getY(), hero.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.MASTER, 0.6f, 0.8f);
+            }
+            case "chat" -> {
+                String who = Json.str(step, "speaker", "");
+                Text line = who.isEmpty()
+                        ? Text.literal("[Fracture] ").formatted(Formatting.DARK_RED).append(Text.literal(Json.str(step, "text", "")).formatted(Formatting.RED))
+                        : Text.literal("<").append(Characters.styledName(who)).append(Text.literal("> " + Json.str(step, "text", "")).formatted(Formatting.WHITE));
+                server.getPlayerManager().broadcast(line, false);
+            }
+            case "build" -> {
+                BlockPos c = resolve(w, s, step, hero);
+                Structures.Result r = Structures.build(w, Json.str(step, "structure", "arena"), c, Json.num(step, "size", 10), Json.str(step, "style", "spawn"));
+                String name = Json.str(step, "name", "");
+                if (!name.isEmpty()) {
+                    s.places.put(name, r.center);
+                    s.places.put(name + ".top", r.top);
+                    if (r.chest != null) s.places.put(name + ".chest", r.chest);
+                }
+                if (!r.targets.isEmpty()) {
+                    s.destroyTargets.clear();
+                    s.destroyTargets.addAll(r.targets);
+                }
+                if (step.has("items") && r.chest != null) Structures.fillChest(w, r.chest, items(step));
+            }
+            case "secret" -> {
+                BlockPos c = resolve(w, s, step, hero);
+                Structures.Result r = Structures.build(w, Json.str(step, "structure", "ruin"), c, Json.num(step, "size", 4), Json.str(step, "style", "spawn"));
+                List<ItemStack> loot = items(step);
+                Structures.fillChest(w, r.chest, loot);
+                StoryState.Secret sec = new StoryState.Secret();
+                sec.pos = r.chest;
+                sec.item = loot.isEmpty() ? "minecraft:air" : Registries.ITEM.getId(loot.get(0).getItem()).toString();
+                sec.name = Json.str(step, "name", "a secret");
+                sec.arc = s.arc;
+                for (JsonElement e : Json.arr(step, "do")) sec.ops.add(e.getAsString());
+                sec.ops.add("flag:secret_" + sec.name.toLowerCase().replace(' ', '_'));
+                if (r.chest != null) s.secrets.add(sec);
+            }
+            case "fight" -> spawnFight(server, w, s, hero, step);
+            case "npc" -> {
+                BlockPos c = resolve(w, s, step, hero);
+                String who = Json.str(step, "char", "kael");
+                if (!Json.bool(step, "any", false) && !s.alive(who)) return;
+                FighterEntity f = spawn(w, s, hero, who, "elite", Json.str(step, "kit", "sword"), false, false, Vec3d.ofBottomCenter(c));
+                f.passive = true;
+                f.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                s.npcs.put(who, f.getUuid());
+            }
+            case "rescue" -> {
+                s.rescue.clear();
+                s.rescued = 0;
+                BlockPos c = resolve(w, s, step, hero);
+                for (JsonElement e : Json.arr(step, "targets")) {
+                    JsonObject t = e.getAsJsonObject();
+                    String who = Json.str(t, "char", "");
+                    if (!s.alive(who)) continue;
+                    int[] at = Json.ints(t, "at", 0, 0, 0);
+                    BlockPos p = ground(w, c.getX() + at[0], c.getZ() + at[2], 0);
+                    FighterEntity f = spawn(w, s, hero, who, "grunt", "sword", false, false, Vec3d.ofBottomCenter(p));
+                    f.passive = true;
+                    f.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 20 * 120, 0, false, false));
+                    s.rescue.put(who, f.getUuid());
+                    w.setBlockState(p.add(1, 0, 0), Blocks.FIRE.getDefaultState());
+                    w.setBlockState(p.add(-1, 0, 1), Blocks.FIRE.getDefaultState());
+                }
+            }
+            case "dialogue", "ending_select" -> sendDialogue(server, s, step, type);
+            default -> {
+            }
+        }
+    }
+
+    // =================================================================== updating a step
+
+    /** @return null to keep waiting, -1 for "next step", or an explicit step index. */
+    private static Integer update(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step, String type) {
+        s.timer++;
+        switch (type) {
+            case "title":
+                return s.timer >= Json.num(step, "pause", 60) ? -1 : null;
+            case "chat":
+                return s.timer >= Json.num(step, "pause", 50) ? -1 : null;
+            case "wait":
+                return s.timer >= Json.num(step, "ticks", 100) ? -1 : null;
+            case "label":
+            case "build":
+            case "secret":
+            case "npc":
+                return -1;
+            case "do":
+                Ops.run(server, s, Json.arr(step, "do"));
+                return -1;
+            case "goto":
+                return StoryData.label(s.arc, Json.str(step, "label", ""));
+            case "if": {
+                boolean ok = Conditions.test(s, Json.str(step, "cond", "true"));
+                String target = Json.str(step, ok ? "then" : "else", "");
+                return target.isEmpty() ? -1 : StoryData.label(s.arc, target);
+            }
+            case "ending":
+                Endings.run(server, s, Json.str(step, "id", "liberator"));
+                return null;
+            case "dialogue":
+            case "ending_select":
+                return updateDialogue(server, s, step, type);
+            case "fight":
+                return updateFight(server, w, s, hero, step);
+            case "collect":
+                return updateCollect(s, hero, step);
+            case "reach":
+                return updateReach(w, s, hero, step);
+            case "rescue":
+                return updateRescue(server, w, s, hero, step);
+            case "destroy":
+                return updateDestroy(w, s, hero, step);
+            default:
+                return -1;
+        }
+    }
+
+    // ------------------------------------------------------------------- dialogue
+
+    private static void sendDialogue(MinecraftServer server, StoryState s, JsonObject step, String type) {
+        shownChoices.clear();
+        JsonArray source = new JsonArray();
+        if ("ending_select".equals(type)) {
+            for (Map.Entry<String, JsonElement> e : StoryData.endings().entrySet()) {
+                JsonObject end = e.getValue().getAsJsonObject();
+                if (!Json.bool(end, "selectable", false)) continue;
+                JsonObject ch = new JsonObject();
+                ch.addProperty("text", Json.str(end, "choice", Json.str(end, "title", e.getKey())));
+                ch.addProperty("if", Json.str(end, "cond", "true"));
+                JsonArray d = new JsonArray();
+                d.add("ending:" + e.getKey());
+                ch.add("do", d);
+                source.add(ch);
+            }
+        } else {
+            source = Json.arr(step, "choices");
+        }
+        for (JsonElement e : source) {
+            JsonObject c = e.getAsJsonObject();
+            if (Conditions.test(s, Json.str(c, "if", "true"))) shownChoices.add(c);
+        }
+        String who = Json.str(step, "speaker", "narrator");
+        JsonObject payload = new JsonObject();
+        payload.addProperty("name", Characters.name(who));
+        payload.addProperty("skin", Characters.skin(who));
+        payload.addProperty("color", Characters.color(who).getColorValue() == null ? 0xFFFFFF : Characters.color(who).getColorValue());
+        JsonArray lines = new JsonArray();
+        for (String l : Json.lines(step, "lines")) lines.add(l);
+        payload.add("lines", lines);
+        JsonArray choices = new JsonArray();
+        for (JsonObject c : shownChoices) choices.add(Json.str(c, "text", "..."));
+        payload.add("choices", choices);
+        for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+            JsonObject copy = payload.deepCopy();
+            copy.addProperty("canChoose", p.getUuid().equals(s.hero));
+            ServerPlayNetworking.send(p, new DialoguePayload(copy.toString()));
+        }
+        dialogueSent = true;
+        pendingChoice = Integer.MIN_VALUE;
+    }
+
+    private static Integer updateDialogue(MinecraftServer server, StoryState s, JsonObject step, String type) {
+        if (!dialogueSent) sendDialogue(server, s, step, type);
+        if (pendingChoice == Integer.MIN_VALUE) return null;
+        int pick = pendingChoice;
+        pendingChoice = Integer.MIN_VALUE;
+        if (shownChoices.isEmpty()) {
+            Ops.run(server, s, Json.arr(step, "do"));
+            return -1;
+        }
+        if (pick < 0 || pick >= shownChoices.size()) return null;
+        JsonObject c = shownChoices.get(pick);
+        server.getPlayerManager().broadcast(Text.literal("> " + Json.str(c, "text", "")).formatted(Formatting.AQUA), false);
+        Ops.run(server, s, Json.arr(c, "do"));
+        Ops.run(server, s, Json.arr(step, "do"));
+        if (s.finished) return null;
+        String target = Json.str(c, "goto", "");
+        return target.isEmpty() ? -1 : StoryData.label(s.arc, target);
+    }
+
+    public static void onChoice(ServerPlayerEntity player, int index) {
+        StoryState s = StoryState.get(player.getServer());
+        if (!s.started || s.finished || !player.getUuid().equals(s.hero)) return;
+        pendingChoice = index;
+    }
+
+    public static void resendDialogue() {
+        dialogueSent = false;
+    }
+
+    // ------------------------------------------------------------------- fights
+
+    private static void spawnFight(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step) {
+        if (!s.fightHostiles.isEmpty()) return; // already spawned (server restarted mid-fight)
+        BlockPos c = resolve(w, s, step, hero);
+        int i = 0;
+        for (JsonElement e : Json.arr(step, "enemies")) {
+            JsonObject en = e.getAsJsonObject();
+            if (!Conditions.test(s, Json.str(en, "if", "true"))) continue;
+            String who = Json.str(en, "char", "raider");
+            if (!Characters.generic(who) && !s.alive(who)) continue;
+            int count = Json.num(en, "count", 1);
+            for (int k = 0; k < count; k++, i++) {
+                double a = Math.PI + i * 0.9;
+                Vec3d p = new Vec3d(c.getX() + 0.5 + Math.cos(a) * 6, 0, c.getZ() + 0.5 + Math.sin(a) * 6);
+                FighterEntity f = spawn(w, s, hero, who, Json.str(en, "tier", "elite"), Json.str(en, "kit", "sword"), true,
+                        Json.bool(en, "yield", false), placeOn(w, p, c.getY()));
+                s.fightHostiles.add(f.getUuid());
+            }
+        }
+        int j = 0;
+        for (JsonElement e : Json.arr(step, "allies")) {
+            JsonObject en = e.getAsJsonObject();
+            if (!Conditions.test(s, Json.str(en, "if", "true"))) continue;
+            String who = Json.str(en, "char", "ivy");
+            if (!Characters.generic(who) && !s.alive(who)) continue;
+            Vec3d p = new Vec3d(hero.getX() + 2 - j * 1.5, 0, hero.getZ() + 2);
+            FighterEntity f = spawn(w, s, hero, who, Json.str(en, "tier", "elite"), Json.str(en, "kit", "sword"), false, false, placeOn(w, p, (int) hero.getY()));
+            s.fightAllies.add(f.getUuid());
+            j++;
+        }
+        String hint = Json.str(step, "hint", "");
+        if (!hint.isEmpty()) hero.sendMessage(Text.literal(hint).formatted(Formatting.GOLD), false);
+        w.playSound(null, hero.getX(), hero.getY(), hero.getZ(), SoundEvents.EVENT_RAID_HORN.value(), SoundCategory.HOSTILE, 0.8f, 1.2f);
+        if (s.fightHostiles.isEmpty()) s.flags.add("_empty_fight");
+    }
+
+    private static Integer updateFight(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step) {
+        s.fightHostiles.removeIf(id -> {
+            Entity e = w.getEntity(id);
+            return e instanceof FighterEntity f && (f.surrendered || !f.isAlive());
+        });
+        if (!s.fightHostiles.isEmpty()) {
+            if (s.timer % 60 == 0) hero.sendMessage(Text.literal("Enemies remaining: " + s.fightHostiles.size()).formatted(Formatting.RED), true);
+            return null;
+        }
+        s.flags.remove("_empty_fight");
+        for (UUID id : s.fightAllies) {
+            Entity e = w.getEntity(id);
+            if (e != null && e.isAlive()) {
+                w.spawnParticles(ParticleTypes.CLOUD, e.getX(), e.getY() + 1, e.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
+                e.discard();
+            }
+        }
+        s.fightAllies.clear();
+        Ops.run(server, s, Json.arr(step, "win"));
+        return s.finished ? null : -1;
+    }
+
+    private static FighterEntity spawn(ServerWorld w, StoryState s, ServerPlayerEntity hero, String who, String tier, String kit, boolean hostile, boolean yields, Vec3d pos) {
+        FighterEntity f = ModEntities.FIGHTER.create(w);
+        if (f == null) throw new IllegalStateException("Could not create fighter");
+        f.refreshPositionAndAngles(pos.x, pos.y, pos.z, w.random.nextFloat() * 360f, 0);
+        int meetings = s.meetings.getOrDefault(who, 0);
+        if (!Characters.generic(who)) s.meetings.put(who, meetings + 1);
+        int level = 1 + s.arc / 3 + ("champion".equals(tier) ? 2 : 0) + Math.min(3, meetings);
+        f.setup(who, tier, kit, hostile, yields, level, s.arc, hero, s);
+        w.spawnEntity(f);
+        w.spawnParticles(ParticleTypes.POOF, pos.x, pos.y + 1, pos.z, 15, 0.3, 0.5, 0.3, 0.02);
+        return f;
+    }
+
+    private static Vec3d placeOn(ServerWorld w, Vec3d p, int nearY) {
+        BlockPos b = BlockPos.ofFloored(p.x, nearY, p.z);
+        for (int dy = 0; dy < 6; dy++) {
+            BlockPos up = b.up(dy);
+            if (w.getBlockState(up).isAir() && w.getBlockState(up.up()).isAir() && !w.getBlockState(up.down()).isAir()) return Vec3d.ofBottomCenter(up);
+            BlockPos down = b.down(dy);
+            if (w.getBlockState(down).isAir() && w.getBlockState(down.up()).isAir() && !w.getBlockState(down.down()).isAir()) return Vec3d.ofBottomCenter(down);
+        }
+        return new Vec3d(p.x, nearY, p.z);
+    }
+
+    public static void onSurrender(MinecraftServer server, FighterEntity f) {
+        StoryState s = StoryState.get(server);
+        s.fightHostiles.remove(f.getUuid());
+        s.surrendered.put(f.charId, f.getUuid());
+        s.markDirty();
+        server.getPlayerManager().broadcast(Characters.styledName(f.charId).append(Text.literal(" yields.").formatted(Formatting.GRAY)), false);
+    }
+
+    /** Called when any fighter dies. */
+    public static void onFighterDeath(MinecraftServer server, FighterEntity f, Entity killer) {
+        StoryState s = StoryState.get(server);
+        s.fightHostiles.remove(f.getUuid());
+        s.fightAllies.remove(f.getUuid());
+        if (!Characters.generic(f.charId) && s.alive(f.charId)) {
+            s.dead.add(f.charId);
+            if (f.hostile && killer instanceof ServerPlayerEntity) s.namedKills++;
+            server.getPlayerManager().broadcast(Characters.styledName(f.charId).append(Text.literal(" has died. They will not come back.").formatted(Formatting.DARK_GRAY)), false);
+        }
+        s.markDirty();
+    }
+
+    // ------------------------------------------------------------------- objectives
+
+    private static Integer updateCollect(StoryState s, ServerPlayerEntity hero, JsonObject step) {
+        ItemStack want = Ops.stack(Json.str(step, "item", "minecraft:iron_ingot"));
+        int need = Json.num(step, "count", want.getCount());
+        int have = hero.isCreative() ? need : hero.getInventory().count(want.getItem());
+        if (s.timer % 40 == 0) hero.sendMessage(Text.literal(Json.str(step, "hint", "Collect items") + "  (" + Math.min(have, need) + "/" + need + ")").formatted(Formatting.GOLD), true);
+        if (have < need) return null;
+        if (Json.bool(step, "take", false)) com.fracturesmp.item.Abilities.take(hero, want.getItem(), need);
+        return -1;
+    }
+
+    private static Integer updateReach(ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step) {
+        BlockPos target = resolve(w, s, step, hero);
+        int r = Json.num(step, "radius", 5);
+        double dx = hero.getX() - (target.getX() + 0.5), dz = hero.getZ() - (target.getZ() + 0.5);
+        double horizontal = Math.sqrt(dx * dx + dz * dz);
+        double dy = Math.abs(hero.getY() - target.getY());
+        if (s.timer % 30 == 0) {
+            hero.sendMessage(Text.literal(Json.str(step, "hint", "Travel") + "  —  " + (int) horizontal + "m  (x " + target.getX() + ", y " + target.getY() + ", z " + target.getZ() + ")").formatted(Formatting.GOLD), true);
+        }
+        return horizontal <= r && dy <= Json.num(step, "height", 8) ? -1 : null;
+    }
+
+    private static Integer updateRescue(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step) {
+        int limit = Json.num(step, "limit", 2);
+        int seconds = Json.num(step, "seconds", 40);
+        Iterator<Map.Entry<String, UUID>> it = s.rescue.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<String, UUID> e = it.next();
+            Entity ent = w.getEntity(e.getValue());
+            if (ent != null && hero.squaredDistanceTo(ent) < 9 && s.rescued < limit) {
+                s.flags.add("saved_" + e.getKey());
+                s.rescued++;
+                server.getPlayerManager().broadcast(Text.literal("You pulled ").append(Characters.styledName(e.getKey())).append(Text.literal(" out of the fire.")).formatted(Formatting.GREEN), false);
+                w.spawnParticles(ParticleTypes.CLOUD, ent.getX(), ent.getY() + 1, ent.getZ(), 30, 0.3, 0.5, 0.3, 0.02);
+                ent.discard();
+                it.remove();
+            }
+        }
+        int left = seconds - s.timer / 20;
+        if (s.timer % 20 == 0) hero.sendMessage(Text.literal("Save who you can: " + s.rescued + "/" + limit + " — " + Math.max(0, left) + "s").formatted(Formatting.RED), true);
+        if (s.rescued < limit && left > 0 && !s.rescue.isEmpty()) return null;
+        for (Map.Entry<String, UUID> e : s.rescue.entrySet()) {
+            Entity ent = w.getEntity(e.getValue());
+            if (ent != null) {
+                w.spawnParticles(ParticleTypes.LARGE_SMOKE, ent.getX(), ent.getY() + 1, ent.getZ(), 40, 0.4, 0.8, 0.4, 0.02);
+                ent.discard();
+            }
+            if (s.alive(e.getKey())) {
+                s.dead.add(e.getKey());
+                server.getPlayerManager().broadcast(Characters.styledName(e.getKey()).append(Text.literal(" died in the fire.").formatted(Formatting.DARK_GRAY)), false);
+            }
+        }
+        s.rescue.clear();
+        return -1;
+    }
+
+    private static Integer updateDestroy(ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step) {
+        int left = 0;
+        for (BlockPos p : s.destroyTargets) if (!w.getBlockState(p).isAir()) left++;
+        if (s.timer % 40 == 0) hero.sendMessage(Text.literal(Json.str(step, "hint", "Destroy the targets") + "  (" + left + " left)").formatted(Formatting.GOLD), true);
+        if (left > 0) return null;
+        s.destroyTargets.clear();
+        return -1;
+    }
+
+    // ------------------------------------------------------------------- arcs
+
+    private static void endArc(MinecraftServer server, ServerWorld w, StoryState s) {
+        server.getPlayerManager().broadcast(Text.literal("— Arc " + s.arc + " complete —").formatted(Formatting.GOLD), false);
+        for (UUID id : s.surrendered.values()) {
+            Entity e = w.getEntity(id);
+            if (e != null) e.discard();
+        }
+        for (UUID id : s.npcs.values()) {
+            Entity e = w.getEntity(id);
+            if (e != null) e.discard();
+        }
+        s.surrendered.clear();
+        s.npcs.clear();
+        s.arc++;
+        s.step = 0;
+        s.entered = false;
+        s.timer = 0;
+        s.markDirty();
+    }
+
+    public static void jumpToArc(MinecraftServer server, int arc) {
+        StoryState s = StoryState.get(server);
+        cleanupFight(server, s);
+        s.arc = arc;
+        go(s, 0);
+    }
+
+    public static void skipStep(MinecraftServer server) {
+        StoryState s = StoryState.get(server);
+        cleanupFight(server, s);
+        go(s, s.step + 1);
+    }
+
+    private static void cleanupFight(MinecraftServer server, StoryState s) {
+        ServerWorld w = server.getOverworld();
+        List<UUID> all = new ArrayList<>(s.fightHostiles);
+        all.addAll(s.fightAllies);
+        for (UUID id : all) {
+            Entity e = w.getEntity(id);
+            if (e != null) e.discard();
+        }
+        s.fightHostiles.clear();
+        s.fightAllies.clear();
+    }
+
+    // ------------------------------------------------------------------- secrets and relays
+
+    private static void tickSecrets(MinecraftServer server, StoryState s) {
+        if (s.secrets.isEmpty()) return;
+        ServerWorld w = server.getOverworld();
+        Iterator<StoryState.Secret> it = s.secrets.iterator();
+        List<StoryState.Secret> found = new ArrayList<>();
+        while (it.hasNext()) {
+            StoryState.Secret sec = it.next();
+            if (s.started && s.arc > sec.arc + 1) { // secrets can be missed: the ruin collapses after the next arc
+                if (w.isChunkLoaded(sec.pos.getX() >> 4, sec.pos.getZ() >> 4)) {
+                    BlockEntity be = w.getBlockEntity(sec.pos);
+                    if (be instanceof ChestBlockEntity chest) chest.clear();
+                }
+                it.remove();
+                continue;
+            }
+            if (!w.isChunkLoaded(sec.pos.getX() >> 4, sec.pos.getZ() >> 4)) continue;
+            BlockEntity be = w.getBlockEntity(sec.pos);
+            boolean stillThere = false;
+            if (be instanceof ChestBlockEntity chest) {
+                for (int i = 0; i < chest.size(); i++) {
+                    if (Registries.ITEM.getId(chest.getStack(i).getItem()).equals(Identifier.of(sec.item))) {
+                        stillThere = true;
+                        break;
+                    }
+                }
+            }
+            if (!stillThere) {
+                found.add(sec);
+                it.remove();
+            }
+        }
+        for (StoryState.Secret sec : found) {
+            server.getPlayerManager().broadcast(Text.literal("Secret found: " + sec.name).formatted(Formatting.LIGHT_PURPLE, Formatting.BOLD), false);
+            Ops.run(server, s, sec.ops);
+        }
+        if (!found.isEmpty()) s.markDirty();
+    }
+
+    private static void tickRelays(MinecraftServer server, StoryState s) {
+        if (s.relays.isEmpty()) return;
+        ServerWorld w = server.getOverworld();
+        Iterator<StoryState.Relay> it = s.relays.iterator();
+        while (it.hasNext()) {
+            StoryState.Relay r = it.next();
+            if (!w.isChunkLoaded(r.pos.getX() >> 4, r.pos.getZ() >> 4)) continue;
+            if (!w.getBlockState(r.pos).isOf(Blocks.SCULK_SENSOR)) {
+                it.remove();
+                s.markDirty();
+                continue;
+            }
+            ServerPlayerEntity owner = server.getPlayerManager().getPlayer(r.owner);
+            if (owner == null) continue;
+            List<Entity> near = w.getOtherEntities(owner, new net.minecraft.util.math.Box(r.pos).expand(12), e ->
+                    (e instanceof ServerPlayerEntity p && !p.isSpectator() && !p.isSneaking()) || (e instanceof FighterEntity f && f.hostile && !f.passive));
+            for (Entity e : near) {
+                if (e instanceof net.minecraft.entity.LivingEntity le) le.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 60, 0, false, false));
+                owner.sendMessage(Text.literal("Relay (" + r.pos.getX() + ", " + r.pos.getZ() + "): ").formatted(Formatting.DARK_AQUA)
+                        .append(e.getDisplayName()).append(Text.literal(" detected")), true);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------- positions
+
+    public static BlockPos ground(ServerWorld w, int x, int z, int dy) {
+        w.getChunk(x >> 4, z >> 4);
+        int y = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+        return new BlockPos(x, y + dy, z);
+    }
+
+    private static int[] region(StoryState s, JsonObject step) {
+        int[] arcRegion = Json.ints(StoryData.arc(s.arc), "region", 0, 0);
+        return Json.ints(step, "region", arcRegion[0], arcRegion[1]);
+    }
+
+    public static BlockPos regionCenter(ServerWorld w, StoryState s) {
+        int[] r = Json.ints(StoryData.arc(s.arc), "region", 0, 0);
+        return ground(w, s.anchor.getX() + r[0], s.anchor.getZ() + r[1], 0);
+    }
+
+    /** Where a step happens: "place" (something built earlier), "at": "hero", or "at": [dx, dy, dz] from the arc's region. */
+    public static BlockPos resolve(ServerWorld w, StoryState s, JsonObject step, ServerPlayerEntity hero) {
+        String place = Json.str(step, "place", "");
+        if (!place.isEmpty() && s.places.containsKey(place)) {
+            int[] off = Json.ints(step, "offset", 0, 0, 0);
+            return s.places.get(place).add(off[0], off[1], off[2]);
+        }
+        if (step.has("at") && step.get("at").isJsonPrimitive()) {
+            Vec3d look = hero.getRotationVec(1f).multiply(1, 0, 1).normalize();
+            int dist = Json.num(step, "ahead", 8);
+            return ground(w, (int) Math.floor(hero.getX() + look.x * dist), (int) Math.floor(hero.getZ() + look.z * dist), 0);
+        }
+        int[] r = region(s, step);
+        int[] at = Json.ints(step, "at", 0, 0, 0);
+        return ground(w, s.anchor.getX() + r[0] + at[0], s.anchor.getZ() + r[1] + at[2], at[1]);
+    }
+
+    private static List<ItemStack> items(JsonObject step) {
+        List<ItemStack> out = new ArrayList<>();
+        for (JsonElement e : Json.arr(step, "items")) out.add(Ops.stack(e.getAsString()));
+        return out;
+    }
+
+    // ------------------------------------------------------------------- start
+
+    public static void start(MinecraftServer server, ServerPlayerEntity hero) {
+        StoryState s = StoryState.get(server);
+        s.clear();
+        s.started = true;
+        s.hero = hero.getUuid();
+        s.anchor = hero.getBlockPos();
+        s.markDirty();
+        go(s, 0);
+        JsonObject echo = Echo.load();
+        int runs = Json.num(echo, "runs", 0);
+        if (runs > 0) server.getPlayerManager().broadcast(Text.literal("Echo #" + runs + ". Fragments of other lives flicker at the edge of your memory.").formatted(Formatting.DARK_PURPLE, Formatting.ITALIC), false);
+        if (!server.isHardcore()) server.getPlayerManager().broadcast(Text.literal("This world is not Hardcore, but Fracture still gives you one life. Death ends your story.").formatted(Formatting.DARK_RED), false);
+    }
+}

@@ -1,0 +1,260 @@
+{
+ "title": "The Throne",
+ "region": [
+  0,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 13",
+   "sub": "The Throne",
+   "pause": 80
+  },
+  {
+   "type": "dialogue",
+   "speaker": "mara",
+   "lines": [
+    "I finally understand my notes. The reset switch is under spawn. It always was.",
+    "Every emperor stood on top of it and never looked down."
+   ],
+   "choices": [],
+   "if": "alive:mara"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Under the spawn crater lies a bedrock chamber called the Core."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "room",
+   "name": "core",
+   "size": 14,
+   "style": "core",
+   "at": [
+    0,
+    -40,
+    0
+   ]
+  },
+  {
+   "type": "secret",
+   "name": "Core Corridor",
+   "structure": "vault",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#11",
+    "fracture:lore_page#12"
+   ],
+   "do": [
+    "page:11",
+    "page:12"
+   ],
+   "at": [
+    20,
+    -40,
+    20
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Descend into the Core beneath spawn",
+   "radius": 12,
+   "height": 6,
+   "place": "core"
+  },
+  {
+   "type": "if",
+   "cond": "flag:riven_met_3",
+   "then": "riven_talk",
+   "else": "riven_fight"
+  },
+  {
+   "type": "label",
+   "name": "riven_talk"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "riven",
+   "lines": [
+    "Last time. I learned everything you are.",
+    "So what are you going to do?"
+   ],
+   "choices": [
+    {
+     "text": "Fight.",
+     "do": [],
+     "goto": "riven_fight"
+    },
+    {
+     "text": "Lower your weapon. Let him have it all.",
+     "do": [
+      "ending:mirror"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "riven_fight"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "riven",
+     "tier": "champion",
+     "kit": "copy",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Riven, final duel. He knows every habit you have. Change your style to win.",
+   "win": [],
+   "place": "core"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The last claimants to the throne step out of the dark."
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": false,
+     "if": "alive:draxis && !flag:draxis_loyal && trust:draxis<50"
+    },
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false,
+     "if": "alive:sola && trust:sola<50"
+    },
+    {
+     "char": "corr",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": false,
+     "if": "alive:corr && !flag:corr_exiled && trust:corr<50"
+    },
+    {
+     "char": "kael",
+     "tier": "champion",
+     "kit": "tnt",
+     "count": 1,
+     "yield": false,
+     "if": "alive:kael && !flag:kael_partner"
+    }
+   ],
+   "allies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "if": "alive:draxis && flag:draxis_loyal"
+    },
+    {
+     "char": "ivy",
+     "tier": "elite",
+     "kit": "medic",
+     "if": "alive:ivy && trust:ivy>=0"
+    },
+    {
+     "char": "kael",
+     "tier": "champion",
+     "kit": "tnt",
+     "if": "alive:kael && flag:kael_partner"
+    }
+   ],
+   "hint": "Whoever is still alive and wants the throne fights you for it.",
+   "win": [],
+   "place": "core"
+  },
+  {
+   "type": "do",
+   "do": [
+    "give:fracture:lore_page#13",
+    "page:13"
+   ]
+  },
+  {
+   "type": "chat",
+   "text": "The Architect's terminal flickers on.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:'My name is Ansel. I built Fracture. Every reset was a failed test: find someone who can stop the cycle without becoming the next wall.'"
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "pages>=13 && alive:mara && flag:kael_confronted",
+   "then": "architect",
+   "else": "choose"
+  },
+  {
+   "type": "label",
+   "name": "architect"
+  },
+  {
+   "type": "npc",
+   "char": "ansel",
+   "kit": "sword",
+   "place": "core",
+   "offset": [
+    0,
+    0,
+    -6
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ansel",
+   "lines": [
+    "You found every page. And you brought Mara.",
+    "I've been here since Reset #1. The quiet player on the farm. Nobody ever looks twice.",
+    "So. What happens to Fracture now?"
+   ],
+   "choices": [
+    {
+     "text": "Choose the ending yourself.",
+     "do": [],
+     "goto": "choose"
+    },
+    {
+     "text": "Take the truth and become its new Architect.",
+     "do": [
+      "ending:architect"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "choose"
+  },
+  {
+   "type": "ending_select",
+   "speaker": "you",
+   "lines": [
+    "The throne. The switch. The open sky.",
+    "Everything you did led here. Choose how it ends."
+   ]
+  }
+ ]
+}

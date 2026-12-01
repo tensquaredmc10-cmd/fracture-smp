@@ -1,0 +1,45 @@
+"""Writes the story JSON into src/main/resources/data/fracture/story/. Run: python3 tools/build_story.py"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import story_s1, story_s2, story_s3
+
+OUT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "data", "fracture", "story")
+arcs = [story_s1.arc1(), story_s1.arc2(), story_s1.arc3(), story_s1.arc4(), story_s1.arc5(),
+        story_s2.arc6(), story_s2.arc7(), story_s2.arc8(), story_s2.arc9(), story_s2.arc10(),
+        story_s3.arc11(), story_s3.arc12(), story_s3.arc13()]
+
+os.makedirs(os.path.join(OUT, "arcs"), exist_ok=True)
+problems = []
+for i, a in enumerate(arcs, 1):
+    labels = {s["name"] for s in a["steps"] if s["type"] == "label"}
+    places = set()
+    for s in a["steps"]:
+        if s["type"] == "build":
+            places |= {s["name"], s["name"] + ".top", s["name"] + ".chest"}
+        for key in ("then", "else", "label"):
+            if s["type"] in ("if", "goto") and s.get(key) and s[key] not in labels:
+                problems.append(f"arc {i}: missing label {s[key]}")
+        for c in s.get("choices", []):
+            if c.get("goto") and c["goto"] not in labels:
+                problems.append(f"arc {i}: missing choice label {c['goto']}")
+    json.dump(a, open(os.path.join(OUT, "arcs", f"arc{i:02d}.json"), "w"), indent=1)
+    fights = sum(1 for s in a["steps"] if s["type"] == "fight")
+    dialogues = sum(1 for s in a["steps"] if s["type"] == "dialogue")
+    print(f"arc {i:2d} {a['title']:<22} steps={len(a['steps']):3d} fights={fights} dialogues={dialogues}")
+
+json.dump(story_s3.ENDINGS, open(os.path.join(OUT, "endings.json"), "w"), indent=1)
+chars = json.load(open(os.path.join(OUT, "characters.json")))
+chars.setdefault("unknown", {"name": "???", "skin": "steve", "color": "dark_gray"})
+json.dump(chars, open(os.path.join(OUT, "characters.json"), "w"), indent=2)
+
+# every character referenced must exist
+used = set()
+for a in arcs:
+    for s in a["steps"]:
+        for k in ("speaker", "char"):
+            if s.get(k): used.add(s[k])
+        for e in s.get("enemies", []) + s.get("allies", []) + s.get("targets", []):
+            used.add(e["char"])
+missing = used - set(chars)
+if missing: problems.append(f"undefined characters: {missing}")
+print("problems:", problems or "none")

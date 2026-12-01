@@ -1,0 +1,357 @@
+{
+ "title": "Arrival",
+ "region": [
+  0,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 1",
+   "sub": "Arrival",
+   "pause": 80
+  },
+  {
+   "type": "chat",
+   "text": "Welcome to Fracture. Reset #5. You have one life.",
+   "pause": 50
+  },
+  {
+   "type": "chat",
+   "text": "Rule 1: One life. Rule 2: No admins will help you. Rule 3: The border grows when an empire falls.",
+   "pause": 50
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "spawn",
+   "size": 12,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "orrin",
+   "text": "Citizens of Fracture. Every player pays sixteen iron a week to the Covenant.",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "orrin",
+   "text": "Those who do not pay will be tried in the arena.",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kael",
+   "lines": [
+    "Hey. New face. First day?",
+    "Don't trust anyone in blue. Including me, I guess.",
+    "Name's Kael. I've got a hill base out east. Stay as long as you like."
+   ],
+   "choices": [
+    {
+     "text": "Thanks, Kael. I owe you.",
+     "do": [
+      "trust:kael:+10"
+     ]
+    },
+    {
+     "text": "I work alone.",
+     "do": [
+      "trust:kael:-5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "house",
+   "name": "kael_base",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    45,
+    0,
+    5
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Follow Kael to his hill base",
+   "radius": 6,
+   "height": 8,
+   "at": [
+    45,
+    0,
+    5
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "You're bleeding. Hold still.",
+    "I'm Ivy. I patch people up. Nobody pays me, but someone has to."
+   ],
+   "choices": [
+    {
+     "text": "Thank you, Ivy.",
+     "do": [
+      "trust:ivy:+10"
+     ]
+    },
+    {
+     "text": "I didn't need help.",
+     "do": [
+      "trust:ivy:-5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "kael",
+   "text": "There's an old cellar from Reset #4 somewhere south-east of here. Flooded. Nobody's dared go down.",
+   "pause": 60
+  },
+  {
+   "type": "secret",
+   "name": "Flooded Cellar",
+   "structure": "cellar",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:stasis_core",
+    "fracture:lore_page#1",
+    "minecraft:ender_pearl*4"
+   ],
+   "do": [
+    "page:1"
+   ],
+   "at": [
+    70,
+    -9,
+    40
+   ]
+  },
+  {
+   "type": "wait",
+   "ticks": 400
+  },
+  {
+   "type": "dialogue",
+   "speaker": "garrick",
+   "lines": [
+    "Covenant tax. Sixteen iron.",
+    "Pay, or the arena decides."
+   ],
+   "choices": [
+    {
+     "text": "Pay the tax.",
+     "do": [
+      "flag:paid_tax",
+      "trust:orrin:+5"
+     ],
+     "goto": "pay"
+    },
+    {
+     "text": "Refuse.",
+     "do": [
+      "flag:refused_tax",
+      "renown:+5",
+      "trust:orrin:-5"
+     ],
+     "goto": "refuse"
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "pay"
+  },
+  {
+   "type": "collect",
+   "hint": "Bring Garrick 16 iron ingots",
+   "item": "minecraft:iron_ingot",
+   "count": 16,
+   "take": true
+  },
+  {
+   "type": "chat",
+   "speaker": "garrick",
+   "text": "Smart. The Covenant remembers who pays.",
+   "pause": 60
+  },
+  {
+   "type": "goto",
+   "label": "trial"
+  },
+  {
+   "type": "label",
+   "name": "refuse"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "garrick",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Garrick blocks with his shield. Switch to an axe, or wait for him to drop it.",
+   "win": [],
+   "at": "hero"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "garrick",
+   "lines": [
+    "Enough! Enough. I yield.",
+    "Orrin will hear about this."
+   ],
+   "choices": [
+    {
+     "text": "Let him go.",
+     "do": [
+      "spare:garrick",
+      "renown:+5"
+     ]
+    },
+    {
+     "text": "Finish him.",
+     "do": [
+      "kill:garrick",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "trial"
+  },
+  {
+   "type": "chat",
+   "speaker": "orrin",
+   "text": "The newcomer is called to the arena. Let the trial begin.",
+   "pause": 60
+  },
+  {
+   "type": "reach",
+   "hint": "Go to the spawn arena",
+   "radius": 6,
+   "height": 8,
+   "place": "spawn"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "talon",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Talon is the Covenant champion. He baits totems and punishes the swap.",
+   "win": [],
+   "place": "spawn"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "orrin",
+   "lines": [
+    "Impressive. Talon has never lost.",
+    "Take the Covenant badge. Serve me, and spawn is yours to walk freely."
+   ],
+   "choices": [
+    {
+     "text": "Accept the badge.",
+     "do": [
+      "flag:covenant_member",
+      "trust:orrin:+10",
+      "crown:+5"
+     ]
+    },
+    {
+     "text": "Decline.",
+     "do": [
+      "renown:+10",
+      "trust:orrin:-10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "spare:talon"
+   ]
+  },
+  {
+   "type": "wait",
+   "ticks": 600
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Night falls over the Crossroads. Smoke rises from the east."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "burned",
+   "name": "kael_burned",
+   "size": 10,
+   "style": "spawn",
+   "place": "kael_base"
+  },
+  {
+   "type": "reach",
+   "hint": "Smoke on the hill: go to Kael's base",
+   "radius": 6,
+   "height": 8,
+   "place": "kael_base"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kael",
+   "lines": [
+    "They burned it. Everything.",
+    "Covenant banners. In MY ashes.",
+    "They did this because of you."
+   ],
+   "choices": [
+    {
+     "text": "I'll make this right.",
+     "do": [
+      "trust:kael:+5"
+     ]
+    },
+    {
+     "text": "Maybe you made your own enemies.",
+     "do": [
+      "trust:kael:-10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "unknown",
+   "text": "Every empire has a fuse.",
+   "pause": 60
+  }
+ ]
+}

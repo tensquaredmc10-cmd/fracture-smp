@@ -1,0 +1,404 @@
+{
+ "title": "The Mandate",
+ "region": [
+  -260,
+  -260
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 11",
+   "sub": "The Mandate",
+   "pause": 80
+  },
+  {
+   "type": "chat",
+   "text": "A server-wide vote has passed. PvP is now illegal. Fighters will be jailed.",
+   "pause": 50
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "courthouse",
+   "size": 16,
+   "style": "law",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "npc",
+   "char": "corr",
+   "kit": "sword",
+   "place": "courthouse",
+   "offset": [
+    0,
+    0,
+    -5
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Marshal Corr has summoned you to the Courthouse (north-west)",
+   "radius": 6,
+   "height": 8,
+   "place": "courthouse"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "corr",
+   "lines": [
+    "Every king on this server died the same way. By the sword.",
+    "So I'm taking the sword away.",
+    "You can wear the badge and help me, or you can be the last outlaw."
+   ],
+   "choices": [
+    {
+     "text": "Wear the badge.",
+     "do": [
+      "flag:lawman",
+      "trust:corr:+20"
+     ],
+     "goto": "lawman"
+    },
+    {
+     "text": "I'll be an outlaw.",
+     "do": [
+      "flag:outlaw",
+      "trust:corr:-30",
+      "renown:+5"
+     ],
+     "goto": "outlaw"
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "lawman"
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:corr"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Your first warrant: a gang of outlaws hiding in the hills."
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield"
+    }
+   ],
+   "hint": "Arrest the outlaws. They won't come quietly.",
+   "win": [],
+   "at": "hero"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Among the prisoners is someone you know.",
+    "The Mandate says they go to the Iron Jail."
+   ],
+   "choices": [
+    {
+     "text": "Jail them. The law is the law.",
+     "do": [
+      "crown:+5",
+      "trust:corr:+10",
+      "renown:-5"
+     ]
+    },
+    {
+     "text": "Let them slip away.",
+     "do": [
+      "renown:+5",
+      "trust:corr:-10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Return to the Courthouse",
+   "radius": 6,
+   "height": 8,
+   "place": "courthouse"
+  },
+  {
+   "type": "chat",
+   "speaker": "riven",
+   "text": "Lawman now? I'll fight for the outlaws, then.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "riven",
+     "tier": "champion",
+     "kit": "copy",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield"
+    }
+   ],
+   "hint": "The outlaws storm the Courthouse with Riven at their head.",
+   "win": [],
+   "place": "courthouse"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:riven_met_2",
+    "escape:riven"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "corr",
+   "lines": [
+    "The outlaws are broken. The Mandate stands.",
+    "You did that. Thank you."
+   ],
+   "choices": [
+    {
+     "text": "Serve the Mandate.",
+     "do": [
+      "flag:mandate_kept",
+      "trust:corr:+10"
+     ]
+    },
+    {
+     "text": "The Mandate answers to me now.",
+     "do": [
+      "flag:mandate_kept",
+      "flag:mandate_mine",
+      "crown:+20",
+      "trust:corr:-20"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "end"
+  },
+  {
+   "type": "label",
+   "name": "outlaw"
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:corr"
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "iron_jail",
+   "size": 10,
+   "style": "law",
+   "at": [
+    50,
+    0,
+    40
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Break your friends out of the Iron Jail",
+   "radius": 6,
+   "height": 8,
+   "place": "iron_jail"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 4,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Enforcers lock shields. Bring an axe.",
+   "win": [],
+   "place": "iron_jail"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The cells open. Prisoners pour out and follow you."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Lay siege to the Courthouse",
+   "radius": 6,
+   "height": 8,
+   "place": "courthouse"
+  },
+  {
+   "type": "chat",
+   "speaker": "riven",
+   "text": "Outlaw now? I'll wear the badge, then.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "riven",
+     "tier": "champion",
+     "kit": "copy",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "sword"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow"
+    }
+   ],
+   "hint": "Riven fights for the Mandate.",
+   "win": [],
+   "place": "courthouse"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:riven_met_2",
+    "escape:riven"
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "corr",
+   "text": "Then I'll stop you myself.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "corr",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Marshal Corr: shield, layered enforcers. Break the wall.",
+   "win": [],
+   "place": "courthouse"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "corr",
+   "lines": [
+    "You're proving my point, you know.",
+    "Every king dies by the sword. Will you?"
+   ],
+   "choices": [
+    {
+     "text": "Kill Corr.",
+     "do": [
+      "kill:corr",
+      "fear:+15"
+     ]
+    },
+    {
+     "text": "Exile him.",
+     "do": [
+      "spare:corr",
+      "flag:corr_exiled",
+      "renown:+10"
+     ]
+    },
+    {
+     "text": "Keep the Mandate, with me in charge.",
+     "do": [
+      "spare:corr",
+      "flag:mandate_kept",
+      "flag:mandate_mine",
+      "crown:+20"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "end"
+  }
+ ]
+}

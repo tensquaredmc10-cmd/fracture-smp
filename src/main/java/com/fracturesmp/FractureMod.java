@@ -1,0 +1,41 @@
+package com.fracturesmp;
+
+import com.fracturesmp.entity.ModEntities;
+import com.fracturesmp.item.ModItems;
+import com.fracturesmp.net.ChoicePayload;
+import com.fracturesmp.net.DialoguePayload;
+import com.fracturesmp.story.FractureCommands;
+import com.fracturesmp.story.StoryData;
+import com.fracturesmp.story.StoryDirector;
+import com.fracturesmp.story.StoryEvents;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.util.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class FractureMod implements ModInitializer {
+    public static final String MOD_ID = "fracture";
+    public static final Logger LOG = LoggerFactory.getLogger("Fracture SMP");
+
+    public static Identifier id(String path) {
+        return Identifier.of(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        ModEntities.register();
+        ModItems.register();
+
+        PayloadTypeRegistry.playS2C().register(DialoguePayload.ID, DialoguePayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(ChoicePayload.ID, ChoicePayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(ChoicePayload.ID, (payload, context) ->
+                context.server().execute(() -> StoryDirector.onChoice(context.player(), payload.index())));
+
+        StoryData.load();
+        FractureCommands.register();
+        StoryEvents.register();
+        LOG.info("Fracture SMP loaded: {} arcs", StoryData.arcCount());
+    }
+}

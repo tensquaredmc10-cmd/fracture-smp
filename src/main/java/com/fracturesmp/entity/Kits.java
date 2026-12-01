@@ -1,0 +1,147 @@
+package com.fracturesmp.entity;
+
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.Enchantments;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.world.World;
+
+/**
+ * Gear by tier and kit. Rival strength is set to maximum: from Arc 6 on, elites wear netherite.
+ * No stat multipliers anywhere: a fighter in netherite is exactly as tough as a player in netherite.
+ */
+public final class Kits {
+    private Kits() {}
+
+    public static void apply(FighterEntity f, String kit, String tier, int arc, ServerPlayerEntity hero) {
+        World w = f.getWorld();
+        boolean champion = "champion".equals(tier);
+        boolean elite = "elite".equals(tier);
+        boolean lateGame = arc >= 6;
+
+        // ---- armour
+        if ("copy".equals(kit) && hero != null) {
+            copyHero(f, hero);
+            return;
+        }
+        if (!"assassin".equals(kit)) {
+            if (champion || (elite && lateGame)) armor(f, w, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, champion ? 4 : 3);
+            else if (elite) armor(f, w, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, 2);
+            else armor(f, w, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, 0);
+        }
+
+        // ---- main weapon
+        Item swordItem = champion || (elite && lateGame) ? Items.NETHERITE_SWORD : elite ? Items.DIAMOND_SWORD : Items.IRON_SWORD;
+        int sharp = champion ? 5 : elite ? (lateGame ? 4 : 2) : 0;
+        ItemStack sword = ench(w, new ItemStack(swordItem), Enchantments.SHARPNESS, sharp);
+        f.setPrimary(sword);
+
+        // ---- resources
+        f.totemStock = champion ? 6 + arc / 3 : elite ? (lateGame ? 4 : 2) : (arc >= 9 ? 1 : 0);
+        f.pearls = champion ? 4 : elite ? 1 : 0;
+        f.canPearl = f.pearls > 0;
+        f.healPotions = champion ? 3 : elite ? 1 : 0;
+        if (!"grunt".equals(tier)) f.giveAxe(new ItemStack(champion || lateGame ? Items.NETHERITE_AXE : Items.DIAMOND_AXE));
+
+        switch (kit) {
+            case "sword_shield" -> {
+                f.prefersShield = true;
+                f.equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+            }
+            case "axe_shield" -> {
+                f.prefersShield = true;
+                f.equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+                f.setPrimary(ench(w, new ItemStack(champion ? Items.NETHERITE_AXE : Items.DIAMOND_AXE), Enchantments.SHARPNESS, sharp));
+            }
+            case "mace" -> f.giveMace(ench(w, new ItemStack(Items.MACE), Enchantments.DENSITY, champion ? 3 : 1));
+            case "crossbow" -> {
+                f.giveCrossbow(ench(w, new ItemStack(Items.CROSSBOW), Enchantments.PIERCING, champion ? 3 : 1));
+                f.canPotion = true;
+                f.splashPotions = champion ? 4 : 1;
+            }
+            case "potion" -> {
+                f.canPotion = true;
+                f.splashPotions = champion ? 8 : 3;
+                f.healPotions += 2;
+            }
+            case "assassin" -> {
+                f.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 20 * 60 * 60, 0, false, false));
+                if (champion) f.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 20 * 60 * 60, 0, false, false));
+                f.canPotion = true;
+                f.splashPotions = champion ? 6 : 2;
+                f.pearls += 2;
+                f.canPearl = true;
+            }
+            case "trident" -> {
+                ItemStack tr = ench(w, new ItemStack(Items.TRIDENT), Enchantments.IMPALING, champion ? 5 : 2);
+                tr = ench(w, tr, Enchantments.CHANNELING, 1);
+                f.giveTrident(tr);
+                f.setPrimary(tr.copy());
+            }
+            case "tnt" -> f.canTnt = true;
+            case "pearl" -> {
+                f.pearls = 16;
+                f.canPearl = true;
+                f.followsPearls = true;
+            }
+            case "medic" -> {
+                f.canMedic = true;
+                f.healPotions += 3;
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** Riven: wears a copy of the hero's own gear and uses every technique. */
+    private static void copyHero(FighterEntity f, ServerPlayerEntity hero) {
+        World w = f.getWorld();
+        EquipmentSlot[] armor = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        boolean any = false;
+        for (EquipmentSlot slot : armor) {
+            ItemStack s = hero.getEquippedStack(slot).copy();
+            if (!s.isEmpty()) any = true;
+            f.equipStack(slot, s);
+        }
+        if (!any) armor(f, w, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, 4);
+        ItemStack main = hero.getMainHandStack().copy();
+        if (main.isEmpty() || main.getItem() instanceof net.minecraft.item.BlockItem) main = ench(w, new ItemStack(Items.NETHERITE_SWORD), Enchantments.SHARPNESS, 5);
+        f.setPrimary(main);
+        if (hero.getOffHandStack().isOf(Items.SHIELD)) {
+            f.prefersShield = true;
+            f.equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        }
+        f.totemStock = Math.max(4, hero.getInventory().count(Items.TOTEM_OF_UNDYING));
+        f.pearls = Math.max(4, hero.getInventory().count(Items.ENDER_PEARL));
+        f.healPotions = 3;
+        f.canPearl = true;
+        f.followsPearls = true;
+        f.dodgesDives = true;
+        f.giveAxe(new ItemStack(Items.NETHERITE_AXE));
+        if (hero.getInventory().count(Items.MACE) > 0) f.giveMace(new ItemStack(Items.MACE));
+        f.canPotion = true;
+        f.splashPotions = 4;
+    }
+
+    private static void armor(FighterEntity f, World w, Item head, Item chest, Item legs, Item feet, int prot) {
+        f.equipStack(EquipmentSlot.HEAD, ench(w, new ItemStack(head), Enchantments.PROTECTION, prot));
+        f.equipStack(EquipmentSlot.CHEST, ench(w, new ItemStack(chest), Enchantments.PROTECTION, prot));
+        f.equipStack(EquipmentSlot.LEGS, ench(w, new ItemStack(legs), Enchantments.PROTECTION, prot));
+        f.equipStack(EquipmentSlot.FEET, ench(w, new ItemStack(feet), Enchantments.PROTECTION, prot));
+    }
+
+    public static ItemStack ench(World w, ItemStack stack, RegistryKey<Enchantment> key, int level) {
+        if (level <= 0) return stack;
+        RegistryEntry<Enchantment> entry = w.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getEntry(key).orElse(null);
+        if (entry != null) stack.addEnchantment(entry, level);
+        return stack;
+    }
+}

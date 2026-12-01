@@ -1,0 +1,16 @@
+{
+  "itemGroup.fracture.main": "Fracture SMP",
+  "entity.fracture.fighter": "Fighter",
+  "item.fracture.stasis_core": "Pearl Stasis Core",
+  "item.fracture.cart_launcher": "TNT Cart Launcher",
+  "item.fracture.sculk_relay": "Sculk Relay",
+  "item.fracture.breach_rig": "Breach Rig",
+  "item.fracture.railgun": "Handheld Railgun",
+  "item.fracture.shulker_arsenal": "Shulker Arsenal",
+  "item.fracture.orbital_marker": "Orbital Strike Remote",
+  "item.fracture.nuke_strike": "Nuke Strike",
+  "item.fracture.lore_page": "Lore Page",
+  "item.fracture.vault_key": "Vault Key",
+  "item.fracture.railgun_part": "Railgun Part",
+  "item.fracture.crown_ledger": "The Crown Ledger"
+}

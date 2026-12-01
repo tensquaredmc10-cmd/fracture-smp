@@ -1,0 +1,183 @@
+{
+  "narrator": {
+    "name": "Fracture",
+    "skin": "steve",
+    "color": "dark_red"
+  },
+  "kael": {
+    "name": "Kael",
+    "skin": "kai",
+    "color": "gold"
+  },
+  "ivy": {
+    "name": "Ivy",
+    "skin": "sunny",
+    "color": "green"
+  },
+  "orrin": {
+    "name": "Orrin Vale",
+    "skin": "noor",
+    "color": "blue"
+  },
+  "garrick": {
+    "name": "Garrick",
+    "skin": "steve",
+    "color": "dark_aqua"
+  },
+  "talon": {
+    "name": "Talon",
+    "skin": "efe",
+    "color": "aqua"
+  },
+  "hexel": {
+    "name": "Hexel",
+    "skin": "zuri",
+    "color": "light_purple"
+  },
+  "draxis": {
+    "name": "Draxis",
+    "skin": "makena",
+    "color": "red"
+  },
+  "sola": {
+    "name": "Queen Sola",
+    "skin": "alex",
+    "color": "yellow"
+  },
+  "mara": {
+    "name": "Nobody",
+    "skin": "ari",
+    "color": "dark_gray"
+  },
+  "brine": {
+    "name": "Captain Brine",
+    "skin": "steve",
+    "color": "dark_aqua"
+  },
+  "tess": {
+    "name": "Tess Kardo",
+    "skin": "zuri",
+    "color": "gold"
+  },
+  "riven": {
+    "name": "Riven",
+    "skin": "steve",
+    "color": "dark_purple"
+  },
+  "corr": {
+    "name": "Marshal Corr",
+    "skin": "noor",
+    "color": "white"
+  },
+  "wick": {
+    "name": "Wick",
+    "skin": "efe",
+    "color": "dark_red"
+  },
+  "quill": {
+    "name": "Quill",
+    "skin": "kai",
+    "color": "gray"
+  },
+  "bolt": {
+    "name": "Bolt",
+    "skin": "makena",
+    "color": "gold"
+  },
+  "ember_a": {
+    "name": "Ember (Shield)",
+    "skin": "sunny",
+    "color": "red"
+  },
+  "ember_b": {
+    "name": "Ember (Bow)",
+    "skin": "sunny",
+    "color": "red"
+  },
+  "glitch": {
+    "name": "Glitch",
+    "skin": "zuri",
+    "color": "dark_purple"
+  },
+  "ansel": {
+    "name": "Ansel",
+    "skin": "steve",
+    "color": "white"
+  },
+  "you": {
+    "name": "You",
+    "skin": "steve",
+    "color": "white"
+  },
+  "covenant_guard": {
+    "name": "Covenant Guard",
+    "skin": "steve",
+    "color": "blue",
+    "generic": true
+  },
+  "ironvale": {
+    "name": "Ironvale Rider",
+    "skin": "makena",
+    "color": "red",
+    "generic": true
+  },
+  "sunreach": {
+    "name": "Sunreach Guard",
+    "skin": "alex",
+    "color": "yellow",
+    "generic": true
+  },
+  "syndicate": {
+    "name": "Syndicate Shade",
+    "skin": "zuri",
+    "color": "dark_gray",
+    "generic": true
+  },
+  "fleet": {
+    "name": "Fleet Raider",
+    "skin": "steve",
+    "color": "dark_aqua",
+    "generic": true
+  },
+  "enforcer": {
+    "name": "Mandate Enforcer",
+    "skin": "noor",
+    "color": "white",
+    "generic": true
+  },
+  "cultist": {
+    "name": "Engine Cultist",
+    "skin": "efe",
+    "color": "dark_red",
+    "generic": true
+  },
+  "raider": {
+    "name": "Raider",
+    "skin": "steve",
+    "color": "gray",
+    "generic": true
+  },
+  "hunter": {
+    "name": "Bounty Hunter",
+    "skin": "kai",
+    "color": "gray",
+    "generic": true
+  },
+  "outlaw": {
+    "name": "Outlaw",
+    "skin": "ari",
+    "color": "gray",
+    "generic": true
+  },
+  "rescue_civ": {
+    "name": "Civilian",
+    "skin": "alex",
+    "color": "white",
+    "generic": true
+  },
+  "unknown": {
+    "name": "???",
+    "skin": "steve",
+    "color": "dark_gray"
+  }
+}

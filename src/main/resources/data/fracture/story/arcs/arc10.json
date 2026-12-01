@@ -1,0 +1,275 @@
+{
+ "title": "Betrayal",
+ "region": [
+  0,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 10",
+   "sub": "Betrayal",
+   "pause": 80
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "hold",
+   "size": 14,
+   "style": "spawn",
+   "at": [
+    -30,
+    0,
+    30
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Return to your hold near spawn for the victory feast",
+   "radius": 6,
+   "height": 8,
+   "place": "hold"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "A feast. For once, nobody is trying to kill us.",
+    "...Right?"
+   ],
+   "choices": [],
+   "if": "alive:ivy"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Somewhere a gate creaks open. Torches go out one by one."
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "ivy",
+   "text": "You burned a city. I can't heal that. I'm sorry.",
+   "pause": 60,
+   "if": "alive:ivy && trust:ivy<-20 || alive:ivy && flag:fired_cannon_capital"
+  },
+  {
+   "type": "chat",
+   "speaker": "tess",
+   "text": "Corr pays better for railguns than you ever did.",
+   "pause": 60,
+   "if": "alive:tess && flag:railgun_secret"
+  },
+  {
+   "type": "chat",
+   "speaker": "sola",
+   "text": "Sunreach doesn't share thrones.",
+   "pause": 60,
+   "if": "alive:sola && trust:sola<0 || alive:sola && flag:cannons_sola"
+  },
+  {
+   "type": "chat",
+   "speaker": "orrin",
+   "text": "Did you think the Covenant forgets?",
+   "pause": 60,
+   "if": "alive:orrin && flag:orrin_advisor && trust:orrin<60"
+  },
+  {
+   "type": "chat",
+   "speaker": "kael",
+   "text": "Every empire has a fuse. Even yours.",
+   "pause": 60,
+   "if": "alive:kael && flag:kael_spared && trust:kael<40 || alive:kael && flag:kael_partner && trust:kael<40"
+  },
+  {
+   "type": "chat",
+   "speaker": "hexel",
+   "text": "I'll take those vault keys, thanks.",
+   "pause": 60,
+   "if": "alive:hexel && trust:hexel<20 && !flag:hexel_captured"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ivy",
+     "tier": "elite",
+     "kit": "medic",
+     "count": 1,
+     "yield": false,
+     "if": "alive:ivy && trust:ivy<-20 || alive:ivy && flag:fired_cannon_capital"
+    },
+    {
+     "char": "tess",
+     "tier": "elite",
+     "kit": "tnt",
+     "count": 1,
+     "yield": false,
+     "if": "alive:tess && flag:railgun_secret"
+    },
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false,
+     "if": "alive:sola && trust:sola<0 || alive:sola && flag:cannons_sola"
+    },
+    {
+     "char": "orrin",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": false,
+     "if": "alive:orrin && flag:orrin_advisor && trust:orrin<60"
+    },
+    {
+     "char": "kael",
+     "tier": "champion",
+     "kit": "tnt",
+     "count": 1,
+     "yield": false,
+     "if": "alive:kael && flag:kael_spared && trust:kael<40 || alive:kael && flag:kael_partner && trust:kael<40"
+    },
+    {
+     "char": "hexel",
+     "tier": "champion",
+     "kit": "pearl",
+     "count": 1,
+     "yield": false,
+     "if": "alive:hexel && trust:hexel<20 && !flag:hexel_captured"
+    },
+    {
+     "char": "mara",
+     "tier": "champion",
+     "kit": "assassin",
+     "count": 1,
+     "yield": false,
+     "if": "alive:mara && trust:mara<20 && flag:syndicate_mine"
+    },
+    {
+     "char": "brine",
+     "tier": "champion",
+     "kit": "trident",
+     "count": 1,
+     "yield": false,
+     "if": "alive:brine && flag:fleet_joined && trust:brine<30"
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "ivy",
+     "tier": "elite",
+     "kit": "medic",
+     "if": "alive:ivy && trust:ivy>=-20 && !flag:fired_cannon_capital"
+    },
+    {
+     "char": "tess",
+     "tier": "elite",
+     "kit": "tnt",
+     "if": "alive:tess && flag:railgun_shared"
+    },
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "if": "alive:sola && trust:sola>=0 && !flag:cannons_sola"
+    },
+    {
+     "char": "mara",
+     "tier": "champion",
+     "kit": "assassin",
+     "if": "alive:mara && trust:mara>=20"
+    },
+    {
+     "char": "brine",
+     "tier": "champion",
+     "kit": "trident",
+     "if": "alive:brine && flag:fleet_joined && trust:brine>=30"
+    }
+   ],
+   "hint": "The night it all falls. Whoever stayed loyal fights beside you.",
+   "win": [],
+   "place": "hold"
+  },
+  {
+   "type": "if",
+   "cond": "alive:draxis",
+   "then": "draxis_duel",
+   "else": "end"
+  },
+  {
+   "type": "label",
+   "name": "draxis_duel"
+  },
+  {
+   "type": "chat",
+   "speaker": "draxis",
+   "text": "No knives in the dark from me. Just this: prove you deserve to lead. To the death.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Draxis challenges you to an honest duel.",
+   "win": [],
+   "place": "hold"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "draxis",
+   "lines": [
+    "Good. Now I know.",
+    "Ironvale rides with you, if you'll have us."
+   ],
+   "choices": [
+    {
+     "text": "Ride with me.",
+     "do": [
+      "spare:draxis",
+      "flag:draxis_loyal",
+      "trust:draxis:+30"
+     ]
+    },
+    {
+     "text": "No more warlords.",
+     "do": [
+      "kill:draxis",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "end"
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:betrayal_survived"
+   ]
+  },
+  {
+   "type": "chat",
+   "text": "Reset #5, Season 2 complete.",
+   "pause": 50
+  }
+ ]
+}

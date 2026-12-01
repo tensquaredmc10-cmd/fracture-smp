@@ -1,0 +1,67 @@
+package com.fracturesmp.story;
+
+import com.fracturesmp.entity.FighterEntity;
+import com.fracturesmp.item.BreachRigItem;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.entity.damage.DamageTypes;
+import net.minecraft.item.Items;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.TypedActionResult;
+import net.minecraft.world.GameMode;
+
+public final class StoryEvents {
+    private StoryEvents() {}
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(StoryDirector::tick);
+
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (entity.getServer() == null) return;
+            if (entity instanceof FighterEntity f) {
+                StoryDirector.onFighterDeath(entity.getServer(), f, source.getAttacker());
+                return;
+            }
+            if (entity instanceof ServerPlayerEntity p) {
+                StoryState s = StoryState.get(p.getServer());
+                if (!s.started || s.finished) return;
+                s.fallenPlayers.add(p.getUuid());
+                s.markDirty();
+                if (p.getUuid().equals(s.hero)) Endings.run(p.getServer(), s, "fallen");
+                else p.getServer().getPlayerManager().broadcast(p.getDisplayName().copy().append(Text.literal(" has fallen. One life.").formatted(Formatting.DARK_RED)), false);
+            }
+        });
+
+        // One life: anyone who died during the story comes back as a spectator.
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+            StoryState s = StoryState.get(newPlayer.getServer());
+            if (s.fallenPlayers.contains(newPlayer.getUuid()) && (s.started || "fallen".equals(s.ending))) newPlayer.changeGameMode(GameMode.SPECTATOR);
+        });
+
+        // Safe landing after a Breach Rig launch.
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+            if (entity instanceof ServerPlayerEntity p && source.isOf(DamageTypes.FALL) && BreachRigItem.SAFE_LANDING.remove(p.getUuid())) return false;
+            return true;
+        });
+
+        // Habits the fighters learn from.
+        UseItemCallback.EVENT.register((player, world, hand) -> {
+            if (!world.isClient && player.getStackInHand(hand).isOf(Items.ENDER_PEARL) && player.getServer() != null) {
+                StoryState s = StoryState.get(player.getServer());
+                if (s.started && !s.finished) s.habit("pearl");
+            }
+            return TypedActionResult.pass(player.getStackInHand(hand));
+        });
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            StoryState s = StoryState.get(server);
+            if (s.started && !s.finished && handler.getPlayer().getUuid().equals(s.hero)) StoryDirector.resendDialogue();
+            if (!s.started) handler.getPlayer().sendMessage(Text.literal("Fracture SMP is installed. Run /fracture start where you want the story to begin.").formatted(Formatting.GOLD), false);
+        });
+    }
+}

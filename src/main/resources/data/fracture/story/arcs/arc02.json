@@ -1,0 +1,344 @@
+{
+ "title": "Exploit",
+ "region": [
+  0,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 2",
+   "sub": "Exploit",
+   "pause": 80
+  },
+  {
+   "type": "chat",
+   "text": "Covenant Officer Bren was slain by",
+   "pause": 50
+  },
+  {
+   "type": "chat",
+   "text": "Covenant Officer Lisk was slain by",
+   "pause": 50
+  },
+  {
+   "type": "chat",
+   "text": "Covenant Officer Maro was slain by",
+   "pause": 50
+  },
+  {
+   "type": "if",
+   "cond": "flag:covenant_member",
+   "then": "member",
+   "else": "blackmail"
+  },
+  {
+   "type": "label",
+   "name": "member"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "orrin",
+   "lines": [
+    "My officers are dying to someone who appears from nowhere.",
+    "You wear my badge. Find the killer."
+   ],
+   "choices": []
+  },
+  {
+   "type": "goto",
+   "label": "hunt"
+  },
+  {
+   "type": "label",
+   "name": "blackmail"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "orrin",
+   "lines": [
+    "You refused my badge. Fine.",
+    "But I know where Kael sleeps now. Find the killer of my officers, or he pays your debt."
+   ],
+   "choices": []
+  },
+  {
+   "type": "label",
+   "name": "hunt"
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "pearl_tower",
+   "size": 24,
+   "style": "sky",
+   "at": [
+    130,
+    0,
+    -50
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Follow the ender pearl trails to the old tower",
+   "radius": 6,
+   "height": 8,
+   "place": "pearl_tower"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "hexel",
+   "lines": [
+    "You found my tower. Clever.",
+    "The server doesn't punish clever. It punishes slow.",
+    "The Covenant vault holds the Crown Ledger: every crime Orrin ever paid for.",
+    "Help me take it, and the Covenant falls."
+   ],
+   "choices": [
+    {
+     "text": "Join Hexel.",
+     "do": [
+      "flag:joined_hexel",
+      "trust:hexel:+15",
+      "trust:orrin:-15"
+     ],
+     "goto": "heist"
+    },
+    {
+     "text": "Report her to Orrin.",
+     "do": [
+      "flag:reported_hexel",
+      "trust:orrin:+10",
+      "trust:hexel:-30"
+     ],
+     "goto": "ambush"
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "heist"
+  },
+  {
+   "type": "build",
+   "structure": "vault",
+   "name": "covenant_vault",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    -60,
+    -14,
+    35
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Break into the Covenant vault (find the scaffolding shaft)",
+   "radius": 6,
+   "height": 4,
+   "place": "covenant_vault"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "covenant_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "hexel",
+     "tier": "champion",
+     "kit": "pearl"
+    }
+   ],
+   "hint": "Vault guards! Hexel pearls in behind you.",
+   "win": [],
+   "place": "covenant_vault"
+  },
+  {
+   "type": "do",
+   "do": [
+    "give:fracture:crown_ledger",
+    "crown:+5"
+   ]
+  },
+  {
+   "type": "secret",
+   "name": "Covenant Strongbox",
+   "structure": "ruin",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:vault_key",
+    "fracture:lore_page#2",
+    "minecraft:golden_apple*3"
+   ],
+   "do": [
+    "page:2",
+    "flag:key_1"
+   ],
+   "at": [
+    -75,
+    0,
+    50
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "hexel",
+   "text": "There's a strongbox in the ruins behind the vault. Orrin's personal stash.",
+   "pause": 60
+  },
+  {
+   "type": "goto",
+   "label": "raid"
+  },
+  {
+   "type": "label",
+   "name": "ambush"
+  },
+  {
+   "type": "chat",
+   "speaker": "orrin",
+   "text": "Then end her.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "hexel",
+     "tier": "champion",
+     "kit": "pearl",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Hexel pearls behind you and pearls out at low health. Pressure her escapes.",
+   "win": [],
+   "place": "pearl_tower.top"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "hexel",
+   "lines": [
+    "You actually beat me.",
+    "Go on then. Finish it."
+   ],
+   "choices": [
+    {
+     "text": "Capture her.",
+     "do": [
+      "spare:hexel",
+      "flag:hexel_captured",
+      "renown:+5",
+      "trust:orrin:+5"
+     ]
+    },
+    {
+     "text": "Kill her.",
+     "do": [
+      "kill:hexel",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "secret",
+   "name": "Hexel's Stash",
+   "structure": "ruin",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:vault_key",
+    "fracture:lore_page#2",
+    "minecraft:ender_pearl*8"
+   ],
+   "do": [
+    "page:2",
+    "flag:key_1"
+   ],
+   "place": "pearl_tower",
+   "offset": [
+    8,
+    0,
+    8
+   ]
+  },
+  {
+   "type": "label",
+   "name": "raid"
+  },
+  {
+   "type": "wait",
+   "ticks": 300
+  },
+  {
+   "type": "chat",
+   "text": "Kael was blown up by Covenant Enforcer",
+   "pause": 50
+  },
+  {
+   "type": "build",
+   "structure": "burned",
+   "name": "kael_camp",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    55,
+    0,
+    -20
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Run to Kael's new camp",
+   "radius": 6,
+   "height": 8,
+   "place": "kael_camp"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "He's gone. Kael's gone.",
+    "Whoever did this... tell me you know who."
+   ],
+   "choices": [
+    {
+     "text": "The Covenant did this.",
+     "do": [
+      "flag:blamed_covenant",
+      "trust:orrin:-20",
+      "trust:ivy:+5"
+     ]
+    },
+    {
+     "text": "Hexel did this.",
+     "do": [
+      "flag:blamed_hexel",
+      "trust:hexel:-20"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:kael_faked"
+   ]
+  },
+  {
+   "type": "chat",
+   "text": "An empire is falling.",
+   "pause": 50
+  }
+ ]
+}

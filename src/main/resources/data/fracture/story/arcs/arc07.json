@@ -1,0 +1,177 @@
+{
+ "title": "The Fleet",
+ "region": [
+  -360,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 7",
+   "sub": "The Fleet",
+   "pause": 80
+  },
+  {
+   "type": "chat",
+   "text": "Captain Brine's armada burned three harbours last night.",
+   "pause": 50
+  },
+  {
+   "type": "dialogue",
+   "speaker": "sola",
+   "lines": [
+    "Sunreach is starving. No ship gets past Brine.",
+    "Sink his flagship and Sunreach will remember it."
+   ],
+   "choices": [],
+   "if": "alive:sola"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "The coasts are on fire. Brine takes everything that floats.",
+    "Someone has to board that flagship."
+   ],
+   "choices": [],
+   "if": "dead:sola"
+  },
+  {
+   "type": "build",
+   "structure": "ship",
+   "name": "flagship",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Sail west to Brine's flagship (the Fleet Sea)",
+   "radius": 14,
+   "height": 8,
+   "place": "flagship"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "fleet",
+     "tier": "elite",
+     "kit": "trident",
+     "count": 4,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Fleet raiders throw tridents. Close in on the deck.",
+   "win": [],
+   "place": "flagship"
+  },
+  {
+   "type": "secret",
+   "name": "Sunken Hold",
+   "structure": "sunken",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:shulker_arsenal",
+    "fracture:vault_key",
+    "fracture:lore_page#6"
+   ],
+   "do": [
+    "page:6",
+    "flag:key_3"
+   ],
+   "place": "flagship",
+   "offset": [
+    14,
+    -12,
+    6
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Bubbles rise from a sunken hold beneath the ship's stern."
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "weather:thunder"
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "brine",
+   "text": "Thunder's my weather. Welcome aboard.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "brine",
+     "tier": "champion",
+     "kit": "trident",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Captain Brine: impaling trident, and he calls lightning in the storm.",
+   "win": [],
+   "place": "flagship"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "brine",
+   "lines": [
+    "Strike the colours! I yield!",
+    "The sea's big enough for both of us."
+   ],
+   "choices": [
+    {
+     "text": "Sink the Fleet.",
+     "do": [
+      "kill:brine",
+      "flag:fleet_sunk",
+      "trust:sola:+15",
+      "fear:+10"
+     ]
+    },
+    {
+     "text": "Join the Fleet. I'll need a navy.",
+     "do": [
+      "spare:brine",
+      "flag:fleet_joined",
+      "crown:+10",
+      "trust:brine:+20",
+      "trust:sola:-10"
+     ]
+    },
+    {
+     "text": "Broker peace between Brine and Sola.",
+     "do": [
+      "spare:brine",
+      "flag:fleet_peace",
+      "renown:+15",
+      "trust:sola:+10",
+      "trust:brine:+10"
+     ],
+     "if": "alive:sola"
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "weather:clear"
+   ]
+  }
+ ]
+}

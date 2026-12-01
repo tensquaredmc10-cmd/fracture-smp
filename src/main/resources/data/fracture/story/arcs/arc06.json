@@ -1,0 +1,309 @@
+{
+ "title": "The Puppeteer",
+ "region": [
+  -160,
+  160
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 6",
+   "sub": "The Puppeteer",
+   "pause": 80
+  },
+  {
+   "type": "chat",
+   "text": "Every empire has posted a bounty on you.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "trust:draxis:-10",
+    "trust:sola:-10",
+    "trust:corr:-5"
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "quill",
+   "text": "Nothing personal. Your head is worth a lot of diamonds.",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "quill",
+     "tier": "champion",
+     "kit": "sword",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Hunter 1: Quill, the server's best swordsman. Crits, strafing, W-taps.",
+   "win": [],
+   "at": "hero"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Quill carried a book. One line: 'I know what you care about. -P'"
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "maze",
+   "name": "maze",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:A second book is nailed to a signpost: 'Bolt is waiting in the hills. -P'"
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Hunter 2 has laid a trap maze in the hills. Find the entrance",
+   "radius": 4,
+   "height": 8,
+   "place": "maze"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Pressure plates. Hidden TNT. Find the exit on the far side."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Escape the trap maze",
+   "radius": 4,
+   "height": 8,
+   "place": "maze.top"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "bolt",
+     "tier": "champion",
+     "kit": "tnt",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Hunter 2: Bolt, a redstone genius. He throws primed TNT. Close the gap.",
+   "win": [],
+   "place": "maze.top"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Bolt's book mentions Kael's old hill base. Who else knew about it?"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ember_a",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": false
+    },
+    {
+     "char": "ember_b",
+     "tier": "champion",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Hunter 3: the Ember Twins. One shields, one shoots. Kill the archer first.",
+   "win": [],
+   "at": "hero"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The twins' book quotes what you said to Garrick about the tax. Word for word."
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "glitch",
+     "tier": "champion",
+     "kit": "pearl",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Hunter 4: Glitch. He's not hacking; he's using a pearl stasis network. Stay on him.",
+   "win": [],
+   "at": "hero"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Glitch's pearl chambers all point the same way: a tower above the clouds."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "observatory",
+   "size": 60,
+   "style": "sky",
+   "at": [
+    60,
+    0,
+    -40
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Climb the observatory above the clouds",
+   "radius": 6,
+   "height": 4,
+   "place": "observatory.top"
+  },
+  {
+   "type": "npc",
+   "char": "kael",
+   "kit": "sword",
+   "place": "observatory.top",
+   "offset": [
+    0,
+    0,
+    -3
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kael",
+   "lines": [
+    "Hello, old friend. Surprised?",
+    "Everyone cares about something. I just had to learn what you cared about.",
+    "I burned my own base. I faked my death. I sent the bombers to spawn and signed your name.",
+    "Every empire has to break before the next reset. And you are the only one strong enough to be standing at the end."
+   ],
+   "choices": [
+    {
+     "text": "You're done, Kael. Fight me.",
+     "do": [
+      "flag:kael_confronted",
+      "despawn:kael"
+     ],
+     "goto": "kael_fight"
+    },
+    {
+     "text": "Spare him. Lock him away.",
+     "do": [
+      "flag:kael_spared",
+      "flag:kael_confronted",
+      "renown:+5",
+      "despawn:kael",
+      "trust:kael:+5"
+     ]
+    },
+    {
+     "text": "Then we break them together.",
+     "do": [
+      "flag:kael_partner",
+      "flag:kael_confronted",
+      "crown:+10",
+      "trust:kael:+20",
+      "despawn:kael"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "end"
+  },
+  {
+   "type": "label",
+   "name": "kael_fight"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "kael",
+     "tier": "champion",
+     "kit": "tnt",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "glitch",
+     "tier": "elite",
+     "kit": "pearl",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Kael avoids fair fights. Watch for TNT.",
+   "win": [],
+   "place": "observatory.top"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kael",
+   "lines": [
+    "Heh... you were always the one.",
+    "Go on. Write your ending."
+   ],
+   "choices": [
+    {
+     "text": "Kill Kael.",
+     "do": [
+      "kill:kael",
+      "fear:+10"
+     ]
+    },
+    {
+     "text": "Walk away.",
+     "do": [
+      "spare:kael",
+      "flag:kael_spared",
+      "renown:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "end"
+  },
+  {
+   "type": "chat",
+   "text": "The Puppeteer's strings are cut. The empires don't know who to blame anymore.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "unflag:framed",
+    "renown:+10"
+   ]
+  }
+ ]
+}
