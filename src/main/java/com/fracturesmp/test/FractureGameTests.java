@@ -6,7 +6,10 @@ import com.fracturesmp.story.Conditions;
 import com.fracturesmp.story.StoryData;
 import com.fracturesmp.story.StoryState;
 import com.fracturesmp.story.Structures;
+import com.fracturesmp.story.StoryDirector;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.world.GameMode;
 import net.minecraft.block.Blocks;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.test.GameTest;
@@ -73,5 +76,42 @@ public class FractureGameTests implements FabricGameTest {
             i++;
         }
         ctx.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 48000, batchId = "story_first_choices")
+    public void playthroughFirstChoices(TestContext ctx) {
+        playthrough(ctx, 1);
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 48000, batchId = "story_last_choices")
+    public void playthroughLastChoices(TestContext ctx) {
+        playthrough(ctx, 2);
+    }
+
+    /** Plays all 13 arcs with the autopilot and checks that an ending is reached without errors. */
+    private void playthrough(TestContext ctx, int mode) {
+        ServerWorld w = ctx.getWorld();
+        StoryState s = StoryState.get(w.getServer());
+        s.clear();
+        FakePlayer hero = FakePlayer.get(w);
+        hero.changeGameMode(GameMode.CREATIVE);
+        BlockPos origin = ctx.getAbsolutePos(BlockPos.ORIGIN).add(mode * 3000, 0, 0);
+        hero.refreshPositionAndAngles(origin.getX(), origin.getY() + 2, origin.getZ(), 0, 0);
+        StoryDirector.testHero = hero;
+        StoryDirector.autopilot = mode;
+        s.started = true;
+        s.hero = hero.getUuid();
+        s.anchor = origin;
+        s.markDirty();
+        for (int t = 100; t < 47900; t += 100) {
+            ctx.waitAndRun(t, () -> {
+                if (s.finished) {
+                    StoryDirector.testHero = null;
+                    StoryDirector.autopilot = 0;
+                    ctx.assertTrue(!s.ending.isEmpty(), "story finished without an ending");
+                    ctx.complete();
+                }
+            });
+        }
     }
 }

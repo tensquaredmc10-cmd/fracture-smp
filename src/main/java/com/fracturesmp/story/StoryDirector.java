@@ -50,6 +50,10 @@ public final class StoryDirector {
     private static final List<JsonObject> shownChoices = new ArrayList<>();
     private static int ticks = 0;
 
+    /** Test harness only: a fake hero and an autopilot that plays the script (1 = first choices, 2 = last choices). */
+    public static ServerPlayerEntity testHero = null;
+    public static int autopilot = 0;
+
     // =================================================================== main loop
 
     public static void tick(MinecraftServer server) {
@@ -61,7 +65,7 @@ public final class StoryDirector {
             tickRelays(server, s);
         }
         if (!s.started || s.finished) return;
-        ServerPlayerEntity hero = server.getPlayerManager().getPlayer(s.hero);
+        ServerPlayerEntity hero = testHero != null ? testHero : server.getPlayerManager().getPlayer(s.hero);
         if (hero == null || !hero.isAlive()) return;
         ServerWorld world = server.getOverworld();
         if (hero.getServerWorld() != world) {
@@ -91,6 +95,7 @@ public final class StoryDirector {
                 s.markDirty();
                 enter(server, world, s, hero, step, type);
             }
+            if (autopilot > 0) autoAssist(world, s, hero, step, type);
             Integer next = update(server, world, s, hero, step, type);
             if (next == null) return;
             go(s, next < 0 ? s.step + 1 : next);
@@ -104,6 +109,50 @@ public final class StoryDirector {
         dialogueSent = false;
         pendingChoice = Integer.MIN_VALUE;
         s.markDirty();
+    }
+
+    private static void autoAssist(ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step, String type) {
+        switch (type) {
+            case "title", "chat", "wait" -> s.timer = 1_000_000;
+            case "dialogue", "ending_select" -> {
+                if (dialogueSent && pendingChoice == Integer.MIN_VALUE)
+                    pendingChoice = shownChoices.isEmpty() ? -1 : (autopilot == 1 ? 0 : shownChoices.size() - 1);
+            }
+            case "reach" -> {
+                BlockPos t = resolve(w, s, step, hero);
+                hero.refreshPositionAndAngles(t.getX() + 0.5, t.getY(), t.getZ() + 0.5, 0, 0);
+            }
+            case "fight" -> {
+                if (s.timer < 10) return;
+                for (UUID id : new ArrayList<>(s.fightHostiles)) {
+                    Entity e = w.getEntity(id);
+                    if (e instanceof FighterEntity f && f.isAlive() && !f.surrendered) {
+                        if (f.yields) f.surrender();
+                        else f.kill();
+                    } else if (e == null) s.fightHostiles.remove(id);
+                }
+            }
+            case "rescue" -> {
+                for (UUID id : s.rescue.values()) {
+                    Entity e = w.getEntity(id);
+                    if (e != null) {
+                        hero.refreshPositionAndAngles(e.getX(), e.getY(), e.getZ(), 0, 0);
+                        break;
+                    }
+                }
+            }
+            case "destroy" -> {
+                for (BlockPos p : s.destroyTargets) w.setBlockState(p, Blocks.AIR.getDefaultState());
+            }
+            case "secret" -> {
+                if (autopilot == 1 && !s.secrets.isEmpty()) {
+                    BlockEntity be = w.getBlockEntity(s.secrets.get(s.secrets.size() - 1).pos);
+                    if (be instanceof ChestBlockEntity chest) chest.clear();
+                }
+            }
+            default -> {
+            }
+        }
     }
 
     // =================================================================== entering a step
@@ -484,6 +533,7 @@ public final class StoryDirector {
 
     private static void endArc(MinecraftServer server, ServerWorld w, StoryState s) {
         server.getPlayerManager().broadcast(Text.literal("— Arc " + s.arc + " complete —").formatted(Formatting.GOLD), false);
+        com.fracturesmp.FractureMod.LOG.info("Arc {} complete. Fear {} Renown {} Crown {} Dead {}", s.arc, s.fear, s.renown, s.crown, s.dead);
         for (UUID id : s.surrendered.values()) {
             Entity e = w.getEntity(id);
             if (e != null) e.discard();
