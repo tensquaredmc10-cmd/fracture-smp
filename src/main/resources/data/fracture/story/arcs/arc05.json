@@ -12,6 +12,157 @@
    "pause": 80
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 5.1: Preparing the Summit",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "The leaders meet in a week. The plaza is a ruin.",
+    "Help rebuild: stone bricks and lanterns."
+   ],
+   "choices": []
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 64 stone bricks for the summit",
+   "item": "minecraft:stone_bricks",
+   "count": 64,
+   "take": true
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 16 lanterns for the summit",
+   "item": "minecraft:lantern",
+   "count": 16,
+   "take": true
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+5"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 5.2: Silas's Warning",
+   "pause": 60
+  },
+  {
+   "type": "npc",
+   "char": "silas",
+   "kit": "sword",
+   "place": "spawn",
+   "offset": [
+    0,
+    0,
+    14
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "I intercepted a supply order: three hundred TNT, delivered to a barn near the Crossroads.",
+    "Nobody will listen to me. Will you?"
+   ],
+   "choices": [
+    {
+     "text": "Show me the barn.",
+     "do": [
+      "flag:checked_barn"
+     ],
+     "goto": "c5_barn"
+    },
+    {
+     "text": "You see conspiracies everywhere, Silas.",
+     "do": [
+      "trust:silas:-15"
+     ],
+     "goto": "c5_skip"
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "name": "c5_barn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:silas"
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "house",
+   "name": "tnt_barn",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    -120,
+    0,
+    -70
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Search the barn west of the city",
+   "radius": 8,
+   "height": 8,
+   "place": "tnt_barn"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "tnt",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "The barn is guarded. They throw TNT.",
+   "win": [],
+   "place": "tnt_barn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The barn is empty. Scorch marks where three hundred TNT used to be. You're too late."
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "c5_after"
+  },
+  {
+   "type": "label",
+   "name": "c5_skip"
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:silas"
+   ]
+  },
+  {
+   "type": "label",
+   "name": "c5_after"
+  },
+  {
+   "type": "gear",
+   "tier": "diamond",
+   "pieces": 4,
+   "hint": "Before the summit: wear full diamond armour"
+  },
+  {
    "type": "build",
    "structure": "arena",
    "name": "summit",
@@ -186,6 +337,162 @@
    "type": "chat",
    "text": "Reset #5, Season 1 complete.",
    "pause": 50
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 5.6: Accused",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "silas",
+   "text": "It was you! The orders bear your name! Seize the traitor!",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 1 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "The city turns on you. Break out.",
+   "win": [],
+   "place": "summit"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 2 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "covenant_guard",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "",
+   "win": [],
+   "place": "summit"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 5.7: On the Run",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "Not everyone believes it. I don't.",
+    "There's a safehouse south of the city. Go. I'll find you."
+   ],
+   "choices": [],
+   "if": "alive:ivy"
+  },
+  {
+   "type": "build",
+   "structure": "house",
+   "name": "safehouse",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    -60,
+    262
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Reach the safehouse far to the south",
+   "radius": 8,
+   "height": 8,
+   "place": "safehouse"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Days pass. Hunters ride past the safehouse twice. Nobody knocks."
+   ]
+  },
+  {
+   "type": "wait",
+   "ticks": 400
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 5.8: Letters in the Dark",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "pell",
+   "text": "Found you! Don't worry, I'd never tell. I've got a letter for you.",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The letter: 'I know you didn't do it. Lie low. Wait for my signal. -A friend'"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "How did Pell know where you were?"
+   ],
+   "choices": [
+    {
+     "text": "Ask Pell how he found you.",
+     "do": [
+      "flag:asked_pell"
+     ]
+    },
+    {
+     "text": "Let it go. Pell is harmless.",
+     "do": []
+    }
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "pell",
+   "text": "Me? I just follow the roads. Couriers know everyone's roads.",
+   "pause": 60,
+   "if": "flag:asked_pell"
   }
  ]
 }

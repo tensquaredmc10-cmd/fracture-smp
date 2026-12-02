@@ -12,6 +12,164 @@
    "pause": 80
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 9.1: Steel from the Underworld",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "mara",
+   "lines": [
+    "The Edge is no place for diamond. Bring netherite or bring a coffin."
+   ],
+   "choices": [],
+   "if": "alive:mara"
+  },
+  {
+   "type": "gear",
+   "tier": "netherite",
+   "pieces": 2,
+   "hint": "Before the Edge: wear at least 2 pieces of netherite armour"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 9.2: The Long Road East",
+   "pause": 60
+  },
+  {
+   "type": "reach",
+   "hint": "Follow the east road to the waystation hamlet",
+   "radius": 12,
+   "height": 8,
+   "region": [
+    600,
+    30
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 1 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Both empires want the waystation.",
+   "win": [],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    600,
+    30
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 2 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "",
+   "win": [],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    600,
+    30
+   ]
+  },
+  {
+   "type": "await_build",
+   "region": "edge",
+   "teleport": false
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 9.3: Glitch Storms",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "The scouts at the Edge camp know where the cannon tower is.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "scout_yara",
+     "at": [
+      4,
+      0,
+      0
+     ],
+     "lines": [
+      "The tower is right at the rim. The ground stops making sense near it."
+     ]
+    },
+    {
+     "char": "scout_tib",
+     "at": [
+      -4,
+      0,
+      0
+     ],
+     "lines": [
+      "Pillars grow out of nowhere. Islands float. Don't look down."
+     ]
+    },
+    {
+     "char": "sable",
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "lines": [
+      "Every empire is coming. You'll have to be faster than all of them."
+     ],
+     "if": "true"
+    }
+   ],
+   "at": [
+    -40,
+    0,
+    30
+   ],
+   "region": [
+    900,
+    0
+   ]
+  },
+  {
    "type": "dialogue",
    "speaker": "mara",
    "lines": [
@@ -300,6 +458,48 @@
   {
    "type": "label",
    "name": "end"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 9.6: The Weight of the Cannon",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "You fired it. People lived there. Children lived there.",
+    "I need time away from you."
+   ],
+   "choices": [],
+   "do": [
+    "trust:ivy:-25"
+   ],
+   "if": "alive:ivy && flag:fired_cannon_capital"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "You had the power to erase a city, and you didn't.",
+    "That's the bravest thing I've seen on this server."
+   ],
+   "choices": [],
+   "do": [
+    "trust:ivy:+15"
+   ],
+   "if": "alive:ivy && !flag:fired_cannon_capital"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "Power like that should never belong to one person.",
+    "Not even you. Especially not you."
+   ],
+   "choices": [],
+   "if": "flag:silas_believed"
   }
  ]
 }

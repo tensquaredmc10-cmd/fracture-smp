@@ -209,6 +209,10 @@ public class FighterEntity extends HostileEntity {
             if (player instanceof ServerPlayerEntity sp) com.fracturesmp.quest.SideQuests.talk(sp, this);
             return net.minecraft.util.ActionResult.success(getWorld().isClient);
         }
+        if (passive && !surrendered) {
+            if (player instanceof ServerPlayerEntity sp) StoryDirector.onNpcTalk(sp, this);
+            return net.minecraft.util.ActionResult.success(getWorld().isClient);
+        }
         return super.interactMob(player, hand);
     }
 

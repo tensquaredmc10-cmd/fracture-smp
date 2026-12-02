@@ -148,6 +148,9 @@ public final class StoryDirector {
             case "destroy" -> {
                 for (BlockPos p : s.destroyTargets) w.setBlockState(p, Blocks.AIR.getDefaultState());
             }
+            case "clues" -> {
+                for (String f : new ArrayList<>(s.flags)) if (f.startsWith("_witness:")) s.flags.add("_clue:" + f.substring(9));
+            }
             case "secret" -> {
                 if (autopilot == 1 && !s.secrets.isEmpty()) {
                     BlockEntity be = w.getBlockEntity(s.secrets.get(s.secrets.size() - 1).pos);
@@ -235,6 +238,26 @@ public final class StoryDirector {
                     w.setBlockState(p.add(-1, 0, 1), Blocks.FIRE.getDefaultState());
                 }
             }
+            case "clues" -> {
+                BlockPos c = resolve(w, s, step, hero);
+                s.flags.removeIf(f -> f.startsWith("_clue:"));
+                for (JsonElement e : Json.arr(step, "npcs")) {
+                    JsonObject n = e.getAsJsonObject();
+                    String who = Json.str(n, "char", "");
+                    if (!Conditions.test(s, Json.str(n, "if", "true"))) continue;
+                    if (!Characters.generic(who) && !s.alive(who)) continue;
+                    int[] at = Json.ints(n, "at", 0, 0, 0);
+                    BlockPos p = ground(w, c.getX() + at[0], c.getZ() + at[2], 0);
+                    FighterEntity f = spawn(w, s, hero, who, "grunt", "sword", false, false, Vec3d.ofBottomCenter(p));
+                    f.passive = true;
+                    f.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                    f.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 20 * 60 * 30, 0, false, false));
+                    s.npcs.put(who, f.getUuid());
+                    s.flags.add("_witness:" + who);
+                }
+                String hint = Json.str(step, "intro", "");
+                if (!hint.isEmpty()) hero.sendMessage(Text.literal(hint).formatted(Formatting.GOLD), false);
+            }
             case "dialogue", "ending_select" -> sendDialogue(server, s, step, type);
             default -> {
             }
@@ -284,6 +307,31 @@ public final class StoryDirector {
                 return updateRescue(server, w, s, hero, step);
             case "destroy":
                 return updateDestroy(w, s, hero, step);
+            case "clues": {
+                int total = 0, talked = 0;
+                for (String f : s.flags) if (f.startsWith("_witness:")) {
+                    total++;
+                    if (s.flags.contains("_clue:" + f.substring(9))) talked++;
+                }
+                if (s.timer % 30 == 0) hero.sendMessage(Text.literal(Json.str(step, "hint", "Question the witnesses (right-click the glowing people)") + "  (" + talked + "/" + total + ")").formatted(Formatting.GOLD), true);
+                if (talked < total) return null;
+                for (String f : new ArrayList<>(s.flags)) if (f.startsWith("_witness:")) {
+                    String who = f.substring(9);
+                    UUID id = s.npcs.remove(who);
+                    Entity e = id == null ? null : w.getEntity(id);
+                    if (e != null) e.discard();
+                }
+                s.flags.removeIf(f -> f.startsWith("_witness:") || f.startsWith("_clue:"));
+                Ops.run(server, s, Json.arr(step, "do"));
+                return -1;
+            }
+            case "gear": {
+                String tier = Json.str(step, "tier", "iron");
+                int need = Json.num(step, "pieces", 4);
+                int have = hero.isCreative() ? need : gearCount(hero, tier);
+                if (s.timer % 40 == 0) hero.sendMessage(Text.literal(Json.str(step, "hint", "Get stronger") + "  (" + Math.min(have, need) + "/" + need + " " + tier + " armour pieces worn)").formatted(Formatting.GOLD), true);
+                return have >= need ? -1 : null;
+            }
             case "await_build": {
                 String region = Json.str(step, "region", "crossroads");
                 if (s.regionsBuilt.contains(region)) {
@@ -366,6 +414,55 @@ public final class StoryDirector {
         if (s.finished) return null;
         String target = Json.str(c, "goto", "");
         return target.isEmpty() ? -1 : StoryData.label(s.arc, target);
+    }
+
+    private static int rank(String path) {
+        if (path.startsWith("netherite_")) return 3;
+        if (path.startsWith("diamond_")) return 2;
+        if (path.startsWith("iron_") || path.startsWith("chainmail_")) return 1;
+        return 0;
+    }
+
+    static int gearCount(ServerPlayerEntity hero, String tier) {
+        int want = rank(tier + "_");
+        int n = 0;
+        for (net.minecraft.entity.EquipmentSlot slot : new net.minecraft.entity.EquipmentSlot[]{net.minecraft.entity.EquipmentSlot.HEAD,
+                net.minecraft.entity.EquipmentSlot.CHEST, net.minecraft.entity.EquipmentSlot.LEGS, net.minecraft.entity.EquipmentSlot.FEET}) {
+            ItemStack st = hero.getEquippedStack(slot);
+            if (!st.isEmpty() && rank(Registries.ITEM.getId(st.getItem()).getPath()) >= want) n++;
+        }
+        return n;
+    }
+
+    /** A player right-clicked a story character. */
+    public static void onNpcTalk(ServerPlayerEntity player, FighterEntity f) {
+        StoryState s = StoryState.get(player.getServer());
+        if (!s.started || s.finished) return;
+        JsonArray steps = StoryData.steps(s.arc);
+        if (s.step >= steps.size()) return;
+        JsonObject step = steps.get(s.step).getAsJsonObject();
+        JsonArray lines = new JsonArray();
+        if ("clues".equals(Json.str(step, "type", ""))) {
+            for (JsonElement e : Json.arr(step, "npcs")) {
+                JsonObject n = e.getAsJsonObject();
+                if (f.charId.equals(Json.str(n, "char", ""))) for (String l : Json.lines(n, "lines")) lines.add(l);
+            }
+            if (!lines.isEmpty()) {
+                s.flags.add("_clue:" + f.charId);
+                s.markDirty();
+            }
+        }
+        if (lines.isEmpty()) lines.add("...");
+        JsonObject payload = new JsonObject();
+        payload.addProperty("name", Characters.name(f.charId));
+        payload.addProperty("skin", Characters.skin(f.charId));
+        Integer color = Characters.color(f.charId).getColorValue();
+        payload.addProperty("color", color == null ? 0xFFFFFF : color);
+        payload.add("lines", lines);
+        payload.add("choices", new JsonArray());
+        payload.addProperty("canChoose", true);
+        payload.addProperty("offset", 3000);
+        ServerPlayNetworking.send(player, new DialoguePayload(payload.toString()));
     }
 
     public static void onChoice(ServerPlayerEntity player, int index) {

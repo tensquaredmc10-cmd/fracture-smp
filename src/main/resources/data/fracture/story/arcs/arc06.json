@@ -158,6 +158,165 @@
    "at": "hero"
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 6.5: The Wrong Man",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "Every hunter carried orders signed 'P'. Ask who hired them.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "dockhand_rui",
+     "at": [
+      5,
+      0,
+      0
+     ],
+     "lines": [
+      "The hunters were paid at the docks. By a man in a dark blue coat.",
+      "Inquisitor's coat. You know the one."
+     ]
+    },
+    {
+     "char": "smith_dov",
+     "at": [
+      -5,
+      0,
+      0
+     ],
+     "lines": [
+      "Silas ordered pearls from me. Lots of them. For 'evidence'."
+     ]
+    },
+    {
+     "char": "citizen_b",
+     "at": [
+      0,
+      0,
+      5
+     ],
+     "lines": [
+      "Silas keeps a tower in the north-west. Nobody's allowed in."
+     ]
+    }
+   ],
+   "at": [
+    20,
+    0,
+    20
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "silas_tower",
+   "size": 20,
+   "style": "law",
+   "region": [
+    -320,
+    -140
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Storm Silas's tower in the north-west",
+   "radius": 10,
+   "height": 8,
+   "place": "silas_tower"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Silas's guards.",
+   "win": [],
+   "place": "silas_tower"
+  },
+  {
+   "type": "reach",
+   "hint": "Climb Silas's tower",
+   "radius": 6,
+   "height": 4,
+   "place": "silas_tower.top"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "silas",
+     "tier": "champion",
+     "kit": "potion",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Inquisitor Silas: splash potions, a sword, and absolute certainty.",
+   "win": [],
+   "place": "silas_tower.top"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "Wait! WAIT! I am not the Puppeteer! I've been HUNTING him!",
+    "The blue coat at the docks? Stolen from my closet a month ago.",
+    "Someone framed me exactly the way they framed you. Think!"
+   ],
+   "choices": [
+    {
+     "text": "I believe you, Silas.",
+     "do": [
+      "flag:silas_believed",
+      "trust:silas:+30",
+      "spare:silas"
+     ]
+    },
+    {
+     "text": "Liar. End of the line.",
+     "do": [
+      "kill:silas",
+      "flag:silas_dead",
+      "fear:+10"
+     ]
+    },
+    {
+     "text": "Lock him up until I'm sure.",
+     "do": [
+      "flag:silas_jailed",
+      "spare:silas"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:That night, another bounty hunter finds you anyway. The orders are still signed 'P'. Silas was not the one."
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:silas_fakeout"
+   ]
+  },
+  {
    "type": "do",
    "do": [
     "msg:Glitch's pearl chambers all point the same way: a tower above the clouds."
@@ -303,6 +462,226 @@
    "do": [
     "unflag:framed",
     "renown:+10"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 6.10: Pell's Confession",
+   "pause": 60
+  },
+  {
+   "type": "npc",
+   "char": "pell",
+   "kit": "sword",
+   "place": "spawn",
+   "offset": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Find Courier Pell in the Crossroads",
+   "radius": 6,
+   "height": 8,
+   "place": "spawn",
+   "offset": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "pell",
+   "lines": [
+    "...He told you, didn't he.",
+    "Kael paid me to read every letter I carried. Every single one. Yours too.",
+    "That's how he always knew. It was me. I'm sorry. I needed the money."
+   ],
+   "choices": [
+    {
+     "text": "Get out of Fracture. Never come back.",
+     "do": [
+      "flag:pell_exiled",
+      "removegiver:pell",
+      "despawn:pell",
+      "renown:+5"
+     ]
+    },
+    {
+     "text": "You'll carry letters for ME now. Every one goes through me first.",
+     "do": [
+      "flag:pell_double",
+      "crown:+10",
+      "despawn:pell"
+     ]
+    },
+    {
+     "text": "Kill him.",
+     "do": [
+      "kill:pell",
+      "removegiver:pell",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "silas",
+   "text": "You believed me when nobody else would. I won't forget it.",
+   "pause": 60,
+   "if": "flag:silas_believed"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 6.11: Cutting the Strings",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Kael's network still has three cells: hideouts full of agents with purple thread."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "cell1",
+   "size": 5,
+   "style": "spawn",
+   "region": [
+    450,
+    -80
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Raid Puppet cell 1 (east)",
+   "radius": 10,
+   "height": 8,
+   "place": "cell1"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Puppet agents.",
+   "win": [],
+   "place": "cell1"
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "cell2",
+   "size": 5,
+   "style": "spawn",
+   "region": [
+    -300,
+    60
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Raid Puppet cell 2 (west)",
+   "radius": 10,
+   "height": 8,
+   "place": "cell2"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "tnt",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Bomb-makers.",
+   "win": [],
+   "place": "cell2"
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "cell3",
+   "size": 5,
+   "style": "spawn",
+   "region": [
+    100,
+    -480
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Raid Puppet cell 3 (far north)",
+   "radius": 10,
+   "height": 8,
+   "place": "cell3"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "champion",
+     "kit": "pearl",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "silas",
+     "tier": "champion",
+     "kit": "potion",
+     "if": "flag:silas_believed"
+    }
+   ],
+   "hint": "The cell leader.",
+   "win": [],
+   "place": "cell3"
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+10",
+    "flag:cells_cleared"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The strings are cut. For the first time since you joined, nobody is watching you."
    ]
   }
  ]

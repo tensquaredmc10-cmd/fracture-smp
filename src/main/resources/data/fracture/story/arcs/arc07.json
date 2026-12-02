@@ -12,6 +12,251 @@
    "pause": 80
   },
   {
+   "type": "await_build",
+   "region": "fleet_haven",
+   "teleport": false
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 7.1: Into Fleet Haven",
+   "pause": 60
+  },
+  {
+   "type": "reach",
+   "hint": "Travel to Fleet Haven, the pirate town on stilts in the far west",
+   "radius": 14,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    -380,
+    -70
+   ]
+  },
+  {
+   "type": "clues",
+   "intro": "Learn what you can about Brine before you face him.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "dockhand_rui",
+     "at": [
+      4,
+      0,
+      0
+     ],
+     "lines": [
+      "Brine never loses on water. On land? Different story."
+     ]
+    },
+    {
+     "char": "scout_yara",
+     "at": [
+      -4,
+      0,
+      0
+     ],
+     "lines": [
+      "His flagship anchors south of town. Storms follow him like dogs."
+     ]
+    },
+    {
+     "char": "grell",
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "lines": [
+      "Har. You want Brine? Prove you can fight a sailor first."
+     ],
+     "if": "true"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    -380,
+    -70
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 7.2: The Smugglers' Cove",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "ship",
+   "name": "smuggler_ship",
+   "size": 10,
+   "style": "spawn",
+   "region": [
+    -500,
+    -150
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Find the smugglers' cove beyond Fleet Haven",
+   "radius": 14,
+   "height": 8,
+   "place": "smuggler_ship"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "fleet",
+     "tier": "elite",
+     "kit": "trident",
+     "count": 3,
+     "yield": false
+    },
+    {
+     "char": "fleet",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Smugglers loading weapons for Brine.",
+   "win": [],
+   "place": "smuggler_ship"
+  },
+  {
+   "type": "secret",
+   "name": "Smugglers' Hold",
+   "structure": "ruin",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "minecraft:trident",
+    "minecraft:heart_of_the_sea",
+    "minecraft:emerald*24"
+   ],
+   "do": [],
+   "at": [
+    16,
+    0,
+    12
+   ],
+   "region": [
+    -500,
+    -150
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 7.3: Raid on the West Hamlet",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "text": "Fleet raiders are burning the west hamlet!",
+   "pause": 50
+  },
+  {
+   "type": "reach",
+   "hint": "Defend the west hamlet",
+   "radius": 12,
+   "height": 8,
+   "region": [
+    -300,
+    140
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 1 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "fleet",
+     "tier": "elite",
+     "kit": "trident",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Fleet raiders storm the hamlet.",
+   "win": [],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    -300,
+    140
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 2 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "fleet",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "fleet",
+     "tier": "champion",
+     "kit": "trident",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "",
+   "win": [],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    -300,
+    140
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+8"
+   ]
+  },
+  {
+   "type": "gear",
+   "tier": "diamond",
+   "pieces": 4,
+   "hint": "Before boarding the flagship: full diamond armour"
+  },
+  {
    "type": "chat",
    "text": "Captain Brine's armada burned three harbours last night.",
    "pause": 50
@@ -171,6 +416,44 @@
    "type": "do",
    "do": [
     "weather:clear"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 7.6: Storm Debt",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "brine",
+   "lines": [
+    "You beat me in my own storm. The sea owes you a debt.",
+    "Bring me rope and wood; I'll build you a ship of your own."
+   ],
+   "choices": [],
+   "if": "alive:brine && !flag:fleet_sunk"
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 32 string for the rigging",
+   "item": "minecraft:string",
+   "count": 32,
+   "take": true
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 64 spruce logs for the hull",
+   "item": "minecraft:spruce_log",
+   "count": 64,
+   "take": true
+  },
+  {
+   "type": "do",
+   "do": [
+    "give:minecraft:oak_boat",
+    "give:minecraft:trident",
+    "renown:+5"
    ]
   }
  ]

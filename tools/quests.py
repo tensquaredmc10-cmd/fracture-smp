@@ -13,11 +13,14 @@ REGIONS = {
 REGION_ARC = {"crossroads": 1, "hamlets": 1, "ironvale": 3, "sunreach": 3, "ashlands": 3, "undervault": 4, "fleet_haven": 7,
               "forge": 8, "edge": 9, "mandate": 11, "engine_waste": 12}
 
+from story_chapters import CHAPTER_SPOTS, apply as _apply_unused  # noqa
+
 # Places the wilderness generator must stay away from: (x, z, radius)
 AVOID = [(0, 0, 175), (300, 0, 125), (320, -260, 95), (-220, 300, 95), (0, -300, 70), (-380, -70, 75), (-360, 0, 30),
          (0, 360, 45), (0, 440, 60), (60, 380, 12), (-50, 405, 12), (85, 430, 12), (900, 0, 100), (-260, -260, 85),
          (300, 300, 100), (-160, 160, 25), (-100, 120, 12), (-150, 90, 20),
-         (150, -150, 30), (-150, -120, 30), (-140, 160, 30), (160, 150, 30), (600, 30, 30), (-30, 210, 30), (200, -360, 30), (-300, 140, 30)]
+         (150, -150, 30), (-150, -120, 30), (-140, 160, 30), (160, 150, 30), (600, 30, 30), (-30, 210, 30), (200, -360, 30), (-300, 140, 30),
+         (115, -60, 12), (-120, -70, 14), (-58, 50, 10)]
 
 GIVERS = {
     "captain_aldric": {"name": "Captain Aldric", "skin": "steve", "color": "blue", "region": "crossroads", "at": [4, 30],
@@ -70,6 +73,12 @@ def direction(x, z):
 
 
 def wild_spot(near=(0, 0), dmin=150, dmax=500):
+    if not getattr(wild_spot, "init", False):
+        import story_chapters
+        story_chapters.arc1_post(); story_chapters.arc2_post(); story_chapters.arc5_post(); story_chapters.arc6_mid()
+        story_chapters.arc6_post(); story_chapters.arc7_pre(); story_chapters.arc12_pre()
+        AVOID.extend((x, z, 30) for x, z in story_chapters.CHAPTER_SPOTS)
+        wild_spot.init = True
     for _ in range(500):
         a = R.random() * math.tau
         d = dmin + R.random() * (dmax - dmin)

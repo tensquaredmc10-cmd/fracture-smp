@@ -12,6 +12,127 @@
    "pause": 80
   },
   {
+   "type": "await_build",
+   "region": "mandate",
+   "teleport": false
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 11.1: The New Law",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "Ask the people what they think of the Mandate.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "citizen_a",
+     "at": [
+      5,
+      0,
+      0
+     ],
+     "lines": [
+      "No more PvP? I can finally sleep at night."
+     ]
+    },
+    {
+     "char": "citizen_b",
+     "at": [
+      -5,
+      0,
+      0
+     ],
+     "lines": [
+      "The vote was strange. Half my street never voted, but the count says they did."
+     ]
+    },
+    {
+     "char": "citizen_c",
+     "at": [
+      0,
+      0,
+      5
+     ],
+     "lines": [
+      "A spymaster from Sunreach handled the ballots. Odette, I think."
+     ]
+    }
+   ],
+   "at": [
+    30,
+    0,
+    0
+   ],
+   "region": [
+    -260,
+    -260
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 11.2: Odette Unmasked",
+   "pause": 60
+  },
+  {
+   "type": "npc",
+   "char": "odette",
+   "kit": "sword",
+   "at": [
+    34,
+    0,
+    6
+   ],
+   "region": [
+    -260,
+    -260
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "odette",
+   "lines": [
+    "Yes, I rigged the vote. Somebody had to end the wars.",
+    "And before you ask: I sold information to Kael too. Everyone buys from me.",
+    "I'm not your enemy. I'm everyone's market."
+   ],
+   "choices": [
+    {
+     "text": "Expose her to Corr.",
+     "do": [
+      "flag:odette_exposed",
+      "removegiver:odette",
+      "despawn:odette",
+      "trust:corr:+10"
+     ]
+    },
+    {
+     "text": "Keep her secret, for a price.",
+     "do": [
+      "flag:odette_owned",
+      "crown:+10",
+      "despawn:odette",
+      "give:minecraft:emerald*40"
+     ]
+    },
+    {
+     "text": "Let her be.",
+     "do": [
+      "despawn:odette"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "gear",
+   "tier": "netherite",
+   "pieces": 4,
+   "hint": "The Mandate's enforcers wear netherite. So should you: full set"
+  },
+  {
    "type": "chat",
    "text": "A server-wide vote has passed. PvP is now illegal. Fighters will be jailed.",
    "pause": 50
@@ -399,6 +520,35 @@
   {
    "type": "label",
    "name": "end"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 11.8: Aftermath of the Law",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "Laws, rebels, votes. In the end it's always one person deciding.",
+    "Make sure it's the right person."
+   ],
+   "choices": [],
+   "if": "flag:silas_believed"
+  },
+  {
+   "type": "collect",
+   "hint": "Supply the hamlets after the siege: 32 bread",
+   "item": "minecraft:bread",
+   "count": 32,
+   "take": true
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+5"
+   ]
   }
  ]
 }

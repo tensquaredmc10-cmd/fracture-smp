@@ -12,6 +12,185 @@
    "pause": 80
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 4.1: Follow the Gold",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The skull-stamped coin from Mira. Syndicate gold. Someone in the city launders it."
+   ]
+  },
+  {
+   "type": "clues",
+   "intro": "Ask the merchants about skull-stamped gold.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "citizen_a",
+     "at": [
+      6,
+      0,
+      0
+     ],
+     "lines": [
+      "Skull coins? Only one trader takes them at full value.",
+      "Mira. Every night after closing she goes down to her cellar."
+     ]
+    },
+    {
+     "char": "smith_dov",
+     "at": [
+      -6,
+      0,
+      0
+     ],
+     "lines": [
+      "I melted some for a client. Real gold, Syndicate mint.",
+      "The client's courier? Pell. Always Pell."
+     ]
+    },
+    {
+     "char": "widow_ines",
+     "at": [
+      0,
+      0,
+      6
+     ],
+     "lines": [
+      "Mira paid off my husband's debts. With skull coins.",
+      "Two days later he was dead."
+     ]
+    }
+   ],
+   "at": [
+    -50,
+    0,
+    20
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "vault",
+   "name": "mira_cellar",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    -58,
+    -12,
+    50
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Sneak into Mira's cellar under the market",
+   "radius": 8,
+   "height": 4,
+   "place": "mira_cellar"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "assassin",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Mira's cellar has guards.",
+   "win": [],
+   "place": "mira_cellar"
+  },
+  {
+   "type": "npc",
+   "char": "mira",
+   "kit": "sword",
+   "place": "mira_cellar",
+   "offset": [
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "mira",
+   "lines": [
+    "Fine. I'm the Syndicate's banker. Somebody has to count the money.",
+    "But I'm not the one who orders the killings. That's Nobody.",
+    "So. What now, hero?"
+   ],
+   "choices": [
+    {
+     "text": "Arrest her.",
+     "do": [
+      "flag:mira_arrested",
+      "renown:+10",
+      "removegiver:mira",
+      "despawn:mira"
+     ]
+    },
+    {
+     "text": "You work for me now.",
+     "do": [
+      "flag:mira_owned",
+      "crown:+10",
+      "despawn:mira",
+      "give:minecraft:emerald*32"
+     ]
+    },
+    {
+     "text": "Walk away. I need her quiet.",
+     "do": [
+      "flag:mira_ignored",
+      "despawn:mira"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 4.2: Silas's Accusation",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "silas",
+   "text": "The Syndicate! Of course. Their leader is the Puppeteer. Find Nobody and you find P.",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Silas is certain. Too certain?"
+   ],
+   "choices": [
+    {
+     "text": "Silas is right.",
+     "do": [
+      "trust:silas:+5"
+     ]
+    },
+    {
+     "text": "Silas is guessing.",
+     "do": [
+      "flag:doubt_silas"
+     ]
+    }
+   ]
+  },
+  {
    "type": "chat",
    "text": "Ironvale Lieutenant was slain by",
    "pause": 50
@@ -297,6 +476,201 @@
      ]
     }
    ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 4.8: The Lower Tunnels",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Mara said the Syndicate has more rooms below. Old Reset #4 halls."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Go back down into the Undervault's main chamber",
+   "radius": 10,
+   "height": 6,
+   "place": "undervault"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "assassin",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Syndicate holdouts crawl out of the side tunnels.",
+   "win": [],
+   "place": "undervault"
+  },
+  {
+   "type": "reach",
+   "hint": "Go down to Nobody's old hall",
+   "radius": 8,
+   "height": 6,
+   "place": "dark_hall"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "syndicate",
+     "tier": "champion",
+     "kit": "assassin",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "A Syndicate captain who refused to surrender.",
+   "win": [],
+   "place": "dark_hall"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:On the captain's body: a purple thread, and a list of names. Yours is at the top. Then Ivy. Then Kael, crossed out long ago."
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:saw_list"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 4.9: Shadows at the Hamlet",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "text": "Invisible attackers are hitting a hamlet north-east of the Crossroads.",
+   "pause": 50
+  },
+  {
+   "type": "reach",
+   "hint": "Defend the north-east hamlet",
+   "radius": 12,
+   "height": 8,
+   "region": [
+    150,
+    -150
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 1 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "assassin",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "bo",
+     "tier": "grunt",
+     "kit": "sword"
+    }
+   ],
+   "hint": "Shadows in the fields. Splash potions reveal them.",
+   "win": [],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    150,
+    -150
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 2 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "potion",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "syndicate",
+     "tier": "champion",
+     "kit": "assassin",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "",
+   "win": [],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    150,
+    -150
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+8"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 4.10: The Price of Silence",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "mara",
+   "lines": [
+    "The list? It isn't mine. The Syndicate takes orders from someone else.",
+    "Someone who never shows their face. We just call them the Friend."
+   ],
+   "choices": [],
+   "if": "alive:mara"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "'The friend is not a friend.' The widow said that.",
+    "Who in this city calls themselves your friend?"
+   ],
+   "choices": []
   }
  ]
 }

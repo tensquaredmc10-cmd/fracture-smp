@@ -1,13 +1,14 @@
 """Writes the story JSON into src/main/resources/data/fracture/story/. Run: python3 tools/build_story.py"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import story_s1, story_s2, story_s3, quests
+import story_s1, story_s2, story_s3, story_chapters, quests
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "data", "fracture", "story")
 arcs = [story_s1.arc1(), story_s1.arc2(), story_s1.arc3(), story_s1.arc4(), story_s1.arc5(),
         story_s2.arc6(), story_s2.arc7(), story_s2.arc8(), story_s2.arc9(), story_s2.arc10(),
         story_s3.arc11(), story_s3.arc12(), story_s3.arc13()]
 
+story_chapters.apply(arcs)
 os.makedirs(os.path.join(OUT, "arcs"), exist_ok=True)
 problems = []
 for i, a in enumerate(arcs, 1):
@@ -31,6 +32,7 @@ json.dump(story_s3.ENDINGS, open(os.path.join(OUT, "endings.json"), "w"), indent
 chars = json.load(open(os.path.join(OUT, "characters.json")))
 chars.setdefault("unknown", {"name": "???", "skin": "steve", "color": "dark_gray"})
 chars.update(quests.characters())
+chars.update(story_chapters.CHARACTERS)
 q = quests.data()
 json.dump(q, open(os.path.join(OUT, "quests.json"), "w"), indent=1)
 ids = {x["id"] for x in q["quests"]}

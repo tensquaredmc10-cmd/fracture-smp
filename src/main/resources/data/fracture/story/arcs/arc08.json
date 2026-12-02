@@ -12,6 +12,98 @@
    "pause": 80
   },
   {
+   "type": "await_build",
+   "region": "forge",
+   "teleport": false
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 8.1: Fire and Brimstone",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "The railgun core needs heat you can't get on this side of the world.",
+    "Go to the Nether. Bring blaze rods and magma cream."
+   ],
+   "choices": []
+  },
+  {
+   "type": "collect",
+   "hint": "Bring Tess 8 blaze rods from the Nether",
+   "item": "minecraft:blaze_rod",
+   "count": 8,
+   "take": true
+  },
+  {
+   "type": "collect",
+   "hint": "Bring Tess 6 magma cream",
+   "item": "minecraft:magma_cream",
+   "count": 6,
+   "take": true
+  },
+  {
+   "type": "do",
+   "do": [
+    "trust:tess:+10"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 8.2: The Crater",
+   "pause": 60
+  },
+  {
+   "type": "reach",
+   "hint": "Climb to the volcano's crater rim for Tess's heat readings",
+   "radius": 10,
+   "height": 12,
+   "at": [
+    0,
+    0,
+    14
+   ],
+   "region": [
+    0,
+    440
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "potion",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "raider",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Scavengers on the crater rim.",
+   "win": [],
+   "at": [
+    0,
+    0,
+    14
+   ],
+   "region": [
+    0,
+    440
+   ]
+  },
+  {
    "type": "build",
    "structure": "arena",
    "name": "forge",
@@ -255,6 +347,101 @@
    "do": [
     "escape:riven"
    ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 8.6: Riven's Shadow",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "text": "A hooded fighter wearing YOUR armour is attacking the south hamlet.",
+   "pause": 50
+  },
+  {
+   "type": "reach",
+   "hint": "Hurry to the south hamlet",
+   "radius": 12,
+   "height": 8,
+   "region": [
+    -30,
+    210
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "riven",
+     "tier": "champion",
+     "kit": "copy",
+     "count": 1,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Riven again. He's learned since last time.",
+   "win": [],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    -30,
+    210
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "escape:riven"
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "riven",
+   "text": "Every time you win, I learn more. Soon there won't be anything left to learn.",
+   "pause": 60
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 8.7: Target Practice",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "A railgun is useless if you can't hit anything.",
+    "Raiders are camped in the hills. Use it."
+   ],
+   "choices": []
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 3,
+     "yield": false
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Try the railgun: hold to charge, release to fire.",
+   "win": [],
+   "at": "hero"
   }
  ]
 }

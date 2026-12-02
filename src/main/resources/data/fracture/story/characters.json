@@ -272,5 +272,88 @@
     "skin": "ari",
     "color": "gray",
     "generic": true
+  },
+  "silas": {
+    "name": "Inquisitor Silas",
+    "skin": "noor",
+    "color": "dark_blue"
+  },
+  "bo": {
+    "name": "Farmer Bo",
+    "skin": "steve",
+    "color": "green",
+    "generic": true
+  },
+  "guard_wren": {
+    "name": "Guard Wren",
+    "skin": "ari",
+    "color": "blue",
+    "generic": true
+  },
+  "smith_dov": {
+    "name": "Smith Dov",
+    "skin": "makena",
+    "color": "gray",
+    "generic": true
+  },
+  "widow_ines": {
+    "name": "Widow Ines",
+    "skin": "sunny",
+    "color": "gray",
+    "generic": true
+  },
+  "dockhand_rui": {
+    "name": "Dockhand Rui",
+    "skin": "kai",
+    "color": "dark_aqua",
+    "generic": true
+  },
+  "scout_yara": {
+    "name": "Scout Yara",
+    "skin": "alex",
+    "color": "aqua",
+    "generic": true
+  },
+  "scout_tib": {
+    "name": "Scout Tib",
+    "skin": "efe",
+    "color": "aqua",
+    "generic": true
+  },
+  "citizen_a": {
+    "name": "Baker Olm",
+    "skin": "steve",
+    "color": "white",
+    "generic": true
+  },
+  "citizen_b": {
+    "name": "Teacher Pia",
+    "skin": "sunny",
+    "color": "white",
+    "generic": true
+  },
+  "citizen_c": {
+    "name": "Miner Gus",
+    "skin": "kai",
+    "color": "white",
+    "generic": true
+  },
+  "cultist_seer": {
+    "name": "Engine Seer",
+    "skin": "efe",
+    "color": "dark_red",
+    "generic": true
+  },
+  "loyalist": {
+    "name": "Covenant Loyalist",
+    "skin": "steve",
+    "color": "blue",
+    "generic": true
+  },
+  "puppet_agent": {
+    "name": "Puppet Agent",
+    "skin": "zuri",
+    "color": "dark_purple",
+    "generic": true
   }
 }

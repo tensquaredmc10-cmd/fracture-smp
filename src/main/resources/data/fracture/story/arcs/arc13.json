@@ -12,6 +12,122 @@
    "pause": 80
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 13.1: Last Preparations",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Whatever waits under spawn, you'll need every edge you can get."
+   ],
+   "choices": []
+  },
+  {
+   "type": "collect",
+   "hint": "Gather 3 totems of undying",
+   "item": "minecraft:totem_of_undying",
+   "count": 3,
+   "take": false
+  },
+  {
+   "type": "collect",
+   "hint": "Gather 6 golden apples",
+   "item": "minecraft:golden_apple",
+   "count": 6,
+   "take": false
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 13.2: Farewells",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "Say goodbye to whoever is left.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "ivy",
+     "at": [
+      5,
+      0,
+      0
+     ],
+     "lines": [
+      "Come back. That's all I ask."
+     ],
+     "if": "alive:ivy"
+    },
+    {
+     "char": "silas",
+     "at": [
+      -5,
+      0,
+      0
+     ],
+     "lines": [
+      "If the Architect is real, ask him why he let the strings exist at all."
+     ],
+     "if": "flag:silas_believed"
+    },
+    {
+     "char": "mara",
+     "at": [
+      0,
+      0,
+      5
+     ],
+     "lines": [
+      "I've seen one reset. I don't want to see another."
+     ],
+     "if": "alive:mara"
+    },
+    {
+     "char": "tess",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "lines": [
+      "Bring the railgun back in one piece."
+     ],
+     "if": "alive:tess"
+    },
+    {
+     "char": "citizen_a",
+     "at": [
+      6,
+      0,
+      6
+     ],
+     "lines": [
+      "Good luck. Whatever you do down there, we live with it."
+     ]
+    }
+   ],
+   "at": [
+    0,
+    0,
+    16
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "silas",
+   "text": "My journal, if I don't make it: 'P was never one person. P was the cycle.'",
+   "pause": 60,
+   "if": "flag:silas_dead"
+  },
+  {
    "type": "dialogue",
    "speaker": "mara",
    "lines": [

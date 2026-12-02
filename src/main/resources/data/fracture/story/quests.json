@@ -27,7 +27,7 @@
   "old_tomas": {
    "region": "crossroads",
    "at": [
-    30,
+    34,
     -5
    ],
    "greeting": "I've lived through three resets. The ruins remember what the people forget."
@@ -2895,7 +2895,7 @@
    "giver": "kora",
    "title": "Wanted: Sela Ironjaw",
    "text": [
-    "Sela Ironjaw is selling stolen totems out of a camp 473 blocks east of the Crossroads. Bring back the stash.",
+    "Sela Ironjaw is selling stolen totems out of a camp 653 blocks north-east of the Crossroads. Bring back the stash.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -2903,8 +2903,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      469,
-      -63
+      366,
+      -541
      ],
      "hint": "Find Sela Ironjaw's camp",
      "radius": 20,
@@ -2914,15 +2914,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      469,
-      -63
+      366,
+      -541
      ],
      "hint": "Defeat Sela Ironjaw and the crew",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "sword_shield",
+       "kit": "pearl",
        "count": 1,
        "yield": false,
        "name": "Sela Ironjaw"
@@ -2930,7 +2930,7 @@
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "pearl",
+       "kit": "potion",
        "count": 3,
        "yield": false
       }
@@ -2960,9 +2960,9 @@
   {
    "id": "bounty_kora_09",
    "giver": "kora",
-   "title": "Wanted: Una the Baron",
+   "title": "Wanted: Pike Brightspear",
    "text": [
-    "Una the Baron has been robbing travellers on the road north-east. Their camp is 746 blocks north-east of the Crossroads.",
+    "Pike Brightspear is selling stolen totems out of a camp 522 blocks north-east of the Crossroads. Bring back the stash.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -2970,10 +2970,10 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      648,
-      -370
+      301,
+      -427
      ],
-     "hint": "Find Una the Baron's camp",
+     "hint": "Find Pike Brightspear's camp",
      "radius": 20,
      "structure": "camp"
     },
@@ -2981,28 +2981,28 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      648,
-      -370
+      301,
+      -427
      ],
-     "hint": "Defeat Una the Baron and the crew",
+     "hint": "Defeat Pike Brightspear and the crew",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "potion",
+       "kit": "mace",
        "count": 1,
        "yield": false,
-       "name": "Una the Baron"
+       "name": "Pike Brightspear"
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "sword",
+       "kit": "pearl",
        "count": 3,
        "yield": false
       }
      ],
-     "intro": "Una the Baron: You picked the wrong camp."
+     "intro": "Pike Brightspear: You picked the wrong camp."
     },
     {
      "type": "talk",
@@ -3018,18 +3018,18 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:ender_pearl*8"
+    "give:minecraft:totem_of_undying"
    ],
-   "rewardText": "42 emerald, renown, 8 ender pearl",
+   "rewardText": "42 emerald, renown, 1 totem of undying",
    "minArc": 10,
    "difficulty": 4
   },
   {
    "id": "bounty_hale_00",
    "giver": "hale",
-   "title": "Wanted: Soren the Liar",
+   "title": "Wanted: Dessa Thornback",
    "text": [
-    "Soren the Liar killed a courier for one pouch of emeralds. End it. The camp is 736 blocks north-west of the Crossroads.",
+    "Dessa Thornback is selling stolen totems out of a camp 269 blocks west of the Crossroads. Bring back the stash.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -3037,10 +3037,10 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -450,
-      -583
+      -261,
+      -69
      ],
-     "hint": "Find Soren the Liar's camp",
+     "hint": "Find Dessa Thornback's camp",
      "radius": 20,
      "structure": "camp"
     },
@@ -3048,10 +3048,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -450,
-      -583
+      -261,
+      -69
      ],
-     "hint": "Defeat Soren the Liar and the crew",
+     "hint": "Defeat Dessa Thornback and the crew",
      "enemies": [
       {
        "char": "outlaw",
@@ -3059,17 +3059,17 @@
        "kit": "trident",
        "count": 1,
        "yield": false,
-       "name": "Soren the Liar"
+       "name": "Dessa Thornback"
       },
       {
        "char": "outlaw",
        "tier": "grunt",
-       "kit": "sword",
+       "kit": "crossbow",
        "count": 1,
        "yield": false
       }
      ],
-     "intro": "Soren the Liar: You picked the wrong camp."
+     "intro": "Dessa Thornback: You picked the wrong camp."
     },
     {
      "type": "talk",
@@ -3094,9 +3094,9 @@
   {
    "id": "bounty_hale_01",
    "giver": "hale",
-   "title": "Wanted: Pim Shieldbreaker",
+   "title": "Wanted: Flint Coldiron",
    "text": [
-    "Pim Shieldbreaker killed a courier for one pouch of emeralds. End it. The camp is 633 blocks north-west of the Crossroads.",
+    "Flint Coldiron has been robbing travellers on the road north-west. Their camp is 521 blocks north-west of the Crossroads.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -3104,10 +3104,10 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -558,
-      -299
+      -261,
+      -452
      ],
-     "hint": "Find Pim Shieldbreaker's camp",
+     "hint": "Find Flint Coldiron's camp",
      "radius": 20,
      "structure": "camp"
     },
@@ -3115,28 +3115,28 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -558,
-      -299
+      -261,
+      -452
      ],
-     "hint": "Defeat Pim Shieldbreaker and the crew",
+     "hint": "Defeat Flint Coldiron and the crew",
      "enemies": [
       {
        "char": "outlaw",
        "tier": "elite",
-       "kit": "trident",
+       "kit": "assassin",
        "count": 1,
        "yield": false,
-       "name": "Pim Shieldbreaker"
+       "name": "Flint Coldiron"
       },
       {
        "char": "outlaw",
        "tier": "grunt",
-       "kit": "sword",
+       "kit": "pearl",
        "count": 1,
        "yield": false
       }
      ],
-     "intro": "Pim Shieldbreaker: You picked the wrong camp."
+     "intro": "Flint Coldiron: You picked the wrong camp."
     },
     {
      "type": "talk",
@@ -3152,18 +3152,18 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:experience_bottle*16"
    ],
-   "rewardText": "18 emerald, renown, 16 wind charge",
+   "rewardText": "18 emerald, renown, 16 experience bottle",
    "minArc": 11,
    "difficulty": 1
   },
   {
    "id": "bounty_hale_02",
    "giver": "hale",
-   "title": "Wanted: Rusk Ashmouth",
+   "title": "Wanted: Vale the Butcher",
    "text": [
-    "Rusk Ashmouth has been robbing travellers on the road north-west. Their camp is 694 blocks north-west of the Crossroads.",
+    "Vale the Butcher killed a courier for one pouch of emeralds. End it. The camp is 553 blocks north of the Crossroads.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -3171,10 +3171,10 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -342,
-      -604
+      -27,
+      -553
      ],
-     "hint": "Find Rusk Ashmouth's camp",
+     "hint": "Find Vale the Butcher's camp",
      "radius": 20,
      "structure": "camp"
     },
@@ -3182,28 +3182,28 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -342,
-      -604
+      -27,
+      -553
      ],
-     "hint": "Defeat Rusk Ashmouth and the crew",
+     "hint": "Defeat Vale the Butcher and the crew",
      "enemies": [
       {
        "char": "outlaw",
        "tier": "elite",
-       "kit": "tnt",
+       "kit": "crossbow",
        "count": 1,
        "yield": false,
-       "name": "Rusk Ashmouth"
+       "name": "Vale the Butcher"
       },
       {
        "char": "outlaw",
        "tier": "grunt",
-       "kit": "sword",
+       "kit": "mace",
        "count": 1,
        "yield": false
       }
      ],
-     "intro": "Rusk Ashmouth: You picked the wrong camp."
+     "intro": "Vale the Butcher: You picked the wrong camp."
     },
     {
      "type": "talk",
@@ -3219,85 +3219,18 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:totem_of_undying"
    ],
-   "rewardText": "18 emerald, renown, 2 golden apple",
+   "rewardText": "18 emerald, renown, 1 totem of undying",
    "minArc": 11,
    "difficulty": 1
   },
   {
    "id": "bounty_hale_03",
    "giver": "hale",
-   "title": "Wanted: Xera Gravedust",
+   "title": "Wanted: Soren Flatnose",
    "text": [
-    "Xera Gravedust killed a courier for one pouch of emeralds. End it. The camp is 456 blocks north of the Crossroads.",
-    "Dead or yielded. Either way, I pay."
-   ],
-   "objectives": [
-    {
-     "type": "reach",
-     "region": "crossroads",
-     "at": [
-      -1,
-      -456
-     ],
-     "hint": "Find Xera Gravedust's camp",
-     "radius": 20,
-     "structure": "camp"
-    },
-    {
-     "type": "fight",
-     "region": "crossroads",
-     "at": [
-      -1,
-      -456
-     ],
-     "hint": "Defeat Xera Gravedust and the crew",
-     "enemies": [
-      {
-       "char": "outlaw",
-       "tier": "elite",
-       "kit": "pearl",
-       "count": 1,
-       "yield": false,
-       "name": "Xera Gravedust"
-      },
-      {
-       "char": "outlaw",
-       "tier": "elite",
-       "kit": "sword",
-       "count": 2,
-       "yield": false
-      }
-     ],
-     "intro": "Xera Gravedust: You picked the wrong camp."
-    },
-    {
-     "type": "talk",
-     "giver": "hale",
-     "region": "mandate",
-     "at": [
-      24,
-      3
-     ],
-     "hint": "Report to Deputy Hale"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*26",
-    "renown:+3",
-    "give:minecraft:diamond*2"
-   ],
-   "rewardText": "26 emerald, renown, 2 diamond",
-   "minArc": 11,
-   "difficulty": 2
-  },
-  {
-   "id": "bounty_hale_04",
-   "giver": "hale",
-   "title": "Wanted: Ansa Flatnose",
-   "text": [
-    "Ansa Flatnose killed a courier for one pouch of emeralds. End it. The camp is 427 blocks north of the Crossroads.",
+    "Soren Flatnose killed a courier for one pouch of emeralds. End it. The camp is 427 blocks north of the Crossroads.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -3308,7 +3241,7 @@
       66,
       -422
      ],
-     "hint": "Find Ansa Flatnose's camp",
+     "hint": "Find Soren Flatnose's camp",
      "radius": 20,
      "structure": "camp"
     },
@@ -3319,7 +3252,7 @@
       66,
       -422
      ],
-     "hint": "Defeat Ansa Flatnose and the crew",
+     "hint": "Defeat Soren Flatnose and the crew",
      "enemies": [
       {
        "char": "outlaw",
@@ -3327,7 +3260,7 @@
        "kit": "sword_shield",
        "count": 1,
        "yield": false,
-       "name": "Ansa Flatnose"
+       "name": "Soren Flatnose"
       },
       {
        "char": "outlaw",
@@ -3337,7 +3270,7 @@
        "yield": false
       }
      ],
-     "intro": "Ansa Flatnose: You picked the wrong camp."
+     "intro": "Soren Flatnose: You picked the wrong camp."
     },
     {
      "type": "talk",
@@ -3360,7 +3293,7 @@
    "difficulty": 2
   },
   {
-   "id": "bounty_hale_05",
+   "id": "bounty_hale_04",
    "giver": "hale",
    "title": "Wanted: Vesna the Rat",
    "text": [
@@ -3418,16 +3351,16 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*34",
+    "give:minecraft:emerald*26",
     "renown:+3",
     "give:minecraft:golden_apple*2"
    ],
-   "rewardText": "34 emerald, renown, 2 golden apple",
+   "rewardText": "26 emerald, renown, 2 golden apple",
    "minArc": 11,
-   "difficulty": 3
+   "difficulty": 2
   },
   {
-   "id": "bounty_hale_06",
+   "id": "bounty_hale_05",
    "giver": "hale",
    "title": "Wanted: Cinder Crookblade",
    "text": [
@@ -3494,7 +3427,7 @@
    "difficulty": 3
   },
   {
-   "id": "bounty_hale_07",
+   "id": "bounty_hale_06",
    "giver": "hale",
    "title": "Wanted: Corin Ironjaw",
    "text": [
@@ -3561,7 +3494,7 @@
    "difficulty": 3
   },
   {
-   "id": "bounty_hale_08",
+   "id": "bounty_hale_07",
    "giver": "hale",
    "title": "Wanted: Wade the Smiler",
    "text": [
@@ -3591,7 +3524,7 @@
      "enemies": [
       {
        "char": "outlaw",
-       "tier": "champion",
+       "tier": "elite",
        "kit": "tnt",
        "count": 1,
        "yield": false,
@@ -3601,7 +3534,7 @@
        "char": "outlaw",
        "tier": "elite",
        "kit": "axe_shield",
-       "count": 3,
+       "count": 2,
        "yield": false
       }
      ],
@@ -3619,16 +3552,16 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*42",
+    "give:minecraft:emerald*34",
     "renown:+3",
     "give:minecraft:golden_apple*2"
    ],
-   "rewardText": "42 emerald, renown, 2 golden apple",
+   "rewardText": "34 emerald, renown, 2 golden apple",
    "minArc": 11,
-   "difficulty": 4
+   "difficulty": 3
   },
   {
-   "id": "bounty_hale_09",
+   "id": "bounty_hale_08",
    "giver": "hale",
    "title": "Wanted: Isolde the Mole",
    "text": [
@@ -3695,11 +3628,11 @@
    "difficulty": 4
   },
   {
-   "id": "bounty_grell_00",
-   "giver": "grell",
+   "id": "bounty_hale_09",
+   "giver": "hale",
    "title": "Wanted: Ember the Rat",
    "text": [
-    "The hamlets are paying double for Ember the Rat. Last seen 571 blocks north-west of the Crossroads.",
+    "The hamlets are paying double for Ember the Rat. Last seen 636 blocks north-west of the Crossroads.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -3707,8 +3640,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -448,
-      -355
+      -328,
+      -545
      ],
      "hint": "Find Ember the Rat's camp",
      "radius": 20,
@@ -3718,24 +3651,24 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -448,
-      -355
+      -328,
+      -545
      ],
      "hint": "Defeat Ember the Rat and the crew",
      "enemies": [
       {
-       "char": "fleet",
-       "tier": "elite",
+       "char": "outlaw",
+       "tier": "champion",
        "kit": "sword_shield",
        "count": 1,
        "yield": false,
        "name": "Ember the Rat"
       },
       {
-       "char": "fleet",
-       "tier": "grunt",
+       "char": "outlaw",
+       "tier": "elite",
        "kit": "pearl",
-       "count": 1,
+       "count": 3,
        "yield": false
       }
      ],
@@ -3743,30 +3676,30 @@
     },
     {
      "type": "talk",
-     "giver": "grell",
-     "region": "fleet_haven",
+     "giver": "hale",
+     "region": "mandate",
      "at": [
-      6,
-      0
+      24,
+      3
      ],
-     "hint": "Report to Bosun Grell"
+     "hint": "Report to Deputy Hale"
     }
    ],
    "reward": [
-    "give:minecraft:emerald*18",
+    "give:minecraft:emerald*42",
     "renown:+3",
     "give:minecraft:golden_apple*2"
    ],
-   "rewardText": "18 emerald, renown, 2 golden apple",
-   "minArc": 7,
-   "difficulty": 1
+   "rewardText": "42 emerald, renown, 2 golden apple",
+   "minArc": 11,
+   "difficulty": 4
   },
   {
-   "id": "bounty_grell_01",
+   "id": "bounty_grell_00",
    "giver": "grell",
    "title": "Wanted: Garra the Baron",
    "text": [
-    "Garra the Baron has been robbing travellers on the road west. Their camp is 305 blocks west of the Crossroads.",
+    "Garra the Baron is selling stolen totems out of a camp 761 blocks north-west of the Crossroads. Bring back the stash.",
     "Dead or yielded. Either way, I pay."
    ],
    "objectives": [
@@ -3774,8 +3707,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -299,
-      62
+      -702,
+      -296
      ],
      "hint": "Find Garra the Baron's camp",
      "radius": 20,
@@ -3785,15 +3718,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -299,
-      62
+      -702,
+      -296
      ],
      "hint": "Defeat Garra the Baron and the crew",
      "enemies": [
       {
        "char": "fleet",
        "tier": "elite",
-       "kit": "mace",
+       "kit": "trident",
        "count": 1,
        "yield": false,
        "name": "Garra the Baron"
@@ -3822,81 +3755,14 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:diamond*2"
+    "give:minecraft:totem_of_undying"
    ],
-   "rewardText": "18 emerald, renown, 2 diamond",
+   "rewardText": "18 emerald, renown, 1 totem of undying",
    "minArc": 7,
    "difficulty": 1
   },
   {
-   "id": "bounty_grell_02",
-   "giver": "grell",
-   "title": "Wanted: Mott Ashmouth",
-   "text": [
-    "Mott Ashmouth is selling stolen totems out of a camp 761 blocks north-west of the Crossroads. Bring back the stash.",
-    "Dead or yielded. Either way, I pay."
-   ],
-   "objectives": [
-    {
-     "type": "reach",
-     "region": "crossroads",
-     "at": [
-      -702,
-      -296
-     ],
-     "hint": "Find Mott Ashmouth's camp",
-     "radius": 20,
-     "structure": "camp"
-    },
-    {
-     "type": "fight",
-     "region": "crossroads",
-     "at": [
-      -702,
-      -296
-     ],
-     "hint": "Defeat Mott Ashmouth and the crew",
-     "enemies": [
-      {
-       "char": "fleet",
-       "tier": "elite",
-       "kit": "trident",
-       "count": 1,
-       "yield": false,
-       "name": "Mott Ashmouth"
-      },
-      {
-       "char": "fleet",
-       "tier": "elite",
-       "kit": "sword_shield",
-       "count": 2,
-       "yield": false
-      }
-     ],
-     "intro": "Mott Ashmouth: You picked the wrong camp."
-    },
-    {
-     "type": "talk",
-     "giver": "grell",
-     "region": "fleet_haven",
-     "at": [
-      6,
-      0
-     ],
-     "hint": "Report to Bosun Grell"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*26",
-    "renown:+3",
-    "give:minecraft:totem_of_undying"
-   ],
-   "rewardText": "26 emerald, renown, 1 totem of undying",
-   "minArc": 7,
-   "difficulty": 2
-  },
-  {
-   "id": "bounty_grell_03",
+   "id": "bounty_grell_01",
    "giver": "grell",
    "title": "Wanted: Elko the Hound",
    "text": [
@@ -3934,9 +3800,9 @@
       },
       {
        "char": "fleet",
-       "tier": "elite",
+       "tier": "grunt",
        "kit": "pearl",
-       "count": 2,
+       "count": 1,
        "yield": false
       }
      ],
@@ -3954,16 +3820,16 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*26",
+    "give:minecraft:emerald*18",
     "renown:+3",
     "give:minecraft:ender_pearl*8"
    ],
-   "rewardText": "26 emerald, renown, 8 ender pearl",
+   "rewardText": "18 emerald, renown, 8 ender pearl",
    "minArc": 7,
-   "difficulty": 2
+   "difficulty": 1
   },
   {
-   "id": "bounty_grell_04",
+   "id": "bounty_grell_02",
    "giver": "grell",
    "title": "Wanted: Hollis Kneecapper",
    "text": [
@@ -4021,16 +3887,16 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*34",
+    "give:minecraft:emerald*26",
     "renown:+3",
     "give:minecraft:experience_bottle*16"
    ],
-   "rewardText": "34 emerald, renown, 16 experience bottle",
+   "rewardText": "26 emerald, renown, 16 experience bottle",
    "minArc": 7,
-   "difficulty": 3
+   "difficulty": 2
   },
   {
-   "id": "bounty_grell_05",
+   "id": "bounty_grell_03",
    "giver": "grell",
    "title": "Wanted: Cinder Sparkfuse",
    "text": [
@@ -4088,16 +3954,16 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*34",
+    "give:minecraft:emerald*26",
     "renown:+3",
     "give:minecraft:wind_charge*16"
    ],
-   "rewardText": "34 emerald, renown, 16 wind charge",
+   "rewardText": "26 emerald, renown, 16 wind charge",
    "minArc": 7,
-   "difficulty": 3
+   "difficulty": 2
   },
   {
-   "id": "bounty_grell_06",
+   "id": "bounty_grell_04",
    "giver": "grell",
    "title": "Wanted: Nox Thornback",
    "text": [
@@ -4127,7 +3993,7 @@
      "enemies": [
       {
        "char": "fleet",
-       "tier": "champion",
+       "tier": "elite",
        "kit": "sword",
        "count": 1,
        "yield": false,
@@ -4137,7 +4003,7 @@
        "char": "fleet",
        "tier": "elite",
        "kit": "mace",
-       "count": 3,
+       "count": 2,
        "yield": false
       }
      ],
@@ -4155,16 +4021,16 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*42",
+    "give:minecraft:emerald*34",
     "renown:+3",
     "give:minecraft:totem_of_undying"
    ],
-   "rewardText": "42 emerald, renown, 1 totem of undying",
-   "minArc": 9,
-   "difficulty": 4
+   "rewardText": "34 emerald, renown, 1 totem of undying",
+   "minArc": 7,
+   "difficulty": 3
   },
   {
-   "id": "bounty_grell_07",
+   "id": "bounty_grell_05",
    "giver": "grell",
    "title": "Wanted: Rusk Ashmouth",
    "text": [
@@ -4194,7 +4060,7 @@
      "enemies": [
       {
        "char": "fleet",
-       "tier": "champion",
+       "tier": "elite",
        "kit": "mace",
        "count": 1,
        "yield": false,
@@ -4204,7 +4070,7 @@
        "char": "fleet",
        "tier": "elite",
        "kit": "sword_shield",
-       "count": 3,
+       "count": 2,
        "yield": false
       }
      ],
@@ -4222,32 +4088,166 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*42",
+    "give:minecraft:emerald*34",
     "renown:+3",
     "give:minecraft:experience_bottle*16"
    ],
-   "rewardText": "42 emerald, renown, 16 experience bottle",
+   "rewardText": "34 emerald, renown, 16 experience bottle",
+   "minArc": 7,
+   "difficulty": 3
+  },
+  {
+   "id": "bounty_grell_06",
+   "giver": "grell",
+   "title": "Wanted: Marek Thornback",
+   "text": [
+    "Marek Thornback killed a courier for one pouch of emeralds. End it. The camp is 734 blocks west of the Crossroads.",
+    "Dead or yielded. Either way, I pay."
+   ],
+   "objectives": [
+    {
+     "type": "reach",
+     "region": "crossroads",
+     "at": [
+      -721,
+      142
+     ],
+     "hint": "Find Marek Thornback's camp",
+     "radius": 20,
+     "structure": "camp"
+    },
+    {
+     "type": "fight",
+     "region": "crossroads",
+     "at": [
+      -721,
+      142
+     ],
+     "hint": "Defeat Marek Thornback and the crew",
+     "enemies": [
+      {
+       "char": "fleet",
+       "tier": "champion",
+       "kit": "tnt",
+       "count": 1,
+       "yield": false,
+       "name": "Marek Thornback"
+      },
+      {
+       "char": "fleet",
+       "tier": "elite",
+       "kit": "sword_shield",
+       "count": 3,
+       "yield": false
+      }
+     ],
+     "intro": "Marek Thornback: You picked the wrong camp."
+    },
+    {
+     "type": "talk",
+     "giver": "grell",
+     "region": "fleet_haven",
+     "at": [
+      6,
+      0
+     ],
+     "hint": "Report to Bosun Grell"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*42",
+    "renown:+3",
+    "give:minecraft:wind_charge*16"
+   ],
+   "rewardText": "42 emerald, renown, 16 wind charge",
+   "minArc": 9,
+   "difficulty": 4
+  },
+  {
+   "id": "bounty_grell_07",
+   "giver": "grell",
+   "title": "Wanted: Yorrin the Rat",
+   "text": [
+    "The hamlets are paying double for Yorrin the Rat. Last seen 636 blocks west of the Crossroads.",
+    "Dead or yielded. Either way, I pay."
+   ],
+   "objectives": [
+    {
+     "type": "reach",
+     "region": "crossroads",
+     "at": [
+      -636,
+      -16
+     ],
+     "hint": "Find Yorrin the Rat's camp",
+     "radius": 20,
+     "structure": "camp"
+    },
+    {
+     "type": "fight",
+     "region": "crossroads",
+     "at": [
+      -636,
+      -16
+     ],
+     "hint": "Defeat Yorrin the Rat and the crew",
+     "enemies": [
+      {
+       "char": "fleet",
+       "tier": "champion",
+       "kit": "mace",
+       "count": 1,
+       "yield": false,
+       "name": "Yorrin the Rat"
+      },
+      {
+       "char": "fleet",
+       "tier": "elite",
+       "kit": "crossbow",
+       "count": 3,
+       "yield": false
+      }
+     ],
+     "intro": "Yorrin the Rat: You picked the wrong camp."
+    },
+    {
+     "type": "talk",
+     "giver": "grell",
+     "region": "fleet_haven",
+     "at": [
+      6,
+      0
+     ],
+     "hint": "Report to Bosun Grell"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*42",
+    "renown:+3",
+    "give:minecraft:totem_of_undying"
+   ],
+   "rewardText": "42 emerald, renown, 1 totem of undying",
    "minArc": 10,
    "difficulty": 4
   },
   {
    "id": "courier_pell_00",
    "giver": "pell",
-   "title": "Delivery: A stack of wanted posters",
+   "title": "Delivery: A sealed letter",
    "text": [
-    "Take a stack of wanted posters to Deputy Hale in Mandate.",
+    "Take a sealed letter to Quartermaster Brann in Ironvale.",
     "Don't open it. Don't lose it."
    ],
    "objectives": [
     {
      "type": "talk",
-     "giver": "hale",
-     "region": "mandate",
+     "giver": "brann",
+     "region": "ironvale",
      "at": [
-      24,
-      3
+      12,
+      2
      ],
-     "hint": "Deliver a stack of wanted posters to Deputy Hale"
+     "hint": "Deliver a sealed letter to Quartermaster Brann"
     }
    ],
    "reward": [
@@ -4255,27 +4255,27 @@
     "renown:+1"
    ],
    "rewardText": "14 emerald, renown",
-   "minArc": 11,
+   "minArc": 3,
    "difficulty": 1
   },
   {
    "id": "courier_pell_01",
    "giver": "pell",
-   "title": "Delivery: The payroll",
+   "title": "Delivery: A contract with three wax seals",
    "text": [
-    "Take the payroll to Mira the Merchant in Crossroads.",
+    "Take a contract with three wax seals to Treasurer Lin in Sunreach.",
     "Fast is good. Alive is better."
    ],
    "objectives": [
     {
      "type": "talk",
-     "giver": "mira",
-     "region": "crossroads",
+     "giver": "lin",
+     "region": "sunreach",
      "at": [
-      -30,
-      5
+      8,
+      6
      ],
-     "hint": "Deliver the payroll to Mira the Merchant"
+     "hint": "Deliver a contract with three wax seals to Treasurer Lin"
     }
    ],
    "reward": [
@@ -4283,221 +4283,15 @@
     "renown:+1"
    ],
    "rewardText": "14 emerald, renown",
-   "minArc": 1,
+   "minArc": 3,
    "difficulty": 1
   },
   {
    "id": "courier_pell_02",
    "giver": "pell",
-   "title": "Delivery: A jar of something that ticks",
-   "text": [
-    "Take a jar of something that ticks to Farmer Edda in Hamlets.",
-    "Don't open it. Don't lose it."
-   ],
-   "objectives": [
-    {
-     "type": "fight",
-     "region": "crossroads",
-     "at": [
-      -160,
-      213
-     ],
-     "hint": "Someone is waiting on the road",
-     "enemies": [
-      {
-       "char": "raider",
-       "tier": "elite",
-       "kit": "pearl",
-       "count": 2,
-       "yield": false
-      }
-     ],
-     "intro": "Raiders: Drop the parcel and walk away."
-    },
-    {
-     "type": "talk",
-     "giver": "edda",
-     "region": "hamlets",
-     "at": [
-      153,
-      -146
-     ],
-     "hint": "Deliver a jar of something that ticks to Farmer Edda"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*20",
-    "renown:+1"
-   ],
-   "rewardText": "20 emerald, renown",
-   "minArc": 1,
-   "difficulty": 2
-  },
-  {
-   "id": "courier_pell_03",
-   "giver": "pell",
-   "title": "Delivery: A love letter",
-   "text": [
-    "Take a love letter to Cartographer Nim in Fleet Haven.",
-    "Fast is good. Alive is better."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "nim",
-     "region": "fleet_haven",
-     "at": [
-      -6,
-      0
-     ],
-     "hint": "Deliver a love letter to Cartographer Nim"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 7,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_pell_04",
-   "giver": "pell",
-   "title": "Delivery: A contract with three wax seals",
-   "text": [
-    "Take a contract with three wax seals to Smith Ottar in Forge.",
-    "Don't open it. Don't lose it."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "ottar",
-     "region": "forge",
-     "at": [
-      3,
-      -40
-     ],
-     "hint": "Deliver a contract with three wax seals to Smith Ottar"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 8,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_pell_05",
-   "giver": "pell",
-   "title": "Delivery: A stack of wanted posters",
-   "text": [
-    "Take a stack of wanted posters to Treasurer Lin in Sunreach.",
-    "Fast is good. Alive is better."
-   ],
-   "objectives": [
-    {
-     "type": "fight",
-     "region": "crossroads",
-     "at": [
-      84,
-      231
-     ],
-     "hint": "Someone is waiting on the road",
-     "enemies": [
-      {
-       "char": "raider",
-       "tier": "elite",
-       "kit": "sword_shield",
-       "count": 2,
-       "yield": false
-      }
-     ],
-     "intro": "Raiders: Drop the parcel and walk away."
-    },
-    {
-     "type": "talk",
-     "giver": "lin",
-     "region": "sunreach",
-     "at": [
-      8,
-      6
-     ],
-     "hint": "Deliver a stack of wanted posters to Treasurer Lin"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*20",
-    "renown:+1"
-   ],
-   "rewardText": "20 emerald, renown",
-   "minArc": 3,
-   "difficulty": 2
-  },
-  {
-   "id": "courier_pell_06",
-   "giver": "pell",
-   "title": "Delivery: A contract with three wax seals",
-   "text": [
-    "Take a contract with three wax seals to Captain Aldric in Crossroads.",
-    "Don't open it. Don't lose it."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "captain_aldric",
-     "region": "crossroads",
-     "at": [
-      4,
-      30
-     ],
-     "hint": "Deliver a contract with three wax seals to Captain Aldric"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 1,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_pell_07",
-   "giver": "pell",
    "title": "Delivery: A locked strongbox",
    "text": [
-    "Take a locked strongbox to Treasurer Lin in Sunreach.",
-    "Fast is good. Alive is better."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "lin",
-     "region": "sunreach",
-     "at": [
-      8,
-      6
-     ],
-     "hint": "Deliver a locked strongbox to Treasurer Lin"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 3,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_pell_08",
-   "giver": "pell",
-   "title": "Delivery: A jar of something that ticks",
-   "text": [
-    "Take a jar of something that ticks to Quartermaster Brann in Ironvale.",
+    "Take a locked strongbox to Smith Ottar in Forge.",
     "Don't open it. Don't lose it."
    ],
    "objectives": [
@@ -4505,8 +4299,8 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      188,
-      273
+      109,
+      167
      ],
      "hint": "Someone is waiting on the road",
      "enemies": [
@@ -4522,13 +4316,13 @@
     },
     {
      "type": "talk",
-     "giver": "brann",
-     "region": "ironvale",
+     "giver": "ottar",
+     "region": "forge",
      "at": [
-      12,
-      2
+      3,
+      -40
      ],
-     "hint": "Deliver a jar of something that ticks to Quartermaster Brann"
+     "hint": "Deliver a locked strongbox to Smith Ottar"
     }
    ],
    "reward": [
@@ -4536,67 +4330,11 @@
     "renown:+1"
    ],
    "rewardText": "20 emerald, renown",
-   "minArc": 3,
+   "minArc": 8,
    "difficulty": 2
   },
   {
-   "id": "courier_pell_09",
-   "giver": "pell",
-   "title": "Delivery: A sealed letter",
-   "text": [
-    "Take a sealed letter to Old Tomas in Crossroads.",
-    "Fast is good. Alive is better."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "old_tomas",
-     "region": "crossroads",
-     "at": [
-      30,
-      -5
-     ],
-     "hint": "Deliver a sealed letter to Old Tomas"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 1,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_pell_10",
-   "giver": "pell",
-   "title": "Delivery: A crate of maps",
-   "text": [
-    "Take a crate of maps to Old Tomas in Crossroads.",
-    "Don't open it. Don't lose it."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "old_tomas",
-     "region": "crossroads",
-     "at": [
-      30,
-      -5
-     ],
-     "hint": "Deliver a crate of maps to Old Tomas"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 1,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_pell_11",
+   "id": "courier_pell_03",
    "giver": "pell",
    "title": "Delivery: A locked strongbox",
    "text": [
@@ -4604,25 +4342,6 @@
     "Fast is good. Alive is better."
    ],
    "objectives": [
-    {
-     "type": "fight",
-     "region": "crossroads",
-     "at": [
-      159,
-      -200
-     ],
-     "hint": "Someone is waiting on the road",
-     "enemies": [
-      {
-       "char": "raider",
-       "tier": "elite",
-       "kit": "potion",
-       "count": 2,
-       "yield": false
-      }
-     ],
-     "intro": "Raiders: Drop the parcel and walk away."
-    },
     {
      "type": "talk",
      "giver": "nim",
@@ -4635,31 +4354,31 @@
     }
    ],
    "reward": [
-    "give:minecraft:emerald*20",
+    "give:minecraft:emerald*14",
     "renown:+1"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "14 emerald, renown",
    "minArc": 7,
-   "difficulty": 2
+   "difficulty": 1
   },
   {
-   "id": "courier_pell_12",
+   "id": "courier_pell_04",
    "giver": "pell",
-   "title": "Delivery: A jar of something that ticks",
+   "title": "Delivery: A sealed letter",
    "text": [
-    "Take a jar of something that ticks to Farmer Edda in Hamlets.",
+    "Take a sealed letter to Quartermaster Brann in Ironvale.",
     "Don't open it. Don't lose it."
    ],
    "objectives": [
     {
      "type": "talk",
-     "giver": "edda",
-     "region": "hamlets",
+     "giver": "brann",
+     "region": "ironvale",
      "at": [
-      153,
-      -146
+      12,
+      2
      ],
-     "hint": "Deliver a jar of something that ticks to Farmer Edda"
+     "hint": "Deliver a sealed letter to Quartermaster Brann"
     }
    ],
    "reward": [
@@ -4667,59 +4386,31 @@
     "renown:+1"
    ],
    "rewardText": "14 emerald, renown",
-   "minArc": 1,
+   "minArc": 3,
    "difficulty": 1
   },
   {
-   "id": "courier_pell_13",
+   "id": "courier_pell_05",
    "giver": "pell",
-   "title": "Delivery: A bag of seeds",
+   "title": "Delivery: A contract with three wax seals",
    "text": [
-    "Take a bag of seeds to Old Tomas in Crossroads.",
+    "Take a contract with three wax seals to Spymaster Odette in Sunreach.",
     "Fast is good. Alive is better."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "old_tomas",
-     "region": "crossroads",
-     "at": [
-      30,
-      -5
-     ],
-     "hint": "Deliver a bag of seeds to Old Tomas"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 1,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_pell_14",
-   "giver": "pell",
-   "title": "Delivery: A crate of maps",
-   "text": [
-    "Take a crate of maps to Farmer Edda in Hamlets.",
-    "Don't open it. Don't lose it."
    ],
    "objectives": [
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      162,
-      -256
+      -171,
+      -172
      ],
      "hint": "Someone is waiting on the road",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "axe_shield",
+       "kit": "pearl",
        "count": 2,
        "yield": false
       }
@@ -4728,13 +4419,13 @@
     },
     {
      "type": "talk",
-     "giver": "edda",
-     "region": "hamlets",
+     "giver": "odette",
+     "region": "sunreach",
      "at": [
-      153,
-      -146
+      -8,
+      6
      ],
-     "hint": "Deliver a crate of maps to Farmer Edda"
+     "hint": "Deliver a contract with three wax seals to Spymaster Odette"
     }
    ],
    "reward": [
@@ -4742,27 +4433,27 @@
     "renown:+1"
    ],
    "rewardText": "20 emerald, renown",
-   "minArc": 1,
+   "minArc": 3,
    "difficulty": 2
   },
   {
-   "id": "courier_lin_00",
-   "giver": "lin",
-   "title": "Delivery: The payroll",
+   "id": "courier_pell_06",
+   "giver": "pell",
+   "title": "Delivery: A locked strongbox",
    "text": [
-    "Take the payroll to Cartographer Nim in Fleet Haven.",
+    "Take a locked strongbox to Captain Aldric in Crossroads.",
     "Don't open it. Don't lose it."
    ],
    "objectives": [
     {
      "type": "talk",
-     "giver": "nim",
-     "region": "fleet_haven",
+     "giver": "captain_aldric",
+     "region": "crossroads",
      "at": [
-      -6,
-      0
+      4,
+      30
      ],
-     "hint": "Deliver the payroll to Cartographer Nim"
+     "hint": "Deliver a locked strongbox to Captain Aldric"
     }
    ],
    "reward": [
@@ -4770,12 +4461,12 @@
     "renown:+1"
    ],
    "rewardText": "14 emerald, renown",
-   "minArc": 7,
+   "minArc": 1,
    "difficulty": 1
   },
   {
-   "id": "courier_lin_01",
-   "giver": "lin",
+   "id": "courier_pell_07",
+   "giver": "pell",
    "title": "Delivery: A sealed letter",
    "text": [
     "Take a sealed letter to Bosun Grell in Fleet Haven.",
@@ -4802,11 +4493,11 @@
    "difficulty": 1
   },
   {
-   "id": "courier_lin_02",
-   "giver": "lin",
-   "title": "Delivery: A contract with three wax seals",
+   "id": "courier_pell_08",
+   "giver": "pell",
+   "title": "Delivery: A jar of something that ticks",
    "text": [
-    "Take a contract with three wax seals to Captain Aldric in Crossroads.",
+    "Take a jar of something that ticks to Smith Ottar in Forge.",
     "Don't open it. Don't lose it."
    ],
    "objectives": [
@@ -4831,13 +4522,13 @@
     },
     {
      "type": "talk",
-     "giver": "captain_aldric",
-     "region": "crossroads",
+     "giver": "ottar",
+     "region": "forge",
      "at": [
-      4,
-      30
+      3,
+      -40
      ],
-     "hint": "Deliver a contract with three wax seals to Captain Aldric"
+     "hint": "Deliver a jar of something that ticks to Smith Ottar"
     }
    ],
    "reward": [
@@ -4845,12 +4536,12 @@
     "renown:+1"
    ],
    "rewardText": "20 emerald, renown",
-   "minArc": 3,
+   "minArc": 8,
    "difficulty": 2
   },
   {
-   "id": "courier_lin_03",
-   "giver": "lin",
+   "id": "courier_pell_09",
+   "giver": "pell",
    "title": "Delivery: The payroll",
    "text": [
     "Take the payroll to Mira the Merchant in Crossroads.",
@@ -4873,12 +4564,12 @@
     "renown:+1"
    ],
    "rewardText": "14 emerald, renown",
-   "minArc": 3,
+   "minArc": 1,
    "difficulty": 1
   },
   {
-   "id": "courier_lin_04",
-   "giver": "lin",
+   "id": "courier_pell_10",
+   "giver": "pell",
    "title": "Delivery: A love letter",
    "text": [
     "Take a love letter to Captain Aldric in Crossroads.",
@@ -4901,12 +4592,12 @@
     "renown:+1"
    ],
    "rewardText": "14 emerald, renown",
-   "minArc": 3,
+   "minArc": 1,
    "difficulty": 1
   },
   {
-   "id": "courier_lin_05",
-   "giver": "lin",
+   "id": "courier_pell_11",
+   "giver": "pell",
    "title": "Delivery: A jar of something that ticks",
    "text": [
     "Take a jar of something that ticks to Wanderer Sable in Edge.",
@@ -4952,8 +4643,8 @@
    "difficulty": 2
   },
   {
-   "id": "courier_lin_06",
-   "giver": "lin",
+   "id": "courier_pell_12",
+   "giver": "pell",
    "title": "Delivery: A love letter",
    "text": [
     "Take a love letter to Smith Ottar in Forge.",
@@ -4980,23 +4671,23 @@
    "difficulty": 1
   },
   {
-   "id": "courier_lin_07",
-   "giver": "lin",
+   "id": "courier_pell_13",
+   "giver": "pell",
    "title": "Delivery: The payroll",
    "text": [
-    "Take the payroll to Courier Pell in Crossroads.",
+    "Take the payroll to Quartermaster Brann in Ironvale.",
     "Fast is good. Alive is better."
    ],
    "objectives": [
     {
      "type": "talk",
-     "giver": "pell",
-     "region": "crossroads",
+     "giver": "brann",
+     "region": "ironvale",
      "at": [
-      -4,
-      -30
+      12,
+      2
      ],
-     "hint": "Deliver the payroll to Courier Pell"
+     "hint": "Deliver the payroll to Quartermaster Brann"
     }
    ],
    "reward": [
@@ -5008,67 +4699,11 @@
    "difficulty": 1
   },
   {
-   "id": "courier_nim_00",
-   "giver": "nim",
+   "id": "courier_pell_14",
+   "giver": "pell",
    "title": "Delivery: A contract with three wax seals",
    "text": [
-    "Take a contract with three wax seals to Bosun Grell in Fleet Haven.",
-    "Don't open it. Don't lose it."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "grell",
-     "region": "fleet_haven",
-     "at": [
-      6,
-      0
-     ],
-     "hint": "Deliver a contract with three wax seals to Bosun Grell"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 7,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_nim_01",
-   "giver": "nim",
-   "title": "Delivery: A locked strongbox",
-   "text": [
-    "Take a locked strongbox to Wanderer Sable in Edge.",
-    "Fast is good. Alive is better."
-   ],
-   "objectives": [
-    {
-     "type": "talk",
-     "giver": "sable",
-     "region": "edge",
-     "at": [
-      -36,
-      26
-     ],
-     "hint": "Deliver a locked strongbox to Wanderer Sable"
-    }
-   ],
-   "reward": [
-    "give:minecraft:emerald*14",
-    "renown:+1"
-   ],
-   "rewardText": "14 emerald, renown",
-   "minArc": 9,
-   "difficulty": 1
-  },
-  {
-   "id": "courier_nim_02",
-   "giver": "nim",
-   "title": "Delivery: A love letter",
-   "text": [
-    "Take a love letter to Bosun Grell in Fleet Haven.",
+    "Take a contract with three wax seals to Cartographer Nim in Fleet Haven.",
     "Don't open it. Don't lose it."
    ],
    "objectives": [
@@ -5076,15 +4711,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      104,
-      178
+      123,
+      -191
      ],
      "hint": "Someone is waiting on the road",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "sword",
+       "kit": "mace",
        "count": 2,
        "yield": false
       }
@@ -5093,13 +4728,13 @@
     },
     {
      "type": "talk",
-     "giver": "grell",
+     "giver": "nim",
      "region": "fleet_haven",
      "at": [
-      6,
+      -6,
       0
      ],
-     "hint": "Deliver a love letter to Bosun Grell"
+     "hint": "Deliver a contract with three wax seals to Cartographer Nim"
     }
    ],
    "reward": [
@@ -5111,12 +4746,143 @@
    "difficulty": 2
   },
   {
-   "id": "courier_nim_03",
-   "giver": "nim",
+   "id": "courier_lin_00",
+   "giver": "lin",
+   "title": "Delivery: A crate of maps",
+   "text": [
+    "Take a crate of maps to Deputy Hale in Mandate.",
+    "Don't open it. Don't lose it."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "hale",
+     "region": "mandate",
+     "at": [
+      24,
+      3
+     ],
+     "hint": "Deliver a crate of maps to Deputy Hale"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 11,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_lin_01",
+   "giver": "lin",
+   "title": "Delivery: A contract with three wax seals",
+   "text": [
+    "Take a contract with three wax seals to Captain Aldric in Crossroads.",
+    "Fast is good. Alive is better."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "captain_aldric",
+     "region": "crossroads",
+     "at": [
+      4,
+      30
+     ],
+     "hint": "Deliver a contract with three wax seals to Captain Aldric"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 3,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_lin_02",
+   "giver": "lin",
+   "title": "Delivery: A bag of seeds",
+   "text": [
+    "Take a bag of seeds to Captain Aldric in Crossroads.",
+    "Don't open it. Don't lose it."
+   ],
+   "objectives": [
+    {
+     "type": "fight",
+     "region": "crossroads",
+     "at": [
+      -196,
+      -4
+     ],
+     "hint": "Someone is waiting on the road",
+     "enemies": [
+      {
+       "char": "raider",
+       "tier": "elite",
+       "kit": "sword_shield",
+       "count": 2,
+       "yield": false
+      }
+     ],
+     "intro": "Raiders: Drop the parcel and walk away."
+    },
+    {
+     "type": "talk",
+     "giver": "captain_aldric",
+     "region": "crossroads",
+     "at": [
+      4,
+      30
+     ],
+     "hint": "Deliver a bag of seeds to Captain Aldric"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*20",
+    "renown:+1"
+   ],
+   "rewardText": "20 emerald, renown",
+   "minArc": 3,
+   "difficulty": 2
+  },
+  {
+   "id": "courier_lin_03",
+   "giver": "lin",
+   "title": "Delivery: A crate of maps",
+   "text": [
+    "Take a crate of maps to Sergeant Kora in Ironvale.",
+    "Fast is good. Alive is better."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "kora",
+     "region": "ironvale",
+     "at": [
+      -12,
+      2
+     ],
+     "hint": "Deliver a crate of maps to Sergeant Kora"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 3,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_lin_04",
+   "giver": "lin",
    "title": "Delivery: A locked strongbox",
    "text": [
     "Take a locked strongbox to Quartermaster Brann in Ironvale.",
-    "Fast is good. Alive is better."
+    "Don't open it. Don't lose it."
    ],
    "objectives": [
     {
@@ -5135,18 +4901,37 @@
     "renown:+1"
    ],
    "rewardText": "14 emerald, renown",
-   "minArc": 7,
+   "minArc": 3,
    "difficulty": 1
   },
   {
-   "id": "courier_nim_04",
-   "giver": "nim",
+   "id": "courier_lin_05",
+   "giver": "lin",
    "title": "Delivery: A love letter",
    "text": [
     "Take a love letter to Farmer Edda in Hamlets.",
-    "Don't open it. Don't lose it."
+    "Fast is good. Alive is better."
    ],
    "objectives": [
+    {
+     "type": "fight",
+     "region": "crossroads",
+     "at": [
+      141,
+      -308
+     ],
+     "hint": "Someone is waiting on the road",
+     "enemies": [
+      {
+       "char": "raider",
+       "tier": "elite",
+       "kit": "mace",
+       "count": 2,
+       "yield": false
+      }
+     ],
+     "intro": "Raiders: Drop the parcel and walk away."
+    },
     {
      "type": "talk",
      "giver": "edda",
@@ -5156,6 +4941,221 @@
       -146
      ],
      "hint": "Deliver a love letter to Farmer Edda"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*20",
+    "renown:+1"
+   ],
+   "rewardText": "20 emerald, renown",
+   "minArc": 3,
+   "difficulty": 2
+  },
+  {
+   "id": "courier_lin_06",
+   "giver": "lin",
+   "title": "Delivery: A sealed letter",
+   "text": [
+    "Take a sealed letter to Old Tomas in Crossroads.",
+    "Don't open it. Don't lose it."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "old_tomas",
+     "region": "crossroads",
+     "at": [
+      34,
+      -5
+     ],
+     "hint": "Deliver a sealed letter to Old Tomas"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 3,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_lin_07",
+   "giver": "lin",
+   "title": "Delivery: A crate of maps",
+   "text": [
+    "Take a crate of maps to Smith Ottar in Forge.",
+    "Fast is good. Alive is better."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "ottar",
+     "region": "forge",
+     "at": [
+      3,
+      -40
+     ],
+     "hint": "Deliver a crate of maps to Smith Ottar"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 8,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_nim_00",
+   "giver": "nim",
+   "title": "Delivery: A sword in a velvet case",
+   "text": [
+    "Take a sword in a velvet case to Bosun Grell in Fleet Haven.",
+    "Don't open it. Don't lose it."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "grell",
+     "region": "fleet_haven",
+     "at": [
+      6,
+      0
+     ],
+     "hint": "Deliver a sword in a velvet case to Bosun Grell"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 7,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_nim_01",
+   "giver": "nim",
+   "title": "Delivery: A sword in a velvet case",
+   "text": [
+    "Take a sword in a velvet case to Captain Aldric in Crossroads.",
+    "Fast is good. Alive is better."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "captain_aldric",
+     "region": "crossroads",
+     "at": [
+      4,
+      30
+     ],
+     "hint": "Deliver a sword in a velvet case to Captain Aldric"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 7,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_nim_02",
+   "giver": "nim",
+   "title": "Delivery: A sword in a velvet case",
+   "text": [
+    "Take a sword in a velvet case to Old Tomas in Crossroads.",
+    "Don't open it. Don't lose it."
+   ],
+   "objectives": [
+    {
+     "type": "fight",
+     "region": "crossroads",
+     "at": [
+      -30,
+      173
+     ],
+     "hint": "Someone is waiting on the road",
+     "enemies": [
+      {
+       "char": "raider",
+       "tier": "elite",
+       "kit": "axe_shield",
+       "count": 2,
+       "yield": false
+      }
+     ],
+     "intro": "Raiders: Drop the parcel and walk away."
+    },
+    {
+     "type": "talk",
+     "giver": "old_tomas",
+     "region": "crossroads",
+     "at": [
+      34,
+      -5
+     ],
+     "hint": "Deliver a sword in a velvet case to Old Tomas"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*20",
+    "renown:+1"
+   ],
+   "rewardText": "20 emerald, renown",
+   "minArc": 7,
+   "difficulty": 2
+  },
+  {
+   "id": "courier_nim_03",
+   "giver": "nim",
+   "title": "Delivery: A locked strongbox",
+   "text": [
+    "Take a locked strongbox to Bosun Grell in Fleet Haven.",
+    "Fast is good. Alive is better."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "grell",
+     "region": "fleet_haven",
+     "at": [
+      6,
+      0
+     ],
+     "hint": "Deliver a locked strongbox to Bosun Grell"
+    }
+   ],
+   "reward": [
+    "give:minecraft:emerald*14",
+    "renown:+1"
+   ],
+   "rewardText": "14 emerald, renown",
+   "minArc": 7,
+   "difficulty": 1
+  },
+  {
+   "id": "courier_nim_04",
+   "giver": "nim",
+   "title": "Delivery: The payroll",
+   "text": [
+    "Take the payroll to Courier Pell in Crossroads.",
+    "Don't open it. Don't lose it."
+   ],
+   "objectives": [
+    {
+     "type": "talk",
+     "giver": "pell",
+     "region": "crossroads",
+     "at": [
+      -4,
+      -30
+     ],
+     "hint": "Deliver the payroll to Courier Pell"
     }
    ],
    "reward": [
@@ -5169,9 +5169,9 @@
   {
    "id": "courier_nim_05",
    "giver": "nim",
-   "title": "Delivery: A sealed letter",
+   "title": "Delivery: A crate of maps",
    "text": [
-    "Take a sealed letter to Deputy Hale in Mandate.",
+    "Take a crate of maps to Deputy Hale in Mandate.",
     "Fast is good. Alive is better."
    ],
    "objectives": [
@@ -5179,15 +5179,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -261,
-      -136
+      60,
+      214
      ],
      "hint": "Someone is waiting on the road",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "sword",
        "count": 2,
        "yield": false
       }
@@ -5202,7 +5202,7 @@
       24,
       3
      ],
-     "hint": "Deliver a sealed letter to Deputy Hale"
+     "hint": "Deliver a crate of maps to Deputy Hale"
     }
    ],
    "reward": [
@@ -5216,21 +5216,21 @@
   {
    "id": "courier_nim_06",
    "giver": "nim",
-   "title": "Delivery: A bag of seeds",
+   "title": "Delivery: A stack of wanted posters",
    "text": [
-    "Take a bag of seeds to Treasurer Lin in Sunreach.",
+    "Take a stack of wanted posters to Captain Aldric in Crossroads.",
     "Don't open it. Don't lose it."
    ],
    "objectives": [
     {
      "type": "talk",
-     "giver": "lin",
-     "region": "sunreach",
+     "giver": "captain_aldric",
+     "region": "crossroads",
      "at": [
-      8,
-      6
+      4,
+      30
      ],
-     "hint": "Deliver a bag of seeds to Treasurer Lin"
+     "hint": "Deliver a stack of wanted posters to Captain Aldric"
     }
    ],
    "reward": [
@@ -5246,7 +5246,7 @@
    "giver": "mira",
    "title": "Order: 32 wheat",
    "text": [
-    "I need 32 wheat. Don't ask what for."
+    "Winter is coming. I need 32 wheat before it does."
    ],
    "objectives": [
     {
@@ -5294,7 +5294,7 @@
    "giver": "mira",
    "title": "Order: 24 white wool",
    "text": [
-    "I need 24 white wool. Don't ask what for."
+    "Bring me 24 white wool and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5318,7 +5318,7 @@
    "giver": "mira",
    "title": "Order: 32 sugar cane",
    "text": [
-    "An order came in: 32 sugar cane. You look like someone who can find sugar cane."
+    "I need 32 sugar cane. Don't ask what for."
    ],
    "objectives": [
     {
@@ -5390,7 +5390,7 @@
    "giver": "mira",
    "title": "Order: 4 honey bottle",
    "text": [
-    "I need 4 honey bottle. Don't ask what for."
+    "Winter is coming. I need 4 honey bottle before it does."
    ],
    "objectives": [
     {
@@ -5414,7 +5414,7 @@
    "giver": "mira",
    "title": "Order: 24 string",
    "text": [
-    "Bring me 24 string and you'll leave richer than you came."
+    "An order came in: 24 string. You look like someone who can find string."
    ],
    "objectives": [
     {
@@ -5438,7 +5438,7 @@
    "giver": "mira",
    "title": "Order: 16 cocoa beans",
    "text": [
-    "An order came in: 16 cocoa beans. You look like someone who can find cocoa beans."
+    "Bring me 16 cocoa beans and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5462,7 +5462,7 @@
    "giver": "mira",
    "title": "Order: 24 sweet berries",
    "text": [
-    "An order came in: 24 sweet berries. You look like someone who can find sweet berries."
+    "Bring me 24 sweet berries and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5486,7 +5486,7 @@
    "giver": "mira",
    "title": "Order: 24 feather",
    "text": [
-    "I need 24 feather. Don't ask what for."
+    "Bring me 24 feather and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5510,7 +5510,7 @@
    "giver": "mira",
    "title": "Order: 12 ink sac",
    "text": [
-    "I need 12 ink sac. Don't ask what for."
+    "Bring me 12 ink sac and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5534,7 +5534,7 @@
    "giver": "brann",
    "title": "Order: 24 iron ingot",
    "text": [
-    "Bring me 24 iron ingot and you'll leave richer than you came."
+    "An order came in: 24 iron ingot. You look like someone who can find iron ingot."
    ],
    "objectives": [
     {
@@ -5584,7 +5584,7 @@
    "giver": "brann",
    "title": "Order: 16 gold ingot",
    "text": [
-    "An order came in: 16 gold ingot. You look like someone who can find gold ingot."
+    "Winter is coming. I need 16 gold ingot before it does."
    ],
    "objectives": [
     {
@@ -5609,7 +5609,7 @@
    "giver": "brann",
    "title": "Order: 4 diamond",
    "text": [
-    "Bring me 4 diamond and you'll leave richer than you came."
+    "I need 4 diamond. Don't ask what for."
    ],
    "objectives": [
     {
@@ -5634,7 +5634,7 @@
    "giver": "brann",
    "title": "Order: 10 obsidian",
    "text": [
-    "I need 10 obsidian. Don't ask what for."
+    "An order came in: 10 obsidian. You look like someone who can find obsidian."
    ],
    "objectives": [
     {
@@ -5659,7 +5659,7 @@
    "giver": "brann",
    "title": "Order: 6 blaze rod",
    "text": [
-    "I need 6 blaze rod. Don't ask what for."
+    "Bring me 6 blaze rod and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5684,7 +5684,7 @@
    "giver": "brann",
    "title": "Order: 4 iron block",
    "text": [
-    "Winter is coming. I need 4 iron block before it does."
+    "Bring me 4 iron block and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5709,7 +5709,7 @@
    "giver": "brann",
    "title": "Order: 24 lapis lazuli",
    "text": [
-    "Winter is coming. I need 24 lapis lazuli before it does."
+    "Bring me 24 lapis lazuli and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5734,7 +5734,7 @@
    "giver": "brann",
    "title": "Order: 3 shield",
    "text": [
-    "I need 3 shield. Don't ask what for."
+    "An order came in: 3 shield. You look like someone who can find shield."
    ],
    "objectives": [
     {
@@ -5784,7 +5784,7 @@
    "giver": "ottar",
    "title": "Order: 32 copper ingot",
    "text": [
-    "I need 32 copper ingot. Don't ask what for."
+    "Winter is coming. I need 32 copper ingot before it does."
    ],
    "objectives": [
     {
@@ -5808,7 +5808,7 @@
    "giver": "ottar",
    "title": "Order: 32 redstone",
    "text": [
-    "Bring me 32 redstone and you'll leave richer than you came."
+    "Winter is coming. I need 32 redstone before it does."
    ],
    "objectives": [
     {
@@ -5832,7 +5832,7 @@
    "giver": "ottar",
    "title": "Order: 24 quartz",
    "text": [
-    "I need 24 quartz. Don't ask what for."
+    "Bring me 24 quartz and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -5856,7 +5856,7 @@
    "giver": "ottar",
    "title": "Order: 6 magma cream",
    "text": [
-    "Winter is coming. I need 6 magma cream before it does."
+    "An order came in: 6 magma cream. You look like someone who can find magma cream."
    ],
    "objectives": [
     {
@@ -5880,7 +5880,7 @@
    "giver": "ottar",
    "title": "Order: 2 netherite scrap",
    "text": [
-    "An order came in: 2 netherite scrap. You look like someone who can find netherite scrap."
+    "I need 2 netherite scrap. Don't ask what for."
    ],
    "objectives": [
     {
@@ -5928,7 +5928,7 @@
    "giver": "ottar",
    "title": "Order: 4 breeze rod",
    "text": [
-    "Bring me 4 breeze rod and you'll leave richer than you came."
+    "An order came in: 4 breeze rod. You look like someone who can find breeze rod."
    ],
    "objectives": [
     {
@@ -5952,7 +5952,7 @@
    "giver": "ottar",
    "title": "Order: 1 heavy core",
    "text": [
-    "Bring me 1 heavy core and you'll leave richer than you came."
+    "Winter is coming. I need 1 heavy core before it does."
    ],
    "objectives": [
     {
@@ -6000,7 +6000,7 @@
    "giver": "ottar",
    "title": "Order: 16 prismarine shard",
    "text": [
-    "An order came in: 16 prismarine shard. You look like someone who can find prismarine shard."
+    "I need 16 prismarine shard. Don't ask what for."
    ],
    "objectives": [
     {
@@ -6048,7 +6048,7 @@
    "giver": "edda",
    "title": "Order: 32 potato",
    "text": [
-    "Winter is coming. I need 32 potato before it does."
+    "I need 32 potato. Don't ask what for."
    ],
    "objectives": [
     {
@@ -6072,7 +6072,7 @@
    "giver": "edda",
    "title": "Order: 16 beef",
    "text": [
-    "I need 16 beef. Don't ask what for."
+    "Winter is coming. I need 16 beef before it does."
    ],
    "objectives": [
     {
@@ -6144,7 +6144,7 @@
    "giver": "edda",
    "title": "Order: 32 bone meal",
    "text": [
-    "Bring me 32 bone meal and you'll leave richer than you came."
+    "An order came in: 32 bone meal. You look like someone who can find bone meal."
    ],
    "objectives": [
     {
@@ -6168,7 +6168,7 @@
    "giver": "edda",
    "title": "Order: 8 hay block",
    "text": [
-    "Bring me 8 hay block and you'll leave richer than you came."
+    "I need 8 hay block. Don't ask what for."
    ],
    "objectives": [
     {
@@ -6192,7 +6192,7 @@
    "giver": "edda",
    "title": "Order: 12 apple",
    "text": [
-    "An order came in: 12 apple. You look like someone who can find apple."
+    "I need 12 apple. Don't ask what for."
    ],
    "objectives": [
     {
@@ -6216,7 +6216,7 @@
    "giver": "edda",
    "title": "Order: 24 bread",
    "text": [
-    "Bring me 24 bread and you'll leave richer than you came."
+    "I need 24 bread. Don't ask what for."
    ],
    "objectives": [
     {
@@ -6240,7 +6240,7 @@
    "giver": "edda",
    "title": "Order: 16 cod",
    "text": [
-    "Winter is coming. I need 16 cod before it does."
+    "Bring me 16 cod and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -6289,7 +6289,7 @@
    "giver": "lin",
    "title": "Order: 32 glass",
    "text": [
-    "Bring me 32 glass and you'll leave richer than you came."
+    "An order came in: 32 glass. You look like someone who can find glass."
    ],
    "objectives": [
     {
@@ -6314,7 +6314,7 @@
    "giver": "lin",
    "title": "Order: 16 yellow dye",
    "text": [
-    "An order came in: 16 yellow dye. You look like someone who can find yellow dye."
+    "Winter is coming. I need 16 yellow dye before it does."
    ],
    "objectives": [
     {
@@ -6339,7 +6339,7 @@
    "giver": "lin",
    "title": "Order: 12 emerald",
    "text": [
-    "I need 12 emerald. Don't ask what for."
+    "Bring me 12 emerald and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -6364,7 +6364,7 @@
    "giver": "lin",
    "title": "Order: 6 glow ink sac",
    "text": [
-    "Bring me 6 glow ink sac and you'll leave richer than you came."
+    "An order came in: 6 glow ink sac. You look like someone who can find glow ink sac."
    ],
    "objectives": [
     {
@@ -6389,7 +6389,7 @@
    "giver": "lin",
    "title": "Order: 1 spyglass",
    "text": [
-    "An order came in: 1 spyglass. You look like someone who can find spyglass."
+    "Bring me 1 spyglass and you'll leave richer than you came."
    ],
    "objectives": [
     {
@@ -6414,7 +6414,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Weeping Shrine",
    "text": [
-    "There's a place called the Weeping Shrine, 590 blocks south-east of the Crossroads.",
+    "There's a place called the Weeping Shrine, 483 blocks north-east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6422,8 +6422,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      421,
-      414
+      432,
+      -217
      ],
      "hint": "Find the Weeping Shrine",
      "radius": 12,
@@ -6434,12 +6434,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      421,
-      414
+      432,
+      -217
      ],
      "hint": "Search the Weeping Shrine",
      "items": [
-      "minecraft:trident"
+      "minecraft:diamond*2"
      ]
     },
     {
@@ -6447,7 +6447,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6467,7 +6467,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Sunken Altar",
    "text": [
-    "There's a place called the Sunken Altar, 639 blocks west of the Crossroads.",
+    "There's a place called the Sunken Altar, 645 blocks south of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6475,8 +6475,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -634,
-      -87
+      -184,
+      619
      ],
      "hint": "Find the Sunken Altar",
      "radius": 12,
@@ -6487,12 +6487,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -634,
-      -87
+      -184,
+      619
      ],
      "hint": "Search the Sunken Altar",
      "items": [
-      "minecraft:saddle"
+      "minecraft:experience_bottle*12"
      ]
     },
     {
@@ -6500,7 +6500,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6520,7 +6520,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Broken Watchtower",
    "text": [
-    "There's a place called the Broken Watchtower, 353 blocks south of the Crossroads.",
+    "There's a place called the Broken Watchtower, 231 blocks south-east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6528,8 +6528,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      108,
-      337
+      124,
+      196
      ],
      "hint": "Find the Broken Watchtower",
      "radius": 12,
@@ -6540,12 +6540,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      108,
-      337
+      124,
+      196
      ],
      "hint": "Search the Broken Watchtower",
      "items": [
-      "minecraft:diamond*2"
+      "minecraft:experience_bottle*12"
      ]
     },
     {
@@ -6553,7 +6553,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6573,7 +6573,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Old Signal Fire",
    "text": [
-    "There's a place called the Old Signal Fire, 645 blocks south of the Crossroads.",
+    "There's a place called the Old Signal Fire, 356 blocks south of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6581,8 +6581,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -184,
-      619
+      80,
+      347
      ],
      "hint": "Find the Old Signal Fire",
      "radius": 12,
@@ -6593,27 +6593,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -184,
-      619
+      80,
+      347
      ],
      "hint": "Search the Old Signal Fire",
      "items": [
-      "minecraft:experience_bottle*12"
+      "minecraft:totem_of_undying"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -184,
-      619
+      80,
+      347
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "axe_shield",
+       "kit": "potion",
        "count": 1,
        "yield": false
       }
@@ -6625,7 +6625,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6645,7 +6645,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Moonstone Ring",
    "text": [
-    "There's a place called the Moonstone Ring, 468 blocks east of the Crossroads.",
+    "There's a place called the Moonstone Ring, 579 blocks north-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6653,8 +6653,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      455,
-      112
+      -265,
+      -515
      ],
      "hint": "Find the Moonstone Ring",
      "radius": 12,
@@ -6665,12 +6665,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      455,
-      112
+      -265,
+      -515
      ],
      "hint": "Search the Moonstone Ring",
      "items": [
-      "minecraft:enchanted_golden_apple"
+      "minecraft:trident"
      ]
     },
     {
@@ -6678,7 +6678,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6698,7 +6698,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Hermit's Tower",
    "text": [
-    "There's a place called the Hermit's Tower, 353 blocks north-west of the Crossroads.",
+    "There's a place called the Hermit's Tower, 386 blocks north of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6706,8 +6706,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -322,
-      -145
+      3,
+      -386
      ],
      "hint": "Find the Hermit's Tower",
      "radius": 12,
@@ -6718,12 +6718,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -322,
-      -145
+      3,
+      -386
      ],
      "hint": "Search the Hermit's Tower",
      "items": [
-      "minecraft:experience_bottle*12"
+      "minecraft:diamond*2"
      ]
     },
     {
@@ -6731,7 +6731,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6751,7 +6751,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Drowned Chapel",
    "text": [
-    "There's a place called the Drowned Chapel, 649 blocks north-east of the Crossroads.",
+    "There's a place called the Drowned Chapel, 422 blocks south of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6759,8 +6759,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      361,
-      -540
+      93,
+      412
      ],
      "hint": "Find the Drowned Chapel",
      "radius": 12,
@@ -6771,12 +6771,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      361,
-      -540
+      93,
+      412
      ],
      "hint": "Search the Drowned Chapel",
      "items": [
-      "minecraft:name_tag"
+      "minecraft:ender_pearl*6"
      ]
     },
     {
@@ -6784,7 +6784,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6804,7 +6804,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Lantern Circle",
    "text": [
-    "There's a place called the Lantern Circle, 366 blocks north of the Crossroads.",
+    "There's a place called the Lantern Circle, 238 blocks west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6812,8 +6812,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      79,
-      -358
+      -237,
+      27
      ],
      "hint": "Find the Lantern Circle",
      "radius": 12,
@@ -6824,27 +6824,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      79,
-      -358
+      -237,
+      27
      ],
      "hint": "Search the Lantern Circle",
      "items": [
-      "minecraft:enchanted_golden_apple"
+      "minecraft:experience_bottle*12"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      79,
-      -358
+      -237,
+      27
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "trident",
        "count": 1,
        "yield": false
       }
@@ -6856,7 +6856,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6876,7 +6876,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Mossy Obelisk",
    "text": [
-    "There's a place called the Mossy Obelisk, 507 blocks south-west of the Crossroads.",
+    "There's a place called the Mossy Obelisk, 633 blocks south-east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6884,8 +6884,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -424,
-      279
+      553,
+      309
      ],
      "hint": "Find the Mossy Obelisk",
      "radius": 12,
@@ -6896,12 +6896,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -424,
-      279
+      553,
+      309
      ],
      "hint": "Search the Mossy Obelisk",
      "items": [
-      "minecraft:golden_apple*2"
+      "minecraft:experience_bottle*12"
      ]
     },
     {
@@ -6909,7 +6909,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6929,7 +6929,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Pilgrim's Rest",
    "text": [
-    "There's a place called the Pilgrim's Rest, 386 blocks north of the Crossroads.",
+    "There's a place called the Pilgrim's Rest, 625 blocks south-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6937,8 +6937,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      3,
-      -386
+      -322,
+      536
      ],
      "hint": "Find the Pilgrim's Rest",
      "radius": 12,
@@ -6949,8 +6949,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      3,
-      -386
+      -322,
+      536
      ],
      "hint": "Search the Pilgrim's Rest",
      "items": [
@@ -6962,7 +6962,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -6982,7 +6982,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Black Pillars",
    "text": [
-    "There's a place called the Black Pillars, 435 blocks south-east of the Crossroads.",
+    "There's a place called the Black Pillars, 311 blocks north-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -6990,8 +6990,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      180,
-      397
+      -270,
+      -155
      ],
      "hint": "Find the Black Pillars",
      "radius": 12,
@@ -7002,12 +7002,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      180,
-      397
+      -270,
+      -155
      ],
      "hint": "Search the Black Pillars",
      "items": [
-      "minecraft:saddle"
+      "minecraft:totem_of_undying"
      ]
     },
     {
@@ -7015,7 +7015,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -7035,7 +7035,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Fallen Gate",
    "text": [
-    "There's a place called the Fallen Gate, 520 blocks north-east of the Crossroads.",
+    "There's a place called the Fallen Gate, 294 blocks south of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7043,8 +7043,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      425,
-      -301
+      -82,
+      283
      ],
      "hint": "Find the Fallen Gate",
      "radius": 12,
@@ -7055,27 +7055,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      425,
-      -301
+      -82,
+      283
      ],
      "hint": "Search the Fallen Gate",
      "items": [
-      "minecraft:name_tag"
+      "minecraft:music_disc_otherside"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      425,
-      -301
+      -82,
+      283
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "trident",
+       "kit": "potion",
        "count": 1,
        "yield": false
       }
@@ -7087,7 +7087,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -7107,7 +7107,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Singing Stones",
    "text": [
-    "There's a place called the Singing Stones, 584 blocks west of the Crossroads.",
+    "There's a place called the Singing Stones, 450 blocks south-east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7115,8 +7115,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -576,
-      99
+      208,
+      400
      ],
      "hint": "Find the Singing Stones",
      "radius": 12,
@@ -7127,12 +7127,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -576,
-      99
+      208,
+      400
      ],
      "hint": "Search the Singing Stones",
      "items": [
-      "minecraft:trident"
+      "minecraft:totem_of_undying"
      ]
     },
     {
@@ -7140,7 +7140,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -7160,7 +7160,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Crooked Spire",
    "text": [
-    "There's a place called the Crooked Spire, 633 blocks south-east of the Crossroads.",
+    "There's a place called the Crooked Spire, 623 blocks north-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7168,8 +7168,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      553,
-      309
+      -530,
+      -329
      ],
      "hint": "Find the Crooked Spire",
      "radius": 12,
@@ -7180,12 +7180,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      553,
-      309
+      -530,
+      -329
      ],
      "hint": "Search the Crooked Spire",
      "items": [
-      "minecraft:experience_bottle*12"
+      "minecraft:music_disc_otherside"
      ]
     },
     {
@@ -7193,7 +7193,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -7213,7 +7213,7 @@
    "giver": "old_tomas",
    "title": "Explore: the Silent Well",
    "text": [
-    "There's a place called the Silent Well, 625 blocks south-west of the Crossroads.",
+    "There's a place called the Silent Well, 624 blocks south of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7221,8 +7221,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -322,
-      536
+      84,
+      619
      ],
      "hint": "Find the Silent Well",
      "radius": 12,
@@ -7233,12 +7233,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -322,
-      536
+      84,
+      619
      ],
      "hint": "Search the Silent Well",
      "items": [
-      "minecraft:diamond*2"
+      "minecraft:totem_of_undying"
      ]
     },
     {
@@ -7246,7 +7246,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Tell Old Tomas what you found"
@@ -7266,7 +7266,7 @@
    "giver": "nim",
    "title": "Explore: the Reset Marker",
    "text": [
-    "There's a place called the Reset Marker, 198 blocks south-west of the Crossroads.",
+    "There's a place called the Reset Marker, 523 blocks south-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7274,8 +7274,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -81,
-      181
+      -314,
+      419
      ],
      "hint": "Find the Reset Marker",
      "radius": 12,
@@ -7286,12 +7286,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -81,
-      181
+      -314,
+      419
      ],
      "hint": "Search the Reset Marker",
      "items": [
-      "minecraft:totem_of_undying"
+      "minecraft:enchanted_golden_apple"
      ]
     },
     {
@@ -7319,7 +7319,7 @@
    "giver": "nim",
    "title": "Explore: the Hollow Oak",
    "text": [
-    "There's a place called the Hollow Oak, 189 blocks west of the Crossroads.",
+    "There's a place called the Hollow Oak, 498 blocks north-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7327,8 +7327,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -175,
-      -72
+      -449,
+      -216
      ],
      "hint": "Find the Hollow Oak",
      "radius": 12,
@@ -7339,12 +7339,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -175,
-      -72
+      -449,
+      -216
      ],
      "hint": "Search the Hollow Oak",
      "items": [
-      "minecraft:totem_of_undying"
+      "minecraft:experience_bottle*12"
      ]
     },
     {
@@ -7372,7 +7372,7 @@
    "giver": "nim",
    "title": "Explore: the Bone Shrine",
    "text": [
-    "There's a place called the Bone Shrine, 659 blocks west of the Crossroads.",
+    "There's a place called the Bone Shrine, 709 blocks west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7380,8 +7380,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -656,
-      -65
+      -673,
+      225
      ],
      "hint": "Find the Bone Shrine",
      "radius": 12,
@@ -7392,12 +7392,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -656,
-      -65
+      -673,
+      225
      ],
      "hint": "Search the Bone Shrine",
      "items": [
-      "minecraft:name_tag"
+      "minecraft:totem_of_undying"
      ]
     },
     {
@@ -7425,7 +7425,7 @@
    "giver": "nim",
    "title": "Explore: the Glass Garden",
    "text": [
-    "There's a place called the Glass Garden, 546 blocks north-west of the Crossroads.",
+    "There's a place called the Glass Garden, 689 blocks west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7433,8 +7433,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -430,
-      -338
+      -639,
+      259
      ],
      "hint": "Find the Glass Garden",
      "radius": 12,
@@ -7445,8 +7445,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -430,
-      -338
+      -639,
+      259
      ],
      "hint": "Search the Glass Garden",
      "items": [
@@ -7457,15 +7457,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -430,
-      -338
+      -639,
+      259
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "trident",
+       "kit": "pearl",
        "count": 1,
        "yield": false
       }
@@ -7497,7 +7497,7 @@
    "giver": "nim",
    "title": "Explore: the First Wall",
    "text": [
-    "There's a place called the First Wall, 632 blocks west of the Crossroads.",
+    "There's a place called the First Wall, 616 blocks north-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7505,8 +7505,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -625,
-      98
+      -560,
+      -259
      ],
      "hint": "Find the First Wall",
      "radius": 12,
@@ -7517,12 +7517,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -625,
-      98
+      -560,
+      -259
      ],
      "hint": "Search the First Wall",
      "items": [
-      "minecraft:golden_apple*2"
+      "minecraft:saddle"
      ]
     },
     {
@@ -7550,7 +7550,7 @@
    "giver": "nim",
    "title": "Explore: the Iron Saint",
    "text": [
-    "There's a place called the Iron Saint, 263 blocks south-west of the Crossroads.",
+    "There's a place called the Iron Saint, 364 blocks south-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7558,8 +7558,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -241,
-      106
+      -337,
+      140
      ],
      "hint": "Find the Iron Saint",
      "radius": 12,
@@ -7570,12 +7570,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -241,
-      106
+      -337,
+      140
      ],
      "hint": "Search the Iron Saint",
      "items": [
-      "minecraft:totem_of_undying"
+      "minecraft:diamond*2"
      ]
     },
     {
@@ -7603,7 +7603,7 @@
    "giver": "nim",
    "title": "Explore: the Last Campfire",
    "text": [
-    "There's a place called the Last Campfire, 446 blocks west of the Crossroads.",
+    "There's a place called the Last Campfire, 780 blocks west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7611,8 +7611,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -427,
-      129
+      -780,
+      -34
      ],
      "hint": "Find the Last Campfire",
      "radius": 12,
@@ -7623,12 +7623,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -427,
-      129
+      -780,
+      -34
      ],
      "hint": "Search the Last Campfire",
      "items": [
-      "minecraft:saddle"
+      "minecraft:music_disc_otherside"
      ]
     },
     {
@@ -7656,7 +7656,7 @@
    "giver": "nim",
    "title": "Explore: the Watcher's Seat",
    "text": [
-    "There's a place called the Watcher's Seat, 729 blocks west of the Crossroads.",
+    "There's a place called the Watcher's Seat, 655 blocks west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7664,8 +7664,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -683,
-      -255
+      -608,
+      -244
      ],
      "hint": "Find the Watcher's Seat",
      "radius": 12,
@@ -7676,27 +7676,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -683,
-      -255
+      -608,
+      -244
      ],
      "hint": "Search the Watcher's Seat",
      "items": [
-      "minecraft:music_disc_otherside"
+      "minecraft:experience_bottle*12"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -683,
-      -255
+      -608,
+      -244
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "mace",
+       "kit": "sword",
        "count": 1,
        "yield": false
       }
@@ -7728,7 +7728,7 @@
    "giver": "nim",
    "title": "Explore: the Split Stone",
    "text": [
-    "There's a place called the Split Stone, 596 blocks west of the Crossroads.",
+    "There's a place called the Split Stone, 378 blocks south of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7736,8 +7736,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -579,
-      -142
+      -139,
+      352
      ],
      "hint": "Find the Split Stone",
      "radius": 12,
@@ -7748,12 +7748,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -579,
-      -142
+      -139,
+      352
      ],
      "hint": "Search the Split Stone",
      "items": [
-      "minecraft:ender_pearl*6"
+      "minecraft:trident"
      ]
     },
     {
@@ -7781,7 +7781,7 @@
    "giver": "nim",
    "title": "Explore: the Ember Ring",
    "text": [
-    "There's a place called the Ember Ring, 724 blocks north-west of the Crossroads.",
+    "There's a place called the Ember Ring, 703 blocks north-west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7789,8 +7789,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -562,
-      -457
+      -513,
+      -482
      ],
      "hint": "Find the Ember Ring",
      "radius": 12,
@@ -7801,12 +7801,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -562,
-      -457
+      -513,
+      -482
      ],
      "hint": "Search the Ember Ring",
      "items": [
-      "minecraft:diamond*2"
+      "minecraft:totem_of_undying"
      ]
     },
     {
@@ -7834,7 +7834,7 @@
    "giver": "nim",
    "title": "Explore: the Low Tower",
    "text": [
-    "There's a place called the Low Tower, 222 blocks west of the Crossroads.",
+    "There's a place called the Low Tower, 305 blocks south of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7842,8 +7842,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -220,
-      -34
+      -55,
+      301
      ],
      "hint": "Find the Low Tower",
      "radius": 12,
@@ -7854,12 +7854,12 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -220,
-      -34
+      -55,
+      301
      ],
      "hint": "Search the Low Tower",
      "items": [
-      "minecraft:music_disc_otherside"
+      "minecraft:diamond*2"
      ]
     },
     {
@@ -7887,7 +7887,7 @@
    "giver": "nim",
    "title": "Explore: the Ash Altar",
    "text": [
-    "There's a place called the Ash Altar, 607 blocks north-west of the Crossroads.",
+    "There's a place called the Ash Altar, 354 blocks west of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7895,8 +7895,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -352,
-      -495
+      -342,
+      92
      ],
      "hint": "Find the Ash Altar",
      "radius": 12,
@@ -7907,27 +7907,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -352,
-      -495
+      -342,
+      92
      ],
      "hint": "Search the Ash Altar",
      "items": [
-      "minecraft:saddle"
+      "minecraft:enchanted_golden_apple"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -352,
-      -495
+      -342,
+      92
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "mace",
+       "kit": "sword_shield",
        "count": 1,
        "yield": false
       }
@@ -7959,7 +7959,7 @@
    "giver": "sable",
    "title": "Explore: the Starfall Crater",
    "text": [
-    "There's a place called the Starfall Crater, 690 blocks east of the Crossroads.",
+    "There's a place called the Starfall Crater, 1106 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -7967,8 +7967,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      678,
-      131
+      1087,
+      -207
      ],
      "hint": "Find the Starfall Crater",
      "radius": 12,
@@ -7979,20 +7979,20 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      678,
-      131
+      1087,
+      -207
      ],
      "hint": "Search the Starfall Crater",
      "items": [
-      "minecraft:ender_pearl*6"
+      "minecraft:name_tag"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      678,
-      131
+      1087,
+      -207
      ],
      "hint": "Something guards this place",
      "enemies": [
@@ -8031,7 +8031,7 @@
    "giver": "sable",
    "title": "Explore: the Twin Spires",
    "text": [
-    "There's a place called the Twin Spires, 942 blocks east of the Crossroads.",
+    "There's a place called the Twin Spires, 956 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -8039,8 +8039,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      930,
-      150
+      948,
+      125
      ],
      "hint": "Find the Twin Spires",
      "radius": 12,
@@ -8051,27 +8051,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      930,
-      150
+      948,
+      125
      ],
      "hint": "Search the Twin Spires",
      "items": [
-      "minecraft:diamond*2"
+      "minecraft:golden_apple*2"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      930,
-      150
+      948,
+      125
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "sword",
+       "kit": "tnt",
        "count": 1,
        "yield": false
       }
@@ -8103,7 +8103,7 @@
    "giver": "sable",
    "title": "Explore: the Quiet Grove",
    "text": [
-    "There's a place called the Quiet Grove, 1069 blocks east of the Crossroads.",
+    "There's a place called the Quiet Grove, 809 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -8111,8 +8111,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      1069,
-      4
+      803,
+      -101
      ],
      "hint": "Find the Quiet Grove",
      "radius": 12,
@@ -8123,27 +8123,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      1069,
-      4
+      803,
+      -101
      ],
      "hint": "Search the Quiet Grove",
      "items": [
-      "minecraft:trident"
+      "minecraft:golden_apple*2"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      1069,
-      4
+      803,
+      -101
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "pearl",
+       "kit": "crossbow",
        "count": 1,
        "yield": false
       }
@@ -8175,7 +8175,7 @@
    "giver": "sable",
    "title": "Explore: the Rusted Bell",
    "text": [
-    "There's a place called the Rusted Bell, 706 blocks east of the Crossroads.",
+    "There's a place called the Rusted Bell, 972 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -8183,8 +8183,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      701,
-      86
+      946,
+      -225
      ],
      "hint": "Find the Rusted Bell",
      "radius": 12,
@@ -8195,27 +8195,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      701,
-      86
+      946,
+      -225
      ],
      "hint": "Search the Rusted Bell",
      "items": [
-      "minecraft:totem_of_undying"
+      "minecraft:saddle"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      701,
-      86
+      946,
+      -225
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "sword",
+       "kit": "potion",
        "count": 1,
        "yield": false
       }
@@ -8247,7 +8247,7 @@
    "giver": "sable",
    "title": "Explore: the Pale Steps",
    "text": [
-    "There's a place called the Pale Steps, 1183 blocks east of the Crossroads.",
+    "There's a place called the Pale Steps, 819 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -8255,8 +8255,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      1183,
-      21
+      812,
+      110
      ],
      "hint": "Find the Pale Steps",
      "radius": 12,
@@ -8267,8 +8267,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      1183,
-      21
+      812,
+      110
      ],
      "hint": "Search the Pale Steps",
      "items": [
@@ -8279,15 +8279,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      1183,
-      21
+      812,
+      110
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "trident",
+       "kit": "crossbow",
        "count": 1,
        "yield": false
       }
@@ -8319,7 +8319,7 @@
    "giver": "sable",
    "title": "Explore: the Old Border Post",
    "text": [
-    "There's a place called the Old Border Post, 855 blocks east of the Crossroads.",
+    "There's a place called the Old Border Post, 736 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -8327,8 +8327,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      818,
-      -252
+      732,
+      83
      ],
      "hint": "Find the Old Border Post",
      "radius": 12,
@@ -8339,27 +8339,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      818,
-      -252
+      732,
+      83
      ],
      "hint": "Search the Old Border Post",
      "items": [
-      "minecraft:totem_of_undying"
+      "minecraft:diamond*2"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      818,
-      -252
+      732,
+      83
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "axe_shield",
+       "kit": "tnt",
        "count": 1,
        "yield": false
       }
@@ -8391,7 +8391,7 @@
    "giver": "sable",
    "title": "Explore: the Cartographer's Grave",
    "text": [
-    "There's a place called the Cartographer's Grave, 1190 blocks east of the Crossroads.",
+    "There's a place called the Cartographer's Grave, 1008 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -8399,8 +8399,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      1190,
-      -34
+      996,
+      158
      ],
      "hint": "Find the Cartographer's Grave",
      "radius": 12,
@@ -8411,8 +8411,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      1190,
-      -34
+      996,
+      158
      ],
      "hint": "Search the Cartographer's Grave",
      "items": [
@@ -8423,15 +8423,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      1190,
-      -34
+      996,
+      158
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "tnt",
+       "kit": "crossbow",
        "count": 1,
        "yield": false
       }
@@ -8463,7 +8463,7 @@
    "giver": "sable",
    "title": "Explore: the Edge Beacon",
    "text": [
-    "There's a place called the Edge Beacon, 1111 blocks east of the Crossroads.",
+    "There's a place called the Edge Beacon, 614 blocks east of the Crossroads.",
     "Find it, see what's left there, and come back."
    ],
    "objectives": [
@@ -8471,8 +8471,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      1110,
-      64
+      613,
+      -38
      ],
      "hint": "Find the Edge Beacon",
      "radius": 12,
@@ -8483,27 +8483,27 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      1110,
-      64
+      613,
+      -38
      ],
      "hint": "Search the Edge Beacon",
      "items": [
-      "minecraft:trident"
+      "minecraft:music_disc_otherside"
      ]
     },
     {
      "type": "fight",
      "region": "crossroads",
      "at": [
-      1110,
-      64
+      613,
+      -38
      ],
      "hint": "Something guards this place",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "crossbow",
+       "kit": "axe_shield",
        "count": 1,
        "yield": false
       }
@@ -8535,7 +8535,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #1: Relic 1",
    "text": [
-    "Before Reset #1, someone buried something precious 577 blocks south-east of the Crossroads.",
+    "Before Reset #1, someone buried something precious 533 blocks south-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8543,8 +8543,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      366,
-      447
+      -238,
+      478
      ],
      "hint": "Find the Reset #1 ruin",
      "radius": 14,
@@ -8554,8 +8554,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      366,
-      447
+      -238,
+      478
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8568,7 +8568,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8588,7 +8588,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #2: Relic 2",
    "text": [
-    "Before Reset #2, someone buried something precious 376 blocks north-east of the Crossroads.",
+    "Before Reset #2, someone buried something precious 438 blocks north of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8596,8 +8596,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      173,
-      -334
+      -60,
+      -434
      ],
      "hint": "Find the Reset #2 ruin",
      "radius": 14,
@@ -8607,8 +8607,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      173,
-      -334
+      -60,
+      -434
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8621,7 +8621,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8641,7 +8641,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #3: Relic 3",
    "text": [
-    "Before Reset #3, someone buried something precious 650 blocks south-east of the Crossroads.",
+    "Before Reset #3, someone buried something precious 687 blocks north-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8649,8 +8649,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      271,
-      591
+      -615,
+      -307
      ],
      "hint": "Find the Reset #3 ruin",
      "radius": 14,
@@ -8660,8 +8660,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      271,
-      591
+      -615,
+      -307
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8674,7 +8674,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8694,7 +8694,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #4: Relic 4",
    "text": [
-    "Before Reset #4, someone buried something precious 695 blocks south of the Crossroads.",
+    "Before Reset #4, someone buried something precious 691 blocks north-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8702,8 +8702,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -227,
-      657
+      -417,
+      -552
      ],
      "hint": "Find the Reset #4 ruin",
      "radius": 14,
@@ -8713,8 +8713,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -227,
-      657
+      -417,
+      -552
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8727,7 +8727,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8747,7 +8747,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #1: Relic 5",
    "text": [
-    "Before Reset #1, someone buried something precious 466 blocks west of the Crossroads.",
+    "Before Reset #1, someone buried something precious 528 blocks north-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8755,8 +8755,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -449,
-      127
+      -326,
+      -416
      ],
      "hint": "Find the Reset #1 ruin",
      "radius": 14,
@@ -8766,8 +8766,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -449,
-      127
+      -326,
+      -416
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8780,7 +8780,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8800,7 +8800,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #2: Relic 6",
    "text": [
-    "Before Reset #2, someone buried something precious 478 blocks north of the Crossroads.",
+    "Before Reset #2, someone buried something precious 794 blocks south of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8808,8 +8808,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      10,
-      -478
+      -155,
+      779
      ],
      "hint": "Find the Reset #2 ruin",
      "radius": 14,
@@ -8819,8 +8819,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      10,
-      -478
+      -155,
+      779
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8833,7 +8833,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8853,7 +8853,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #3: Relic 7",
    "text": [
-    "Before Reset #3, someone buried something precious 485 blocks south-west of the Crossroads.",
+    "Before Reset #3, someone buried something precious 401 blocks north-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8861,8 +8861,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -435,
-      216
+      -342,
+      -210
      ],
      "hint": "Find the Reset #3 ruin",
      "radius": 14,
@@ -8872,8 +8872,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -435,
-      216
+      -342,
+      -210
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8886,7 +8886,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8906,7 +8906,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #4: Relic 8",
    "text": [
-    "Before Reset #4, someone buried something precious 759 blocks north-east of the Crossroads.",
+    "Before Reset #4, someone buried something precious 560 blocks north-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8914,8 +8914,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      341,
-      -679
+      -292,
+      -478
      ],
      "hint": "Find the Reset #4 ruin",
      "radius": 14,
@@ -8925,8 +8925,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      341,
-      -679
+      -292,
+      -478
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8939,7 +8939,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -8959,7 +8959,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #1: Relic 9",
    "text": [
-    "Before Reset #1, someone buried something precious 733 blocks west of the Crossroads.",
+    "Before Reset #1, someone buried something precious 391 blocks north-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -8967,8 +8967,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -680,
-      -275
+      -348,
+      -180
      ],
      "hint": "Find the Reset #1 ruin",
      "radius": 14,
@@ -8978,8 +8978,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -680,
-      -275
+      -348,
+      -180
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -8992,7 +8992,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9012,7 +9012,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #2: Relic 10",
    "text": [
-    "Before Reset #2, someone buried something precious 649 blocks east of the Crossroads.",
+    "Before Reset #2, someone buried something precious 485 blocks south-west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9020,8 +9020,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      629,
-      160
+      -352,
+      334
      ],
      "hint": "Find the Reset #2 ruin",
      "radius": 14,
@@ -9031,8 +9031,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      629,
-      160
+      -352,
+      334
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9045,7 +9045,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9065,7 +9065,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #3: Relic 11",
    "text": [
-    "Before Reset #3, someone buried something precious 557 blocks south of the Crossroads.",
+    "Before Reset #3, someone buried something precious 390 blocks north-east of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9073,8 +9073,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -134,
-      541
+      359,
+      -154
      ],
      "hint": "Find the Reset #3 ruin",
      "radius": 14,
@@ -9084,8 +9084,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -134,
-      541
+      359,
+      -154
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9098,7 +9098,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9118,7 +9118,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #4: Relic 12",
    "text": [
-    "Before Reset #4, someone buried something precious 624 blocks south-east of the Crossroads.",
+    "Before Reset #4, someone buried something precious 598 blocks north of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9126,8 +9126,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      513,
-      356
+      -38,
+      -597
      ],
      "hint": "Find the Reset #4 ruin",
      "radius": 14,
@@ -9137,8 +9137,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      513,
-      356
+      -38,
+      -597
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9151,7 +9151,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9171,7 +9171,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #1: Relic 13",
    "text": [
-    "Before Reset #1, someone buried something precious 562 blocks south-west of the Crossroads.",
+    "Before Reset #1, someone buried something precious 783 blocks north of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9179,8 +9179,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -397,
-      399
+      -178,
+      -763
      ],
      "hint": "Find the Reset #1 ruin",
      "radius": 14,
@@ -9190,8 +9190,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -397,
-      399
+      -178,
+      -763
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9204,7 +9204,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9224,7 +9224,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #2: Relic 14",
    "text": [
-    "Before Reset #2, someone buried something precious 746 blocks north-west of the Crossroads.",
+    "Before Reset #2, someone buried something precious 516 blocks east of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9232,8 +9232,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -649,
-      -369
+      516,
+      14
      ],
      "hint": "Find the Reset #2 ruin",
      "radius": 14,
@@ -9243,8 +9243,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -649,
-      -369
+      516,
+      14
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9257,7 +9257,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9277,7 +9277,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #3: Relic 15",
    "text": [
-    "Before Reset #3, someone buried something precious 787 blocks north of the Crossroads.",
+    "Before Reset #3, someone buried something precious 549 blocks south-east of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9285,8 +9285,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      297,
-      -729
+      263,
+      482
      ],
      "hint": "Find the Reset #3 ruin",
      "radius": 14,
@@ -9296,8 +9296,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      297,
-      -729
+      263,
+      482
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9310,7 +9310,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9330,7 +9330,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #4: Relic 16",
    "text": [
-    "Before Reset #4, someone buried something precious 357 blocks south-east of the Crossroads.",
+    "Before Reset #4, someone buried something precious 586 blocks north of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9338,8 +9338,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      329,
-      139
+      -209,
+      -548
      ],
      "hint": "Find the Reset #4 ruin",
      "radius": 14,
@@ -9349,8 +9349,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      329,
-      139
+      -209,
+      -548
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9363,7 +9363,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9383,7 +9383,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #1: Relic 17",
    "text": [
-    "Before Reset #1, someone buried something precious 480 blocks south-west of the Crossroads.",
+    "Before Reset #1, someone buried something precious 575 blocks west of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9391,8 +9391,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -348,
-      332
+      -570,
+      -79
      ],
      "hint": "Find the Reset #1 ruin",
      "radius": 14,
@@ -9402,8 +9402,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -348,
-      332
+      -570,
+      -79
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9416,7 +9416,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9436,7 +9436,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #2: Relic 18",
    "text": [
-    "Before Reset #2, someone buried something precious 432 blocks south-east of the Crossroads.",
+    "Before Reset #2, someone buried something precious 480 blocks north of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9444,8 +9444,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      369,
-      226
+      56,
+      -477
      ],
      "hint": "Find the Reset #2 ruin",
      "radius": 14,
@@ -9455,8 +9455,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      369,
-      226
+      56,
+      -477
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9469,7 +9469,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9489,7 +9489,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #3: Relic 19",
    "text": [
-    "Before Reset #3, someone buried something precious 742 blocks south-west of the Crossroads.",
+    "Before Reset #3, someone buried something precious 688 blocks south of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9497,8 +9497,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -449,
-      591
+      -184,
+      663
      ],
      "hint": "Find the Reset #3 ruin",
      "radius": 14,
@@ -9508,8 +9508,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -449,
-      591
+      -184,
+      663
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9522,7 +9522,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9542,7 +9542,7 @@
    "giver": "old_tomas",
    "title": "Echo of Reset #4: Relic 20",
    "text": [
-    "Before Reset #4, someone buried something precious 399 blocks south of the Crossroads.",
+    "Before Reset #4, someone buried something precious 541 blocks south of the Crossroads.",
     "Find it. I want to know who we were."
    ],
    "objectives": [
@@ -9550,8 +9550,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      103,
-      386
+      152,
+      520
      ],
      "hint": "Find the Reset #4 ruin",
      "radius": 14,
@@ -9561,8 +9561,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      103,
-      386
+      152,
+      520
      ],
      "hint": "Dig through the ruin's chest",
      "items": [
@@ -9575,7 +9575,7 @@
      "giver": "old_tomas",
      "region": "crossroads",
      "at": [
-      30,
+      34,
       -5
      ],
      "hint": "Bring the relic's story back to Old Tomas"
@@ -9602,8 +9602,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -52,
-      -171
+      76,
+      -345
      ],
      "hint": "The Watch Needs You: find them",
      "radius": 20,
@@ -9613,22 +9613,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -52,
-      -171
+      76,
+      -345
      ],
      "hint": "The Watch Needs You",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "assassin",
+       "kit": "tnt",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "axe_shield",
+       "kit": "mace",
        "count": 1,
        "yield": false
       }
@@ -9668,8 +9668,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      92,
-      315
+      196,
+      118
      ],
      "hint": "Tax Season: search the area",
      "radius": 14,
@@ -9679,8 +9679,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      92,
-      315
+      196,
+      118
      ],
      "hint": "Search what you found",
      "items": [
@@ -9722,8 +9722,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -40,
-      272
+      -278,
+      14
      ],
      "hint": "The Deserter: find them",
      "radius": 20,
@@ -9733,22 +9733,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -40,
-      272
+      -278,
+      14
      ],
      "hint": "The Deserter",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "tnt",
+       "kit": "axe_shield",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "axe_shield",
+       "kit": "pearl",
        "count": 2,
        "yield": false
       }
@@ -9816,8 +9816,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      112,
-      206
+      -189,
+      -76
      ],
      "hint": "The Night Patrol: find them",
      "radius": 20,
@@ -9827,22 +9827,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      112,
-      206
+      -189,
+      -76
      ],
      "hint": "The Night Patrol",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "assassin",
+       "kit": "mace",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "sword",
+       "kit": "axe_shield",
        "count": 3,
        "yield": false
       }
@@ -9891,7 +9891,7 @@
       {
        "char": "duelist",
        "tier": "champion",
-       "kit": "sword_shield",
+       "kit": "potion",
        "count": 1,
        "yield": true
       }
@@ -9933,7 +9933,7 @@
       {
        "char": "duelist",
        "tier": "elite",
-       "kit": "axe_shield",
+       "kit": "potion",
        "count": 3,
        "yield": true
       }
@@ -9990,8 +9990,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      307,
-      -503
+      537,
+      -419
      ],
      "hint": "The Sunreach Spy: find them",
      "radius": 20,
@@ -10001,22 +10001,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      307,
-      -503
+      537,
+      -419
      ],
      "hint": "The Sunreach Spy",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "sword",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "sword_shield",
        "count": 2,
        "yield": false
       }
@@ -10057,8 +10057,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      453,
-      -215
+      634,
+      -127
      ],
      "hint": "The Lost Patrol: search the area",
      "radius": 14,
@@ -10068,8 +10068,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      453,
-      -215
+      634,
+      -127
      ],
      "hint": "Search what you found",
      "items": [
@@ -10146,7 +10146,7 @@
       {
        "char": "duelist",
        "tier": "champion",
-       "kit": "crossbow",
+       "kit": "axe_shield",
        "count": 1,
        "yield": true
       }
@@ -10180,8 +10180,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -501,
-      443
+      -304,
+      -28
      ],
      "hint": "Whispers in the Bazaar: search the area",
      "radius": 14,
@@ -10191,8 +10191,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -501,
-      443
+      -304,
+      -28
      ],
      "hint": "Search what you found",
      "items": [
@@ -10233,8 +10233,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      12,
-      309
+      -407,
+      375
      ],
      "hint": "Poisoned Gold: find them",
      "radius": 20,
@@ -10244,15 +10244,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      12,
-      309
+      -407,
+      375
      ],
      "hint": "Poisoned Gold",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "trident",
+       "kit": "assassin",
        "count": 1,
        "yield": false
       },
@@ -10327,8 +10327,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -116,
-      195
+      -433,
+      207
      ],
      "hint": "The Masked Courier: find them",
      "radius": 20,
@@ -10338,15 +10338,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -116,
-      195
+      -433,
+      207
      ],
      "hint": "The Masked Courier",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "tnt",
+       "kit": "mace",
        "count": 1,
        "yield": false
       },
@@ -10421,8 +10421,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -211,
-      517
+      24,
+      311
      ],
      "hint": "The Queen's Blade: find them",
      "radius": 20,
@@ -10432,15 +10432,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -211,
-      517
+      24,
+      311
      ],
      "hint": "The Queen's Blade",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "sword_shield",
+       "kit": "potion",
        "count": 2,
        "yield": false
       },
@@ -10517,8 +10517,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -466,
-      101
+      -537,
+      71
      ],
      "hint": "Rival Crew: find them",
      "radius": 20,
@@ -10528,22 +10528,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -466,
-      101
+      -537,
+      71
      ],
      "hint": "Rival Crew",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "tnt",
+       "kit": "sword_shield",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "mace",
+       "kit": "crossbow",
        "count": 1,
        "yield": false
       }
@@ -10584,8 +10584,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -494,
-      41
+      -591,
+      2
      ],
      "hint": "Buried Treasure: search the area",
      "radius": 14,
@@ -10595,8 +10595,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -494,
-      41
+      -591,
+      2
      ],
      "hint": "Search what you found",
      "items": [
@@ -10665,8 +10665,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -296,
-      30
+      -422,
+      -422
      ],
      "hint": "Mutiny: find them",
      "radius": 20,
@@ -10676,22 +10676,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -296,
-      30
+      -422,
+      -422
      ],
      "hint": "Mutiny",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "sword",
+       "kit": "sword_shield",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "sword_shield",
+       "kit": "sword",
        "count": 3,
        "yield": false
       }
@@ -10740,7 +10740,7 @@
       {
        "char": "duelist",
        "tier": "champion",
-       "kit": "crossbow",
+       "kit": "pearl",
        "count": 1,
        "yield": true
       }
@@ -10774,8 +10774,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -305,
-      -393
+      -399,
+      3
      ],
      "hint": "Wanted Posters: search the area",
      "radius": 14,
@@ -10785,8 +10785,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      -305,
-      -393
+      -399,
+      3
      ],
      "hint": "Search what you found",
      "items": [
@@ -10827,8 +10827,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -576,
-      -356
+      -226,
+      -122
      ],
      "hint": "The Smuggler's Road: find them",
      "radius": 20,
@@ -10838,15 +10838,15 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -576,
-      -356
+      -226,
+      -122
      ],
      "hint": "The Smuggler's Road",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "mace",
        "count": 1,
        "yield": false
       },
@@ -10921,8 +10921,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -92,
-      -249
+      -349,
+      -512
      ],
      "hint": "The Escaped Prisoner: find them",
      "radius": 20,
@@ -10932,22 +10932,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -92,
-      -249
+      -349,
+      -512
      ],
      "hint": "The Escaped Prisoner",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "potion",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "pearl",
+       "kit": "axe_shield",
        "count": 2,
        "yield": false
       }
@@ -11015,8 +11015,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -250,
-      88
+      -271,
+      -570
      ],
      "hint": "The Last Outlaw Gang: find them",
      "radius": 20,
@@ -11026,22 +11026,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -250,
-      88
+      -271,
+      -570
      ],
      "hint": "The Last Outlaw Gang",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "tnt",
+       "kit": "trident",
        "count": 2,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "pearl",
        "count": 3,
        "yield": false
       }
@@ -11085,8 +11085,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      -212,
-      -78
+      -229,
+      172
      ],
      "hint": "Wolves in the Fields: find them",
      "radius": 20,
@@ -11096,22 +11096,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      -212,
-      -78
+      -229,
+      172
      ],
      "hint": "Wolves in the Fields",
      "enemies": [
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "sword",
+       "kit": "axe_shield",
        "count": 1,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "crossbow",
+       "kit": "sword_shield",
        "count": 1,
        "yield": false
       }
@@ -11178,8 +11178,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      153,
-      -313
+      112,
+      319
      ],
      "hint": "The Missing Child: search the area",
      "radius": 14,
@@ -11189,8 +11189,8 @@
      "type": "loot",
      "region": "crossroads",
      "at": [
-      153,
-      -313
+      112,
+      319
      ],
      "hint": "Search what you found",
      "items": [
@@ -11259,8 +11259,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      68,
-      274
+      74,
+      168
      ],
      "hint": "Night Raid: find them",
      "radius": 20,
@@ -11270,8 +11270,8 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      68,
-      274
+      74,
+      168
      ],
      "hint": "Night Raid",
      "enemies": [
@@ -11285,7 +11285,7 @@
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "mace",
+       "kit": "crossbow",
        "count": 3,
        "yield": false
       }
@@ -11326,8 +11326,8 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      237,
-      222
+      -211,
+      78
      ],
      "hint": "The Hamlets' Champion: find them",
      "radius": 20,
@@ -11337,22 +11337,22 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      237,
-      222
+      -211,
+      78
      ],
      "hint": "The Hamlets' Champion",
      "enemies": [
       {
        "char": "raider",
        "tier": "champion",
-       "kit": "tnt",
+       "kit": "potion",
        "count": 2,
        "yield": false
       },
       {
        "char": "raider",
        "tier": "elite",
-       "kit": "mace",
+       "kit": "axe_shield",
        "count": 3,
        "yield": false
       }
@@ -11387,20 +11387,20 @@
   {
    "id": "edge_00",
    "giver": "sable",
-   "title": "Edge Challenge: Orik Brightspear",
+   "title": "Edge Challenge: Gale Coldiron",
    "text": [
-    "Orik Brightspear came to the Edge to become unbeatable. Maybe they did.",
-    "They wait north-west of my camp."
+    "Gale Coldiron came to the Edge to become unbeatable. Maybe they did.",
+    "They wait east of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      724,
-      -144
+      1096,
+      36
      ],
-     "hint": "Find Orik Brightspear",
+     "hint": "Find Gale Coldiron",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11408,10 +11408,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      724,
-      -144
+      1096,
+      36
      ],
-     "hint": "Defeat Orik Brightspear",
+     "hint": "Defeat Gale Coldiron",
      "enemies": [
       {
        "char": "raider",
@@ -11419,10 +11419,10 @@
        "kit": "sword",
        "count": 1,
        "yield": false,
-       "name": "Orik Brightspear"
+       "name": "Gale Coldiron"
       }
      ],
-     "intro": "Orik Brightspear: Finally. A real fight."
+     "intro": "Gale Coldiron: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11437,20 +11437,20 @@
   {
    "id": "edge_01",
    "giver": "sable",
-   "title": "Edge Challenge: Yara Brightspear",
+   "title": "Edge Challenge: Dov Stonefist",
    "text": [
-    "Yara Brightspear came to the Edge to become unbeatable. Maybe they did.",
-    "They wait south of my camp."
+    "Dov Stonefist came to the Edge to become unbeatable. Maybe they did.",
+    "They wait north of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      862,
-      237
+      875,
+      -113
      ],
-     "hint": "Find Yara Brightspear",
+     "hint": "Find Dov Stonefist",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11458,10 +11458,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      862,
-      237
+      875,
+      -113
      ],
-     "hint": "Defeat Yara Brightspear",
+     "hint": "Defeat Dov Stonefist",
      "enemies": [
       {
        "char": "raider",
@@ -11469,10 +11469,10 @@
        "kit": "sword_shield",
        "count": 1,
        "yield": false,
-       "name": "Yara Brightspear"
+       "name": "Dov Stonefist"
       }
      ],
-     "intro": "Yara Brightspear: Finally. A real fight."
+     "intro": "Dov Stonefist: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11487,20 +11487,20 @@
   {
    "id": "edge_02",
    "giver": "sable",
-   "title": "Edge Challenge: Sela Flatnose",
+   "title": "Edge Challenge: Hask Sparkfuse",
    "text": [
-    "Sela Flatnose came to the Edge to become unbeatable. Maybe they did.",
-    "They wait north of my camp."
+    "Hask Sparkfuse came to the Edge to become unbeatable. Maybe they did.",
+    "They wait north-east of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      852,
-      -218
+      1056,
+      -205
      ],
-     "hint": "Find Sela Flatnose",
+     "hint": "Find Hask Sparkfuse",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11508,10 +11508,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      852,
-      -218
+      1056,
+      -205
      ],
-     "hint": "Defeat Sela Flatnose",
+     "hint": "Defeat Hask Sparkfuse",
      "enemies": [
       {
        "char": "raider",
@@ -11519,10 +11519,10 @@
        "kit": "axe_shield",
        "count": 1,
        "yield": false,
-       "name": "Sela Flatnose"
+       "name": "Hask Sparkfuse"
       }
      ],
-     "intro": "Sela Flatnose: Finally. A real fight."
+     "intro": "Hask Sparkfuse: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11538,20 +11538,20 @@
   {
    "id": "edge_03",
    "giver": "sable",
-   "title": "Edge Challenge: Zeke Redaxe",
+   "title": "Edge Challenge: Ash the Viper",
    "text": [
-    "Zeke Redaxe came to the Edge to become unbeatable. Maybe they did.",
-    "They wait south-west of my camp."
+    "Ash the Viper came to the Edge to become unbeatable. Maybe they did.",
+    "They wait north-east of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      750,
-      143
+      974,
+      -138
      ],
-     "hint": "Find Zeke Redaxe",
+     "hint": "Find Ash the Viper",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11559,10 +11559,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      750,
-      143
+      974,
+      -138
      ],
-     "hint": "Defeat Zeke Redaxe",
+     "hint": "Defeat Ash the Viper",
      "enemies": [
       {
        "char": "raider",
@@ -11570,10 +11570,10 @@
        "kit": "mace",
        "count": 1,
        "yield": false,
-       "name": "Zeke Redaxe"
+       "name": "Ash the Viper"
       }
      ],
-     "intro": "Zeke Redaxe: Finally. A real fight."
+     "intro": "Ash the Viper: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11588,20 +11588,20 @@
   {
    "id": "edge_04",
    "giver": "sable",
-   "title": "Edge Challenge: Barro the Snake",
+   "title": "Edge Challenge: Pike the Baron",
    "text": [
-    "Barro the Snake came to the Edge to become unbeatable. Maybe they did.",
-    "They wait west of my camp."
+    "Pike the Baron came to the Edge to become unbeatable. Maybe they did.",
+    "They wait east of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      735,
-      -22
+      1009,
+      27
      ],
-     "hint": "Find Barro the Snake",
+     "hint": "Find Pike the Baron",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11609,10 +11609,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      735,
-      -22
+      1009,
+      27
      ],
-     "hint": "Defeat Barro the Snake",
+     "hint": "Defeat Pike the Baron",
      "enemies": [
       {
        "char": "raider",
@@ -11620,10 +11620,10 @@
        "kit": "crossbow",
        "count": 2,
        "yield": false,
-       "name": "Barro the Snake"
+       "name": "Pike the Baron"
       }
      ],
-     "intro": "Barro the Snake: Finally. A real fight."
+     "intro": "Pike the Baron: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11638,20 +11638,20 @@
   {
    "id": "edge_05",
    "giver": "sable",
-   "title": "Edge Challenge: Ivo the Tide",
+   "title": "Edge Challenge: Fenn the Liar",
    "text": [
-    "Ivo the Tide came to the Edge to become unbeatable. Maybe they did.",
-    "They wait west of my camp."
+    "Fenn the Liar came to the Edge to become unbeatable. Maybe they did.",
+    "They wait north-east of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      668,
-      5
+      987,
+      -164
      ],
-     "hint": "Find Ivo the Tide",
+     "hint": "Find Fenn the Liar",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11659,10 +11659,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      668,
-      5
+      987,
+      -164
      ],
-     "hint": "Defeat Ivo the Tide",
+     "hint": "Defeat Fenn the Liar",
      "enemies": [
       {
        "char": "raider",
@@ -11670,10 +11670,10 @@
        "kit": "potion",
        "count": 2,
        "yield": false,
-       "name": "Ivo the Tide"
+       "name": "Fenn the Liar"
       }
      ],
-     "intro": "Ivo the Tide: Finally. A real fight."
+     "intro": "Fenn the Liar: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11689,20 +11689,20 @@
   {
    "id": "edge_06",
    "giver": "sable",
-   "title": "Edge Challenge: Hask Redaxe",
+   "title": "Edge Challenge: Ember Stonefist",
    "text": [
-    "Hask Redaxe came to the Edge to become unbeatable. Maybe they did.",
-    "They wait east of my camp."
+    "Ember Stonefist came to the Edge to become unbeatable. Maybe they did.",
+    "They wait west of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      1035,
-      50
+      773,
+      26
      ],
-     "hint": "Find Hask Redaxe",
+     "hint": "Find Ember Stonefist",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11710,10 +11710,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      1035,
-      50
+      773,
+      26
      ],
-     "hint": "Defeat Hask Redaxe",
+     "hint": "Defeat Ember Stonefist",
      "enemies": [
       {
        "char": "raider",
@@ -11721,10 +11721,10 @@
        "kit": "pearl",
        "count": 2,
        "yield": false,
-       "name": "Hask Redaxe"
+       "name": "Ember Stonefist"
       }
      ],
-     "intro": "Hask Redaxe: Finally. A real fight."
+     "intro": "Ember Stonefist: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11739,9 +11739,9 @@
   {
    "id": "edge_07",
    "giver": "sable",
-   "title": "Edge Challenge: Ember Sparkfuse",
+   "title": "Edge Challenge: Elko Coldiron",
    "text": [
-    "Ember Sparkfuse came to the Edge to become unbeatable. Maybe they did.",
+    "Elko Coldiron came to the Edge to become unbeatable. Maybe they did.",
     "They wait north of my camp."
    ],
    "objectives": [
@@ -11749,10 +11749,10 @@
      "type": "reach",
      "region": "crossroads",
      "at": [
-      868,
-      -236
+      886,
+      -193
      ],
-     "hint": "Find Ember Sparkfuse",
+     "hint": "Find Elko Coldiron",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11760,10 +11760,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      868,
-      -236
+      886,
+      -193
      ],
-     "hint": "Defeat Ember Sparkfuse",
+     "hint": "Defeat Elko Coldiron",
      "enemies": [
       {
        "char": "raider",
@@ -11771,10 +11771,10 @@
        "kit": "trident",
        "count": 2,
        "yield": false,
-       "name": "Ember Sparkfuse"
+       "name": "Elko Coldiron"
       }
      ],
-     "intro": "Ember Sparkfuse: Finally. A real fight."
+     "intro": "Elko Coldiron: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11789,20 +11789,20 @@
   {
    "id": "edge_08",
    "giver": "sable",
-   "title": "Edge Challenge: Jarek Kneecapper",
+   "title": "Edge Challenge: Zorn the Snake",
    "text": [
-    "Jarek Kneecapper came to the Edge to become unbeatable. Maybe they did.",
-    "They wait north of my camp."
+    "Zorn the Snake came to the Edge to become unbeatable. Maybe they did.",
+    "They wait north-east of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      960,
-      -197
+      1099,
+      -163
      ],
-     "hint": "Find Jarek Kneecapper",
+     "hint": "Find Zorn the Snake",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11810,10 +11810,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      960,
-      -197
+      1099,
+      -163
      ],
-     "hint": "Defeat Jarek Kneecapper",
+     "hint": "Defeat Zorn the Snake",
      "enemies": [
       {
        "char": "raider",
@@ -11821,10 +11821,10 @@
        "kit": "tnt",
        "count": 3,
        "yield": false,
-       "name": "Jarek Kneecapper"
+       "name": "Zorn the Snake"
       }
      ],
-     "intro": "Jarek Kneecapper: Finally. A real fight."
+     "intro": "Zorn the Snake: Finally. A real fight."
     }
    ],
    "reward": [
@@ -11840,20 +11840,20 @@
   {
    "id": "edge_09",
    "giver": "sable",
-   "title": "Edge Challenge: Mott Ashmouth",
+   "title": "Edge Challenge: Ink the Mole",
    "text": [
-    "Mott Ashmouth came to the Edge to become unbeatable. Maybe they did.",
-    "They wait south-east of my camp."
+    "Ink the Mole came to the Edge to become unbeatable. Maybe they did.",
+    "They wait west of my camp."
    ],
    "objectives": [
     {
      "type": "reach",
      "region": "crossroads",
      "at": [
-      1093,
-      167
+      741,
+      53
      ],
-     "hint": "Find Mott Ashmouth",
+     "hint": "Find Ink the Mole",
      "radius": 14,
      "structure": "shrine"
     },
@@ -11861,10 +11861,10 @@
      "type": "fight",
      "region": "crossroads",
      "at": [
-      1093,
-      167
+      741,
+      53
      ],
-     "hint": "Defeat Mott Ashmouth",
+     "hint": "Defeat Ink the Mole",
      "enemies": [
       {
        "char": "raider",
@@ -11872,10 +11872,10 @@
        "kit": "assassin",
        "count": 3,
        "yield": false,
-       "name": "Mott Ashmouth"
+       "name": "Ink the Mole"
       }
      ],
-     "intro": "Mott Ashmouth: Finally. A real fight."
+     "intro": "Ink the Mole: Finally. A real fight."
     }
    ],
    "reward": [

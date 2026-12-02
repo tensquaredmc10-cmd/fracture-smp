@@ -100,6 +100,7 @@ public final class SideQuests {
         for (Map.Entry<String, JsonElement> e : givers.entrySet()) {
             JsonObject g = e.getValue().getAsJsonObject();
             if (!region.equals(Json.str(g, "region", ""))) continue;
+            if (s.flags.contains("giver_" + e.getKey() + "_gone")) continue;
             if (s.givers.containsKey(e.getKey()) && w.getEntity(s.givers.get(e.getKey())) != null) continue;
             spawnGiver(w, s, e.getKey(), g);
         }

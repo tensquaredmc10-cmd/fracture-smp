@@ -437,6 +437,335 @@
    "type": "chat",
    "text": "A treaty is signed in the ash. The powers split the map.",
    "pause": 50
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 3.8: Spoils of War",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "The war is over, but the city is starving.",
+    "Bring food for the refugees: 32 bread."
+   ],
+   "choices": []
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 32 bread to the refugees in the plaza",
+   "item": "minecraft:bread",
+   "count": 32,
+   "take": true
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+5",
+    "trust:ivy:+5"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 3.9: The Envoy",
+   "pause": 60
+  },
+  {
+   "type": "if",
+   "cond": "flag:side_sunreach",
+   "then": "c3_sunreach",
+   "else": "c3_ironvale"
+  },
+  {
+   "type": "label",
+   "name": "c3_ironvale"
+  },
+  {
+   "type": "reach",
+   "hint": "Travel to Ironvale, the fortress city to the north-east",
+   "radius": 10,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    22
+   ],
+   "region": [
+    320,
+    -260
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "draxis",
+   "lines": [
+    "Welcome to Ironvale. Every stone here was carried by a fighter.",
+    "You want our respect? Spar with my riders."
+   ],
+   "choices": [],
+   "if": "alive:draxis"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "count": 2,
+     "yield": true
+    }
+   ],
+   "allies": [],
+   "hint": "Friendly spar with Ironvale riders (they yield).",
+   "win": [],
+   "at": [
+    0,
+    0,
+    26
+   ],
+   "region": [
+    320,
+    -260
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "trust:draxis:+10",
+    "renown:+5"
+   ]
+  },
+  {
+   "type": "goto",
+   "label": "c3_after_envoy"
+  },
+  {
+   "type": "label",
+   "name": "c3_sunreach"
+  },
+  {
+   "type": "reach",
+   "hint": "Travel to Sunreach, the trade city to the south-west",
+   "radius": 10,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    10
+   ],
+   "region": [
+    -220,
+    300
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "sola",
+   "lines": [
+    "Sunreach welcomes its friends with gold.",
+    "And tests them with contracts. Escort my treasure wagon home."
+   ],
+   "choices": [],
+   "if": "alive:sola"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Bandits ambush the treasure wagon outside the gate.",
+   "win": [],
+   "at": [
+    0,
+    0,
+    40
+   ],
+   "region": [
+    -220,
+    300
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "trust:sola:+10",
+    "give:minecraft:gold_ingot*16"
+   ]
+  },
+  {
+   "type": "label",
+   "name": "c3_after_envoy"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 3.10: The Arms Race",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "draxis",
+   "lines": [
+    "Iron is for recruits. Every champion on this server wears diamond.",
+    "Get some, or don't show up to the next war."
+   ],
+   "choices": [],
+   "if": "alive:draxis"
+  },
+  {
+   "type": "gear",
+   "tier": "diamond",
+   "pieces": 2,
+   "hint": "Arms race: wear at least 2 pieces of diamond armour"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 3.11: Mira's Gold",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "mira",
+   "text": "War is good for business. I'll buy anything you looted. No questions.",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Mira pays you in gold coins stamped with a tiny skull. Not Covenant. Not Sunreach. Not Ironvale."
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:mira_skull_coin",
+    "give:minecraft:gold_nugget*9"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 3.12: The Border Riots",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "text": "Riots in the Crossroads! Covenant loyalists refuse to accept the treaty.",
+   "pause": 50
+  },
+  {
+   "type": "reach",
+   "hint": "Return to the Crossroads plaza",
+   "radius": 12,
+   "height": 8,
+   "place": "spawn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 1 of 3!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "loyalist",
+     "tier": "grunt",
+     "kit": "sword",
+     "count": 4,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "guard_wren",
+     "tier": "elite",
+     "kit": "sword_shield"
+    }
+   ],
+   "hint": "Loyalist rioters. Protect the plaza.",
+   "win": [],
+   "place": "spawn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 2 of 3!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "",
+   "win": [],
+   "place": "spawn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 3 of 3!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "",
+   "win": [],
+   "place": "spawn"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "Loyalists armed with brand new diamond swords. Who pays for that?",
+    "Someone wants this city to burn, slowly."
+   ],
+   "choices": []
   }
  ]
 }

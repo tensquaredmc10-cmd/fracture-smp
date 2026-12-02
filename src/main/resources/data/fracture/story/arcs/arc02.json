@@ -339,6 +339,455 @@
    "type": "chat",
    "text": "An empire is falling.",
    "pause": 50
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 2.6: The Pearl Rain",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Hexel's stasis relays let killers pearl anywhere in the city. Three relay towers stand outside the walls."
+   ]
+  },
+  {
+   "type": "if",
+   "cond": "flag:joined_hexel && alive:hexel",
+   "then": "c2_protect",
+   "else": "c2_destroy"
+  },
+  {
+   "type": "label",
+   "name": "c2_protect"
+  },
+  {
+   "type": "chat",
+   "speaker": "hexel",
+   "text": "The Covenant found my relays. Keep them standing or we're finished.",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "relay1",
+   "size": 14,
+   "style": "sky",
+   "region": [
+    70,
+    -190
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Defend relay tower 1 (north)",
+   "radius": 10,
+   "height": 8,
+   "place": "relay1"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 1 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "covenant_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Covenant guards want to tear the relay down.",
+   "win": [],
+   "place": "relay1"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Wave 2 of 2!"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "covenant_guard",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "",
+   "win": [],
+   "place": "relay1"
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "relay2",
+   "size": 14,
+   "style": "sky",
+   "region": [
+    -230,
+    -30
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Defend relay tower 2 (west)",
+   "radius": 10,
+   "height": 8,
+   "place": "relay2"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "covenant_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Hold the relay.",
+   "win": [],
+   "place": "relay2"
+  },
+  {
+   "type": "goto",
+   "label": "c2_after_relays"
+  },
+  {
+   "type": "label",
+   "name": "c2_destroy"
+  },
+  {
+   "type": "chat",
+   "speaker": "silas",
+   "text": "Pearl relays. Every assassination this month went through them. Burn them.",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "relay1",
+   "size": 14,
+   "style": "sky",
+   "region": [
+    70,
+    -190
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Destroy relay tower 1 (north)",
+   "radius": 10,
+   "height": 8,
+   "place": "relay1"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "The relay keepers pearl around. Chase them down.",
+   "win": [],
+   "place": "relay1"
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "relay2",
+   "size": 14,
+   "style": "sky",
+   "region": [
+    -230,
+    -30
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Destroy relay tower 2 (west)",
+   "radius": 10,
+   "height": 8,
+   "place": "relay2"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "More keepers.",
+   "win": [],
+   "place": "relay2"
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "relay3",
+   "size": 14,
+   "style": "sky",
+   "region": [
+    240,
+    -150
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Destroy relay tower 3 (north-east)",
+   "radius": 10,
+   "height": 8,
+   "place": "relay3"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "puppet_agent",
+     "tier": "champion",
+     "kit": "pearl",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "The head keeper. Pressure his pearls.",
+   "win": [],
+   "place": "relay3"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The keepers didn't work for Hexel. They wore a purple thread on their sleeves: the Puppeteer's men."
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:saw_purple_thread"
+   ]
+  },
+  {
+   "type": "label",
+   "name": "c2_after_relays"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 2.7: The Infirmary",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "The infirmary is full. Covenant crackdown, bandit raids, pearl murders.",
+    "I need golden carrots for the wounded. Sixteen of them. Please."
+   ],
+   "choices": []
+  },
+  {
+   "type": "collect",
+   "hint": "Bring Ivy 16 golden carrots for the wounded",
+   "item": "minecraft:golden_carrot",
+   "count": 16,
+   "take": true
+  },
+  {
+   "type": "do",
+   "do": [
+    "trust:ivy:+15",
+    "renown:+5",
+    "give:minecraft:golden_apple*3"
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "ivy",
+   "text": "You saved people today. Not with a sword. Remember that it counts.",
+   "pause": 60
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 2.8: The Inquisition",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "Silas is interrogating suspects in the plaza. Listen to them yourself.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "garrick",
+     "at": [
+      5,
+      0,
+      0
+     ],
+     "lines": [
+      "I took Syndicate money, fine. But I never killed anyone.",
+      "The killers wore purple thread. Ask Silas why he doesn't care about THAT."
+     ],
+     "if": "alive:garrick"
+    },
+    {
+     "char": "smith_dov",
+     "at": [
+      -5,
+      0,
+      0
+     ],
+     "lines": [
+      "Someone ordered a hundred ender pearls through me. Paid in clean Covenant gold.",
+      "The order was signed with a single letter. P."
+     ]
+    },
+    {
+     "char": "widow_ines",
+     "at": [
+      0,
+      0,
+      5
+     ],
+     "lines": [
+      "My husband was an officer. Before he died he said 'the friend is not a friend.'",
+      "I don't know what it means."
+     ]
+    }
+   ],
+   "place": "spawn",
+   "offset": [
+    0,
+    0,
+    14
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "P. Always P. Someone close to the Covenant, close to you.",
+    "I'll find them. I always do."
+   ],
+   "choices": [
+    {
+     "text": "I'll find them first.",
+     "do": [
+      "trust:silas:-5",
+      "renown:+3"
+     ]
+    },
+    {
+     "text": "Let's find them together.",
+     "do": [
+      "trust:silas:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 2.9: Kael's Funeral",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "grave",
+   "size": 3,
+   "style": "spawn",
+   "at": [
+    115,
+    0,
+    -60
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Kael's funeral, outside the east wall",
+   "radius": 8,
+   "height": 8,
+   "place": "grave"
+  },
+  {
+   "type": "npc",
+   "char": "ivy",
+   "kit": "sword",
+   "place": "grave",
+   "offset": [
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "There's no body. Just his burned sword.",
+    "Say something. You knew him best."
+   ],
+   "choices": [
+    {
+     "text": "'He was the first person here who was kind to me.'",
+     "do": [
+      "trust:ivy:+10",
+      "flag:eulogy_kind"
+     ]
+    },
+    {
+     "text": "'Whoever did this will pay.'",
+     "do": [
+      "fear:+5",
+      "flag:eulogy_vengeance"
+     ]
+    },
+    {
+     "text": "Say nothing.",
+     "do": [
+      "flag:eulogy_silent"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:ivy"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Walking away, you notice footprints near the grave. Fresh. Someone was watching the funeral."
+   ]
   }
  ]
 }

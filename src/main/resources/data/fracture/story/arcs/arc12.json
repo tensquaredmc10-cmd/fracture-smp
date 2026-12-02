@@ -12,6 +12,164 @@
    "pause": 80
   },
   {
+   "type": "await_build",
+   "region": "engine_waste",
+   "teleport": false
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 12.1: Holes in the World",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "crater",
+   "name": "hole1",
+   "size": 12,
+   "style": "spawn",
+   "region": [
+    380,
+    420
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Investigate the first hole in the world",
+   "radius": 14,
+   "height": 8,
+   "place": "hole1"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Engine cultists blasting the ground.",
+   "win": [],
+   "place": "hole1"
+  },
+  {
+   "type": "build",
+   "structure": "crater",
+   "name": "hole2",
+   "size": 12,
+   "style": "spawn",
+   "region": [
+    180,
+    380
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Investigate the second hole",
+   "radius": 14,
+   "height": 8,
+   "place": "hole2"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "cultist",
+     "tier": "champion",
+     "kit": "tnt",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "More cultists.",
+   "win": [],
+   "place": "hole2"
+  },
+  {
+   "type": "build",
+   "structure": "crater",
+   "name": "hole3",
+   "size": 12,
+   "style": "spawn",
+   "region": [
+    440,
+    220
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Investigate the third hole",
+   "radius": 14,
+   "height": 8,
+   "place": "hole3"
+  },
+  {
+   "type": "npc",
+   "char": "cultist_seer",
+   "kit": "sword",
+   "place": "hole3",
+   "offset": [
+    3,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "cultist_seer",
+   "lines": [
+    "You can't stop it. Wick says the world is a cage.",
+    "When the last chunk falls, we are free."
+   ],
+   "choices": []
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:cultist_seer"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 12.2: Siege Supplies",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "The Engine is fortified. A siege needs explosives and food."
+   ],
+   "choices": []
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 32 TNT for the siege",
+   "item": "minecraft:tnt",
+   "count": 32,
+   "take": true
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 32 golden carrots for the army",
+   "item": "minecraft:golden_carrot",
+   "count": 32,
+   "take": true
+  },
+  {
    "type": "chat",
    "text": "A whole Ashlands region is gone. Eaten down to the void.",
    "pause": 50

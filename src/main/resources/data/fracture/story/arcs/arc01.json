@@ -363,6 +363,280 @@
    "speaker": "unknown",
    "text": "Every empire has a fuse.",
    "pause": 60
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 1.5: Ashes and Questions",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "Someone burned Kael's base. Ask around before the trail goes cold.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "bo",
+     "at": [
+      4,
+      0,
+      0
+     ],
+     "lines": [
+      "I farm the slope below Kael's place.",
+      "I saw a man in a grey hood walk up there at dusk. Carried nothing. Left with nothing."
+     ]
+    },
+    {
+     "char": "guard_wren",
+     "at": [
+      -4,
+      0,
+      2
+     ],
+     "lines": [
+      "Covenant banners in the ashes? We don't burn our own banners.",
+      "Whoever did this WANTED you to blame us."
+     ]
+    },
+    {
+     "char": "ivy",
+     "at": [
+      0,
+      0,
+      -4
+     ],
+     "lines": [
+      "Kael didn't cry when he saw it. Isn't that strange?",
+      "People cry over a lost dog. That was his whole life."
+     ]
+    }
+   ],
+   "place": "kael_burned"
+  },
+  {
+   "type": "chat",
+   "speaker": "kael",
+   "text": "Forget the base. I can build another. What I can't replace is you, so don't go dying on me.",
+   "pause": 60
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 1.6: Iron Skin",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kael",
+   "lines": [
+    "Nobody survives Fracture in leather.",
+    "Full iron, head to toe. Then we talk about what's next."
+   ],
+   "choices": []
+  },
+  {
+   "type": "gear",
+   "tier": "iron",
+   "pieces": 4,
+   "hint": "Kael: get full iron armour before the next storm"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 1.7: The Inquisitor",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "silas",
+   "text": "I am Inquisitor Silas. I hunt the one who signs nothing. The one who lights fuses.",
+   "pause": 60
+  },
+  {
+   "type": "npc",
+   "char": "silas",
+   "kit": "sword",
+   "place": "spawn",
+   "offset": [
+    0,
+    0,
+    14
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Meet Inquisitor Silas by the plaza",
+   "radius": 5,
+   "height": 8,
+   "place": "spawn",
+   "offset": [
+    0,
+    0,
+    14
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "Every reset, someone pulls strings from the dark. Nobody believes me.",
+    "You saw the banners in the ashes. You know it wasn't the Covenant.",
+    "Help me, and we find the fuse-lighter together."
+   ],
+   "choices": [
+    {
+     "text": "I'll help you, Silas.",
+     "do": [
+      "flag:silas_ally",
+      "trust:silas:+15"
+     ]
+    },
+    {
+     "text": "You sound paranoid.",
+     "do": [
+      "trust:silas:-10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "despawn:silas"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 1.8: Bandits at the Grey Camp",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Silas's first lead: bandits who sell secrets, camped east of the city."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "ruin",
+   "name": "grey_camp",
+   "size": 5,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    230,
+    70
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Ride to the Grey Camp east of the Crossroads",
+   "radius": 10,
+   "height": 8,
+   "place": "grey_camp"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "raider",
+     "tier": "grunt",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Grey Camp bandits. One has a crossbow; close the distance.",
+   "win": [],
+   "place": "grey_camp"
+  },
+  {
+   "type": "secret",
+   "name": "Bandit Strongbox",
+   "structure": "ruin",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "minecraft:iron_ingot*12",
+    "minecraft:bread*16",
+    "minecraft:shield"
+   ],
+   "do": [],
+   "at": [
+    10,
+    0,
+    8
+   ],
+   "region": [
+    230,
+    70
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Among the loot: a letter in elegant handwriting. 'The newcomer is promising. Keep watching. -P'"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:found_p_letter"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 1.9: A Letter from a Friend",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "pell",
+   "text": "Special delivery! No sender, no return address. Don't look at me, I just carry them.",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The letter reads: 'Welcome to Fracture. You will need friends. Trust Kael. -A friend'"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "A friendly letter on the same day as a threatening one.",
+    "Someone is playing with you. Be careful who you trust."
+   ],
+   "choices": [
+    {
+     "text": "I trust Kael.",
+     "do": [
+      "trust:kael:+5"
+     ]
+    },
+    {
+     "text": "I trust nobody yet.",
+     "do": [
+      "renown:+2"
+     ]
+    }
+   ]
   }
  ]
 }

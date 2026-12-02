@@ -122,9 +122,9 @@ def fight(enemies, at=None, place=None, offset=None, region=None, allies=None, h
     return _where(s, at, place, offset, region)
 
 
-def npc(who, at=None, place=None, offset=None, kit="sword"):
+def npc(who, at=None, place=None, offset=None, kit="sword", region=None):
     s = {"type": "npc", "char": who, "kit": kit}
-    return _where(s, at, place, offset)
+    return _where(s, at, place, offset, region)
 
 
 def rescue(place, limit, seconds, targets):
@@ -145,3 +145,19 @@ def ending_select(who, lines):
 
 def await_build(region, teleport=False):
     return {"type": "await_build", "region": region, "teleport": teleport}
+
+
+def chapter(name):
+    return {"type": "title", "text": "", "sub": name, "pause": 60}
+
+
+def clues(intro, npcs, hint="Question the witnesses (right-click the glowing people)", at=None, place=None, offset=None, region=None, ops=None):
+    s = {"type": "clues", "intro": intro, "hint": hint, "npcs": [
+        dict({"char": n[0], "at": [n[1][0], 0, n[1][1]], "lines": n[2]}, **({"if": n[3]} if len(n) > 3 else {})) for n in npcs]}
+    if ops:
+        s["do"] = ops
+    return _where(s, at, place, offset, region)
+
+
+def gear(tier, hint, pieces=4):
+    return {"type": "gear", "tier": tier, "pieces": pieces, "hint": hint}

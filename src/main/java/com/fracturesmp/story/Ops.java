@@ -85,6 +85,14 @@ public final class Ops {
                 Strikes.bombard(world, c, Integer.parseInt(b[0]), b.length > 1 ? Integer.parseInt(b[1]) : 10);
             }
             case "ending" -> Endings.run(server, s, arg);
+            case "removegiver" -> {
+                UUID gid = s.givers.remove(arg);
+                if (gid != null) {
+                    Entity e = world.getEntity(gid);
+                    if (e != null) e.discard();
+                }
+                s.flags.add("giver_" + arg + "_gone");
+            }
             case "strike" -> {
                 com.fracturesmp.world.Regions.Region r = com.fracturesmp.world.Regions.get(arg);
                 if (r != null) {

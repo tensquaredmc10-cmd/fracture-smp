@@ -12,6 +12,93 @@
    "pause": 80
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 10.1: Victory Lap",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "Before the feast, visit the people who stood with you.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "ivy",
+     "at": [
+      5,
+      0,
+      0
+     ],
+     "lines": [
+      "A feast. I keep waiting for something to go wrong."
+     ],
+     "if": "alive:ivy"
+    },
+    {
+     "char": "tess",
+     "at": [
+      -5,
+      0,
+      0
+     ],
+     "lines": [
+      "Railgun's working. You owe me, remember."
+     ],
+     "if": "alive:tess"
+    },
+    {
+     "char": "silas",
+     "at": [
+      0,
+      0,
+      5
+     ],
+     "lines": [
+      "Keep your back to a wall tonight. Old habit."
+     ],
+     "if": "flag:silas_believed"
+    },
+    {
+     "char": "citizen_c",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "lines": [
+      "You're a hero to some and a monster to others. That's how you know you matter."
+     ]
+    }
+   ],
+   "at": [
+    0,
+    0,
+    16
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 10.2: Odette's Offer",
+   "pause": 60
+  },
+  {
+   "type": "chat",
+   "speaker": "odette",
+   "text": "Spymaster Odette of Sunreach. I sell information. Tonight's is free: someone at your feast is carrying a knife.",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "flag:odette_warned"
+   ]
+  },
+  {
    "type": "build",
    "structure": "arena",
    "name": "hold",
@@ -270,6 +357,61 @@
    "type": "chat",
    "text": "Reset #5, Season 2 complete.",
    "pause": 50
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 10.6: Who Stays",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "I stayed. I'm still here.",
+    "Whatever happens next, I'm with you."
+   ],
+   "choices": [],
+   "do": [
+    "trust:ivy:+10"
+   ],
+   "if": "alive:ivy && trust:ivy>=-20 && !flag:fired_cannon_capital"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "silas",
+   "lines": [
+    "Told you to keep your back to a wall."
+   ],
+   "choices": [],
+   "if": "flag:silas_believed"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 10.7: Rebuilding the Hold",
+   "pause": 60
+  },
+  {
+   "type": "collect",
+   "hint": "Rebuild your hold: bring 128 cobblestone",
+   "item": "minecraft:cobblestone",
+   "count": 128,
+   "take": true
+  },
+  {
+   "type": "collect",
+   "hint": "Bring 64 oak planks",
+   "item": "minecraft:oak_planks",
+   "count": 64,
+   "take": true
+  },
+  {
+   "type": "do",
+   "do": [
+    "renown:+5",
+    "give:minecraft:totem_of_undying"
+   ]
   }
  ]
 }
