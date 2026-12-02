@@ -36,8 +36,8 @@ public class DialogueScreen extends Screen {
         JsonObject o = JsonParser.parseString(json).getAsJsonObject();
         this.name = o.get("name").getAsString();
         this.skin = FighterRenderer.skinTexture(o.get("skin").getAsString());
-        int c = o.get("color").getAsInt();
-        int r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
+        int nc = o.get("color").getAsInt();
+        int r = (nc >> 16) & 255, g = (nc >> 8) & 255, b = nc & 255;
         if (r * 0.3 + g * 0.59 + b * 0.11 < 110) { // too dark to read on the box: lift toward white
             r = r + (255 - r) / 2; g = g + (255 - g) / 2; b = b + (255 - b) / 2;
         }
