@@ -31,6 +31,11 @@ jobs:
         run: |
           mkdir -p build/gametest && echo "eula=true" > build/gametest/eula.txt
           gradle runGametest ${{ steps.v.outputs.args }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maps
+          path: build/gametest/*.png
       - name: Show test failures
         if: failure()
         run: grep -B2 -A12 "<failure" build/gametest.xml || cat build/gametest.xml || true

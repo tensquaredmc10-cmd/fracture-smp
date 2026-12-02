@@ -102,7 +102,39 @@ public class FractureGameTests implements FabricGameTest {
         com.fracturesmp.world.BuildQueue.flush(w.getServer());
         ctx.assertTrue(com.fracturesmp.world.BuildQueue.idle(), "build queue did not finish");
         ctx.assertTrue(com.fracturesmp.world.BuildQueue.errors == 0, com.fracturesmp.world.BuildQueue.errors + " building tasks failed");
+        String[] show = {"crossroads", "ironvale", "sunreach", "fleet_haven", "mandate", "forge", "ashlands", "edge"};
+        for (String id : show) {
+            com.fracturesmp.world.Regions.Region r = com.fracturesmp.world.Regions.get(id);
+            render(w, base.add(r.x(), 0, r.z()), id.equals("crossroads") ? 190 : id.equals("ashlands") ? 130 : 100, "map_" + id + ".png");
+        }
         ctx.complete();
+    }
+
+    /** Draws a shaded top-down map of an area to build/gametest/<file> so the layout can be checked. */
+    private static void render(ServerWorld w, BlockPos c, int r, String file) {
+        int size = r * 2;
+        java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(size, size, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        int[] prev = new int[size];
+        for (int z = 0; z < size; z++) {
+            for (int x = 0; x < size; x++) {
+                int wx = c.getX() - r + x, wz = c.getZ() - r + z;
+                w.getChunk(wx >> 4, wz >> 4);
+                int y = w.getTopY(net.minecraft.world.Heightmap.Type.WORLD_SURFACE, wx, wz) - 1;
+                BlockPos p = new BlockPos(wx, y, wz);
+                int rgb = w.getBlockState(p).getMapColor(w, p).color;
+                double shade = z == 0 ? 1.0 : y > prev[x] ? 1.15 : y < prev[x] ? 0.82 : 1.0;
+                prev[x] = y;
+                int rr = Math.min(255, (int) (((rgb >> 16) & 255) * shade)), gg = Math.min(255, (int) (((rgb >> 8) & 255) * shade)), bb = Math.min(255, (int) ((rgb & 255) * shade));
+                img.setRGB(x, z, (rr << 16) | (gg << 8) | bb);
+            }
+        }
+        try {
+            java.io.File out = new java.io.File(file);
+            javax.imageio.ImageIO.write(img, "png", out);
+            com.fracturesmp.FractureMod.LOG.info("Rendered {}", out.getAbsolutePath());
+        } catch (Exception e) {
+            com.fracturesmp.FractureMod.LOG.error("render failed", e);
+        }
     }
 
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 12000, batchId = "quests")
