@@ -442,7 +442,7 @@ public final class SideQuests {
                         Json.bool(en, "yield", false), level, Math.max(s.arc, Json.num(QUESTS.get(a.id), "minArc", 1)), player, s);
                 String name = Json.str(en, "name", "");
                 if (!name.isEmpty()) {
-                    f.setCustomName(Text.literal(name).formatted(Formatting.RED));
+                    f.setCustomName(Text.empty().append(com.fracturesmp.entity.FighterEntity.tierTag(f.tier, Math.max(s.arc, Json.num(QUESTS.get(a.id), "minArc", 1)), true)).append(Text.literal(name).formatted(Formatting.RED)));
                     f.setCustomNameVisible(true);
                 }
                 f.questOwner = player.getUuid();
