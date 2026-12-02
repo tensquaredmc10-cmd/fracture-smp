@@ -91,6 +91,21 @@ public final class Cities {
                 Roads.pave(p, x, z, 3, styles[0].path());
             }
         });
+        // outer lane just inside the walls
+        BuildQueue.add(w, p -> {
+            int ro = (int) (r * 0.84);
+            if (square) {
+                for (int i = -ro; i <= ro; i++) {
+                    Roads.pave(p, cx + i, cz - ro, 2, styles[0].path());
+                    Roads.pave(p, cx + i, cz + ro, 2, styles[0].path());
+                    Roads.pave(p, cx - ro, cz + i, 2, styles[0].path());
+                    Roads.pave(p, cx + ro, cz + i, 2, styles[0].path());
+                }
+            } else for (double a = 0; a < 360; a += 0.6) {
+                int x = cx + (int) Math.round(Math.cos(Math.toRadians(a)) * ro), z = cz + (int) Math.round(Math.sin(Math.toRadians(a)) * ro);
+                Roads.pave(p, x, z, 2, styles[0].path());
+            }
+        });
         // lamps along roads
         BuildQueue.add(w, p -> {
             for (int o = 12; o < r - 6; o += 12) {
@@ -107,7 +122,7 @@ public final class Cities {
         for (int x = -r; x <= r; x++)
             for (int z = -r; z <= r; z++) {
                 double d = square ? Math.max(Math.abs(x), Math.abs(z)) : Math.sqrt(x * x + z * z);
-                boolean road = Math.abs(x) <= 3 || Math.abs(z) <= 3 || Math.abs(d - ring) <= 2
+                boolean road = Math.abs(x) <= 3 || Math.abs(z) <= 3 || Math.abs(d - ring) <= 2 || Math.abs(d - (int) (r * 0.84)) <= 1
                         || (d > 26 && Math.abs(Math.abs(x) - Math.abs(z)) <= 2); // diagonal streets
                 boolean outside = d > r - 8;
                 boolean zone = false;
@@ -203,7 +218,9 @@ public final class Cities {
 
     private static boolean isStreet(int x, int z, int r) {
         double d = Math.sqrt(x * x + z * z);
+        int outer = (int) (r * 0.84);
         return Math.abs(x) <= 3 || Math.abs(z) <= 3 || Math.abs(d - ringOf(r)) <= 2 || Math.abs(Math.max(Math.abs(x), Math.abs(z)) - ringOf(r)) <= 2
+                || Math.abs(d - outer) <= 1 || Math.abs(Math.max(Math.abs(x), Math.abs(z)) - outer) <= 1
                 || (d > 26 && Math.abs(Math.abs(x) - Math.abs(z)) <= 2);
     }
 
