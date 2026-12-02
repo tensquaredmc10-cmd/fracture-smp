@@ -132,7 +132,7 @@ public class FractureGameTests implements FabricGameTest {
                     for (com.fracturesmp.quest.QuestState.Active a : qs.active(hero.getUuid())) sb.append(a.id).append("@").append(a.step).append(a.spawned ? "S" : "").append(a.fighters.size()).append(a.chest == null ? "" : "C").append(" ");
                     com.fracturesmp.FractureMod.LOG.info("quest test round {}: todo={} active={} done={}", round[0], todo, sb, qs.done(hero.getUuid()));
                 }
-                if (qs.active(hero.getUuid()).size() < 4 && !todo.isEmpty()) com.fracturesmp.quest.SideQuests.accept(server, hero, todo.remove(0));
+                if (qs.active(hero.getUuid()).isEmpty() && !todo.isEmpty()) com.fracturesmp.quest.SideQuests.accept(server, hero, todo.remove(0));
                 com.fracturesmp.world.BuildQueue.flush(server);
                 com.fracturesmp.quest.SideQuests.autoComplete(server, hero);
                 com.fracturesmp.quest.SideQuests.tickPlayer(server, hero, 0);

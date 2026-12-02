@@ -545,6 +545,7 @@ public final class SideQuests {
             JsonObject obj = objective(a);
             if (obj == null) continue;
             String type = Json.str(obj, "type", "reach");
+            w.setChunkForced(a.target.getX() >> 4, a.target.getZ() >> 4, true); // a fake player loads no chunks
             switch (type) {
                 case "reach", "talk" -> player.refreshPositionAndAngles(a.target.getX() + 0.5, a.target.getY(), a.target.getZ() + 0.5, 0, 0);
                 case "collect" -> {
