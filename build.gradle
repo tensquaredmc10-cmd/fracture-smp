@@ -18,6 +18,14 @@ loom {
             runDir "build/gametest"
         }
     }
+    runs {
+        selftest {
+            inherit server
+            name "Real Terrain Self Test"
+            vmArg "-Dfracture.selftest=true"
+            runDir "build/selftest"
+        }
+    }
     mods {
         "fracture" {
             sourceSet sourceSets.main
