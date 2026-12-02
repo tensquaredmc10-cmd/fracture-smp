@@ -60,6 +60,8 @@ public class StoryState extends PersistentState {
     public final Set<String> regionsBuilt = new HashSet<>();
     public final Set<String> regionsQueued = new HashSet<>();
     public final Map<String, UUID> givers = new HashMap<>();
+    public int battleSpawned, battleProgress;
+    public UUID battleCommander;
 
     public static class Secret {
         public BlockPos pos;
@@ -199,6 +201,9 @@ public class StoryState extends PersistentState {
         nbt.put("regionsBuilt", writeStrings(regionsBuilt));
         nbt.put("regionsQueued", writeStrings(regionsQueued));
         nbt.put("givers", writeUuidMap(givers));
+        nbt.putInt("battleSpawned", battleSpawned);
+        nbt.putInt("battleProgress", battleProgress);
+        if (battleCommander != null) nbt.putUuid("battleCommander", battleCommander);
         return nbt;
     }
 
@@ -261,6 +266,9 @@ public class StoryState extends PersistentState {
         readStrings(nbt.getList("regionsBuilt", NbtElement.STRING_TYPE), s.regionsBuilt);
         readStrings(nbt.getList("regionsQueued", NbtElement.STRING_TYPE), s.regionsQueued);
         readUuidMap(nbt.getCompound("givers"), s.givers);
+        s.battleSpawned = nbt.getInt("battleSpawned");
+        s.battleProgress = nbt.getInt("battleProgress");
+        if (nbt.containsUuid("battleCommander")) s.battleCommander = nbt.getUuid("battleCommander");
         return s;
     }
 

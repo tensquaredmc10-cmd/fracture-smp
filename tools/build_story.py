@@ -1,7 +1,7 @@
 """Writes the story JSON into src/main/resources/data/fracture/story/. Run: python3 tools/build_story.py"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import story_s1, story_s2, story_s3, story_chapters, quests
+import story_s1, story_s2, story_s3, story_chapters, war_campaigns, quests
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "data", "fracture", "story")
 arcs = [story_s1.arc1(), story_s1.arc2(), story_s1.arc3(), story_s1.arc4(), story_s1.arc5(),
@@ -9,6 +9,7 @@ arcs = [story_s1.arc1(), story_s1.arc2(), story_s1.arc3(), story_s1.arc4(), stor
         story_s3.arc11(), story_s3.arc12(), story_s3.arc13()]
 
 story_chapters.apply(arcs)
+war_campaigns.apply(arcs)
 os.makedirs(os.path.join(OUT, "arcs"), exist_ok=True)
 problems = []
 for i, a in enumerate(arcs, 1):

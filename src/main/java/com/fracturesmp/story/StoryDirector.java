@@ -151,6 +151,20 @@ public final class StoryDirector {
             case "clues" -> {
                 for (String f : new ArrayList<>(s.flags)) if (f.startsWith("_witness:")) s.flags.add("_clue:" + f.substring(9));
             }
+            case "battle" -> {
+                if (s.timer < 5) return;
+                BlockPos c = resolve(w, s, step, hero);
+                hero.refreshPositionAndAngles(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0, 0);
+                for (UUID id : new ArrayList<>(s.fightHostiles)) {
+                    Entity e = w.getEntity(id);
+                    if (e instanceof FighterEntity f && f.isAlive() && !f.surrendered) {
+                        if (f.yields) f.surrender();
+                        else f.kill();
+                    } else if (e == null) s.fightHostiles.remove(id);
+                }
+                s.battleProgress += 200;
+                if ("survive".equals(Json.str(step, "mode", ""))) s.timer = Math.max(s.timer, Json.num(step, "seconds", 120) * 20);
+            }
             case "secret" -> {
                 if (autopilot == 1 && !s.secrets.isEmpty()) {
                     BlockEntity be = w.getBlockEntity(s.secrets.get(s.secrets.size() - 1).pos);
@@ -211,6 +225,7 @@ public final class StoryDirector {
                 if (r.chest != null) s.secrets.add(sec);
             }
             case "fight" -> spawnFight(server, w, s, hero, step);
+            case "battle" -> Battles.enter(server, w, s, hero, step, resolve(w, s, step, hero));
             case "npc" -> {
                 BlockPos c = resolve(w, s, step, hero);
                 String who = Json.str(step, "char", "kael");
@@ -299,6 +314,16 @@ public final class StoryDirector {
                 return updateDialogue(server, s, step, type);
             case "fight":
                 return updateFight(server, w, s, hero, step);
+            case "battle": {
+                if (!Battles.update(server, w, s, hero, step, resolve(w, s, step, hero))) return null;
+                for (UUID id : s.fightAllies) {
+                    Entity e = w.getEntity(id);
+                    if (e != null) e.discard();
+                }
+                s.fightAllies.clear();
+                Ops.run(server, s, Json.arr(step, "win"));
+                return s.finished ? null : -1;
+            }
             case "collect":
                 return updateCollect(s, hero, step);
             case "reach":
@@ -538,6 +563,10 @@ public final class StoryDirector {
         return s.finished ? null : -1;
     }
 
+    static FighterEntity spawnFighter(ServerWorld w, StoryState s, ServerPlayerEntity hero, String who, String tier, String kit, boolean hostile, boolean yields, Vec3d xz, int nearY) {
+        return spawn(w, s, hero, who, tier, kit, hostile, yields, placeOn(w, xz, nearY));
+    }
+
     private static FighterEntity spawn(ServerWorld w, StoryState s, ServerPlayerEntity hero, String who, String tier, String kit, boolean hostile, boolean yields, Vec3d pos) {
         FighterEntity f = ModEntities.FIGHTER.create(w);
         if (f == null) throw new IllegalStateException("Could not create fighter");
@@ -552,6 +581,9 @@ public final class StoryDirector {
     }
 
     private static Vec3d placeOn(ServerWorld w, Vec3d p, int nearY) {
+        w.getChunk(((int) Math.floor(p.x)) >> 4, ((int) Math.floor(p.z)) >> 4);
+        int top = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(p.x), (int) Math.floor(p.z));
+        if (Math.abs(top - nearY) <= 10) nearY = top;
         BlockPos b = BlockPos.ofFloored(p.x, nearY, p.z);
         for (int dy = 0; dy < 6; dy++) {
             BlockPos up = b.up(dy);
@@ -689,6 +721,7 @@ public final class StoryDirector {
     }
 
     private static void cleanupFight(MinecraftServer server, StoryState s) {
+        Battles.hideBar();
         ServerWorld w = server.getOverworld();
         List<UUID> all = new ArrayList<>(s.fightHostiles);
         all.addAll(s.fightAllies);

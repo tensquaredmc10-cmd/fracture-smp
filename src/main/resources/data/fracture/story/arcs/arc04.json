@@ -671,6 +671,289 @@
     "Who in this city calls themselves your friend?"
    ],
    "choices": []
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "War 4.1: Smoke in the Market",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "The Syndicate is striking back. They're in the Crossroads market.",
+    "Hold the square."
+   ],
+   "choices": [],
+   "if": "alive:ivy"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Hold the square."
+   ],
+   "if": "dead:ivy"
+  },
+  {
+   "type": "battle",
+   "name": "Smoke in the Market",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "syndicate",
+     "tier": "grunt",
+     "kit": "assassin",
+     "weight": 2
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 7,
+   "seconds": 90,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 90 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "at": "hero"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "War 4.2: The Dark Fields",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:A hamlet went dark last night. Invisible killers in the wheat."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "purge_2",
+   "size": 16,
+   "style": "dark",
+   "region": [
+    -133,
+    216
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Dark Fields",
+   "radius": 12,
+   "height": 8,
+   "place": "purge_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Dark Fields",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "syndicate",
+     "tier": "grunt",
+     "kit": "assassin",
+     "weight": 2
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 120 seconds against endless waves.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "purge_2"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "War 4.3: The Lieutenant",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "ivy",
+   "lines": [
+    "Nobody's lieutenant leads the raids. Find him."
+   ],
+   "choices": [],
+   "if": "alive:ivy"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Nobody's lieutenant leads the raids. Find him."
+   ],
+   "if": "dead:ivy"
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "purge_3",
+   "size": 16,
+   "style": "ash",
+   "region": [
+    106,
+    -214
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Lieutenant",
+   "radius": 12,
+   "height": 8,
+   "place": "purge_3"
+  },
+  {
+   "type": "battle",
+   "name": "The Lieutenant",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "syndicate",
+     "tier": "grunt",
+     "kit": "assassin",
+     "weight": 2
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    }
+   ],
+   "total": 32,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Cut through the army and kill their commander.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "syndicate",
+    "tier": "champion",
+    "kit": "assassin",
+    "name": "Lieutenant Hush"
+   },
+   "place": "purge_3"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "War 4.4: Burn the Nest",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Their last nest. Every one of them, or they'll be back."
+   ],
+   "choices": []
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "purge_4",
+   "size": 16,
+   "style": "deep",
+   "region": [
+    32,
+    -174
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Burn the Nest",
+   "radius": 12,
+   "height": 8,
+   "place": "purge_4"
+  },
+  {
+   "type": "battle",
+   "name": "Burn the Nest",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "syndicate",
+     "tier": "grunt",
+     "kit": "assassin",
+     "weight": 2
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "syndicate",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    }
+   ],
+   "total": 40,
+   "maxAlive": 9,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:golden_apple*2"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "purge_4"
   }
  ]
 }

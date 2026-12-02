@@ -398,6 +398,611 @@
    ]
   },
   {
+   "type": "do",
+   "do": [
+    "msg:The coalition marches on the Hollow Waste. The Engine's cult is waiting."
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 12.1: The Outer Pylons",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The coalition is behind you. The whole cult is in front of you."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "engine_1",
+   "size": 16,
+   "style": "engine",
+   "region": [
+    192,
+    250
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Outer Pylons",
+   "radius": 12,
+   "height": 8,
+   "place": "engine_1"
+  },
+  {
+   "type": "battle",
+   "name": "The Outer Pylons",
+   "mode": "capture",
+   "army": [
+    {
+     "char": "cultist",
+     "tier": "grunt",
+     "kit": "tnt",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 11,
+   "seconds": 80,
+   "radius": 6,
+   "allies": [],
+   "hint": "Clear the flag and stand on it until it is yours (80 s).",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "engine_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 12.2: The Ash Wall",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The coalition is behind you. The whole cult is in front of you."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "engine_2",
+   "size": 16,
+   "style": "engine",
+   "region": [
+    416,
+    295
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Ash Wall",
+   "radius": 12,
+   "height": 8,
+   "place": "engine_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Ash Wall",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "cultist",
+     "tier": "grunt",
+     "kit": "tnt",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 50,
+   "maxAlive": 11,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "if": "flag:coal_draxis"
+    },
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "if": "flag:coal_sola"
+    },
+    {
+     "char": "corr",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "if": "flag:coal_corr"
+    },
+    {
+     "char": "silas",
+     "tier": "champion",
+     "kit": "potion",
+     "if": "flag:silas_believed"
+    }
+   ],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "engine_2"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 12.3: Supply Line",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The coalition is behind you. The whole cult is in front of you."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "engine_3",
+   "size": 16,
+   "style": "engine",
+   "region": [
+    458,
+    411
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Supply Line",
+   "radius": 12,
+   "height": 8,
+   "place": "engine_3"
+  },
+  {
+   "type": "battle",
+   "name": "Supply Line",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "cultist",
+     "tier": "grunt",
+     "kit": "tnt",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 11,
+   "seconds": 140,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 140 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "engine_3"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 12.4: The Cult General",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The coalition is behind you. The whole cult is in front of you."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "engine_4",
+   "size": 16,
+   "style": "engine",
+   "region": [
+    178,
+    208
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Cult General",
+   "radius": 12,
+   "height": 8,
+   "place": "engine_4"
+  },
+  {
+   "type": "battle",
+   "name": "The Cult General",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "cultist",
+     "tier": "grunt",
+     "kit": "tnt",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 50,
+   "maxAlive": 11,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "if": "flag:coal_draxis"
+    },
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "if": "flag:coal_sola"
+    },
+    {
+     "char": "corr",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "if": "flag:coal_corr"
+    },
+    {
+     "char": "silas",
+     "tier": "champion",
+     "kit": "potion",
+     "if": "flag:silas_believed"
+    }
+   ],
+   "hint": "Cut through the army and kill their commander.",
+   "win": [
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:golden_apple*2"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "cultist",
+    "tier": "champion",
+    "kit": "tnt",
+    "name": "General Cinder"
+   },
+   "place": "engine_4"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 12.5: The Black Night",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The coalition is behind you. The whole cult is in front of you."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "engine_5",
+   "size": 16,
+   "style": "engine",
+   "region": [
+    491,
+    313
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Black Night",
+   "radius": 12,
+   "height": 8,
+   "place": "engine_5"
+  },
+  {
+   "type": "battle",
+   "name": "The Black Night",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "cultist",
+     "tier": "grunt",
+     "kit": "tnt",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 11,
+   "seconds": 200,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 200 seconds against endless waves.",
+   "win": [
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:cooked_beef*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "engine_5"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 12.6: The Inner Pylons",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The coalition is behind you. The whole cult is in front of you."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "engine_6",
+   "size": 16,
+   "style": "engine",
+   "region": [
+    157,
+    302
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Inner Pylons",
+   "radius": 12,
+   "height": 8,
+   "place": "engine_6"
+  },
+  {
+   "type": "battle",
+   "name": "The Inner Pylons",
+   "mode": "capture",
+   "army": [
+    {
+     "char": "cultist",
+     "tier": "grunt",
+     "kit": "tnt",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 11,
+   "seconds": 100,
+   "radius": 6,
+   "allies": [],
+   "hint": "Clear the flag and stand on it until it is yours (100 s).",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "engine_6"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 12.7: The Fanatics",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The coalition is behind you. The whole cult is in front of you."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "engine_7",
+   "size": 16,
+   "style": "engine",
+   "region": [
+    274,
+    479
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Fanatics",
+   "radius": 12,
+   "height": 8,
+   "place": "engine_7"
+  },
+  {
+   "type": "battle",
+   "name": "The Fanatics",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "cultist",
+     "tier": "grunt",
+     "kit": "tnt",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 64,
+   "maxAlive": 11,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [
+    {
+     "char": "draxis",
+     "tier": "champion",
+     "kit": "mace",
+     "if": "flag:coal_draxis"
+    },
+    {
+     "char": "sola",
+     "tier": "champion",
+     "kit": "crossbow",
+     "if": "flag:coal_sola"
+    },
+    {
+     "char": "corr",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "if": "flag:coal_corr"
+    },
+    {
+     "char": "silas",
+     "tier": "champion",
+     "kit": "potion",
+     "if": "flag:silas_believed"
+    }
+   ],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "engine_7"
+  },
+  {
    "type": "build",
    "structure": "engine",
    "name": "engine",

@@ -144,6 +144,473 @@
    ]
   },
   {
+   "type": "do",
+   "do": [
+    "msg:Every army left on the server marches on the Crossroads. Whoever holds spawn holds the switch beneath it."
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Final War 13.1: The Gates",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The battle for spawn continues."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Hurry to the gates",
+   "radius": 12,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    92
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Gates",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "weight": 2
+    },
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 12,
+   "seconds": 150,
+   "radius": 6,
+   "allies": [],
+   "hint": "The Final War. Use everything you have.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "at": [
+    0,
+    0,
+    92
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Final War 13.2: The Plaza",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The battle for spawn continues."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Hurry to the plaza",
+   "radius": 12,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    18
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Plaza",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "weight": 2
+    },
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    }
+   ],
+   "total": 60,
+   "maxAlive": 12,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "The Final War. Use everything you have.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "at": [
+    0,
+    0,
+    18
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Final War 13.3: The Keep",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The battle for spawn continues."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Hurry to the keep",
+   "radius": 12,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    -57
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Keep",
+   "mode": "capture",
+   "army": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "weight": 2
+    },
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 12,
+   "seconds": 100,
+   "radius": 6,
+   "allies": [],
+   "hint": "The Final War. Use everything you have.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "at": [
+    0,
+    0,
+    -57
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Final War 13.4: The Long Night",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The battle for spawn continues."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Hurry to the long night",
+   "radius": 12,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    30
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Long Night",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "weight": 2
+    },
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 12,
+   "seconds": 240,
+   "radius": 6,
+   "allies": [],
+   "hint": "The Final War. Use everything you have.",
+   "win": [
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:golden_apple*2"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "at": [
+    0,
+    0,
+    30
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Final War 13.5: The Last General",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The battle for spawn continues."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Hurry to the last general",
+   "radius": 12,
+   "height": 8,
+   "at": [
+    0,
+    0,
+    50
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Last General",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "loyalist",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "axe_shield",
+     "weight": 2
+    },
+    {
+     "char": "puppet_agent",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "cultist",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    }
+   ],
+   "total": 70,
+   "maxAlive": 12,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "The Final War. Use everything you have.",
+   "win": [
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:cooked_beef*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "raider",
+    "tier": "champion",
+    "kit": "copy",
+    "name": "The Last General"
+   },
+   "at": [
+    0,
+    0,
+    50
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
    "type": "build",
    "structure": "room",
    "name": "core",

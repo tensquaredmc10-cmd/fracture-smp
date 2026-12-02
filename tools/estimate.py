@@ -130,6 +130,24 @@ class Walker:
                             self.dead.add(e["char"]) if e["char"] in ("silas",) else None
                 mins["fights"] += n + 3.0   # + healing, eating, regearing between fights
                 self.run(s.get("win", []))
+            elif t == "battle":
+                if s.get("at") != "hero":
+                    self.pos = self.where(s)
+                per = {}
+                for e in s["army"]:
+                    if self.cond(e.get("if", "true")):
+                        per[e["tier"]] = per.get(e["tier"], 0) + e.get("weight", 1)
+                wsum = sum(per.values()) or 1
+                avg = sum({"grunt": 0.5, "elite": 1.0, "champion": 3.0}[k] * v for k, v in per.items()) / wsum
+                mode = s["mode"]
+                if mode == "annihilate":
+                    m = s["total"] * avg
+                elif mode == "commander":
+                    m = s["total"] * 0.6 * avg + 3
+                else:
+                    m = s["seconds"] / 60 * 1.6 + s["maxAlive"] * avg * 0.5
+                mins["fights"] += m + 5   # + gearing up, healing, a retreat or two
+                self.run(s.get("win", []))
             elif t == "collect":
                 item = s["item"].split(":")[1]
                 mins["gather"] += ITEM_MIN.get(item, 0.5) * s["count"] + 3

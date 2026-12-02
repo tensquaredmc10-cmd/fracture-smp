@@ -161,3 +161,20 @@ def clues(intro, npcs, hint="Question the witnesses (right-click the glowing peo
 
 def gear(tier, hint, pieces=4):
     return {"type": "gear", "tier": tier, "pieces": pieces, "hint": hint}
+
+
+def soldier(who, tier="grunt", kit="sword", weight=1, if_=None):
+    e = {"char": who, "tier": tier, "kit": kit, "weight": weight}
+    if if_:
+        e["if"] = if_
+    return e
+
+
+def battle(name, mode, army, total=30, max_alive=8, seconds=120, radius=6, commander=None, allies=None, hint="",
+           win=None, at=None, place=None, offset=None, region=None, per_wave=3, ring=20):
+    s = {"type": "battle", "name": name, "mode": mode, "army": army, "total": total, "maxAlive": max_alive,
+         "seconds": seconds, "radius": radius, "allies": allies or [], "hint": hint, "win": win or [],
+         "perWave": per_wave, "ring": ring}
+    if commander:
+        s["commander"] = commander
+    return _where(s, at, place, offset, region)

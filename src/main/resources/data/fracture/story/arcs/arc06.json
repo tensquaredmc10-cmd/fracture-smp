@@ -19,6 +19,278 @@
   {
    "type": "do",
    "do": [
+    "msg:Every empire wants your head. Wherever you stand, they will find you."
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Manhunt 6.1: Caught in the Open",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Bounty hunters. A lot of them."
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "Caught in the Open",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "hunter",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 120 seconds against endless waves.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "at": "hero"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Manhunt 6.2: The Toll Bridge",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:They've blocked every road. Break through."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "hunt_2",
+   "size": 16,
+   "style": "spawn",
+   "region": [
+    117,
+    -274
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Toll Bridge",
+   "radius": 12,
+   "height": 8,
+   "place": "hunt_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Toll Bridge",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "hunter",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "hunt_2"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Manhunt 6.3: The Hunt Master",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The guild sent its best. Kill the hunt master and the rest lose their nerve."
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Hunt Master",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "hunter",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Cut through the army and kill their commander.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "hunter",
+    "tier": "champion",
+    "kit": "pearl",
+    "name": "Hunt Master Vael"
+   },
+   "at": "hero"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Manhunt 6.4: Last Stand at the Mill",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Cornered at an old mill. Hold until nightfall."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "hunt_4",
+   "size": 16,
+   "style": "spawn",
+   "region": [
+    -216,
+    -178
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Last Stand at the Mill",
+   "radius": 12,
+   "height": 8,
+   "place": "hunt_4"
+  },
+  {
+   "type": "battle",
+   "name": "Last Stand at the Mill",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    },
+    {
+     "char": "hunter",
+     "tier": "elite",
+     "kit": "pearl",
+     "weight": 1
+    },
+    {
+     "char": "hunter",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 9,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 120 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:golden_apple*2"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "hunt_4"
+  },
+  {
+   "type": "do",
+   "do": [
     "trust:draxis:-10",
     "trust:sola:-10",
     "trust:corr:-5"

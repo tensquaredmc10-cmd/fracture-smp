@@ -442,6 +442,326 @@
    "hint": "Try the railgun: hold to charge, release to fire.",
    "win": [],
    "at": "hero"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Word of the railgun spread. Every army on the server wants it."
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 8.1: The Outer Ring",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "They're at the outer ring. Hold the line."
+   ],
+   "choices": [],
+   "if": "alive:tess"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:They're at the outer ring. Hold the line."
+   ],
+   "if": "dead:tess"
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "forge_1",
+   "size": 14,
+   "style": "forge",
+   "region": [
+    -110,
+    334
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Outer Ring",
+   "radius": 12,
+   "height": 8,
+   "place": "forge_1"
+  },
+  {
+   "type": "battle",
+   "name": "The Outer Ring",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "raider",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 110,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 110 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "forge_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 8.2: Sappers",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "Sappers with TNT are digging under the walls. Kill them all."
+   ],
+   "choices": [],
+   "if": "alive:tess"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Sappers with TNT are digging under the walls. Kill them all."
+   ],
+   "if": "dead:tess"
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "forge_2",
+   "size": 14,
+   "style": "forge",
+   "region": [
+    71,
+    327
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Sappers",
+   "radius": 12,
+   "height": 8,
+   "place": "forge_2"
+  },
+  {
+   "type": "battle",
+   "name": "Sappers",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "raider",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 40,
+   "maxAlive": 9,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "forge_2"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 8.3: The Long Night",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:They won't stop. Neither will we."
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Long Night",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "raider",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 10,
+   "seconds": 180,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 180 seconds against endless waves.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "at": "hero"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Siege 8.4: The Siege General",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "Their general is on the hill. Railgun range."
+   ],
+   "choices": [],
+   "if": "alive:tess"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Their general is on the hill. Railgun range."
+   ],
+   "if": "dead:tess"
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "forge_4",
+   "size": 16,
+   "style": "ash",
+   "region": [
+    138,
+    348
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Siege General",
+   "radius": 12,
+   "height": 8,
+   "place": "forge_4"
+  },
+  {
+   "type": "battle",
+   "name": "The Siege General",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "raider",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "raider",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ironvale",
+     "tier": "elite",
+     "kit": "mace",
+     "weight": 2
+    },
+    {
+     "char": "sunreach",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 40,
+   "maxAlive": 10,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Cut through the army and kill their commander.",
+   "win": [
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:golden_apple*2"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "ironvale",
+    "tier": "champion",
+    "kit": "mace",
+    "name": "Siege General Hask"
+   },
+   "place": "forge_4"
   }
  ]
 }

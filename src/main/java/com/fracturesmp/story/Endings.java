@@ -18,6 +18,7 @@ public final class Endings {
         JsonObject e = StoryData.ending(id);
         String title = e == null ? id : Json.str(e, "title", id);
         s.ending = id;
+        Battles.hideBar();
         com.fracturesmp.FractureMod.LOG.info("Ending reached: {} (arc {})", id, s.arc);
         s.finished = true;
         s.markDirty();

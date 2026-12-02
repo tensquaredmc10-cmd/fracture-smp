@@ -77,6 +77,8 @@ def wild_spot(near=(0, 0), dmin=150, dmax=500):
         import story_chapters
         story_chapters.arc1_post(); story_chapters.arc2_post(); story_chapters.arc5_post(); story_chapters.arc6_mid()
         story_chapters.arc6_post(); story_chapters.arc7_pre(); story_chapters.arc12_pre()
+        import war_campaigns
+        war_campaigns.all_spots()
         AVOID.extend((x, z, 30) for x, z in story_chapters.CHAPTER_SPOTS)
         wild_spot.init = True
     for _ in range(500):

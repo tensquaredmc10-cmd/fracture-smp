@@ -549,6 +549,754 @@
    "do": [
     "renown:+5"
    ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The Mandate's war spreads to every road and hamlet."
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.1: Roadblock",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_1",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -341,
+    -328
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Roadblock",
+   "radius": 12,
+   "height": 8,
+   "place": "law_1"
+  },
+  {
+   "type": "battle",
+   "name": "Roadblock",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 36,
+   "maxAlive": 10,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "law_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.2: The Hamlet Uprising",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_2",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -201,
+    -381
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Hamlet Uprising",
+   "radius": 12,
+   "height": 8,
+   "place": "law_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Hamlet Uprising",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 30,
+   "maxAlive": 10,
+   "seconds": 110,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 110 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "law_2"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.3: The Armory",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_3",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -444,
+    -363
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Armory",
+   "radius": 12,
+   "height": 8,
+   "place": "law_3"
+  },
+  {
+   "type": "battle",
+   "name": "The Armory",
+   "mode": "capture",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 30,
+   "maxAlive": 10,
+   "seconds": 80,
+   "radius": 6,
+   "allies": [],
+   "hint": "Clear the flag and stand on it until it is yours (80 s).",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "law_3"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.4: The Iron Column",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_4",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -298,
+    -371
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Iron Column",
+   "radius": 12,
+   "height": 8,
+   "place": "law_4"
+  },
+  {
+   "type": "battle",
+   "name": "The Iron Column",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 48,
+   "maxAlive": 10,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:golden_apple*2"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "law_4"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.5: Night of Warrants",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_5",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -301,
+    -85
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Night of Warrants",
+   "radius": 12,
+   "height": 8,
+   "place": "law_5"
+  },
+  {
+   "type": "battle",
+   "name": "Night of Warrants",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 30,
+   "maxAlive": 10,
+   "seconds": 170,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 170 seconds against endless waves.",
+   "win": [
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:cooked_beef*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "law_5"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.6: The Warden",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_6",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -343,
+    -451
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Warden",
+   "radius": 12,
+   "height": 8,
+   "place": "law_6"
+  },
+  {
+   "type": "battle",
+   "name": "The Warden",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 44,
+   "maxAlive": 10,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Cut through the army and kill their commander.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "enforcer",
+    "tier": "champion",
+    "kit": "sword_shield",
+    "name": "Warden Kesh"
+   },
+   "place": "law_6"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.7: The Bridge of Writs",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_7",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -171,
+    -308
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Bridge of Writs",
+   "radius": 12,
+   "height": 8,
+   "place": "law_7"
+  },
+  {
+   "type": "battle",
+   "name": "The Bridge of Writs",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 30,
+   "maxAlive": 10,
+   "seconds": 130,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 130 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "law_7"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Law War 11.8: The Last Courthouse",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The law, or the outlaws. Tonight you decide with steel."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "law_8",
+   "size": 16,
+   "style": "law",
+   "region": [
+    -121,
+    -360
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Last Courthouse",
+   "radius": 12,
+   "height": 8,
+   "place": "law_8"
+  },
+  {
+   "type": "battle",
+   "name": "The Last Courthouse",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "outlaw",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "outlaw",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1,
+     "if": "flag:lawman"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 3,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "grunt",
+     "kit": "axe_shield",
+     "weight": 2,
+     "if": "flag:outlaw"
+    },
+    {
+     "char": "enforcer",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2,
+     "if": "flag:outlaw"
+    }
+   ],
+   "total": 60,
+   "maxAlive": 10,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "law_8"
   }
  ]
 }
