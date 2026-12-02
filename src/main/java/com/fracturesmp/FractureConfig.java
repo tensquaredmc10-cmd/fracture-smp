@@ -14,7 +14,7 @@ public final class FractureConfig {
     /** true = hardcore story (death ends it). false = practice: you respawn and the story carries on. */
     public static boolean oneLife = true;
     /** Multiplies army size and how many enemies are on the field at once in war battles (0.5 = half, 2 = double). */
-    public static double battleScale = 1.0;
+    public static double battleScale = 1.5;
 
     public static void load() {
         Path file = FabricLoader.getInstance().getConfigDir().resolve("fracture.properties");
@@ -25,7 +25,7 @@ public final class FractureConfig {
             }
             autoStart = Boolean.parseBoolean(p.getProperty("autoStart", "true"));
             com.fracturesmp.world.BuildQueue.budgetPerTick = Integer.parseInt(p.getProperty("buildSpeed", "3500"));
-            battleScale = Double.parseDouble(p.getProperty("battleScale", "1.0"));
+            battleScale = Double.parseDouble(p.getProperty("battleScale", "1.5"));
             oneLife = Boolean.parseBoolean(p.getProperty("oneLife", "true"));
             p.setProperty("oneLife", String.valueOf(oneLife));
             p.setProperty("battleScale", String.valueOf(battleScale));
