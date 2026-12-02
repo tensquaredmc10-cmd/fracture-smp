@@ -5,7 +5,7 @@ A 13-arc hardcore story + PvP mod for **Minecraft 1.21.1 (Fabric)**. Empires ris
 ## Install
 1. Install Fabric Loader for 1.21.1 and **Fabric API**.
 2. Download the newest `fracture-smp-x.y.z.jar` from the **Releases** page (or the latest Actions run) and put it in `mods/`.
-3. Make a new world (Hardcore recommended), stand where you want spawn to be, and run **`/fracture start`**.
+3. Make a new world (Hardcore recommended) and join. The story **starts by itself**: the Crossroads is built around world spawn (takes a minute or two), then Arc 1 begins.
 
 ## Commands
 | Command | What it does |
@@ -16,6 +16,16 @@ A 13-arc hardcore story + PvP mod for **Minecraft 1.21.1 (Fabric)**. Empires ris
 | `/fracture choose <n>` | Pick a dialogue choice from chat. |
 | `/fracture echo` | After your story ends: start a new life (New Game+). |
 | `/fracture skip`, `/fracture arc <n>`, `/fracture reset` | Op only, for testing. |
+
+## The map
+Built from vanilla blocks around spawn as the story reaches each region (or when you travel within 400 blocks):
+the **Crossroads** (walled Covenant capital, ~70 houses, keep, colosseum, market), **Ironvale**, **Sunreach**, **Fleet Haven**,
+**the Mandate**, **the Forge** volcano, **the Ashlands**, **the Undervault**, **the Edge**, **the Hollow Waste**, eight hamlets, and roads with lanterns between them.
+`config/fracture.properties`: `autoStart`, `buildSpeed` (blocks per tick, default 3500).
+
+## Side quests
+**252 side quests** from 15 quest givers (gold `[!]` over their heads; right-click them): a 30-rank Arena Ladder, bounties, deliveries,
+gathering orders, exploration, 20 relic hunts, six 6-part faction chains and late-game Edge challenges. `/quests` shows progress; `/quests abandon <n>`.
 
 ## What's in it
 - **13 arcs, 14 endings (4 secret)** driven by Trust, Fear, Renown, Crown and ~150 story flags.
