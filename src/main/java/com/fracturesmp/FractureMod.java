@@ -34,8 +34,10 @@ public class FractureMod implements ModInitializer {
                 context.server().execute(() -> StoryDirector.onChoice(context.player(), payload.index())));
 
         StoryData.load();
+        com.fracturesmp.quest.SideQuests.load();
+        FractureConfig.load();
         FractureCommands.register();
         StoryEvents.register();
-        LOG.info("Fracture SMP loaded: {} arcs", StoryData.arcCount());
+        LOG.info("Fracture SMP loaded: {} arcs, {} side quests", StoryData.arcCount(), com.fracturesmp.quest.SideQuests.count());
     }
 }

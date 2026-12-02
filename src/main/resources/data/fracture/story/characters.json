@@ -179,5 +179,98 @@
     "name": "???",
     "skin": "steve",
     "color": "dark_gray"
+  },
+  "captain_aldric": {
+    "name": "Captain Aldric",
+    "skin": "steve",
+    "color": "blue"
+  },
+  "mira": {
+    "name": "Mira the Merchant",
+    "skin": "alex",
+    "color": "yellow"
+  },
+  "vex": {
+    "name": "Arena Master Vex",
+    "skin": "efe",
+    "color": "red"
+  },
+  "old_tomas": {
+    "name": "Old Tomas",
+    "skin": "noor",
+    "color": "gray"
+  },
+  "pell": {
+    "name": "Courier Pell",
+    "skin": "kai",
+    "color": "aqua"
+  },
+  "brann": {
+    "name": "Quartermaster Brann",
+    "skin": "makena",
+    "color": "dark_red"
+  },
+  "kora": {
+    "name": "Sergeant Kora",
+    "skin": "ari",
+    "color": "red"
+  },
+  "lin": {
+    "name": "Treasurer Lin",
+    "skin": "sunny",
+    "color": "gold"
+  },
+  "odette": {
+    "name": "Spymaster Odette",
+    "skin": "zuri",
+    "color": "light_purple"
+  },
+  "grell": {
+    "name": "Bosun Grell",
+    "skin": "steve",
+    "color": "dark_aqua"
+  },
+  "nim": {
+    "name": "Cartographer Nim",
+    "skin": "alex",
+    "color": "aqua"
+  },
+  "hale": {
+    "name": "Deputy Hale",
+    "skin": "noor",
+    "color": "white"
+  },
+  "ottar": {
+    "name": "Smith Ottar",
+    "skin": "makena",
+    "color": "gold"
+  },
+  "edda": {
+    "name": "Farmer Edda",
+    "skin": "sunny",
+    "color": "green"
+  },
+  "sable": {
+    "name": "Wanderer Sable",
+    "skin": "ari",
+    "color": "dark_purple"
+  },
+  "duelist": {
+    "name": "Duelist",
+    "skin": "kai",
+    "color": "red",
+    "generic": true
+  },
+  "bandit": {
+    "name": "Bandit",
+    "skin": "steve",
+    "color": "gray",
+    "generic": true
+  },
+  "covenant_bandit": {
+    "name": "Road Bandit",
+    "skin": "ari",
+    "color": "gray",
+    "generic": true
   }
 }

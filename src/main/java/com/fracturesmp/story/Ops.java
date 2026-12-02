@@ -85,6 +85,15 @@ public final class Ops {
                 Strikes.bombard(world, c, Integer.parseInt(b[0]), b.length > 1 ? Integer.parseInt(b[1]) : 10);
             }
             case "ending" -> Endings.run(server, s, arg);
+            case "strike" -> {
+                com.fracturesmp.world.Regions.Region r = com.fracturesmp.world.Regions.get(arg);
+                if (r != null) {
+                    BlockPos c = StoryDirector.ground(world, s.anchor.getX() + r.x(), s.anchor.getZ() + r.z(), 0);
+                    Strikes.nuke(world, net.minecraft.util.math.Vec3d.ofCenter(c), null);
+                    Strikes.nuke(world, net.minecraft.util.math.Vec3d.ofCenter(c.add(30, 0, 20)), null);
+                    Strikes.nuke(world, net.minecraft.util.math.Vec3d.ofCenter(c.add(-30, 0, -20)), null);
+                }
+            }
             default -> com.fracturesmp.FractureMod.LOG.warn("Unknown story op: {}", op);
         }
         s.markDirty();

@@ -15,12 +15,12 @@
    "type": "build",
    "structure": "arena",
    "name": "throne",
-   "size": 14,
+   "size": 12,
    "style": "throne",
    "at": [
     0,
     0,
-    -20
+    -57
    ]
   },
   {
@@ -30,7 +30,7 @@
   },
   {
    "type": "reach",
-   "hint": "Storm the Spawn Throne",
+   "hint": "Storm the Covenant Keep: the throne courtyard north of the plaza",
    "radius": 6,
    "height": 8,
    "place": "throne"
@@ -103,7 +103,7 @@
   },
   {
    "type": "chat",
-   "text": "New region: the Ashlands, 300 blocks east.",
+   "text": "New region: the Ashlands, 300 blocks east. Ironvale rises to the north-east, Sunreach to the south-west.",
    "pause": 50
   },
   {

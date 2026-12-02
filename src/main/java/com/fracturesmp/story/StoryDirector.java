@@ -59,6 +59,10 @@ public final class StoryDirector {
     public static void tick(MinecraftServer server) {
         ticks++;
         Strikes.tick(server);
+        com.fracturesmp.world.BuildQueue.tick(server);
+        com.fracturesmp.world.Regions.tick(server, ticks);
+        com.fracturesmp.quest.SideQuests.tick(server, ticks);
+        autoStart(server);
         StoryState s = StoryState.get(server);
         if (ticks % 20 == 0) {
             tickSecrets(server, s);
@@ -280,6 +284,22 @@ public final class StoryDirector {
                 return updateRescue(server, w, s, hero, step);
             case "destroy":
                 return updateDestroy(w, s, hero, step);
+            case "await_build": {
+                String region = Json.str(step, "region", "crossroads");
+                if (s.regionsBuilt.contains(region)) {
+                    if (Json.bool(step, "teleport", false)) {
+                        BlockPos c = regionCenter(w, s);
+                        for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) p.requestTeleport(c.getX() + 0.5, c.getY() + 1, c.getZ() + 6.5);
+                        if (testHero != null) testHero.refreshPositionAndAngles(c.getX() + 0.5, c.getY() + 1, c.getZ() + 6.5, 0, 0);
+                    }
+                    return -1;
+                }
+                if (s.timer % 20 == 0) {
+                    for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList())
+                        p.sendMessage(Text.literal("The world is being built around you... (" + com.fracturesmp.world.BuildQueue.pending() + " pieces left)").formatted(Formatting.GRAY), true);
+                }
+                return null;
+            }
             default:
                 return -1;
         }
@@ -349,6 +369,10 @@ public final class StoryDirector {
     }
 
     public static void onChoice(ServerPlayerEntity player, int index) {
+        if (index >= com.fracturesmp.quest.SideQuests.OFFER - 1) {
+            com.fracturesmp.quest.SideQuests.onChoice(player, index);
+            return;
+        }
         StoryState s = StoryState.get(player.getServer());
         if (!s.started || s.finished || !player.getUuid().equals(s.hero)) return;
         pendingChoice = index;
@@ -443,6 +467,7 @@ public final class StoryDirector {
 
     public static void onSurrender(MinecraftServer server, FighterEntity f) {
         StoryState s = StoryState.get(server);
+        if (f.questOwner != null) return; // side quest enemy
         s.fightHostiles.remove(f.getUuid());
         s.surrendered.put(f.charId, f.getUuid());
         s.markDirty();
@@ -451,7 +476,9 @@ public final class StoryDirector {
 
     /** Called when any fighter dies. */
     public static void onFighterDeath(MinecraftServer server, FighterEntity f, Entity killer) {
+        com.fracturesmp.quest.SideQuests.onFighterGone(server, f.getUuid());
         StoryState s = StoryState.get(server);
+        if (f.questOwner != null) return;
         s.fightHostiles.remove(f.getUuid());
         s.fightAllies.remove(f.getUuid());
         if (!Characters.generic(f.charId) && s.alive(f.charId)) {
@@ -683,12 +710,38 @@ public final class StoryDirector {
 
     // ------------------------------------------------------------------- start
 
+    private static UUID autoStartPlayer = null;
+    private static int autoStartAt = 0;
+
+    /** The story begins on its own a few seconds after the first player joins a fresh world. */
+    public static void queueAutoStart(ServerPlayerEntity player) {
+        StoryState s = StoryState.get(player.getServer());
+        if (s.started || s.finished || !com.fracturesmp.FractureConfig.autoStart) return;
+        autoStartPlayer = player.getUuid();
+        autoStartAt = ticks + 100;
+    }
+
+    private static void autoStart(MinecraftServer server) {
+        if (autoStartPlayer == null || ticks < autoStartAt) return;
+        ServerPlayerEntity p = server.getPlayerManager().getPlayer(autoStartPlayer);
+        autoStartPlayer = null;
+        StoryState s = StoryState.get(server);
+        if (p == null || s.started || s.finished) return;
+        BlockPos spawn = server.getOverworld().getSpawnPos();
+        start(server, p, new BlockPos(spawn.getX(), p.getBlockY(), spawn.getZ()));
+    }
+
     public static void start(MinecraftServer server, ServerPlayerEntity hero) {
+        start(server, hero, hero.getBlockPos());
+    }
+
+    public static void start(MinecraftServer server, ServerPlayerEntity hero, BlockPos anchor) {
         StoryState s = StoryState.get(server);
         s.clear();
+        com.fracturesmp.quest.QuestState.get(server).clear();
         s.started = true;
         s.hero = hero.getUuid();
-        s.anchor = hero.getBlockPos();
+        s.anchor = anchor;
         s.markDirty();
         go(s, 0);
         JsonObject echo = Echo.load();

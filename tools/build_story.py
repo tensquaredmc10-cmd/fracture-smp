@@ -1,7 +1,7 @@
 """Writes the story JSON into src/main/resources/data/fracture/story/. Run: python3 tools/build_story.py"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import story_s1, story_s2, story_s3
+import story_s1, story_s2, story_s3, quests
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "data", "fracture", "story")
 arcs = [story_s1.arc1(), story_s1.arc2(), story_s1.arc3(), story_s1.arc4(), story_s1.arc5(),
@@ -30,6 +30,18 @@ for i, a in enumerate(arcs, 1):
 json.dump(story_s3.ENDINGS, open(os.path.join(OUT, "endings.json"), "w"), indent=1)
 chars = json.load(open(os.path.join(OUT, "characters.json")))
 chars.setdefault("unknown", {"name": "???", "skin": "steve", "color": "dark_gray"})
+chars.update(quests.characters())
+q = quests.data()
+json.dump(q, open(os.path.join(OUT, "quests.json"), "w"), indent=1)
+ids = {x["id"] for x in q["quests"]}
+for x in q["quests"]:
+    if x.get("after") and x["after"] not in ids: problems.append(f"quest {x['id']} needs missing {x['after']}")
+    for o in x["objectives"]:
+        if o["type"] == "talk" and o["giver"] not in q["givers"]: problems.append(f"quest {x['id']} talks to unknown giver")
+        for e in o.get("enemies", []):
+            if e["char"] not in chars: problems.append(f"quest {x['id']} unknown enemy {e['char']}")
+from collections import Counter
+print("side quests:", len(q["quests"]), dict(Counter(x["id"].split("_")[0] for x in q["quests"])))
 json.dump(chars, open(os.path.join(OUT, "characters.json"), "w"), indent=2)
 
 # every character referenced must exist

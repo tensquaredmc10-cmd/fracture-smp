@@ -141,3 +141,7 @@ def ending(id_):
 
 def ending_select(who, lines):
     return {"type": "ending_select", "speaker": who, "lines": lines}
+
+
+def await_build(region, teleport=False):
+    return {"type": "await_build", "region": region, "teleport": teleport}

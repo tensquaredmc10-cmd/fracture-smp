@@ -69,6 +69,8 @@ public class FighterEntity extends HostileEntity {
     public boolean yields = false;
     public boolean surrendered = false;
     public int level = 1;
+    public String questGiver = "";
+    public java.util.UUID questOwner = null;
 
     // resources
     public int totemStock = 0;
@@ -201,6 +203,15 @@ public class FighterEntity extends HostileEntity {
         return hurt;
     }
 
+    @Override
+    protected net.minecraft.util.ActionResult interactMob(PlayerEntity player, Hand hand) {
+        if (!questGiver.isEmpty()) {
+            if (player instanceof ServerPlayerEntity sp) com.fracturesmp.quest.SideQuests.talk(sp, this);
+            return net.minecraft.util.ActionResult.success(getWorld().isClient);
+        }
+        return super.interactMob(player, hand);
+    }
+
     public void surrender() {
         surrendered = true;
         setTarget(null);
@@ -212,6 +223,7 @@ public class FighterEntity extends HostileEntity {
         if (getWorld() instanceof ServerWorld sw) {
             sw.spawnParticles(ParticleTypes.WHITE_ASH, getX(), getY() + 1, getZ(), 30, 0.4, 0.6, 0.4, 0.01);
             StoryDirector.onSurrender(sw.getServer(), this);
+            com.fracturesmp.quest.SideQuests.onFighterGone(sw.getServer(), getUuid());
         }
     }
 
@@ -242,6 +254,8 @@ public class FighterEntity extends HostileEntity {
 
         if (passive || surrendered) {
             getNavigation().stop();
+            PlayerEntity near = sw.getClosestPlayer(this, 8.0);
+            if (near != null) getLookControl().lookAt(near, 30f, 30f);
             return;
         }
 
@@ -644,6 +658,8 @@ public class FighterEntity extends HostileEntity {
         f.putBoolean("dodge", dodgesDives);
         f.putBoolean("follow", followsPearls);
         f.putBoolean("axeBreaker", axeBreaker);
+        f.putString("giver", questGiver);
+        if (questOwner != null) f.putUuid("owner", questOwner);
         nbt.put("Fighter", f);
     }
 
@@ -675,6 +691,8 @@ public class FighterEntity extends HostileEntity {
         dodgesDives = f.getBoolean("dodge");
         followsPearls = f.getBoolean("follow");
         axeBreaker = f.getBoolean("axeBreaker");
+        questGiver = f.getString("giver");
+        if (f.containsUuid("owner")) questOwner = f.getUuid("owner");
         primary = getMainHandStack().copy();
         if (axeBreaker) axe = new ItemStack(Items.DIAMOND_AXE);
         if (canMace) mace = new ItemStack(Items.MACE);

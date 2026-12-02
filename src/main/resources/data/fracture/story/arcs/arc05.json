@@ -20,12 +20,12 @@
    "at": [
     0,
     0,
-    20
+    0
    ]
   },
   {
    "type": "reach",
-   "hint": "Every leader is meeting at the summit at spawn",
+   "hint": "Every leader is meeting at the summit in the central plaza",
    "radius": 6,
    "height": 8,
    "place": "summit"

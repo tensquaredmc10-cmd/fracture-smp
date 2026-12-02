@@ -88,6 +88,58 @@ public class FractureGameTests implements FabricGameTest {
         playthrough(ctx, 2);
     }
 
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 6000, batchId = "cities")
+    public void citiesBuild(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos base = ctx.getAbsolutePos(BlockPos.ORIGIN).add(-9000, 0, 0);
+        com.fracturesmp.world.BuildQueue.errors = 0;
+        int i = 0;
+        for (com.fracturesmp.world.Regions.Region r : com.fracturesmp.world.Regions.ALL) {
+            com.fracturesmp.world.Cities.queue(w, r.id(), base.add(r.x(), 0, r.z() + i * 0), () -> {});
+            i++;
+        }
+        com.fracturesmp.world.Cities.queue(w, "crossroads", base, () -> {});
+        com.fracturesmp.world.BuildQueue.flush(w.getServer());
+        ctx.assertTrue(com.fracturesmp.world.BuildQueue.idle(), "build queue did not finish");
+        ctx.assertTrue(com.fracturesmp.world.BuildQueue.errors == 0, com.fracturesmp.world.BuildQueue.errors + " building tasks failed");
+        ctx.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 12000, batchId = "quests")
+    public void sideQuestsComplete(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        net.minecraft.server.MinecraftServer server = w.getServer();
+        StoryState s = StoryState.get(server);
+        s.clear();
+        com.fracturesmp.quest.QuestState qs = com.fracturesmp.quest.QuestState.get(server);
+        qs.clear();
+        FakePlayer hero = FakePlayer.get(w);
+        hero.changeGameMode(GameMode.CREATIVE);
+        BlockPos origin = ctx.getAbsolutePos(BlockPos.ORIGIN).add(0, 0, -9000);
+        s.anchor = origin;
+        s.arc = 13;
+        hero.refreshPositionAndAngles(origin.getX(), origin.getY() + 2, origin.getZ(), 0, 0);
+        ctx.assertTrue(com.fracturesmp.quest.SideQuests.count() > 200, "expected 200+ side quests, got " + com.fracturesmp.quest.SideQuests.count());
+        String[] sample = {"ladder_01", "bounty_captain_aldric_00", "courier_pell_02", "order_mira_00", "explore_old_tomas_03", "relic_00", "chain_covenant_1", "edge_00"};
+        java.util.List<String> todo = new java.util.ArrayList<>(java.util.List.of(sample));
+        int[] round = {0};
+        for (int t = 20; t < 11900; t += 20) {
+            ctx.waitAndRun(t, () -> {
+                if (round[0] < 0) return;
+                round[0]++;
+                if (qs.active(hero.getUuid()).size() < 4 && !todo.isEmpty()) com.fracturesmp.quest.SideQuests.accept(server, hero, todo.remove(0));
+                com.fracturesmp.world.BuildQueue.flush(server);
+                com.fracturesmp.quest.SideQuests.autoComplete(server, hero);
+                com.fracturesmp.quest.SideQuests.tickPlayer(server, hero, 0);
+                if (todo.isEmpty() && qs.active(hero.getUuid()).isEmpty()) {
+                    round[0] = -1;
+                    for (String id : sample) ctx.assertTrue(qs.done(hero.getUuid()).contains(id), "quest not completed: " + id);
+                    ctx.complete();
+                }
+            });
+        }
+    }
+
     /** Plays all 13 arcs with the autopilot and checks that an ending is reached without errors. */
     private void playthrough(TestContext ctx, int mode) {
         ServerWorld w = ctx.getWorld();
@@ -99,6 +151,7 @@ public class FractureGameTests implements FabricGameTest {
         hero.refreshPositionAndAngles(origin.getX(), origin.getY() + 2, origin.getZ(), 0, 0);
         StoryDirector.testHero = hero;
         StoryDirector.autopilot = mode;
+        com.fracturesmp.world.BuildQueue.budgetPerTick = 400000;
         s.started = true;
         s.hero = hero.getUuid();
         s.anchor = origin;

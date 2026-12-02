@@ -25,6 +25,7 @@ public class DialogueScreen extends Screen {
     private final List<String> lines = new ArrayList<>();
     private final List<String> choices = new ArrayList<>();
     private final boolean canChoose;
+    private final int offset;
     private int line = 0;
     private float shown = 0;
     private boolean buttonsUp = false;
@@ -42,6 +43,7 @@ public class DialogueScreen extends Screen {
         JsonArray c = o.getAsJsonArray("choices");
         for (int i = 0; i < c.size(); i++) choices.add(c.get(i).getAsString());
         this.canChoose = o.get("canChoose").getAsBoolean();
+        this.offset = o.has("offset") ? o.get("offset").getAsInt() : 0;
     }
 
     private int boxX() { return 20; }
@@ -81,7 +83,7 @@ public class DialogueScreen extends Screen {
     private void choose(int idx) {
         if (answered || !canChoose) return;
         answered = true;
-        ClientPlayNetworking.send(new ChoicePayload(idx));
+        ClientPlayNetworking.send(new ChoicePayload(offset + idx));
         this.close();
     }
 
@@ -98,7 +100,7 @@ public class DialogueScreen extends Screen {
         if (choices.isEmpty()) {
             if (canChoose && !answered) {
                 answered = true;
-                ClientPlayNetworking.send(new ChoicePayload(-1));
+                ClientPlayNetworking.send(new ChoicePayload(offset - 1));
             }
             this.close();
         }
@@ -133,7 +135,7 @@ public class DialogueScreen extends Screen {
     public void close() {
         if (choices.isEmpty() && canChoose && !answered) {
             answered = true;
-            ClientPlayNetworking.send(new ChoicePayload(-1));
+            ClientPlayNetworking.send(new ChoicePayload(offset - 1));
         }
         super.close();
     }

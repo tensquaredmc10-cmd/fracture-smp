@@ -230,7 +230,8 @@
       "flag:fired_ironvale",
       "fear:+40",
       "crown:+10",
-      "renown:-15"
+      "renown:-15",
+      "strike:ironvale"
      ]
     },
     {
@@ -241,7 +242,8 @@
       "fear:+40",
       "crown:+10",
       "renown:-15",
-      "kill:sola"
+      "kill:sola",
+      "strike:sunreach"
      ]
     },
     {

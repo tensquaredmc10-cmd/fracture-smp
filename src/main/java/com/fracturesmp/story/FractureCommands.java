@@ -13,6 +13,16 @@ public final class FractureCommands {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
+                CommandManager.literal("quests")
+                        .executes(ctx -> {
+                            com.fracturesmp.quest.SideQuests.list(ctx.getSource().getPlayerOrThrow());
+                            return 1;
+                        })
+                        .then(CommandManager.literal("abandon").then(CommandManager.argument("n", IntegerArgumentType.integer(1, 9)).executes(ctx -> {
+                            com.fracturesmp.quest.SideQuests.abandon(ctx.getSource().getServer(), ctx.getSource().getPlayerOrThrow(), IntegerArgumentType.getInteger(ctx, "n") - 1);
+                            return 1;
+                        })))));
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
                 CommandManager.literal("fracture")
                         .then(CommandManager.literal("start").executes(ctx -> {
                             ServerPlayerEntity p = ctx.getSource().getPlayerOrThrow();

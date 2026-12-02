@@ -6,6 +6,11 @@
  ],
  "steps": [
   {
+   "type": "await_build",
+   "region": "crossroads",
+   "teleport": true
+  },
+  {
    "type": "title",
    "text": "ARC 1",
    "sub": "Arrival",
@@ -20,6 +25,12 @@
    "type": "chat",
    "text": "Rule 1: One life. Rule 2: No admins will help you. Rule 3: The border grows when an empire falls.",
    "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:You stand in the Crossroads, the walled capital of the Covenant. People with a gold [!] over their heads have work for you (right-click them, /quests)."
+   ]
   },
   {
    "type": "build",
@@ -75,20 +86,20 @@
    "size": 10,
    "style": "spawn",
    "at": [
-    45,
+    130,
     0,
-    5
+    12
    ]
   },
   {
    "type": "reach",
-   "hint": "Follow Kael to his hill base",
+   "hint": "Follow Kael out the east gate to his hill base",
    "radius": 6,
    "height": 8,
    "at": [
-    45,
+    130,
     0,
-    5
+    12
    ]
   },
   {
@@ -116,7 +127,7 @@
   {
    "type": "chat",
    "speaker": "kael",
-   "text": "There's an old cellar from Reset #4 somewhere south-east of here. Flooded. Nobody's dared go down.",
+   "text": "There's an old cellar from Reset #4 south-east of my place, outside the walls. Flooded. Nobody's dared go down.",
    "pause": 60
   },
   {
@@ -134,9 +145,9 @@
     "page:1"
    ],
    "at": [
-    70,
+    145,
     -9,
-    40
+    60
    ]
   },
   {
@@ -247,7 +258,7 @@
   },
   {
    "type": "reach",
-   "hint": "Go to the spawn arena",
+   "hint": "Go to the arena in the central plaza",
    "radius": 6,
    "height": 8,
    "place": "spawn"

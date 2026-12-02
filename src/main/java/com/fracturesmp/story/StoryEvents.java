@@ -58,10 +58,15 @@ public final class StoryEvents {
             return TypedActionResult.pass(player.getStackInHand(hand));
         });
 
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> com.fracturesmp.quest.SideQuests.removeBar(handler.getPlayer().getUuid()));
+
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             StoryState s = StoryState.get(server);
             if (s.started && !s.finished && handler.getPlayer().getUuid().equals(s.hero)) StoryDirector.resendDialogue();
-            if (!s.started) handler.getPlayer().sendMessage(Text.literal("Fracture SMP is installed. Run /fracture start where you want the story to begin.").formatted(Formatting.GOLD), false);
+            if (!s.started) {
+                handler.getPlayer().sendMessage(Text.literal("Welcome to Fracture. Your story begins in a few seconds...").formatted(Formatting.GOLD), false);
+                StoryDirector.queueAutoStart(handler.getPlayer());
+            }
         });
     }
 }

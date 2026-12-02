@@ -73,9 +73,9 @@
    "size": 24,
    "style": "sky",
    "at": [
-    130,
+    170,
     0,
-    -50
+    -90
    ]
   },
   {
@@ -126,14 +126,14 @@
    "size": 10,
    "style": "spawn",
    "at": [
-    -60,
+    -140,
     -14,
-    35
+    40
    ]
   },
   {
    "type": "reach",
-   "hint": "Break into the Covenant vault (find the scaffolding shaft)",
+   "hint": "Break into the Covenant vault outside the west wall (find the scaffolding shaft)",
    "radius": 6,
    "height": 4,
    "place": "covenant_vault"
@@ -183,9 +183,9 @@
     "flag:key_1"
    ],
    "at": [
-    -75,
+    -160,
     0,
-    50
+    60
    ]
   },
   {
@@ -292,9 +292,9 @@
    "size": 10,
    "style": "spawn",
    "at": [
-    55,
+    125,
     0,
-    -20
+    -40
    ]
   },
   {

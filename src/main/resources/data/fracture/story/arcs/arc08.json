@@ -25,7 +25,7 @@
   },
   {
    "type": "reach",
-   "hint": "Find Tess Kardo's forge, far to the south",
+   "hint": "Find Tess Kardo's forge at the foot of the volcano, far to the south",
    "radius": 6,
    "height": 8,
    "place": "forge"
@@ -104,15 +104,15 @@
     "fracture:railgun_part"
    ],
    "at": [
-    10,
+    85,
     0,
-    80
+    70
    ]
   },
   {
    "type": "do",
    "do": [
-    "msg:Tess marks three ruins on your map: east, south-west and far south of the forge."
+    "msg:Tess marks three ruins on your map: east, south-west and south-east of the forge."
    ]
   },
   {
@@ -131,7 +131,7 @@
   },
   {
    "type": "reach",
-   "hint": "Ruin 3 (far south of the forge)",
+   "hint": "Ruin 3 (south-east of the forge)",
    "radius": 4,
    "height": 8,
    "place": "ruin_c"

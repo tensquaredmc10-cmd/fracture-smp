@@ -57,6 +57,9 @@ public class StoryState extends PersistentState {
     public final Set<UUID> fallenPlayers = new HashSet<>();
     public final Map<String, UUID> rescue = new HashMap<>();
     public int rescued;
+    public final Set<String> regionsBuilt = new HashSet<>();
+    public final Set<String> regionsQueued = new HashSet<>();
+    public final Map<String, UUID> givers = new HashMap<>();
 
     public static class Secret {
         public BlockPos pos;
@@ -129,6 +132,9 @@ public class StoryState extends PersistentState {
         fallenPlayers.clear();
         rescue.clear();
         rescued = 0;
+        regionsBuilt.clear();
+        regionsQueued.clear();
+        givers.clear();
         markDirty();
     }
 
@@ -190,6 +196,9 @@ public class StoryState extends PersistentState {
             rel.add(t);
         }
         nbt.put("relays", rel);
+        nbt.put("regionsBuilt", writeStrings(regionsBuilt));
+        nbt.put("regionsQueued", writeStrings(regionsQueued));
+        nbt.put("givers", writeUuidMap(givers));
         return nbt;
     }
 
@@ -249,6 +258,9 @@ public class StoryState extends PersistentState {
             r.pos = BlockPos.fromLong(t.getLong("pos"));
             s.relays.add(r);
         }
+        readStrings(nbt.getList("regionsBuilt", NbtElement.STRING_TYPE), s.regionsBuilt);
+        readStrings(nbt.getList("regionsQueued", NbtElement.STRING_TYPE), s.regionsQueued);
+        readUuidMap(nbt.getCompound("givers"), s.givers);
         return s;
     }
 
