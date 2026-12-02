@@ -66,7 +66,8 @@ public final class Cities {
             }
             final int ax = x0, az = z0, bx = x1, bz = z1;
             BuildQueue.add(w, p -> Pieces.wall(p, ax, az, bx, bz, 9, wall, Blocks.STONE_BRICK_SLAB));
-            BuildQueue.add(w, p -> Pieces.roundTower(p, ax, az, 4, 16, wall, towerTop, banner));
+            boolean gate = !square && i % 3 == 0; // the gatehouses stand at 0, 90, 180 and 270 degrees
+            if (!gate) BuildQueue.add(w, p -> Pieces.roundTower(p, ax, az, 4, 16, wall, towerTop, banner));
         }
         // gates
         BuildQueue.add(w, p -> Pieces.gatehouse(p, cx, cz - r, true, wall, banner));
@@ -436,7 +437,7 @@ public final class Cities {
 
     static void ashlands(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
-        Terraform.site(w, cx, cz, 50, false, new int[1]);
+        Terraform.site(w, cx, cz, 112, false, new int[1], Blocks.COARSE_DIRT.getDefaultState());
         BuildQueue.add(w, p -> {
             for (int x = -110; x <= 110; x += 1) for (int z = -110; z <= 110; z += 1) {
                 double d = Math.sqrt(x * x + z * z);

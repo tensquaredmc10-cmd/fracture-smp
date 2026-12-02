@@ -21,10 +21,14 @@ public final class Terraform {
 
     /** Queues the levelling of a round (or square) site. The chosen level is shared with later tasks through 'level'. */
     public static void site(ServerWorld w, int cx, int cz, int r, boolean square, int[] level) {
+        site(w, cx, cz, r, square, level, Blocks.GRASS_BLOCK.getDefaultState());
+    }
+
+    public static void site(ServerWorld w, int cx, int cz, int r, boolean square, int[] level, BlockState surface) {
         BuildQueue.add(w, p -> level[0] = chooseLevel(p, cx, cz, r));
         for (int x0 = -r - 4; x0 <= r + 4; x0 += 8) {
             final int a = x0;
-            BuildQueue.add(w, p -> strip(p, cx, cz, r, square, level[0], a, Math.min(a + 7, r + 4)));
+            BuildQueue.add(w, p -> strip(p, cx, cz, r, square, level[0], a, Math.min(a + 7, r + 4), surface));
         }
     }
 
@@ -41,8 +45,8 @@ public final class Terraform {
         return Math.max(sea + 2, median);
     }
 
-    static void strip(Plan p, int cx, int cz, int r, boolean square, int level, int x1, int x2) {
-        BlockState air = Blocks.AIR.getDefaultState(), grass = Blocks.GRASS_BLOCK.getDefaultState(),
+    static void strip(Plan p, int cx, int cz, int r, boolean square, int level, int x1, int x2, BlockState grass) {
+        BlockState air = Blocks.AIR.getDefaultState(),
                 dirt = Blocks.DIRT.getDefaultState(), stone = Blocks.STONE.getDefaultState();
         for (int x = x1; x <= x2; x++)
             for (int z = -r - 4; z <= r + 4; z++) {
