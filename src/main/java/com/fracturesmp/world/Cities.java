@@ -246,6 +246,7 @@ public final class Cities {
 
     static void crossroads(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz, 104, false, new int[1]);
         List<Zone> keep = new ArrayList<>();
         keep.add(new Zone(0, 0, 24));      // plaza + story arena
         keep.add(new Zone(0, -57, 28));    // Covenant keep
@@ -282,6 +283,7 @@ public final class Cities {
 
     static void ironvale(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz, 70, true, new int[1]);
         List<Zone> keep = new ArrayList<>();
         keep.add(new Zone(0, 0, 18));
         keep.add(new Zone(-30, 30, 14)); // training yard
@@ -318,6 +320,7 @@ public final class Cities {
 
     static void sunreach(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz, 74, false, new int[1]);
         List<Zone> keep = new ArrayList<>();
         keep.add(new Zone(0, 0, 24));
         keep.add(new Zone(-36, -10, 16)); // bazaar
@@ -405,6 +408,7 @@ public final class Cities {
 
     static void mandate(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz, 68, true, new int[1]);
         List<Zone> keep = new ArrayList<>();
         keep.add(new Zone(0, 0, 24));
         keep.add(new Zone(50, 40, 16));
@@ -417,6 +421,7 @@ public final class Cities {
 
     static void forge(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz - 20, 46, false, new int[1]);
         BuildQueue.add(w, p -> Pieces.volcano(p, cx, cz + 80, 46, 52));
         for (int i = 0; i < 4; i++) {
             final int hx = cx - 30 + i * 16, hz = cz - 30;
@@ -431,6 +436,7 @@ public final class Cities {
 
     static void ashlands(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz, 50, false, new int[1]);
         BuildQueue.add(w, p -> {
             for (int x = -110; x <= 110; x += 1) for (int z = -110; z <= 110; z += 1) {
                 double d = Math.sqrt(x * x + z * z);
@@ -465,6 +471,8 @@ public final class Cities {
 
     static void edge(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz, 30, false, new int[1]);
+        Terraform.patch(w, cx - 40, cz + 30, 10);
         BuildQueue.add(w, p -> Pieces.camp(p.seed(8008), cx - 40, cz + 30, Blocks.GRAY_WOOL));
         BuildQueue.add(w, p -> {
             for (int i = 0; i < 40; i++) {
@@ -488,6 +496,7 @@ public final class Cities {
 
     static void engineWaste(ServerWorld w, BlockPos c) {
         int cx = c.getX(), cz = c.getZ();
+        Terraform.site(w, cx, cz, 34, false, new int[1]);
         BuildQueue.add(w, p -> {
             for (int i = 0; i < 18; i++) {
                 double a = p.rnd.nextDouble() * Math.PI * 2, d = 30 + p.rnd.nextDouble() * 60;
@@ -548,6 +557,7 @@ public final class Cities {
         Random rnd = new Random(9009);
         for (int[] s : spots) {
             int hx = c.getX() + s[0], hz = c.getZ() + s[1];
+            Terraform.patch(w, hx, hz, 24);
             BuildQueue.add(w, p -> Pieces.well(p, hx, hz));
             for (int i = 0; i < 4; i++) {
                 final int x = hx + (i % 2 == 0 ? -12 : 4), z = hz + (i < 2 ? -12 : 4);

@@ -118,7 +118,7 @@ public final class SelfTest {
             }
         int floor = Math.max(minY - 6, w.getBottomY());
         int px = 2;
-        int width = size * 2 * px + 8, height = size * px + (maxY - floor + 2) * px * 2 + 8;
+        int width = size * 2 * px * 2 + 8, height = 2 * size * px + (maxY - floor + 2) * px * 2 + 8;
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         int sky = 0x9CC7F0;
         for (int i = 0; i < width; i++) for (int j = 0; j < height; j++) img.setRGB(i, j, sky);

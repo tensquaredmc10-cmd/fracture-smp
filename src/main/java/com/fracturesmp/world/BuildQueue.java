@@ -58,7 +58,7 @@ public final class BuildQueue {
                 BlockState s = STATES.get(cursor);
                 cursor++;
                 if (world.getBlockState(p) != s) {
-                    world.setBlockState(p, s, Block.NOTIFY_LISTENERS | Block.FORCE_STATE);
+                    world.setBlockState(p, s, Block.NOTIFY_LISTENERS);
                     budget--;
                 } else {
                     budget -= 0; // already correct: free
