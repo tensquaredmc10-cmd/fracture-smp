@@ -81,7 +81,7 @@ public final class Regions {
     /** Roads from the Crossroads' gates out to every region. */
     static void queueRoads(ServerWorld w, StoryState s) {
         BlockPos o = s.anchor;
-        BlockPos north = o.add(0, 0, -96), south = o.add(0, 0, 96), east = o.add(96, 0, 0), west = o.add(-96, 0, 0);
+        BlockPos north = o.add(0, 0, -106), south = o.add(0, 0, 106), east = o.add(106, 0, 0), west = o.add(-106, 0, 0);
         Roads.road(w, east, o.add(300 - 50, 0, 0));
         Roads.road(w, o.add(300 + 50, 0, 0), o.add(900 - 20, 0, 0));
         Roads.road(w, north, o.add(0, 0, -280));

@@ -26,7 +26,7 @@ GIVERS = {
              "greeting": "Buying, selling, and paying well for anyone who can fill an order."},
     "vex": {"name": "Arena Master Vex", "skin": "efe", "color": "red", "region": "crossroads", "at": [52, 73],
             "greeting": "Thirty ranks. Thirty duelists. Only one name at the top of my board."},
-    "old_tomas": {"name": "Old Tomas", "skin": "noor", "color": "gray", "region": "crossroads", "at": [30, -5],
+    "old_tomas": {"name": "Old Tomas", "skin": "noor", "color": "gray", "region": "crossroads", "at": [34, -5],
                   "greeting": "I've lived through three resets. The ruins remember what the people forget."},
     "pell": {"name": "Courier Pell", "skin": "kai", "color": "aqua", "region": "crossroads", "at": [-4, -30],
              "greeting": "Letters, parcels, secrets. If it fits in a satchel, I need someone to run it."},

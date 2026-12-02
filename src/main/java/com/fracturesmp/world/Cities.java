@@ -144,11 +144,11 @@ public final class Cities {
         });
         Random rnd = new Random(seed);
         int placed = 0;
-        for (int pass = 0; pass < 2; pass++) {
+        for (int pass = 0; pass < 3; pass++) {
             int step = pass == 0 ? 2 : 1;
             for (int gx = -r; gx <= r; gx += step)
                 for (int gz = -r; gz <= r; gz += step) {
-                    int hw = (pass == 0 ? 8 : 6) + rnd.nextInt(3), hd = (pass == 0 ? 7 : 6) + rnd.nextInt(3);
+                    int hw = (pass == 0 ? 8 : pass == 1 ? 6 : 5) + rnd.nextInt(3), hd = (pass == 0 ? 7 : pass == 1 ? 6 : 5) + rnd.nextInt(3);
                     if (!free(used, r, gx - 1, gz - 1, gx + hw, gz + hd)) continue;
                     Direction door = facing(used, r, gx, gz, hw, hd);
                     if (door == null) continue; // only lots that touch a street
@@ -197,7 +197,7 @@ public final class Cities {
         int[][] probes = {{midX, z0 - 1, 0, -1}, {midX, z0 + d, 0, 1}, {x0 - 1, midZ, -1, 0}, {x0 + w, midZ, 1, 0}};
         Direction[] dirs = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
         for (int i = 0; i < 4; i++) {
-            for (int k = 0; k < 4; k++) {
+            for (int k = 0; k < 6; k++) {
                 int x = probes[i][0] + probes[i][2] * k, z = probes[i][1] + probes[i][3] * k;
                 if (x < -r || z < -r || x > r || z > r) break;
                 if (isStreet(x, z, r)) {
@@ -253,7 +253,7 @@ public final class Cities {
         keep.add(new Zone(-50, 34, 22));   // market
         keep.add(new Zone(-52, -40, 14));  // gardens
         plaza(w, cx, cz, 22, Blocks.POLISHED_ANDESITE, Blocks.CHISELED_STONE_BRICKS);
-        walledCity(w, c, 90, new Palette[]{Palette.COVENANT, Palette.TIMBER, Palette.STONE}, Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.BLUE_BANNER, keep, 1001, false);
+        walledCity(w, c, 100, new Palette[]{Palette.COVENANT, Palette.TIMBER, Palette.STONE}, Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.BLUE_BANNER, keep, 1001, false);
         // the Covenant keep: a walled castle around an open throne courtyard
         BuildQueue.add(w, p -> Keep.build(p, cx, cz - 57, 24, 24, Blocks.STONE_BRICKS, Blocks.BLUE_BANNER, Palette.COVENANT));
         BuildQueue.add(w, p -> Pieces.colosseum(p, cx + 52, cz + 46, 16, Blocks.SMOOTH_SANDSTONE, Blocks.SANDSTONE_SLAB));
@@ -271,9 +271,11 @@ public final class Cities {
             BuildQueue.add(w, p -> Pieces.tree(p, tx, tz, Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, 5));
         }
         // farms outside the walls
-        BuildQueue.add(w, p -> Pieces.farm(p, cx + 100, cz - 40, 16, 12));
-        BuildQueue.add(w, p -> Pieces.farm(p, cx - 120, cz + 20, 16, 12));
-        BuildQueue.add(w, p -> Pieces.farm(p, cx + 20, cz + 102, 12, 16));
+        BuildQueue.add(w, p -> Pieces.farm(p, cx + 112, cz - 46, 16, 12));
+        BuildQueue.add(w, p -> Pieces.farm(p, cx - 130, cz + 20, 16, 12));
+        BuildQueue.add(w, p -> Pieces.farm(p, cx + 24, cz + 112, 12, 16));
+        BuildQueue.add(w, p -> Pieces.farm(p, cx - 40, cz - 120, 14, 12));
+        BuildQueue.add(w, p -> Pieces.farm(p, cx + 112, cz + 30, 12, 14));
     }
 
     // ================================================================ Ironvale (warlords' fortress)
