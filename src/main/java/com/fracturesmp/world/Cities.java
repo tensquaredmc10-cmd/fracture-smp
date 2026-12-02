@@ -79,7 +79,14 @@ public final class Cities {
         // ring road
         BuildQueue.add(w, p -> {
             int rr = (int) (r * 0.6);
-            for (int a = 0; a < 360; a += 2) {
+            if (square) {
+                for (int i = -rr; i <= rr; i++) {
+                    Roads.pave(p, cx + i, cz - rr, 3, styles[0].path());
+                    Roads.pave(p, cx + i, cz + rr, 3, styles[0].path());
+                    Roads.pave(p, cx - rr, cz + i, 3, styles[0].path());
+                    Roads.pave(p, cx + rr, cz + i, 3, styles[0].path());
+                }
+            } else for (int a = 0; a < 360; a += 1) {
                 int x = cx + (int) Math.round(Math.cos(Math.toRadians(a)) * rr), z = cz + (int) Math.round(Math.sin(Math.toRadians(a)) * rr);
                 Roads.pave(p, x, z, 3, styles[0].path());
             }
@@ -93,33 +100,111 @@ public final class Cities {
                 Pieces.lamp(p, cx - o, cz + 4, Blocks.SPRUCE_FENCE);
             }
         });
-        // houses on plots
-        Random rnd = new Random(seed);
+        // ---- lots: an occupancy grid so houses line every street without overlapping
+        int size = 2 * r + 1;
+        boolean[][] used = new boolean[size][size];
         int ring = (int) (r * 0.6);
-        for (int gx = -r + 8; gx <= r - 16; gx += 14) {
-            for (int gz = -r + 8; gz <= r - 16; gz += 14) {
-                int hx = gx + rnd.nextInt(3), hz = gz + rnd.nextInt(3);
-                int hw = 7 + rnd.nextInt(4), hd = 7 + rnd.nextInt(3);
-                int midX = hx + hw / 2, midZ = hz + hd / 2;
-                double dist = Math.sqrt(midX * midX + midZ * midZ);
-                if (!square && dist > r - 14) continue;
-                if (Math.abs(midX) < 4 + hw / 2 + 2 || Math.abs(midZ) < 4 + hd / 2 + 2) continue; // main roads
-                if (Math.abs(dist - ring) < Math.max(hw, hd) / 2 + 3) continue; // ring road
-                boolean blocked = false;
-                for (Zone z : keepOut) if (z.hits(midX, midZ, Math.max(hw, hd) / 2 + 2)) blocked = true;
-                if (blocked) continue;
-                Palette pal = styles[rnd.nextInt(styles.length)];
-                int floors = 1 + rnd.nextInt(dist < r * 0.5 ? 3 : 2);
-                Direction door = Math.abs(midX) < Math.abs(midZ) ? (midX > 0 ? Direction.WEST : Direction.EAST) : (midZ > 0 ? Direction.NORTH : Direction.SOUTH);
-                final int fx = cx + hx, fz = cz + hz, fw = hw, fd = hd;
-                long s = rnd.nextLong();
-                BuildQueue.add(w, p -> Pieces.house(p.seed(s), pal, fx, fz, fw, fd, floors, door));
-                if (rnd.nextInt(4) == 0) {
-                    final int tx = fx - 2, tz = fz + fd + 1;
-                    BuildQueue.add(w, p -> Pieces.tree(p, tx, tz, Blocks.OAK_LOG, Blocks.OAK_LEAVES, 4 + p.rnd.nextInt(2)));
+        for (int x = -r; x <= r; x++)
+            for (int z = -r; z <= r; z++) {
+                double d = square ? Math.max(Math.abs(x), Math.abs(z)) : Math.sqrt(x * x + z * z);
+                boolean road = Math.abs(x) <= 3 || Math.abs(z) <= 3 || Math.abs(d - ring) <= 2
+                        || (d > 26 && Math.abs(Math.abs(x) - Math.abs(z)) <= 2); // diagonal streets
+                boolean outside = d > r - 8;
+                boolean zone = false;
+                for (Zone zn : keepOut) if (zn.hits(x, z, 2)) zone = true;
+                used[x + r][z + r] = road || outside || zone;
+            }
+        // pave the diagonal streets
+        BuildQueue.add(w, p -> {
+            for (int i = 26; i < r - 8; i++) {
+                int[][] dirs = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+                for (int[] dd : dirs) {
+                    double k = square ? i : i / Math.sqrt(2);
+                    int x = (int) Math.round(dd[0] * k), z = (int) Math.round(dd[1] * k);
+                    boolean blocked = false;
+                    for (Zone zn : keepOut) if (zn.hits(x, z, 0)) blocked = true;
+                    if (!blocked) Roads.pave(p, cx + x, cz + z, 3, styles[0].path());
+                }
+            }
+        });
+        Random rnd = new Random(seed);
+        int placed = 0;
+        for (int pass = 0; pass < 2; pass++) {
+            int step = pass == 0 ? 2 : 1;
+            for (int gx = -r; gx <= r; gx += step)
+                for (int gz = -r; gz <= r; gz += step) {
+                    int hw = (pass == 0 ? 8 : 6) + rnd.nextInt(3), hd = (pass == 0 ? 7 : 6) + rnd.nextInt(3);
+                    if (!free(used, r, gx - 1, gz - 1, gx + hw, gz + hd)) continue;
+                    Direction door = facing(used, r, gx, gz, hw, hd);
+                    if (door == null) continue; // only lots that touch a street
+                    for (int x = gx - 1; x <= gx + hw; x++) for (int z = gz - 1; z <= gz + hd; z++) used[x + r][z + r] = true;
+                    Palette pal = styles[rnd.nextInt(styles.length)];
+                    double dist = Math.sqrt((gx + hw / 2.0) * (gx + hw / 2.0) + (gz + hd / 2.0) * (gz + hd / 2.0));
+                    int floors = 1 + rnd.nextInt(dist < r * 0.5 ? 3 : 2);
+                    final int fx = cx + gx, fz = cz + gz, fw = hw, fd = hd;
+                    final long sd = rnd.nextLong();
+                    final Direction dr = door;
+                    BuildQueue.add(w, p -> Pieces.house(p.seed(sd), pal, fx, fz, fw, fd, floors, dr));
+                    placed++;
+                }
+        }
+        // trees and small gardens in the gaps that are left
+        for (int i = 0; i < r * 2; i++) {
+            int x = rnd.nextInt(2 * r - 20) - r + 10, z = rnd.nextInt(2 * r - 20) - r + 10;
+            if (!free(used, r, x - 2, z - 2, x + 2, z + 2)) continue;
+            for (int a = x - 2; a <= x + 2; a++) for (int b = z - 2; b <= z + 2; b++) used[a + r][b + r] = true;
+            final int tx = cx + x, tz = cz + z;
+            final boolean flowers = rnd.nextInt(3) == 0;
+            BuildQueue.add(w, p -> {
+                if (flowers) {
+                    int g = p.ground(tx, tz);
+                    for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) p.set(tx + a, g, tz + b, Pieces.st(new Block[]{Blocks.POPPY, Blocks.DANDELION, Blocks.CORNFLOWER, Blocks.ALLIUM}[Math.abs(a * 3 + b) % 4]));
+                } else Pieces.tree(p, tx, tz, Blocks.OAK_LOG, Blocks.OAK_LEAVES, 4 + p.rnd.nextInt(2));
+            });
+        }
+        com.fracturesmp.FractureMod.LOG.info("City at {} planned with {} houses", c, placed);
+    }
+
+    private static boolean free(boolean[][] used, int r, int x1, int z1, int x2, int z2) {
+        for (int x = x1; x <= x2; x++)
+            for (int z = z1; z <= z2; z++) {
+                if (x < -r || z < -r || x > r || z > r) return false;
+                if (used[x + r][z + r]) return false;
+            }
+        return true;
+    }
+
+    /** Which side of the lot faces a street (within 3 blocks), or null if the lot is landlocked. */
+    private static Direction facing(boolean[][] used, int r, int x0, int z0, int w, int d) {
+        int midX = x0 + w / 2, midZ = z0 + d / 2;
+        Direction best = null;
+        int bestGap = 99;
+        int[][] probes = {{midX, z0 - 1, 0, -1}, {midX, z0 + d, 0, 1}, {x0 - 1, midZ, -1, 0}, {x0 + w, midZ, 1, 0}};
+        Direction[] dirs = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+        for (int i = 0; i < 4; i++) {
+            for (int k = 0; k < 4; k++) {
+                int x = probes[i][0] + probes[i][2] * k, z = probes[i][1] + probes[i][3] * k;
+                if (x < -r || z < -r || x > r || z > r) break;
+                if (isStreet(x, z, r)) {
+                    if (k < bestGap) {
+                        bestGap = k;
+                        best = dirs[i];
+                    }
+                    break;
                 }
             }
         }
+        return best;
+    }
+
+    private static int ringOf(int r) {
+        return (int) (r * 0.6);
+    }
+
+    private static boolean isStreet(int x, int z, int r) {
+        double d = Math.sqrt(x * x + z * z);
+        return Math.abs(x) <= 3 || Math.abs(z) <= 3 || Math.abs(d - ringOf(r)) <= 2 || Math.abs(Math.max(Math.abs(x), Math.abs(z)) - ringOf(r)) <= 2
+                || (d > 26 && Math.abs(Math.abs(x) - Math.abs(z)) <= 2);
     }
 
     static void plaza(ServerWorld w, int cx, int cz, int r, Block a, Block b) {
