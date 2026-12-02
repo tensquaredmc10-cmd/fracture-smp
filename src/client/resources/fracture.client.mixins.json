@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.fracturesmp.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["LogoDrawerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -25,5 +25,12 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*"
-  }
+  },
+  "icon": "assets/fracture/icon.png",
+  "mixins": [
+    {
+      "config": "fracture.client.mixins.json",
+      "environment": "client"
+    }
+  ]
 }
