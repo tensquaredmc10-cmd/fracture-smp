@@ -59,7 +59,7 @@ public final class Battles {
                     Json.str(cmd, "kit", "sword_shield"), true, Json.bool(cmd, "yield", false), p, c.getY());
             String name = Json.str(cmd, "name", "");
             if (!name.isEmpty()) {
-                f.setCustomName(Text.literal(name).formatted(Formatting.DARK_RED, Formatting.BOLD));
+                f.setCustomName(Text.empty().append(FighterEntity.tierTag(f.tier, s.arc, true)).append(Text.literal(name).formatted(Formatting.DARK_RED, Formatting.BOLD)));
                 f.setCustomNameVisible(true);
             }
             f.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.GLOWING, 20 * 60 * 30, 0, false, false));
