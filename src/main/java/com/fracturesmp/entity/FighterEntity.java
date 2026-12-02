@@ -155,26 +155,6 @@ public class FighterEntity extends HostileEntity {
 
     // ------------------------------------------------------------------ setup
 
-    /** PvP-style tier label over every bot: LT5 (weakest) ... HT1 (strongest). */
-    public static net.minecraft.text.MutableText tierTag(String tier, int arc, boolean named) {
-        int t; // 5 = weakest band, 1 = strongest
-        switch (tier) {
-            case "champion", "netherite" -> t = named ? 1 : 2;
-            case "elite", "diamond" -> t = 3;
-            default -> t = arc >= 7 ? 4 : 5;
-        }
-        boolean high = arc >= (t == 1 ? 10 : 7);
-        String label = (high ? "HT" : "LT") + t;
-        net.minecraft.util.Formatting c = switch (t) {
-            case 1 -> net.minecraft.util.Formatting.DARK_RED;
-            case 2 -> net.minecraft.util.Formatting.GOLD;
-            case 3 -> net.minecraft.util.Formatting.LIGHT_PURPLE;
-            case 4 -> net.minecraft.util.Formatting.AQUA;
-            default -> net.minecraft.util.Formatting.GRAY;
-        };
-        return net.minecraft.text.Text.literal("[" + label + "] ").formatted(c, net.minecraft.util.Formatting.BOLD);
-    }
-
     /** Called once when the story spawns this fighter. */
     public void setup(String charId, String tier, String kit, boolean hostile, boolean yields, int level, int arc, ServerPlayerEntity hero, StoryState state) {
         this.charId = charId;
@@ -185,8 +165,8 @@ public class FighterEntity extends HostileEntity {
         this.level = level;
         this.setSkin(Characters.skin(charId));
         boolean named = !Characters.generic(charId);
-        this.setCustomName(net.minecraft.text.Text.empty().append(tierTag(tier, arc, named)).append(Characters.styledName(charId)));
-        this.setCustomNameVisible(true);
+        this.setCustomName(Characters.styledName(charId));
+        this.setCustomNameVisible(named || "champion".equals(tier));
         Kits.apply(this, kit, tier, arc, hero);
 
         // Adapt to how the hero fights (gets sharper with every rematch).
