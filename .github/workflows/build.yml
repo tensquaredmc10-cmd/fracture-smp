@@ -49,4 +49,6 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: Fracture SMP build ${{ github.run_number }}
-          files: build/libs/fracture-smp-*[0-9].jar
+          files: |
+            build/libs/fracture-smp-*[0-9].jar
+            build/gametest/map_*.png
