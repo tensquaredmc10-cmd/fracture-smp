@@ -1,358 +1,358 @@
 {
   "narrator": {
     "name": "Fracture",
-    "skin": "steve",
+    "skin": "fracture:narrator",
     "color": "dark_red"
   },
   "kael": {
     "name": "Kael",
-    "skin": "kai",
+    "skin": "fracture:kael",
     "color": "gold"
   },
   "ivy": {
     "name": "Ivy",
-    "skin": "sunny",
+    "skin": "fracture:ivy",
     "color": "green"
   },
   "orrin": {
     "name": "Orrin Vale",
-    "skin": "noor",
+    "skin": "fracture:orrin",
     "color": "blue"
   },
   "garrick": {
     "name": "Garrick",
-    "skin": "steve",
+    "skin": "fracture:garrick",
     "color": "dark_aqua"
   },
   "talon": {
     "name": "Talon",
-    "skin": "efe",
+    "skin": "fracture:talon",
     "color": "aqua"
   },
   "hexel": {
     "name": "Hexel",
-    "skin": "zuri",
+    "skin": "fracture:hexel",
     "color": "light_purple"
   },
   "draxis": {
     "name": "Draxis",
-    "skin": "makena",
+    "skin": "fracture:draxis",
     "color": "red"
   },
   "sola": {
     "name": "Queen Sola",
-    "skin": "alex",
+    "skin": "fracture:sola",
     "color": "yellow"
   },
   "mara": {
     "name": "Nobody",
-    "skin": "ari",
+    "skin": "fracture:mara",
     "color": "dark_gray"
   },
   "brine": {
     "name": "Captain Brine",
-    "skin": "steve",
+    "skin": "fracture:brine",
     "color": "dark_aqua"
   },
   "tess": {
     "name": "Tess Kardo",
-    "skin": "zuri",
+    "skin": "fracture:tess",
     "color": "gold"
   },
   "riven": {
     "name": "Riven",
-    "skin": "steve",
+    "skin": "hero",
     "color": "dark_purple"
   },
   "corr": {
     "name": "Marshal Corr",
-    "skin": "noor",
+    "skin": "fracture:corr",
     "color": "white"
   },
   "wick": {
     "name": "Wick",
-    "skin": "efe",
+    "skin": "fracture:wick",
     "color": "dark_red"
   },
   "quill": {
     "name": "Quill",
-    "skin": "kai",
+    "skin": "fracture:quill",
     "color": "gray"
   },
   "bolt": {
     "name": "Bolt",
-    "skin": "makena",
+    "skin": "fracture:bolt",
     "color": "gold"
   },
   "ember_a": {
     "name": "Ember (Shield)",
-    "skin": "sunny",
+    "skin": "fracture:ember_a",
     "color": "red"
   },
   "ember_b": {
     "name": "Ember (Bow)",
-    "skin": "sunny",
+    "skin": "fracture:ember_b",
     "color": "red"
   },
   "glitch": {
     "name": "Glitch",
-    "skin": "zuri",
+    "skin": "fracture:glitch",
     "color": "dark_purple"
   },
   "ansel": {
     "name": "Ansel",
-    "skin": "steve",
+    "skin": "fracture:ansel",
     "color": "white"
   },
   "you": {
     "name": "You",
-    "skin": "steve",
+    "skin": "hero",
     "color": "white"
   },
   "covenant_guard": {
     "name": "Covenant Guard",
-    "skin": "steve",
+    "skin": "fracture:covenant_guard",
     "color": "blue",
     "generic": true
   },
   "ironvale": {
     "name": "Ironvale Rider",
-    "skin": "makena",
+    "skin": "fracture:ironvale",
     "color": "red",
     "generic": true
   },
   "sunreach": {
     "name": "Sunreach Guard",
-    "skin": "alex",
+    "skin": "fracture:sunreach",
     "color": "yellow",
     "generic": true
   },
   "syndicate": {
     "name": "Syndicate Shade",
-    "skin": "zuri",
+    "skin": "fracture:syndicate",
     "color": "dark_gray",
     "generic": true
   },
   "fleet": {
     "name": "Fleet Raider",
-    "skin": "steve",
+    "skin": "fracture:fleet",
     "color": "dark_aqua",
     "generic": true
   },
   "enforcer": {
     "name": "Mandate Enforcer",
-    "skin": "noor",
+    "skin": "fracture:enforcer",
     "color": "white",
     "generic": true
   },
   "cultist": {
     "name": "Engine Cultist",
-    "skin": "efe",
+    "skin": "fracture:cultist",
     "color": "dark_red",
     "generic": true
   },
   "raider": {
     "name": "Raider",
-    "skin": "steve",
+    "skin": "fracture:raider",
     "color": "gray",
     "generic": true
   },
   "hunter": {
     "name": "Bounty Hunter",
-    "skin": "kai",
+    "skin": "fracture:hunter",
     "color": "gray",
     "generic": true
   },
   "outlaw": {
     "name": "Outlaw",
-    "skin": "ari",
+    "skin": "fracture:outlaw",
     "color": "gray",
     "generic": true
   },
   "rescue_civ": {
     "name": "Civilian",
-    "skin": "alex",
+    "skin": "fracture:rescue_civ",
     "color": "white",
     "generic": true
   },
   "unknown": {
     "name": "???",
-    "skin": "steve",
+    "skin": "fracture:unknown",
     "color": "dark_gray"
   },
   "captain_aldric": {
     "name": "Captain Aldric",
-    "skin": "steve",
+    "skin": "fracture:captain_aldric",
     "color": "blue"
   },
   "mira": {
     "name": "Mira the Merchant",
-    "skin": "alex",
+    "skin": "fracture:mira",
     "color": "yellow"
   },
   "vex": {
     "name": "Arena Master Vex",
-    "skin": "efe",
+    "skin": "fracture:vex",
     "color": "red"
   },
   "old_tomas": {
     "name": "Old Tomas",
-    "skin": "noor",
+    "skin": "fracture:old_tomas",
     "color": "gray"
   },
   "pell": {
     "name": "Courier Pell",
-    "skin": "kai",
+    "skin": "fracture:pell",
     "color": "aqua"
   },
   "brann": {
     "name": "Quartermaster Brann",
-    "skin": "makena",
+    "skin": "fracture:brann",
     "color": "dark_red"
   },
   "kora": {
     "name": "Sergeant Kora",
-    "skin": "ari",
+    "skin": "fracture:kora",
     "color": "red"
   },
   "lin": {
     "name": "Treasurer Lin",
-    "skin": "sunny",
+    "skin": "fracture:lin",
     "color": "gold"
   },
   "odette": {
     "name": "Spymaster Odette",
-    "skin": "zuri",
+    "skin": "fracture:odette",
     "color": "light_purple"
   },
   "grell": {
     "name": "Bosun Grell",
-    "skin": "steve",
+    "skin": "fracture:grell",
     "color": "dark_aqua"
   },
   "nim": {
     "name": "Cartographer Nim",
-    "skin": "alex",
+    "skin": "fracture:nim",
     "color": "aqua"
   },
   "hale": {
     "name": "Deputy Hale",
-    "skin": "noor",
+    "skin": "fracture:hale",
     "color": "white"
   },
   "ottar": {
     "name": "Smith Ottar",
-    "skin": "makena",
+    "skin": "fracture:ottar",
     "color": "gold"
   },
   "edda": {
     "name": "Farmer Edda",
-    "skin": "sunny",
+    "skin": "fracture:edda",
     "color": "green"
   },
   "sable": {
     "name": "Wanderer Sable",
-    "skin": "ari",
+    "skin": "fracture:sable",
     "color": "dark_purple"
   },
   "duelist": {
     "name": "Duelist",
-    "skin": "kai",
+    "skin": "fracture:duelist",
     "color": "red",
     "generic": true
   },
   "bandit": {
     "name": "Bandit",
-    "skin": "steve",
+    "skin": "fracture:bandit",
     "color": "gray",
     "generic": true
   },
   "covenant_bandit": {
     "name": "Road Bandit",
-    "skin": "ari",
+    "skin": "fracture:covenant_bandit",
     "color": "gray",
     "generic": true
   },
   "silas": {
     "name": "Inquisitor Silas",
-    "skin": "noor",
+    "skin": "fracture:silas",
     "color": "dark_blue"
   },
   "bo": {
     "name": "Farmer Bo",
-    "skin": "steve",
+    "skin": "fracture:bo",
     "color": "green",
     "generic": true
   },
   "guard_wren": {
     "name": "Guard Wren",
-    "skin": "ari",
+    "skin": "fracture:guard_wren",
     "color": "blue",
     "generic": true
   },
   "smith_dov": {
     "name": "Smith Dov",
-    "skin": "makena",
+    "skin": "fracture:smith_dov",
     "color": "gray",
     "generic": true
   },
   "widow_ines": {
     "name": "Widow Ines",
-    "skin": "sunny",
+    "skin": "fracture:widow_ines",
     "color": "gray",
     "generic": true
   },
   "dockhand_rui": {
     "name": "Dockhand Rui",
-    "skin": "kai",
+    "skin": "fracture:dockhand_rui",
     "color": "dark_aqua",
     "generic": true
   },
   "scout_yara": {
     "name": "Scout Yara",
-    "skin": "alex",
+    "skin": "fracture:scout_yara",
     "color": "aqua",
     "generic": true
   },
   "scout_tib": {
     "name": "Scout Tib",
-    "skin": "efe",
+    "skin": "fracture:scout_tib",
     "color": "aqua",
     "generic": true
   },
   "citizen_a": {
     "name": "Baker Olm",
-    "skin": "steve",
+    "skin": "fracture:citizen_a",
     "color": "white",
     "generic": true
   },
   "citizen_b": {
     "name": "Teacher Pia",
-    "skin": "sunny",
+    "skin": "fracture:citizen_b",
     "color": "white",
     "generic": true
   },
   "citizen_c": {
     "name": "Miner Gus",
-    "skin": "kai",
+    "skin": "fracture:citizen_c",
     "color": "white",
     "generic": true
   },
   "cultist_seer": {
     "name": "Engine Seer",
-    "skin": "efe",
+    "skin": "fracture:cultist_seer",
     "color": "dark_red",
     "generic": true
   },
   "loyalist": {
     "name": "Covenant Loyalist",
-    "skin": "steve",
+    "skin": "fracture:loyalist",
     "color": "blue",
     "generic": true
   },
   "puppet_agent": {
     "name": "Puppet Agent",
-    "skin": "zuri",
+    "skin": "fracture:puppet_agent",
     "color": "dark_purple",
     "generic": true
   }

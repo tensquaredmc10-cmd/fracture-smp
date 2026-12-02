@@ -30,6 +30,10 @@ public final class StoryEvents {
             if (entity instanceof ServerPlayerEntity p) {
                 StoryState s = StoryState.get(p.getServer());
                 if (!s.started || s.finished) return;
+                if (!com.fracturesmp.FractureConfig.oneLife) {
+                    p.getServer().getPlayerManager().broadcast(Text.literal("Practice mode: death doesn't end the story (oneLife=false in config/fracture.properties).").formatted(Formatting.GRAY), false);
+                    return;
+                }
                 s.fallenPlayers.add(p.getUuid());
                 s.markDirty();
                 if (p.getUuid().equals(s.hero)) Endings.run(p.getServer(), s, "fallen");

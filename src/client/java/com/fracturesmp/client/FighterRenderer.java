@@ -24,7 +24,17 @@ public class FighterRenderer extends BipedEntityRenderer<FighterEntity, PlayerEn
         return skinTexture(entity.getSkin());
     }
 
+    /** "hero" = the viewer's own skin (Riven is your mirror), "fracture:x" = a mod skin, else a vanilla default skin. */
     public static Identifier skinTexture(String skin) {
+        if ("hero".equals(skin)) {
+            net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
+            if (mc.player != null) return mc.player.getSkinTextures().texture();
+            return Identifier.ofVanilla("textures/entity/player/wide/steve.png");
+        }
+        if (skin.contains(":")) {
+            Identifier id = Identifier.of(skin);
+            return Identifier.of(id.getNamespace(), "textures/entity/skin/" + id.getPath() + ".png");
+        }
         return Identifier.ofVanilla("textures/entity/player/wide/" + skin + ".png");
     }
 }

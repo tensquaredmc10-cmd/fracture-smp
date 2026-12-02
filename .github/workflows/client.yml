@@ -1,0 +1,46 @@
+name: client-test
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12"
+      - name: Install virtual display
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils
+      - name: Resolve Fabric versions
+        id: v
+        run: |
+          M=https://maven.fabricmc.net/net/fabricmc
+          Y=$(curl -s $M/yarn/maven-metadata.xml | grep -o '1\.21\.1+build\.[0-9]*' | sort -V | tail -1)
+          A=$(curl -s $M/fabric-api/fabric-api/maven-metadata.xml | grep -o '<version>[0-9.]*+1\.21\.1</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          L=$(curl -s $M/fabric-loader/maven-metadata.xml | grep -o '<version>0\.[0-9]*\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          echo "args=-Pyarn_mappings=$Y -Pfabric_version=$A -Ploader_version=$L" >> $GITHUB_OUTPUT
+      - name: Real Minecraft client, dialogue screenshots
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          mkdir -p build/clienttest
+          printf "onboardAccessibility:false\nguiScale:2\nnarrator:0\nsoundCategory_master:0.0\ntutorialStep:none\n" > build/clienttest/options.txt
+          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClienttest ${{ steps.v.outputs.args }} || true
+          ls -la build/clienttest/screenshots || true
+          test -f build/clienttest/screenshots/dialogue_5.png
+      - name: Publish screenshots
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: client-${{ github.run_number }}
+          name: Client test ${{ github.run_number }}
+          prerelease: true
+          files: build/clienttest/screenshots/*.png

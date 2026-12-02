@@ -187,6 +187,7 @@ public final class StoryDirector {
                     p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal(Json.str(step, "sub", "")).formatted(Formatting.YELLOW)));
                 }
                 w.playSound(null, hero.getX(), hero.getY(), hero.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.MASTER, 0.6f, 0.8f);
+                if (s.flags.remove("_recap")) recap(server, s);
             }
             case "chat" -> {
                 String who = Json.str(step, "speaker", "");
@@ -704,7 +705,20 @@ public final class StoryDirector {
         s.step = 0;
         s.entered = false;
         s.timer = 0;
+        s.flags.add("_recap");
         s.markDirty();
+    }
+
+    /** "Previously on Fracture": what the player did in the arc before this one. */
+    static void recap(MinecraftServer server, StoryState s) {
+        List<String> lines = new ArrayList<>();
+        for (JsonElement e : StoryData.recaps()) {
+            JsonObject r = e.getAsJsonObject();
+            if (Json.num(r, "arc", 0) == s.arc - 1 && Conditions.test(s, Json.str(r, "if", "true"))) lines.add(Json.str(r, "text", ""));
+        }
+        if (lines.isEmpty()) return;
+        server.getPlayerManager().broadcast(Text.literal("Previously on Fracture...").formatted(Formatting.DARK_GRAY, Formatting.ITALIC), false);
+        for (String l : lines) server.getPlayerManager().broadcast(Text.literal("  " + l).formatted(Formatting.GRAY, Formatting.ITALIC), false);
     }
 
     public static void jumpToArc(MinecraftServer server, int arc) {

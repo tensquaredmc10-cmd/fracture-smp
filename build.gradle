@@ -19,6 +19,12 @@ loom {
         }
     }
     runs {
+        clienttest {
+            inherit client
+            name "Client Self Test"
+            vmArg "-Dfracture.clienttest=true"
+            runDir "build/clienttest"
+        }
         selftest {
             inherit server
             name "Real Terrain Self Test"

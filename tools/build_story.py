@@ -30,10 +30,19 @@ for i, a in enumerate(arcs, 1):
     print(f"arc {i:2d} {a['title']:<22} steps={len(a['steps']):3d} fights={fights} dialogues={dialogues}")
 
 json.dump(story_s3.ENDINGS, open(os.path.join(OUT, "endings.json"), "w"), indent=1)
+import recaps
+json.dump({"recaps": recaps.data()}, open(os.path.join(OUT, "recaps.json"), "w"), indent=1)
 chars = json.load(open(os.path.join(OUT, "characters.json")))
 chars.setdefault("unknown", {"name": "???", "skin": "steve", "color": "dark_gray"})
 chars.update(quests.characters())
 chars.update(story_chapters.CHARACTERS)
+import skins as _skins
+for cid in chars:
+    if cid in _skins.CHARACTERS:
+        chars[cid]["skin"] = "fracture:" + cid
+for cid in ("riven", "you"):
+    if cid in chars:
+        chars[cid]["skin"] = "hero"   # Riven wears YOUR skin; your portrait is your skin
 q = quests.data()
 json.dump(q, open(os.path.join(OUT, "quests.json"), "w"), indent=1)
 ids = {x["id"] for x in q["quests"]}

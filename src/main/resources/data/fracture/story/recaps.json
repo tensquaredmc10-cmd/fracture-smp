@@ -1,0 +1,259 @@
+{
+ "recaps": [
+  {
+   "arc": 1,
+   "if": "flag:paid_tax",
+   "text": "You paid the Covenant's tax."
+  },
+  {
+   "arc": 1,
+   "if": "flag:refused_tax",
+   "text": "You refused the Covenant's tax, and Garrick learned what that costs."
+  },
+  {
+   "arc": 1,
+   "if": "flag:covenant_member",
+   "text": "You beat Talon and wore Orrin's badge."
+  },
+  {
+   "arc": 1,
+   "if": "!flag:covenant_member",
+   "text": "You beat Talon and refused Orrin's badge."
+  },
+  {
+   "arc": 1,
+   "if": "true",
+   "text": "Kael's base burned. Someone left Covenant banners in the ashes."
+  },
+  {
+   "arc": 1,
+   "if": "flag:silas_ally",
+   "text": "Inquisitor Silas asked for your help. You said yes."
+  },
+  {
+   "arc": 2,
+   "if": "flag:joined_hexel",
+   "text": "You helped Hexel rob the Covenant vault."
+  },
+  {
+   "arc": 2,
+   "if": "flag:reported_hexel",
+   "text": "You turned Hexel in to Orrin."
+  },
+  {
+   "arc": 2,
+   "if": "true",
+   "text": "Kael died in a night raid. There was no body."
+  },
+  {
+   "arc": 2,
+   "if": "flag:blamed_covenant",
+   "text": "You blamed the Covenant."
+  },
+  {
+   "arc": 2,
+   "if": "flag:blamed_hexel",
+   "text": "You blamed Hexel."
+  },
+  {
+   "arc": 2,
+   "if": "flag:saw_purple_thread",
+   "text": "The relay keepers wore purple thread. The Puppeteer's men."
+  },
+  {
+   "arc": 3,
+   "if": "dead:orrin",
+   "text": "Orrin Vale is dead."
+  },
+  {
+   "arc": 3,
+   "if": "flag:orrin_advisor",
+   "text": "You spared Orrin. He advises you now."
+  },
+  {
+   "arc": 3,
+   "if": "flag:side_ironvale",
+   "text": "You rode with Ironvale through the Ashlands War."
+  },
+  {
+   "arc": 3,
+   "if": "flag:side_sunreach",
+   "text": "You fought for Sunreach in the Ashlands War."
+  },
+  {
+   "arc": 3,
+   "if": "flag:side_own",
+   "text": "You raised your own banner over the ash."
+  },
+  {
+   "arc": 3,
+   "if": "flag:mira_skull_coin",
+   "text": "Mira paid you in skull-stamped gold."
+  },
+  {
+   "arc": 4,
+   "if": "flag:mira_arrested",
+   "text": "You exposed Mira as the Syndicate's banker."
+  },
+  {
+   "arc": 4,
+   "if": "flag:mira_owned",
+   "text": "Mira, the Syndicate's banker, works for you now."
+  },
+  {
+   "arc": 4,
+   "if": "flag:syndicate_destroyed",
+   "text": "You broke the Syndicate."
+  },
+  {
+   "arc": 4,
+   "if": "flag:syndicate_mine",
+   "text": "The Syndicate answers to you."
+  },
+  {
+   "arc": 4,
+   "if": "dead:mara",
+   "text": "Nobody is dead."
+  },
+  {
+   "arc": 4,
+   "if": "alive:mara",
+   "text": "Nobody is Mara, a survivor of Reset #4. Resets aren't accidents."
+  },
+  {
+   "arc": 5,
+   "if": "true",
+   "text": "Spawn burned. The orders were signed with your name."
+  },
+  {
+   "arc": 5,
+   "if": "flag:saved_ivy",
+   "text": "You pulled Ivy out of the fire."
+  },
+  {
+   "arc": 5,
+   "if": "dead:ivy",
+   "text": "Ivy died in the fire."
+  },
+  {
+   "arc": 5,
+   "if": "flag:asked_pell",
+   "text": "Pell always seems to know where you are."
+  },
+  {
+   "arc": 6,
+   "if": "flag:silas_believed",
+   "text": "Silas was framed too. You believed him."
+  },
+  {
+   "arc": 6,
+   "if": "flag:silas_dead",
+   "text": "You killed Silas. He was innocent."
+  },
+  {
+   "arc": 6,
+   "if": "flag:kael_partner",
+   "text": "Kael was the Puppeteer. You joined him."
+  },
+  {
+   "arc": 6,
+   "if": "flag:kael_spared",
+   "text": "Kael was the Puppeteer. You let him live."
+  },
+  {
+   "arc": 6,
+   "if": "dead:kael",
+   "text": "Kael was the Puppeteer. Kael is dead."
+  },
+  {
+   "arc": 6,
+   "if": "flag:pell_exiled",
+   "text": "Pell read every letter for Kael. You exiled him."
+  },
+  {
+   "arc": 7,
+   "if": "flag:fleet_sunk",
+   "text": "You sank the Fleet."
+  },
+  {
+   "arc": 7,
+   "if": "flag:fleet_joined",
+   "text": "The Fleet sails for you."
+  },
+  {
+   "arc": 7,
+   "if": "flag:fleet_peace",
+   "text": "You made peace between Brine and Sola."
+  },
+  {
+   "arc": 8,
+   "if": "flag:railgun_shared",
+   "text": "Tess built your railgun, and you shared the design."
+  },
+  {
+   "arc": 8,
+   "if": "flag:railgun_secret",
+   "text": "Tess built your railgun. Nobody else gets one."
+  },
+  {
+   "arc": 8,
+   "if": "flag:riven_met_1",
+   "text": "Riven appeared, wearing your own face."
+  },
+  {
+   "arc": 9,
+   "if": "flag:fired_ironvale",
+   "text": "You fired the orbital cannon on Ironvale."
+  },
+  {
+   "arc": 9,
+   "if": "flag:fired_sunreach",
+   "text": "You fired the orbital cannon on Sunreach."
+  },
+  {
+   "arc": 9,
+   "if": "flag:cannons_destroyed",
+   "text": "You destroyed the cannons."
+  },
+  {
+   "arc": 9,
+   "if": "flag:cannons_given",
+   "text": "You gave the cannons away."
+  },
+  {
+   "arc": 10,
+   "if": "true",
+   "text": "On the Night of Knives, everyone who didn't trust you came for you."
+  },
+  {
+   "arc": 10,
+   "if": "flag:draxis_loyal",
+   "text": "Draxis tested you, and now rides with you."
+  },
+  {
+   "arc": 11,
+   "if": "flag:lawman",
+   "text": "You wore the Mandate's badge."
+  },
+  {
+   "arc": 11,
+   "if": "flag:outlaw",
+   "text": "You fought the Mandate as an outlaw."
+  },
+  {
+   "arc": 11,
+   "if": "flag:odette_exposed",
+   "text": "Odette rigged the vote. You exposed her."
+  },
+  {
+   "arc": 11,
+   "if": "dead:corr",
+   "text": "Marshal Corr is dead."
+  },
+  {
+   "arc": 12,
+   "if": "true",
+   "text": "The Hollow Engine is silent. The world stopped shrinking."
+  }
+ ]
+}

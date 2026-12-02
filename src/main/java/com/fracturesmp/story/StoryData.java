@@ -24,6 +24,7 @@ public final class StoryData {
     private static JsonObject characters = new JsonObject();
     private static JsonObject endings = new JsonObject();
     private static JsonObject lore = new JsonObject();
+    private static JsonArray recaps = new JsonArray();
 
     private StoryData() {}
 
@@ -52,6 +53,8 @@ public final class StoryData {
         if (e != null) endings = e;
         JsonObject l = read("lore.json");
         if (l != null) lore = l;
+        JsonObject r = read("recaps.json");
+        if (r != null) recaps = Json.arr(r, "recaps");
     }
 
     private static JsonObject read(String path) {
@@ -96,6 +99,10 @@ public final class StoryData {
 
     public static JsonObject endings() {
         return endings;
+    }
+
+    public static JsonArray recaps() {
+        return recaps;
     }
 
     public static String[] lorePage(int page) {
