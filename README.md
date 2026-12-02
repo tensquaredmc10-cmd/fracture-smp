@@ -21,7 +21,11 @@ A 13-arc hardcore story + PvP mod for **Minecraft 1.21.1 (Fabric)**. Empires ris
 Built from vanilla blocks around spawn as the story reaches each region (or when you travel within 400 blocks):
 the **Crossroads** (walled Covenant capital, ~70 houses, keep, colosseum, market), **Ironvale**, **Sunreach**, **Fleet Haven**,
 **the Mandate**, **the Forge** volcano, **the Ashlands**, **the Undervault**, **the Edge**, **the Hollow Waste**, eight hamlets, and roads with lanterns between them.
-`config/fracture.properties`: `autoStart`, `buildSpeed` (blocks per tick, default 3500).
+`config/fracture.properties`: `autoStart`, `buildSpeed` (blocks per tick, default 3500), `battleScale` (war army size, default 1.0).
+
+## Wars
+60 outnumbered battles across 12 wars (annihilate, survive, hold the point, capture the flag, kill the commander).
+Only 6-12 enemies are on the field at once; the rest arrive as reinforcements. A red battle bar shows progress.
 
 ## Side quests
 **252 side quests** from 15 quest givers (gold `[!]` over their heads; right-click them): a 30-rank Arena Ladder, bounties, deliveries,

@@ -75,7 +75,7 @@ public final class Battles {
     /** @return true when the battle is won. */
     static boolean update(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step, BlockPos c) {
         String mode = Json.str(step, "mode", "annihilate");
-        int total = Json.num(step, "total", 30);
+        int total = scaled(Json.num(step, "total", 30));
         int seconds = Json.num(step, "seconds", 120);
         int radius = Json.num(step, "radius", 6);
         s.fightHostiles.removeIf(id -> {
@@ -171,8 +171,8 @@ public final class Battles {
     /** Tops the army up to max-alive from points around the edge of the battlefield. */
     static void reinforce(ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step, BlockPos c, boolean first) {
         String mode = Json.str(step, "mode", "annihilate");
-        int total = Json.num(step, "total", 30);
-        int maxAlive = Json.num(step, "maxAlive", 8);
+        int total = scaled(Json.num(step, "total", 30));
+        int maxAlive = Math.max(2, scaled(Json.num(step, "maxAlive", 8)));
         boolean endless = mode.equals("survive") || mode.equals("hold") || mode.equals("capture");
         int alive = s.fightHostiles.size();
         int room = maxAlive - alive;
@@ -195,6 +195,10 @@ public final class Battles {
             s.battleSpawned++;
         }
         s.markDirty();
+    }
+
+    static int scaled(int n) {
+        return Math.max(1, (int) Math.round(n * com.fracturesmp.FractureConfig.battleScale));
     }
 
     private static JsonObject pick(JsonArray army, StoryState s, Random rnd) {
