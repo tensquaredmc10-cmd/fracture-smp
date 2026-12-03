@@ -248,7 +248,9 @@ def vignette(img):
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ASSETS, "textures", "gui"), exist_ok=True)
-    lg = logo(16)
+    # the user's own logo is the official one; logo() stays as a fallback
+    user = os.path.join(os.path.dirname(__file__), "user_logo.png")
+    lg = Image.open(user).convert("RGBA") if os.path.exists(user) else logo(16)
     lg.save(os.path.join(ASSETS, "textures", "gui", "logo.png"))
     print("logo", lg.size)
 
@@ -269,7 +271,7 @@ if __name__ == "__main__":
     one = logo_one = None
     big = logo(14)
     # take the first letter of the logo
-    letter = big.crop((0, 0, int(big.width * 0.10), big.height * 70 // 100))
+    letter = lg.crop((0, 0, 103, 142))
     letter = letter.resize((int(96 * letter.width / letter.height), 96), Image.NEAREST)
     ic.alpha_composite(letter, ((128 - letter.width) // 2, 16))
     ic.save(os.path.join(ASSETS, "icon.png"))
