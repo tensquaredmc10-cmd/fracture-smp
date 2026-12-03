@@ -192,7 +192,7 @@ public final class StoryDirector {
             case "chat" -> {
                 String who = Json.str(step, "speaker", "");
                 Text line = who.isEmpty()
-                        ? Text.literal("[Fracture] ").formatted(Formatting.DARK_RED).append(Text.literal(Json.str(step, "text", "")).formatted(Formatting.RED))
+                        ? Text.literal("[Untraceable] ").formatted(Formatting.DARK_RED).append(Text.literal(Json.str(step, "text", "")).formatted(Formatting.RED))
                         : Text.literal("<").append(Characters.styledName(who)).append(Text.literal("> " + Json.str(step, "text", "")).formatted(Formatting.WHITE));
                 server.getPlayerManager().broadcast(line, false);
             }
@@ -709,7 +709,7 @@ public final class StoryDirector {
         s.markDirty();
     }
 
-    /** "Previously on Fracture": what the player did in the arc before this one. */
+    /** "Previously on Untraceable": what the player did in the arc before this one. */
     static void recap(MinecraftServer server, StoryState s) {
         List<String> lines = new ArrayList<>();
         for (JsonElement e : StoryData.recaps()) {
@@ -717,7 +717,7 @@ public final class StoryDirector {
             if (Json.num(r, "arc", 0) == s.arc - 1 && Conditions.test(s, Json.str(r, "if", "true"))) lines.add(Json.str(r, "text", ""));
         }
         if (lines.isEmpty()) return;
-        server.getPlayerManager().broadcast(Text.literal("Previously on Fracture...").formatted(Formatting.DARK_GRAY, Formatting.ITALIC), false);
+        server.getPlayerManager().broadcast(Text.literal("Previously on Untraceable...").formatted(Formatting.DARK_GRAY, Formatting.ITALIC), false);
         for (String l : lines) server.getPlayerManager().broadcast(Text.literal("  " + l).formatted(Formatting.GRAY, Formatting.ITALIC), false);
     }
 
@@ -891,6 +891,6 @@ public final class StoryDirector {
         JsonObject echo = Echo.load();
         int runs = Json.num(echo, "runs", 0);
         if (runs > 0) server.getPlayerManager().broadcast(Text.literal("Echo #" + runs + ". Fragments of other lives flicker at the edge of your memory.").formatted(Formatting.DARK_PURPLE, Formatting.ITALIC), false);
-        if (!server.isHardcore()) server.getPlayerManager().broadcast(Text.literal("This world is not Hardcore, but Fracture still gives you one life. Death ends your story.").formatted(Formatting.DARK_RED), false);
+        if (!server.isHardcore()) server.getPlayerManager().broadcast(Text.literal("This world is not Hardcore, but Untraceable still gives you one life. Death ends your story.").formatted(Formatting.DARK_RED), false);
     }
 }

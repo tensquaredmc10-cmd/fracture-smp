@@ -1,4 +1,4 @@
-"""Helpers that build the story JSON used by the Fracture SMP story director."""
+"""Helpers that build the story JSON used by the Untraceable SMP story director."""
 
 
 def arc(title_, region, steps):

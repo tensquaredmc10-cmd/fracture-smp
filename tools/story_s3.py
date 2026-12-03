@@ -1,4 +1,4 @@
-# Season 3 of the Fracture SMP script (Arcs 11-13) and the 14 endings.
+# Season 3 of the Untraceable SMP script (Arcs 11-13) and the 14 endings.
 from story_lib import *
 
 def arc11():
@@ -143,13 +143,13 @@ def arc13():
               hint="Whoever is still alive and wants the throne fights you for it."),
         do("give:fracture:lore_page#13", "page:13"),
         server("The Architect's terminal flickers on."),
-        msg("'My name is Ansel. I built Fracture. Every reset was a failed test: find someone who can stop the cycle without becoming the next wall.'"),
+        msg("'My name is Ansel. I built Untraceable. Every reset was a failed test: find someone who can stop the cycle without becoming the next wall.'"),
         if_("pages>=13 && alive:mara && flag:kael_confronted", "architect", "choose"),
         label("architect"),
         npc("ansel", place="core", offset=[0, 0, -6]),
         dialogue("ansel", ["You found every page. And you brought Mara.",
                            "I've been here since Reset #1. The quiet player on the farm. Nobody ever looks twice.",
-                           "So. What happens to Fracture now?"],
+                           "So. What happens to Untraceable now?"],
                  [choice("Choose the ending yourself.", [], goto="choose"),
                   choice("Take the truth and become its new Architect.", ["ending:architect"])]),
         label("choose"),
@@ -179,13 +179,13 @@ ENDINGS = {
                        "Your first book is written that night: 'I know what you care about.'"]},
     "ashes": {"number": "5", "title": "Ashes", "selectable": False,
               "lines": ["The Hollow Engine eats the last chunk.", "Everyone, you included, falls into the void."],
-              "server": "Fracture has no world left to break."},
+              "server": "Untraceable has no world left to break."},
     "exile": {"number": "6", "title": "The Exile", "selectable": True, "cond": "alive:ivy && trust:ivy>=40",
               "choice": "Walk past the Edge with Ivy and never come back.",
               "lines": ["You and Ivy walk past the Edge into the glitched lands.", "The empires fight on without you."]},
     "lawman": {"number": "7", "title": "The Lawman", "selectable": True, "cond": "flag:mandate_kept && flag:lawman",
                "choice": "Let the Mandate rule forever.",
-               "lines": ["The Mandate wins forever. PvP disappears from Fracture.", "The server is safe, peaceful, and slowly emptying."]},
+               "lines": ["The Mandate wins forever. PvP disappears from Untraceable.", "The server is safe, peaceful, and slowly emptying."]},
     "outlaw": {"number": "8", "title": "The Outlaw King", "selectable": True, "cond": "flag:outlaw && !flag:mandate_kept",
                "choice": "Rule the lawless server where strength is the only law.",
                "lines": ["The Mandate falls and the Iron Jail burns.", "You rule a server where strength is the only law."]},
@@ -200,7 +200,7 @@ ENDINGS = {
               "choice": "Turn all five vault keys and pull the switch.",
               "lines": ["You turn all five vault keys and pull the switch.",
                         "Reset #6 begins. You start it as the founder, the first emperor... the next wall to fall."],
-              "server": "Welcome to Fracture. Reset #6."},
+              "server": "Welcome to Untraceable. Reset #6."},
     "witness": {"number": "12", "title": "Secret Ending: The Witness", "selectable": True, "cond": "named_kills==0",
                 "choice": "Walk away from the throne without ever having killed.",
                 "lines": ["You never killed a single named player.",
@@ -210,7 +210,7 @@ ENDINGS = {
                          "You watch the rest of the story from spectator mode."]},
     "architect": {"number": "14", "title": "Secret Ending: The Architect", "selectable": False,
                   "lines": ["Ansel hands you the terminal.",
-                            "Shut it down, keep it running, or build something better. Fracture is yours now.",
+                            "Shut it down, keep it running, or build something better. Untraceable is yours now.",
                             "This is the true ending."],
                   "server": "New Architect registered."},
 }

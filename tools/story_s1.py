@@ -1,15 +1,15 @@
-# Season 1 of the Fracture SMP script (Arcs 1-5). Run tools/build_story.py to write the JSON files.
+# Season 1 of the Untraceable SMP script (Arcs 1-5). Run tools/build_story.py to write the JSON files.
 from story_lib import *
 
 def arc1():
     return arc("Arrival", [0, 0], [
         await_build("crossroads", teleport=True),
         title("ARC 1", "Arrival"),
-        server("Welcome to Fracture. Reset #5. You have one life."),
+        server("Welcome to Untraceable. Reset #5. You have one life."),
         server("Rule 1: One life. Rule 2: No admins will help you. Rule 3: The border grows when an empire falls."),
         msg("You stand in the Crossroads, the walled capital of the Covenant. People with a gold [!] over their heads have work for you (right-click them, /quests)."),
         build("arena", "spawn", at=[0, 0, 0], size=12, style="spawn"),
-        say("orrin", "Citizens of Fracture. Every player pays sixteen iron a week to the Covenant."),
+        say("orrin", "Citizens of Untraceable. Every player pays sixteen iron a week to the Covenant."),
         say("orrin", "Those who do not pay will be tried in the arena."),
         dialogue("kael", ["Hey. New face. First day?",
                           "Don't trust anyone in blue. Including me, I guess.",

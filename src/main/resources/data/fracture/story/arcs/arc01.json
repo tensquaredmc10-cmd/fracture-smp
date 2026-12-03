@@ -18,7 +18,7 @@
   },
   {
    "type": "chat",
-   "text": "Welcome to Fracture. Reset #5. You have one life.",
+   "text": "Welcome to Untraceable. Reset #5. You have one life.",
    "pause": 50
   },
   {
@@ -47,7 +47,7 @@
   {
    "type": "chat",
    "speaker": "orrin",
-   "text": "Citizens of Fracture. Every player pays sixteen iron a week to the Covenant.",
+   "text": "Citizens of Untraceable. Every player pays sixteen iron a week to the Covenant.",
    "pause": 60
   },
   {
@@ -430,7 +430,7 @@
    "type": "dialogue",
    "speaker": "kael",
    "lines": [
-    "Nobody survives Fracture in leather.",
+    "Nobody survives Untraceable in leather.",
     "Full iron, head to toe. Then we talk about what's next."
    ],
    "choices": []
@@ -613,7 +613,7 @@
   {
    "type": "do",
    "do": [
-    "msg:The letter reads: 'Welcome to Fracture. You will need friends. Trust Kael. -A friend'"
+    "msg:The letter reads: 'Welcome to Untraceable. You will need friends. Trust Kael. -A friend'"
    ]
   },
   {

@@ -775,7 +775,7 @@
    ],
    "choices": [
     {
-     "text": "Get out of Fracture. Never come back.",
+     "text": "Get out of Untraceable. Never come back.",
      "do": [
       "flag:pell_exiled",
       "removegiver:pell",

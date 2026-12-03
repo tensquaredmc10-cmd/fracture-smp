@@ -781,7 +781,7 @@
   {
    "type": "do",
    "do": [
-    "msg:'My name is Ansel. I built Fracture. Every reset was a failed test: find someone who can stop the cycle without becoming the next wall.'"
+    "msg:'My name is Ansel. I built Untraceable. Every reset was a failed test: find someone who can stop the cycle without becoming the next wall.'"
    ]
   },
   {
@@ -811,7 +811,7 @@
    "lines": [
     "You found every page. And you brought Mara.",
     "I've been here since Reset #1. The quiet player on the farm. Nobody ever looks twice.",
-    "So. What happens to Fracture now?"
+    "So. What happens to Untraceable now?"
    ],
    "choices": [
     {

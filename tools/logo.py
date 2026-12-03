@@ -1,4 +1,4 @@
-"""Draws the Fracture SMP logo (Minecraft-style blocky letters, cracked stone, purple glow),
+"""Draws the Untraceable SMP logo (Minecraft-style blocky letters, cracked stone, purple glow),
 the mod icon, and a 1920x1080 title image.  Run: python3 tools/logo.py"""
 import math
 import os
@@ -19,6 +19,9 @@ G = {  # 6 wide x 7 tall pixel glyphs
     "S": [".#####", "##....", "##....", ".####.", "....##", "....##", "#####."],
     "M": ["##...##", "###.###", "#######", "##.#.##", "##...##", "##...##", "##...##"],
     "P": ["#####.", "##..##", "##..##", "#####.", "##....", "##....", "##...."],
+    "N": ["##..##", "###.##", "######", "##.###", "##..##", "##..##", "##..##"],
+    "B": ["#####.", "##..##", "##..##", "#####.", "##..##", "##..##", "#####."],
+    "L": ["##....", "##....", "##....", "##....", "##....", "##....", "######"],
     " ": ["...", "...", "...", "...", "...", "...", "..."],
 }
 
@@ -48,7 +51,7 @@ def crack_line(w, h, seed):
 
 
 def logo(scale=16, seed=7):
-    big, bw = mask("FRACTURE")
+    big, bw = mask("UNTRACEABLE")
     small, sw = mask("SMP")
     cell = scale
     depth = 3  # extrusion in logo pixels
@@ -98,7 +101,7 @@ def logo(scale=16, seed=7):
 
     # the crack: cut through the letters and fill it with purple glow
     pts = [(ox + x * cell, oy + y * cell) for x, y in crack_line(bw, 7 + depth + 9, seed)]
-    pts = [(x + bw * cell * 0.22, y - cell) for x, y in pts]
+    pts = [(x + bw * cell * 0.30, y - cell) for x, y in pts]
     pts.append((pts[-1][0], img.height + cell))
     left = Image.new("L", img.size, 0)
     ImageDraw.Draw(left).polygon([(0, -cell)] + pts + [(0, img.height + cell)], fill=255)
@@ -253,10 +256,10 @@ if __name__ == "__main__":
     W, H = 1920, 1080
     bg = landscape(W, H)
     bg = vignette(bg)
-    L = lg.resize((int(W * 0.62), int(W * 0.62 * lg.height / lg.width)), Image.NEAREST)
+    L = lg.resize((int(W * 0.78), int(W * 0.78 * lg.height / lg.width)), Image.NEAREST)
     bg.alpha_composite(L, ((W - L.width) // 2, int(H * 0.08)))
     d = ImageDraw.Draw(bg)
-    bg.convert("RGB").save(os.path.join(ROOT, "tools", "fracture_title.png"))
+    bg.convert("RGB").save(os.path.join(ROOT, "tools", "untraceable_title.png"))
 
     # mod icon (128x128): cracked "F" on dark background
     ic = Image.new("RGBA", (128, 128), (24, 12, 34, 255))
@@ -266,7 +269,7 @@ if __name__ == "__main__":
     one = logo_one = None
     big = logo(14)
     # take the first letter of the logo
-    letter = big.crop((0, 0, int(big.width * 0.13), big.height * 70 // 100))
+    letter = big.crop((0, 0, int(big.width * 0.10), big.height * 70 // 100))
     letter = letter.resize((int(96 * letter.width / letter.height), 96), Image.NEAREST)
     ic.alpha_composite(letter, ((128 - letter.width) // 2, 16))
     ic.save(os.path.join(ASSETS, "icon.png"))

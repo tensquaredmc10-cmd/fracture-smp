@@ -32,7 +32,7 @@ public final class FractureConfig {
             p.setProperty("autoStart", String.valueOf(autoStart));
             p.setProperty("buildSpeed", String.valueOf(com.fracturesmp.world.BuildQueue.budgetPerTick));
             try (var out = Files.newOutputStream(file)) {
-                p.store(out, "Fracture SMP settings");
+                p.store(out, "Untraceable SMP settings");
             }
         } catch (Exception e) {
             LOG.warn("Could not read config/fracture.properties", e);

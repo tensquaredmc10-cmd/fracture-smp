@@ -68,7 +68,7 @@ public final class StoryEvents {
             StoryState s = StoryState.get(server);
             if (s.started && !s.finished && handler.getPlayer().getUuid().equals(s.hero)) StoryDirector.resendDialogue();
             if (!s.started) {
-                handler.getPlayer().sendMessage(Text.literal("Welcome to Fracture. Your story begins in a few seconds...").formatted(Formatting.GOLD), false);
+                handler.getPlayer().sendMessage(Text.literal("Welcome to Untraceable. Your story begins in a few seconds...").formatted(Formatting.GOLD), false);
                 StoryDirector.queueAutoStart(handler.getPlayer());
             }
         });

@@ -30,7 +30,7 @@ public final class Endings {
         server.getPlayerManager().broadcast(Text.literal("========== " + title + " ==========").formatted(Formatting.GOLD, Formatting.BOLD), false);
         if (e != null) for (String line : Json.lines(e, "lines")) server.getPlayerManager().broadcast(Text.literal(line).formatted(Formatting.YELLOW), false);
         if ("fallen".equals(id)) recap(server, s);
-        if (e != null && e.has("server")) server.getPlayerManager().broadcast(Text.literal("[Fracture] " + Json.str(e, "server", "")).formatted(Formatting.DARK_RED), false);
+        if (e != null && e.has("server")) server.getPlayerManager().broadcast(Text.literal("[Untraceable] " + Json.str(e, "server", "")).formatted(Formatting.DARK_RED), false);
         server.getPlayerManager().broadcast(Text.literal("Your story is over. Run /fracture echo to begin again as an Echo.").formatted(Formatting.DARK_GRAY), false);
         Echo.record(s);
     }

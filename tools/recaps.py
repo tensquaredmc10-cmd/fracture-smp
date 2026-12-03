@@ -1,4 +1,4 @@
-"""'Previously on Fracture' lines shown at the start of each arc, based on what the player chose in the arc before."""
+"""'Previously on Untraceable' lines shown at the start of each arc, based on what the player chose in the arc before."""
 
 R = [
     # after arc 1

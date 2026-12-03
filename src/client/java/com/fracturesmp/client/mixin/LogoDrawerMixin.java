@@ -9,15 +9,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Swaps the MINECRAFT logo on the title screen for the Fracture SMP logo. */
+/** Swaps the MINECRAFT logo on the title screen for the Untraceable SMP logo. */
 @Mixin(LogoDrawer.class)
 public class LogoDrawerMixin {
     private static final Identifier FRACTURE_LOGO = Identifier.of("fracture", "textures/gui/logo.png");
-    private static final int TW = 940, TH = 264;
+    private static final int TW = 1276, TH = 264;
 
     @Inject(method = "draw(Lnet/minecraft/client/gui/DrawContext;IFI)V", at = @At("HEAD"), cancellable = true)
     private void fracture$drawLogo(DrawContext context, int screenWidth, float alpha, int y, CallbackInfo ci) {
-        int w = 280, h = w * TH / TW;
+        int w = 330, h = w * TH / TW;
         int x = screenWidth / 2 - w / 2;
         RenderSystem.enableBlend();
         context.setShaderColor(1f, 1f, 1f, alpha);

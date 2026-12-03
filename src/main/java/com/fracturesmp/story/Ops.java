@@ -70,7 +70,7 @@ public final class Ops {
             }
             case "page" -> s.flags.add("page_" + arg);
             case "msg" -> server.getPlayerManager().broadcast(Text.literal(arg).formatted(Formatting.GRAY, Formatting.ITALIC), false);
-            case "server" -> server.getPlayerManager().broadcast(Text.literal("[Fracture] ").formatted(Formatting.DARK_RED)
+            case "server" -> server.getPlayerManager().broadcast(Text.literal("[Untraceable] ").formatted(Formatting.DARK_RED)
                     .append(Text.literal(arg).formatted(Formatting.RED)), false);
             case "weather" -> {
                 switch (arg) {

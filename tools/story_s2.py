@@ -1,4 +1,4 @@
-# Season 2 of the Fracture SMP script (Arcs 6-10).
+# Season 2 of the Untraceable SMP script (Arcs 6-10).
 from story_lib import *
 
 def arc6():

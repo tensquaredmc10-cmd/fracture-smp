@@ -1,4 +1,4 @@
-"""Generates the side quests of Fracture SMP (quests.json). Run via tools/build_story.py."""
+"""Generates the side quests of Untraceable SMP (quests.json). Run via tools/build_story.py."""
 import math
 import random
 
