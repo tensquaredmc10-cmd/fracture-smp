@@ -55,6 +55,8 @@ public class StoryState extends PersistentState {
     public final List<Secret> secrets = new ArrayList<>();
     public final List<Relay> relays = new ArrayList<>();
     public final Set<UUID> fallenPlayers = new HashSet<>();
+    public final Map<UUID, Integer> rankPoints = new HashMap<>();
+    public final Map<UUID, Integer> rankBest = new HashMap<>();
     public final Map<String, UUID> rescue = new HashMap<>();
     public int rescued;
     public final Set<String> regionsBuilt = new HashSet<>();
@@ -149,6 +151,12 @@ public class StoryState extends PersistentState {
         if (hero != null) nbt.putUuid("hero", hero);
         nbt.putLong("anchor", anchor.asLong());
         nbt.putInt("arc", arc);
+        NbtCompound rp = new NbtCompound();
+        rankPoints.forEach((k, v) -> rp.putInt(k.toString(), v));
+        nbt.put("rankPoints", rp);
+        NbtCompound rb = new NbtCompound();
+        rankBest.forEach((k, v) -> rb.putInt(k.toString(), v));
+        nbt.put("rankBest", rb);
         nbt.putInt("step", step);
         nbt.putBoolean("entered", entered);
         nbt.putInt("timer", timer);
@@ -214,6 +222,10 @@ public class StoryState extends PersistentState {
         if (nbt.containsUuid("hero")) s.hero = nbt.getUuid("hero");
         s.anchor = BlockPos.fromLong(nbt.getLong("anchor"));
         s.arc = Math.max(1, nbt.getInt("arc"));
+        NbtCompound rp = nbt.getCompound("rankPoints");
+        for (String k : rp.getKeys()) s.rankPoints.put(UUID.fromString(k), rp.getInt(k));
+        NbtCompound rb = nbt.getCompound("rankBest");
+        for (String k : rb.getKeys()) s.rankBest.put(UUID.fromString(k), rb.getInt(k));
         s.step = nbt.getInt("step");
         s.entered = nbt.getBoolean("entered");
         s.timer = nbt.getInt("timer");

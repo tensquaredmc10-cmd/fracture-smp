@@ -20,6 +20,21 @@ import net.minecraft.util.math.BlockPos;
 public class FractureGameTests implements FabricGameTest {
 
     @GameTest(templateName = EMPTY_STRUCTURE)
+    public void playerRanks(TestContext ctx) {
+        StoryState s = new StoryState();
+        java.util.UUID id = java.util.UUID.randomUUID();
+        ctx.assertTrue(com.fracturesmp.story.Ranks.rankOf(s, id) == 0, "new player should be Unranked");
+        s.arc = 1;
+        s.rankPoints.put(id, 5000);
+        ctx.assertTrue(com.fracturesmp.story.Ranks.rankOf(s, id) == 2, "arc 1 caps at HT5");
+        s.arc = 12;
+        ctx.assertTrue(com.fracturesmp.story.Ranks.rankOf(s, id) == 10, "arc 12 with 5000 points is HT1");
+        s.rankPoints.put(id, 160);
+        ctx.assertTrue(com.fracturesmp.story.Ranks.rankOf(s, id) == 3, "160 points is LT4");
+        ctx.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
     public void storyDataLoads(TestContext ctx) {
         ctx.assertTrue(StoryData.arcCount() == 13, "expected 13 arcs, got " + StoryData.arcCount());
         for (int i = 1; i <= 13; i++) ctx.assertTrue(StoryData.steps(i).size() > 5, "arc " + i + " has too few steps");

@@ -13,6 +13,13 @@ public final class FractureCommands {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
+                CommandManager.literal("rank").executes(ctx -> {
+                    var p = ctx.getSource().getPlayerOrThrow();
+                    p.sendMessage(net.minecraft.text.Text.literal("Your rank: " + Ranks.describe(StoryState.get(ctx.getSource().getServer()), p))
+                            .formatted(net.minecraft.util.Formatting.GOLD), false);
+                    return 1;
+                })));
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
                 CommandManager.literal("quests")
                         .executes(ctx -> {
                             com.fracturesmp.quest.SideQuests.list(ctx.getSource().getPlayerOrThrow());

@@ -24,6 +24,7 @@ public final class StoryEvents {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity.getServer() == null) return;
             if (entity instanceof FighterEntity f) {
+                Ranks.onKill(entity.getServer(), f, source.getAttacker());
                 StoryDirector.onFighterDeath(entity.getServer(), f, source.getAttacker());
                 return;
             }
@@ -66,6 +67,7 @@ public final class StoryEvents {
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             StoryState s = StoryState.get(server);
+            Ranks.apply(server, handler.getPlayer());
             if (s.started && !s.finished && handler.getPlayer().getUuid().equals(s.hero)) StoryDirector.resendDialogue();
             if (!s.started) {
                 handler.getPlayer().sendMessage(Text.literal("Welcome to Untraceable. Your story begins in a few seconds...").formatted(Formatting.GOLD), false);

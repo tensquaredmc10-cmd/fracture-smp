@@ -131,6 +131,7 @@ public final class Battles {
         }
         if (s.timer % 10 == 0) showBar(server, Json.str(step, "name", "Battle") + ": " + status);
         if (!won) return false;
+        Ranks.addAll(server, 20);
 
         // the rest of the army breaks and runs
         for (UUID id : new ArrayList<>(s.fightHostiles)) {

@@ -706,6 +706,7 @@ public final class StoryDirector {
         s.entered = false;
         s.timer = 0;
         s.flags.add("_recap");
+        Ranks.addAll(server, 30);
         s.markDirty();
     }
 
