@@ -139,6 +139,30 @@ def glow():
     return finish(tex((250, 210, 120), 25))
 
 
+def wheat():
+    t = tex((150, 140, 60), 20)
+    rng = np.random.default_rng(21)
+    for x in range(0, 16, 2):
+        t[:, x] = (190, 170, 70)
+        t[0:4, x] = (214, 196, 96)
+    t[12:, :] = (96, 70, 44)
+    return finish(t)
+
+
+def hay():
+    t = tex((196, 160, 50), 16)
+    for y in (3, 12):
+        t[y, :] = (120, 60, 30)
+    return finish(t)
+
+
+def farmland():
+    t = tex((92, 62, 40), 10)
+    for y in (2, 6, 10, 14):
+        t[y, :] = (70, 46, 30)
+    return finish(t)
+
+
 TEX = {
     "stone_bricks": stone_bricks(), "deepslate": deepslate_bricks(), "cobble": cobble(),
     "oak": planks((160, 128, 78)), "dark_oak": planks((66, 44, 22)), "spruce": planks((110, 80, 48)),
@@ -146,7 +170,7 @@ TEX = {
     "grass_top": grass_top(), "grass_side": grass_side(), "dirt": finish(tex((122, 86, 58), 18)),
     "leaves": leaves(), "spruce_leaves": leaves((36, 62, 44)), "netherrack": netherrack(),
     "blackstone": blackstone(), "lava": lava(), "win": window(True), "win_dark": window(False),
-    "wool": purple_wool(), "glow": glow(),
+    "wool": purple_wool(), "glow": glow(), "wheat": wheat(), "hay": hay(), "farmland": farmland(),
 }
 _cache = {}
 
@@ -208,7 +232,7 @@ for _ in range(2600):  # stars, denser high up
         s = 2 if R.random() < 0.85 else 3
         d.rectangle([x, y, x + s - 1, y + s - 1], fill=(b, b, min(255, b + 30), 255))
 # blocky moon (left side)
-mx, my, ms = lon_x(-95), 380, 120
+mx, my, ms = lon_x(-95), 380, 144
 halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 ImageDraw.Draw(halo).ellipse([mx - 160, my - 160, mx + ms + 160, my + ms + 160], fill=(200, 180, 255, 70))
 canvas.alpha_composite(halo.filter(ImageFilter.GaussianBlur(60)))
@@ -217,7 +241,7 @@ for i in range(8):
         c = 225 + R.randint(-20, 15)
         if (i, j) in ((2, 2), (5, 3), (3, 5), (6, 6)):
             c -= 45
-        d.rectangle([mx + i * 15, my + j * 15, mx + i * 15 + 14, my + j * 15 + 14], fill=(c, c, c + 12, 255))
+        d.rectangle([mx + i * 18, my + j * 18, mx + i * 18 + 17, my + j * 18 + 17], fill=(c, c, c + 12, 255))
 # the fracture in the sky (front-right, above the city)
 pts, x, y = [], lon_x(24), 150
 while y < HZ - 260:
@@ -479,6 +503,51 @@ for k in range(14):
         fire(cx + 6 * ts, cy, 8, smoke=False)
 GROUND = GROUND_SAVE
 
+# ------------------------------------------------------------------ the fields and the road in front of the city
+def ground_s(y):
+    return max(10, int(10 + (y - HZ) * 0.17))
+
+
+def lamp(x, y, s):
+    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(gl).ellipse([x - 3 * s, y - 5 * s, x + 4 * s, y + s], fill=(255, 170, 70, 110))
+    canvas.alpha_composite(gl.filter(ImageFilter.GaussianBlur(s)))
+    for j in range(3):
+        put("log", x, y - (j + 1) * s, s, shade=0.45)
+    put("glow", x - s // 4, y - 4 * s - s // 4, s + s // 2)
+
+
+# wheat fields on both sides of the road, rows getting bigger toward the viewer
+y = HZ + 40
+while y < HZ + 330:
+    gs = ground_s(y)
+    for side in (-1, 1):
+        for k in range(2, 9):
+            xx = lon_x(0) + side * (k * gs + gs) - (gs if side < 0 else 0)
+            if abs(xx - lon_x(0)) > 34 * 11.4:
+                continue
+            put("wheat" if (y // gs) % 3 else "farmland", xx, y - gs // 2, gs, shade=0.55, fog=max(0, 0.3 - (y - HZ) / 900))
+    y += gs
+# lanterns along the road
+for k, yy in enumerate((HZ + 70, HZ + 120, HZ + 190, HZ + 290)):
+    gs = ground_s(yy)
+    for side in (-1, 1):
+        lamp(lon_x(0) + side * int(gs * 1.7) - (gs if side < 0 else 0), yy, max(6, gs // 2))
+# hay bales and a well by the road
+for hx_, hy_ in ((lon_x(9), HZ + 150), (lon_x(11), HZ + 160), (lon_x(-12), HZ + 210)):
+    gs = ground_s(hy_)
+    put("hay", hx_, hy_ - gs, gs, shade=0.6)
+    put("hay", hx_ + gs // 2, hy_ - 2 * gs, gs, shade=0.65)
+wx_, wy_ = lon_x(17), HZ + 120
+gs = ground_s(wy_)
+for i in range(3):
+    put("cobble", wx_ + i * gs, wy_ - gs, gs, shade=0.55)
+for i in (0, 2):
+    put("log", wx_ + i * gs, wy_ - 2 * gs, gs, shade=0.5)
+    put("log", wx_ + i * gs, wy_ - 3 * gs, gs, shade=0.5)
+for i in range(3):
+    put("dark_oak", wx_ + i * gs, wy_ - 4 * gs, gs, shade=0.45)
+
 # ------------------------------------------------------------------ close-up foreground: big trees and a campfire
 GROUND = HZ + 150
 for lon, kind in ((-47, "oak"), (-62, "spruce"), (50, "spruce"), (64, "oak")):
@@ -496,7 +565,7 @@ canvas.save(os.path.join(os.path.dirname(__file__), "panorama_equirect.png"))
 eq = np.asarray(canvas.convert("RGB")).astype(np.float32)
 
 
-def sample(dirs):
+def sample(dirs, nearest=False):
     x, y, z = dirs[..., 0], dirs[..., 1], dirs[..., 2]
     lon = np.arctan2(x, z)
     lat = np.arctan2(y, np.sqrt(x * x + z * z))
@@ -506,6 +575,8 @@ def sample(dirs):
     v0 = np.clip(np.floor(v).astype(int), 0, H - 1)
     u1 = (u0 + 1) % W
     v1 = np.clip(v0 + 1, 0, H - 1)
+    if nearest:
+        return eq[np.clip(np.round(v).astype(int), 0, H - 1), np.round(u).astype(int) % W].astype(np.uint8)
     fu = (u - np.floor(u))[..., None]
     fv = (v - np.floor(v))[..., None]
     c = (eq[v0, u0] * (1 - fu) * (1 - fv) + eq[v0, u1] * fu * (1 - fv) + eq[v1, u0] * (1 - fu) * fv + eq[v1, u1] * fu * fv)
@@ -546,7 +617,21 @@ if __name__ == "__main__":
     cy, sy = math.cos(pitch), math.sin(pitch)
     y2 = dy * cy + dz * sy
     z2 = -dy * sy + dz * cy
-    thumb = Image.fromarray(sample(np.stack((dx, y2, z2), -1)), "RGB").convert("RGBA")
+    thumb = Image.fromarray(sample(np.stack((dx, y2, z2), -1), nearest=True), "RGB").convert("RGBA")
+    # a crisp pixel moon in the open sky (top left), with a cold halo
+    TMX, TMY, TMS = 110, 70, 192
+    hal = Image.new("RGBA", thumb.size, (0, 0, 0, 0))
+    ImageDraw.Draw(hal).ellipse([TMX - 150, TMY - 150, TMX + TMS + 150, TMY + TMS + 150], fill=(210, 200, 255, 80))
+    thumb.alpha_composite(hal.filter(ImageFilter.GaussianBlur(55)))
+    mrng = random.Random(77)
+    md = ImageDraw.Draw(thumb)
+    cell = TMS // 8
+    for i in range(8):
+        for j in range(8):
+            c = 228 + mrng.randint(-14, 12)
+            if (i, j) in ((2, 2), (5, 3), (3, 5), (6, 6), (1, 6), (5, 1)):
+                c -= 40
+            md.rectangle([TMX + i * cell, TMY + j * cell, TMX + (i + 1) * cell - 1, TMY + (j + 1) * cell - 1], fill=(c, c, c + 10, 255))
     logo_path = os.path.join(os.path.dirname(__file__), "user_logo.png")
     if os.path.exists(logo_path):
         lg = Image.open(logo_path).convert("RGBA")
