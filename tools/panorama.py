@@ -175,7 +175,7 @@ TEX = {
 _cache = {}
 
 
-def block_img(name, size, shade=1.0, fog=0.0, fogc=(60, 30, 70), tint=None):
+def block_img(name, size, shade=1.0, fog=0.0, fogc=(40, 48, 58), tint=None):
     key = (name, size, round(shade, 2), round(fog, 2), fogc, tint)
     if key in _cache:
         return _cache[key]
@@ -209,7 +209,7 @@ def lon_x(deg):
 
 def sky_color(y):
     t = max(0.0, min(1.0, y / HZ))
-    top, mid, low = np.array((10, 6, 26)), np.array((52, 18, 70)), np.array((170, 52, 58))
+    top, mid, low = np.array((5, 7, 14)), np.array((18, 24, 38)), np.array((62, 72, 82))
     if t < 0.6:
         c = top + (mid - top) * (t / 0.6)
     else:
@@ -250,24 +250,20 @@ while y < HZ - 260:
     x += R.uniform(-34, 30)
 g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 gd = ImageDraw.Draw(g)
-gd.line(pts, fill=(190, 70, 255, 230), width=70)
+gd.line(pts, fill=(150, 90, 210, 120), width=40)
 for i in range(1, len(pts) - 1, 3):  # branches
     bx, by = pts[i]
-    gd.line([(bx, by), (bx + R.choice((-1, 1)) * R.uniform(60, 140), by + R.uniform(30, 90))], fill=(190, 70, 255, 200), width=30)
+    gd.line([(bx, by), (bx + R.choice((-1, 1)) * R.uniform(60, 140), by + R.uniform(30, 90))], fill=(150, 90, 210, 90), width=16)
 canvas.alpha_composite(g.filter(ImageFilter.GaussianBlur(45)))
 d = ImageDraw.Draw(canvas)
-d.line(pts, fill=(250, 230, 255, 255), width=8)
+d.line(pts, fill=(215, 205, 235, 200), width=4)
 for i in range(1, len(pts) - 1, 3):
     bx, by = pts[i]
-d.line(pts, fill=(255, 255, 255, 255), width=3)
-# glow of the burning city on the horizon
+d.line(pts, fill=(240, 240, 250, 230), width=2)
+# a cold, faint glow low on the horizon (moonlit mist), nothing burning
 gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-ImageDraw.Draw(gl).ellipse([lon_x(-55), HZ - 420, lon_x(55), HZ + 120], fill=(255, 90, 30, 110))
-ImageDraw.Draw(gl).ellipse([lon_x(150), HZ - 300, lon_x(210) + W, HZ + 120], fill=(255, 60, 20, 90))
-gl2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-ImageDraw.Draw(gl2).ellipse([lon_x(150) - W, HZ - 300, lon_x(210), HZ + 120], fill=(255, 60, 20, 90))
-canvas.alpha_composite(gl.filter(ImageFilter.GaussianBlur(120)))
-canvas.alpha_composite(gl2.filter(ImageFilter.GaussianBlur(120)))
+ImageDraw.Draw(gl).rectangle([0, HZ - 160, W, HZ + 60], fill=(150, 170, 185, 40))
+canvas.alpha_composite(gl.filter(ImageFilter.GaussianBlur(70)))
 
 
 # ------------------------------------------------------------------ far mountains (wrap-safe periodic noise)
@@ -333,6 +329,7 @@ def house(x, w, h, s, wall="oak", roof="dark_oak", shade=0.6, fog=0.15, lit=0.45
 
 
 def fire(x, y, s, smoke=True):
+    return  # the city is silent now: no fires anywhere
     if smoke:
         sm = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         sd = ImageDraw.Draw(sm)
@@ -394,7 +391,7 @@ for k in range(26):
     for i in range(w):
         column(x + i * s, GROUND - h * s, GROUND, s, R.choice(("blackstone", "blackstone", "netherrack")), shade=0.5, fog=0.2)
     if R.random() < 0.35:
-        column(x + w * s, GROUND - (h - 1) * s, GROUND, s, "lava", shade=1.0)
+        column(x + w * s, GROUND - (h - 1) * s, GROUND, s, "blackstone", shade=0.4)
 for k in range(5):
     lon = R.uniform(130, 230)
     fire(lon_x(lon if lon <= 180 else lon - 360), GROUND, 20, smoke=True)
@@ -438,7 +435,7 @@ while x < lon_x(36):
     w = R.randint(3, 6)
     h = R.randint(6, 14)
     house(x, w, h, 10, wall=R.choice(("oak", "spruce", "stone_bricks")), roof=R.choice(("dark_oak", "deepslate", "spruce")),
-          shade=0.5, fog=0.3, lit=0.5)
+          shade=0.5, fog=0.3, lit=0.03)
     if R.random() < 0.25:
         fire(x + w * 5, GROUND - (h + 3) * 10, 10)
     x += w * 10 + R.choice((0, 10, 20))
@@ -449,8 +446,8 @@ for i in range(9):
     for j in range(28):
         name = "deepslate" if i in (0, 8) else "stone_bricks"
         if j % 5 == 2 and i in (2, 6):
-            name = "win"
-        put(name, kx + i * S, GROUND - (j + 1) * S, S, shade=0.55 if name != "win" else 1.0, fog=0.15)
+            name = "win" if (j == 22 and i == 6) else "win_dark"   # one window still lit, high in the keep
+        put(name, kx + i * S, GROUND - (j + 1) * S, S, shade=0.45 if name != "win" else 1.0, fog=0.15)
 for i in range(0, 9, 2):
     put("deepslate", kx + i * S, GROUND - 29 * S, S, shade=0.5, fog=0.15)
 for k in range(5):
@@ -466,41 +463,33 @@ for x in range(wl, wr, S):
     for j in range(7):
         if gate and j < 4:
             continue
-        put("stone_bricks" if (j + x // S) % 7 else "cobble", x, GROUND - (j + 1) * S, S, shade=0.6, fog=0.12)
+        put("stone_bricks" if (j + x // S) % 7 else "cobble", x, GROUND - (j + 1) * S, S, shade=0.4, fog=0.12)
     if (x // S) % 2 == 0:
-        put("stone_bricks", x, GROUND - 8 * S, S, shade=0.6, fog=0.12)
+        put("stone_bricks", x, GROUND - 8 * S, S, shade=0.4, fog=0.12)
 for tx_lon in (-37, -22, -8, 8, 22, 37):
     tx = lon_x(tx_lon) - 2 * S
     for i in range(5):
         for j in range(12):
             name = "deepslate" if j < 2 else "stone_bricks"
             if j == 9 and i == 2:
-                name = "win"
-            put(name, tx + i * S, GROUND - (j + 1) * S, S, shade=0.58 if name != "win" else 1.0, fog=0.1)
+                name = "win_dark"
+            put(name, tx + i * S, GROUND - (j + 1) * S, S, shade=0.42 if name != "win" else 1.0, fog=0.1)
     for k in range(3):
         for i in range(k, 5 - k):
             put("dark_oak", tx + i * S, GROUND - (13 + k) * S, S, shade=0.45, fog=0.1)
     banner(tx + 2 * S, GROUND - 15 * S, S)
 d = ImageDraw.Draw(canvas)
-for x in range(wl + S, wr, 5 * S):
-    tg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(tg).ellipse([x - 22, GROUND - 4 * S - 22, x + 22, GROUND - 4 * S + 22], fill=(255, 160, 60, 130))
-    canvas.alpha_composite(tg.filter(ImageFilter.GaussianBlur(9)))
-    d.rectangle([x - 2, GROUND - 4 * S, x + 2, GROUND - 3 * S], fill=(90, 60, 30, 255))
-    d.rectangle([x - 2, GROUND - 4 * S - 5, x + 2, GROUND - 4 * S], fill=(255, 210, 90, 255))
-# an army camped in front of the gate: tents and campfires
-for k in range(14):
-    lon = R.uniform(-30, 30)
-    if abs(lon) < 3:
-        continue
-    cx = lon_x(lon)
-    cy = GROUND + R.randint(30, 70)
-    ts = 9
-    for j in range(3):
-        for i in range(j, 5 - j):
-            put("wool" if k % 3 else "spruce", cx + i * ts, cy - (j + 1) * ts, ts, shade=0.5, fog=0.1)
-    if k % 2 == 0:
-        fire(cx + 6 * ts, cy, 8, smoke=False)
+# no torches, no camp: the gate stands open and someone is standing in it
+gx, gy = lon_x(0), GROUND
+u = 1.5
+k = (4, 4, 6, 255)
+d.rectangle([gx - 2 * u, gy - 15 * u, gx + 2 * u, gy], fill=k)
+d.rectangle([gx - 2 * u, gy - 27 * u, gx + 2 * u, gy - 15 * u], fill=k)
+d.rectangle([gx - 4 * u, gy - 27 * u, gx - 2 * u, gy - 12 * u], fill=k)
+d.rectangle([gx + 2 * u, gy - 27 * u, gx + 4 * u, gy - 12 * u], fill=k)
+d.rectangle([gx - 3 * u, gy - 33 * u, gx + 3 * u, gy - 27 * u], fill=k)
+d.rectangle([gx - 2 * u, gy - 31 * u, gx - 1 * u, gy - 30 * u], fill=(240, 240, 240, 255))
+d.rectangle([gx + 1 * u, gy - 31 * u, gx + 2 * u, gy - 30 * u], fill=(240, 240, 240, 255))
 GROUND = GROUND_SAVE
 
 # ------------------------------------------------------------------ the fields and the road in front of the city
@@ -508,7 +497,12 @@ def ground_s(y):
     return max(10, int(10 + (y - HZ) * 0.17))
 
 
-def lamp(x, y, s):
+def lamp(x, y, s, lit=False):
+    if not lit:
+        for j in range(3):
+            put("log", x, y - (j + 1) * s, s, shade=0.4)
+        put("blackstone", x - s // 4, y - 4 * s - s // 4, s + s // 2, shade=0.7)
+        return
     gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(gl).ellipse([x - 3 * s, y - 5 * s, x + 4 * s, y + s], fill=(255, 170, 70, 110))
     canvas.alpha_composite(gl.filter(ImageFilter.GaussianBlur(s)))
@@ -526,13 +520,13 @@ while y < HZ + 330:
             xx = lon_x(0) + side * (k * gs + gs) - (gs if side < 0 else 0)
             if abs(xx - lon_x(0)) > 34 * 11.4:
                 continue
-            put("wheat" if (y // gs) % 3 else "farmland", xx, y - gs // 2, gs, shade=0.55, fog=max(0, 0.3 - (y - HZ) / 900))
+            put("wheat" if (y // gs) % 3 else "farmland", xx, y - gs // 2, gs, shade=0.36, fog=max(0, 0.3 - (y - HZ) / 900))
     y += gs
 # lanterns along the road
 for k, yy in enumerate((HZ + 70, HZ + 120, HZ + 190, HZ + 290)):
     gs = ground_s(yy)
     for side in (-1, 1):
-        lamp(lon_x(0) + side * int(gs * 1.7) - (gs if side < 0 else 0), yy, max(6, gs // 2))
+        lamp(lon_x(0) + side * int(gs * 1.7) - (gs if side < 0 else 0), yy, max(6, gs // 2), lit=(k == 1 and side == 1))
 # hay bales and a well by the road
 for hx_, hy_ in ((lon_x(9), HZ + 150), (lon_x(11), HZ + 160), (lon_x(-12), HZ + 210)):
     gs = ground_s(hy_)
@@ -556,6 +550,17 @@ fire(lon_x(-20), HZ + 120, 28, smoke=True)
 for i in range(-1, 2):
     put("log", lon_x(-20) + i * 28, HZ + 120, 28, shade=0.4)
 GROUND = HZ + 18
+
+# ground mist that hugs the horizon all the way around
+mist = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+md_ = ImageDraw.Draw(mist)
+for y in range(HZ - 120, HZ + 260):
+    a = int(55 * math.exp(-((y - HZ - 40) / 95) ** 2))
+    md_.line([(0, y), (W, y)], fill=(150, 165, 175, a))
+for _ in range(90):  # drifting patches
+    mx_, my_ = R.randrange(W), HZ + R.randint(-40, 200)
+    md_.ellipse([mx_ - 200, my_ - 30, mx_ + 200, my_ + 30], fill=(160, 175, 185, 22))
+canvas.alpha_composite(mist.filter(ImageFilter.GaussianBlur(25)))
 
 # a soft night vignette near the zenith so the top of the cube stays dark
 canvas.save(os.path.join(os.path.dirname(__file__), "panorama_equirect.png"))
@@ -645,5 +650,16 @@ if __name__ == "__main__":
         shadow.putalpha(mask.split()[0])
         thumb.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(10)))
         thumb.alpha_composite(lg, ((TW - lw) // 2, 70))
-    thumb.convert("RGB").save(os.path.join(os.path.dirname(__file__), "untraceable_title.png"))
+    # a light film-grain pass: cold tint, faint colour fringing, grain, vignette. Unsettling, not full VHS.
+    a = np.asarray(thumb.convert("RGB")).astype(np.float32)
+    lum = a.mean(axis=2, keepdims=True)
+    a = a * 0.8 + lum * 0.2
+    a *= np.array((0.95, 1.0, 1.04))
+    a[..., 0] = np.roll(a[..., 0], 1, axis=1)
+    a[..., 2] = np.roll(a[..., 2], -1, axis=1)
+    a += np.random.default_rng(5).normal(0, 7, (TH, TW, 1))
+    yy, xx = np.mgrid[0:TH, 0:TW]
+    v = 1 - 0.4 * (((xx - TW / 2) / (TW / 2)) ** 2 + ((yy - TH / 2) / (TH / 2)) ** 2) ** 1.3
+    a *= np.clip(v, 0.3, 1)[..., None]
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB").save(os.path.join(os.path.dirname(__file__), "untraceable_title.png"))
     print("panorama + thumbnail done")
