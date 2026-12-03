@@ -69,6 +69,7 @@ public final class StoryEvents {
             if (s.started && !s.finished && handler.getPlayer().getUuid().equals(s.hero)) StoryDirector.resendDialogue();
             if (!s.started) {
                 handler.getPlayer().sendMessage(Text.literal("Welcome to Untraceable. Your story begins in a few seconds...").formatted(Formatting.GOLD), false);
+                handler.getPlayer().sendMessage(Text.literal("[Untraceable] Every fighter on this server is ranked, from LT5 (nobody) to HT1 (legend). You are unranked.").formatted(Formatting.DARK_RED), false);
                 StoryDirector.queueAutoStart(handler.getPlayer());
             }
         });
