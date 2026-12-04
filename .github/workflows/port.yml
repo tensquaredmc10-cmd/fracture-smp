@@ -47,6 +47,23 @@ jobs:
           gradle runGametest ${{ steps.v.outputs.args }} 2>&1 | tail -60 | tee out/gametest.log
           cp build/gametest.xml out/ || true
           cp build/libs/*[0-9].jar out/ || true
+      - name: Real-terrain self test (normal world)
+        run: |
+          mkdir -p build/selftest && echo "eula=true" > build/selftest/eula.txt
+          printf "level-seed=8675309\nonline-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=6\nsimulation-distance=4\n" > build/selftest/server.properties
+          timeout 2400 gradle runSelftest ${{ steps.v.outputs.args }} 2>&1 | tail -20 || true
+          cp build/selftest/selftest_result.txt out/ || true
+          cp build/selftest/iso_*.png out/ 2>/dev/null || true
+      - name: Real client screenshots
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-utils
+          mkdir -p build/clienttest
+          printf "onboardAccessibility:false\nguiScale:2\nnarrator:0\nsoundCategory_master:0.0\ntutorialStep:none\n" > build/clienttest/options.txt
+          xvfb-run -a -s "-screen 0 1280x720x24" timeout 1200 gradle runClienttest ${{ steps.v.outputs.args }} 2>&1 | tail -40 > out/client.log || true
+          cp build/clienttest/screenshots/*.png out/ 2>/dev/null || true
+          ls out
       - name: Publish
         if: always()
         uses: softprops/action-gh-release@v2
