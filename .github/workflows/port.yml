@@ -50,7 +50,7 @@ jobs:
       - name: Real-terrain self test (normal world)
         run: |
           mkdir -p build/selftest && echo "eula=true" > build/selftest/eula.txt
-          printf "level-seed=8675309\nonline-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=6\nsimulation-distance=4\n" > build/selftest/server.properties
+          printf "level-seed=8675309\nonline-mode=false\nspawn-protection=0\nmax-tick-time=-1\nview-distance=6\nsimulation-distance=4\npause-when-empty-seconds=-1\n" > build/selftest/server.properties
           timeout 2400 gradle runSelftest ${{ steps.v.outputs.args }} 2>&1 | tail -20 || true
           cp build/selftest/selftest_result.txt out/ || true
           cp build/selftest/iso_*.png out/ 2>/dev/null || true
