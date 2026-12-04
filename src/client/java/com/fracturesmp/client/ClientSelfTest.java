@@ -40,7 +40,7 @@ public final class ClientSelfTest {
         public void renderBackground(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta) {}
     }
 
-    private static final float[][] ANGLES = {{0, 0}, {0, 45}, {0, 90}, {0, 135}, {0, 180}, {0, 225}, {0, 270}, {0, 315}, {-60, 20}, {60, 20}};
+    private static final float[][] ANGLES = {};
 
     public static void register() {
         if (!Boolean.getBoolean("fracture.clienttest")) return;
@@ -49,7 +49,7 @@ public final class ClientSelfTest {
 
     private static void tick(MinecraftClient mc) {
         ticks++;
-        if (ticks == 190) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), msg -> {});
+        if (ticks == 180) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), msg -> {});
         if (ticks < 200) return; // let the title screen settle
         int t = ticks - 200;
         int scene = t / 80;
