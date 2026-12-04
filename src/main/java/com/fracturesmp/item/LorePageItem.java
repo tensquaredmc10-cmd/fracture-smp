@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.ActionResult;
 import net.minecraft.world.World;
 
 /** A page from the Architect's log. Use it to read. */
@@ -28,13 +28,13 @@ public class LorePageItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-        if (!world.isClient) {
-            int n = stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT).copyNbt().getInt("page");
+        if (!world.isClient()) {
+            int n = stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT).copyNbt().getInt("page", 0);
             user.sendMessage(Text.literal("--- The Architect's Log, page " + n + " ---").formatted(Formatting.GOLD), false);
             for (String line : StoryData.lorePage(n)) user.sendMessage(Text.literal(line).formatted(Formatting.YELLOW, Formatting.ITALIC), false);
         }
-        return TypedActionResult.success(stack);
+        return ActionResult.SUCCESS;
     }
 }

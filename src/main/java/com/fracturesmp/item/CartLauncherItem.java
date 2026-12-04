@@ -32,7 +32,7 @@ public class CartLauncherItem extends Item {
         if (p == null) return ActionResult.PASS;
         BlockPos pos = ctx.getBlockPos();
         if (!ctx.getWorld().getBlockState(pos).isIn(BlockTags.RAILS)) {
-            if (!ctx.getWorld().isClient) Abilities.warn(p, "Use this on a rail.");
+            if (!ctx.getWorld().isClient()) Abilities.warn(p, "Use this on a rail.");
             return ActionResult.FAIL;
         }
         if (!(ctx.getWorld() instanceof ServerWorld sw)) return ActionResult.SUCCESS;
@@ -40,21 +40,21 @@ public class CartLauncherItem extends Item {
             Abilities.warn(p, "You need TNT.");
             return ActionResult.FAIL;
         }
-        TntMinecartEntity cart = EntityType.TNT_MINECART.create(sw);
+        TntMinecartEntity cart = EntityType.TNT_MINECART.create(sw, net.minecraft.entity.SpawnReason.TRIGGERED);
         if (cart == null) return ActionResult.FAIL;
         cart.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5, p.getYaw(), 0);
         Vec3d dir = p.getRotationVec(1f).multiply(1, 0, 1).normalize().multiply(1.6);
         cart.setVelocity(dir);
         sw.spawnEntity(cart);
-        cart.prime();
+        cart.prime(null);
         Abilities.take(p, Items.TNT, 1);
         sw.playSound(null, pos, SoundEvents.ENTITY_TNT_PRIMED, SoundCategory.PLAYERS, 1f, 1f);
-        p.getItemCooldownManager().set(this, 100);
+        p.getItemCooldownManager().set(new ItemStack(this), 100);
         return ActionResult.SUCCESS;
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("Use on a rail: launch a primed TNT cart").formatted(Formatting.GRAY));
+    public void appendTooltip(ItemStack stack, TooltipContext context, net.minecraft.component.type.TooltipDisplayComponent display, java.util.function.Consumer<Text> tooltip, TooltipType type) {
+        tooltip.accept(Text.literal("Use on a rail: launch a primed TNT cart").formatted(Formatting.GRAY));
     }
 }

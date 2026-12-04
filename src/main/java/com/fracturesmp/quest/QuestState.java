@@ -1,5 +1,6 @@
 package com.fracturesmp.quest;
 
+import com.fracturesmp.compat.NbtX;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
@@ -19,10 +20,12 @@ import java.util.UUID;
 
 /** Side quest progress for every player, saved with the world. */
 public class QuestState extends PersistentState {
-    public static final PersistentState.Type<QuestState> TYPE = new PersistentState.Type<>(QuestState::new, QuestState::fromNbt, null);
+    public static final com.mojang.serialization.Codec<QuestState> CODEC = NbtCompound.CODEC.xmap(n -> QuestState.fromNbt(n, null), st -> st.writeNbt(new NbtCompound(), null));
+    public static final net.minecraft.world.PersistentStateType<QuestState> TYPE =
+            new net.minecraft.world.PersistentStateType<>("fracture_quests", QuestState::new, CODEC, net.minecraft.datafixer.DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
 
     public static QuestState get(MinecraftServer server) {
-        return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE, "fracture_quests");
+        return server.getOverworld().getPersistentStateManager().getOrCreate(TYPE);
     }
 
     public static class Active {
@@ -54,8 +57,7 @@ public class QuestState extends PersistentState {
         markDirty();
     }
 
-    @Override
-    public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
+        public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
         NbtCompound players = new NbtCompound();
         Set<UUID> all = new HashSet<>(active.keySet());
         all.addAll(done.keySet());
@@ -73,7 +75,7 @@ public class QuestState extends PersistentState {
                 NbtList f = new NbtList();
                 for (UUID u : a.fighters) {
                     NbtCompound c = new NbtCompound();
-                    c.putUuid("id", u);
+                    NbtX.putUuid(c, "id", u);
                     f.add(c);
                 }
                 q.put("fighters", f);
@@ -92,27 +94,27 @@ public class QuestState extends PersistentState {
 
     public static QuestState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
         QuestState s = new QuestState();
-        NbtCompound players = nbt.getCompound("players");
+        NbtCompound players = nbt.getCompoundOrEmpty("players");
         for (String key : players.getKeys()) {
             UUID id = UUID.fromString(key);
-            NbtCompound p = players.getCompound(key);
-            NbtList act = p.getList("active", NbtElement.COMPOUND_TYPE);
+            NbtCompound p = players.getCompoundOrEmpty(key);
+            NbtList act = p.getListOrEmpty("active");
             for (int i = 0; i < act.size(); i++) {
-                NbtCompound q = act.getCompound(i);
+                NbtCompound q = act.getCompoundOrEmpty(i);
                 Active a = new Active();
-                a.id = q.getString("id");
-                a.step = q.getInt("step");
-                a.prepared = q.getBoolean("prepared");
-                a.spawned = q.getBoolean("spawned");
-                a.target = BlockPos.fromLong(q.getLong("target"));
-                if (q.contains("chest")) a.chest = BlockPos.fromLong(q.getLong("chest"));
-                NbtList f = q.getList("fighters", NbtElement.COMPOUND_TYPE);
-                for (int j = 0; j < f.size(); j++) a.fighters.add(f.getCompound(j).getUuid("id"));
+                a.id = q.getString("id", "");
+                a.step = q.getInt("step", 0);
+                a.prepared = q.getBoolean("prepared", false);
+                a.spawned = q.getBoolean("spawned", false);
+                a.target = BlockPos.fromLong(q.getLong("target", 0L));
+                if (q.contains("chest")) a.chest = BlockPos.fromLong(q.getLong("chest", 0L));
+                NbtList f = q.getListOrEmpty("fighters");
+                for (int j = 0; j < f.size(); j++) a.fighters.add(NbtX.getUuid(f.getCompoundOrEmpty(j), "id"));
                 s.active(id).add(a);
             }
-            NbtList d = p.getList("done", NbtElement.STRING_TYPE);
+            NbtList d = p.getListOrEmpty("done");
             for (int i = 0; i < d.size(); i++) s.done(id).add(d.getString(i));
-            s.emeraldsEarned.put(id, p.getInt("emeralds"));
+            s.emeraldsEarned.put(id, p.getInt("emeralds", 0));
         }
         return s;
     }

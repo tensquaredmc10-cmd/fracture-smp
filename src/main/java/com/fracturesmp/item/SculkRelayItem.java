@@ -1,5 +1,6 @@
 package com.fracturesmp.item;
 
+import com.fracturesmp.compat.NbtX;
 import com.fracturesmp.story.StoryState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.player.PlayerEntity;
@@ -31,7 +32,7 @@ public class SculkRelayItem extends Item {
         sw.setBlockState(pos, Blocks.SCULK_SENSOR.getDefaultState());
         StoryState s = StoryState.get(sw.getServer());
         StoryState.Relay r = new StoryState.Relay();
-        r.owner = p.getUuid();
+        r.owner = NbtX.getUuid(p, );
         r.pos = pos;
         s.relays.add(r);
         s.markDirty();
@@ -41,8 +42,8 @@ public class SculkRelayItem extends Item {
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("Pings you when someone moves near it").formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("Sneaking players and wool hide from it").formatted(Formatting.DARK_GRAY));
+    public void appendTooltip(ItemStack stack, TooltipContext context, net.minecraft.component.type.TooltipDisplayComponent display, java.util.function.Consumer<Text> tooltip, TooltipType type) {
+        tooltip.accept(Text.literal("Pings you when someone moves near it").formatted(Formatting.GRAY));
+        tooltip.accept(Text.literal("Sneaking players and wool hide from it").formatted(Formatting.DARK_GRAY));
     }
 }

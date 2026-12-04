@@ -14,8 +14,8 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
-import net.minecraft.util.UseAction;
+import net.minecraft.util.ActionResult;
+import net.minecraft.item.consume.UseAction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
@@ -42,25 +42,26 @@ public class RailgunItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
         if (!Abilities.has(user, Items.TNT, 4)) {
-            if (!world.isClient) Abilities.warn(user, "The railgun needs 4 TNT per shot.");
-            return TypedActionResult.fail(stack);
+            if (!world.isClient()) Abilities.warn(user, "The railgun needs 4 TNT per shot.");
+            return ActionResult.FAIL;
         }
         user.setCurrentHand(hand);
-        if (!world.isClient) world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.PLAYERS, 0.6f, 1.8f);
-        return TypedActionResult.consume(stack);
+        if (!world.isClient()) world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.PLAYERS, 0.6f, 1.8f);
+        return ActionResult.CONSUME;
     }
 
     @Override
-    public void onStoppedUsing(ItemStack stack, World world, LivingEntity user, int remainingUseTicks) {
+    public boolean onStoppedUsing(ItemStack stack, World world, LivingEntity user, int remainingUseTicks) {
         int used = getMaxUseTime(stack, user) - remainingUseTicks;
-        if (used < CHARGE || !(user instanceof PlayerEntity p) || !(world instanceof ServerWorld sw)) return;
-        if (!Abilities.has(p, Items.TNT, 4)) return;
+        if (used < CHARGE || !(user instanceof PlayerEntity p) || !(world instanceof ServerWorld sw)) return false;
+        if (!Abilities.has(p, Items.TNT, 4)) return false;
         Abilities.take(p, Items.TNT, 4);
         fire(sw, p);
-        p.getItemCooldownManager().set(this, 400);
+        p.getItemCooldownManager().set(new ItemStack(this), 400);
+        return true;
     }
 
     private static void fire(ServerWorld sw, PlayerEntity p) {
@@ -77,7 +78,7 @@ public class RailgunItem extends Item {
             List<Entity> es = sw.getOtherEntities(p, new Box(pt.subtract(0.45, 0.45, 0.45), pt.add(0.45, 0.45, 0.45)),
                     e -> e instanceof LivingEntity && e.isAlive());
             if (!es.isEmpty()) {
-                es.get(0).damage(sw.getDamageSources().playerAttack(p), 14.0F);
+                es.get(0).damage(sw, sw.getDamageSources().playerAttack(p), 14.0F);
                 hit = pt;
                 break;
             }
@@ -89,8 +90,8 @@ public class RailgunItem extends Item {
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("Hold 1.5 s, release to fire (120 blocks)").formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("Costs 4 TNT. 20 s reload.").formatted(Formatting.DARK_GRAY));
+    public void appendTooltip(ItemStack stack, TooltipContext context, net.minecraft.component.type.TooltipDisplayComponent display, java.util.function.Consumer<Text> tooltip, TooltipType type) {
+        tooltip.accept(Text.literal("Hold 1.5 s, release to fire (120 blocks)").formatted(Formatting.GRAY));
+        tooltip.accept(Text.literal("Costs 4 TNT. 20 s reload.").formatted(Formatting.DARK_GRAY));
     }
 }

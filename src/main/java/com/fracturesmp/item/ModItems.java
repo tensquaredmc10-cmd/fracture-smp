@@ -18,21 +18,23 @@ public final class ModItems {
 
     private static final List<Item> ALL = new ArrayList<>();
 
-    public static final Item STASIS_CORE = reg("stasis_core", new StasisCoreItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
-    public static final Item CART_LAUNCHER = reg("cart_launcher", new CartLauncherItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
-    public static final Item SCULK_RELAY = reg("sculk_relay", new SculkRelayItem(new Item.Settings().maxCount(16).rarity(Rarity.UNCOMMON)));
-    public static final Item BREACH_RIG = reg("breach_rig", new BreachRigItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
-    public static final Item RAILGUN = reg("railgun", new RailgunItem(new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
-    public static final Item SHULKER_ARSENAL = reg("shulker_arsenal", new ArsenalItem(new Item.Settings().maxCount(1).rarity(Rarity.RARE)));
-    public static final Item ORBITAL_MARKER = reg("orbital_marker", new OrbitalMarkerItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC)));
-    public static final Item NUKE_STRIKE = reg("nuke_strike", new NukeItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC)));
-    public static final Item LORE_PAGE = reg("lore_page", new LorePageItem(new Item.Settings().maxCount(1)));
-    public static final Item VAULT_KEY = reg("vault_key", new Item(new Item.Settings().maxCount(5).rarity(Rarity.RARE)));
-    public static final Item RAILGUN_PART = reg("railgun_part", new Item(new Item.Settings().maxCount(16)));
-    public static final Item CROWN_LEDGER = reg("crown_ledger", new Item(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item STASIS_CORE = reg("stasis_core", StasisCoreItem::new, new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON));
+    public static final Item CART_LAUNCHER = reg("cart_launcher", CartLauncherItem::new, new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON));
+    public static final Item SCULK_RELAY = reg("sculk_relay", SculkRelayItem::new, new Item.Settings().maxCount(16).rarity(Rarity.UNCOMMON));
+    public static final Item BREACH_RIG = reg("breach_rig", BreachRigItem::new, new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON));
+    public static final Item RAILGUN = reg("railgun", RailgunItem::new, new Item.Settings().maxCount(1).rarity(Rarity.RARE));
+    public static final Item SHULKER_ARSENAL = reg("shulker_arsenal", ArsenalItem::new, new Item.Settings().maxCount(1).rarity(Rarity.RARE));
+    public static final Item ORBITAL_MARKER = reg("orbital_marker", OrbitalMarkerItem::new, new Item.Settings().maxCount(1).rarity(Rarity.EPIC));
+    public static final Item NUKE_STRIKE = reg("nuke_strike", NukeItem::new, new Item.Settings().maxCount(1).rarity(Rarity.EPIC));
+    public static final Item LORE_PAGE = reg("lore_page", LorePageItem::new, new Item.Settings().maxCount(1));
+    public static final Item VAULT_KEY = reg("vault_key", Item::new, new Item.Settings().maxCount(5).rarity(Rarity.RARE));
+    public static final Item RAILGUN_PART = reg("railgun_part", Item::new, new Item.Settings().maxCount(16));
+    public static final Item CROWN_LEDGER = reg("crown_ledger", Item::new, new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON));
 
-    private static Item reg(String name, Item item) {
-        Registry.register(Registries.ITEM, FractureMod.id(name), item);
+    private static Item reg(String name, java.util.function.Function<Item.Settings, Item> factory, Item.Settings settings) {
+        net.minecraft.registry.RegistryKey<Item> key = net.minecraft.registry.RegistryKey.of(net.minecraft.registry.RegistryKeys.ITEM, FractureMod.id(name));
+        Item item = factory.apply(settings.registryKey(key));
+        Registry.register(Registries.ITEM, key, item);
         ALL.add(item);
         return item;
     }

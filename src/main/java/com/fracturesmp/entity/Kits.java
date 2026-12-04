@@ -22,7 +22,7 @@ public final class Kits {
     private Kits() {}
 
     public static void apply(FighterEntity f, String kit, String tier, int arc, ServerPlayerEntity hero) {
-        World w = f.getWorld();
+        World w = f.getEntityWorld();
         boolean champion = "champion".equals(tier);
         boolean elite = "elite".equals(tier);
         boolean lateGame = arc >= 6;
@@ -103,7 +103,7 @@ public final class Kits {
 
     /** Riven: wears a copy of the hero's own gear and uses every technique. */
     private static void copyHero(FighterEntity f, ServerPlayerEntity hero) {
-        World w = f.getWorld();
+        World w = f.getEntityWorld();
         EquipmentSlot[] armor = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
         boolean any = false;
         for (EquipmentSlot slot : armor) {
@@ -140,7 +140,7 @@ public final class Kits {
 
     public static ItemStack ench(World w, ItemStack stack, RegistryKey<Enchantment> key, int level) {
         if (level <= 0) return stack;
-        RegistryEntry<Enchantment> entry = w.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getEntry(key).orElse(null);
+        RegistryEntry<Enchantment> entry = w.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getOptional(key).orElse(null);
         if (entry != null) stack.addEnchantment(entry, level);
         return stack;
     }

@@ -112,14 +112,15 @@ public class DialogueScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (super.mouseClicked(mouseX, mouseY, button)) return true;
+    public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+        if (super.mouseClicked(click, doubled)) return true;
         advance();
         return true;
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(net.minecraft.client.input.KeyInput input) {
+        int keyCode = input.key();
         if (keyCode == GLFW.GLFW_KEY_SPACE || keyCode == GLFW.GLFW_KEY_ENTER) {
             advance();
             return true;
@@ -128,7 +129,7 @@ public class DialogueScreen extends Screen {
             choose(keyCode - GLFW.GLFW_KEY_1);
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 
     @Override
@@ -168,8 +169,8 @@ public class DialogueScreen extends Screen {
         // portrait: the face (and hat layer) of the character's skin
         int ps = 64, px = x + 12, py = y + (h - ps) / 2;
         ctx.fill(px - 2, py - 2, px + ps + 2, py + ps + 2, border);
-        ctx.drawTexture(skin, px, py, ps, ps, 8.0F, 8.0F, 8, 8, 64, 64);
-        ctx.drawTexture(skin, px, py, ps, ps, 40.0F, 8.0F, 8, 8, 64, 64);
+        ctx.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, skin, px, py, 8.0F, 8.0F, ps, ps, 8, 8, 64, 64);
+        ctx.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, skin, px, py, 40.0F, 8.0F, ps, ps, 8, 8, 64, 64);
 
         // name tag
         ctx.fill(x + 8, y - 14, x + 16 + this.textRenderer.getWidth(name), y, 0xD0101014);

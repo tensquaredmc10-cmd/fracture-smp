@@ -17,7 +17,7 @@ public final class ModEntities {
                     .dimensions(0.6F, 1.8F)
                     .eyeHeight(1.62F)
                     .maxTrackingRange(10)
-                    .build("fighter"));
+                    .build(net.minecraft.registry.RegistryKey.of(net.minecraft.registry.RegistryKeys.ENTITY_TYPE, FractureMod.id("fighter"))));
 
     public static void register() {
         FabricDefaultAttributeRegistry.register(FIGHTER, FighterEntity.createAttributes());

@@ -148,7 +148,7 @@ public final class Ops {
         if (f != null) {
             f.surrendered = false;
             f.passive = false;
-            f.kill();
+            f.kill((net.minecraft.server.world.ServerWorld) f.getEntityWorld());
         }
         s.surrendered.remove(who);
         s.npcs.remove(who);

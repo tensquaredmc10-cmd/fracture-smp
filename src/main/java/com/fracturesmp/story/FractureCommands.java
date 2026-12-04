@@ -60,19 +60,19 @@ public final class FractureCommands {
                             ctx.getSource().sendFeedback(() -> Text.literal("You wake again. Run /fracture start to begin a new life (use a fresh world for the full experience).").formatted(Formatting.DARK_PURPLE), true);
                             return 1;
                         }))
-                        .then(CommandManager.literal("skip").requires(src -> src.hasPermissionLevel(2)).executes(ctx -> {
+                        .then(CommandManager.literal("skip").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK)).executes(ctx -> {
                             StoryDirector.skipStep(ctx.getSource().getServer());
                             ctx.getSource().sendFeedback(() -> Text.literal("Skipped a story step."), true);
                             return 1;
                         }))
-                        .then(CommandManager.literal("arc").requires(src -> src.hasPermissionLevel(2))
+                        .then(CommandManager.literal("arc").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK))
                                 .then(CommandManager.argument("n", IntegerArgumentType.integer(1, 13)).executes(ctx -> {
                                     int n = IntegerArgumentType.getInteger(ctx, "n");
                                     StoryDirector.jumpToArc(ctx.getSource().getServer(), n);
                                     ctx.getSource().sendFeedback(() -> Text.literal("Jumped to Arc " + n + "."), true);
                                     return 1;
                                 })))
-                        .then(CommandManager.literal("reset").requires(src -> src.hasPermissionLevel(2)).executes(ctx -> {
+                        .then(CommandManager.literal("reset").requires(CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK)).executes(ctx -> {
                             StoryState.get(ctx.getSource().getServer()).clear();
                             ctx.getSource().sendFeedback(() -> Text.literal("Story reset."), true);
                             return 1;

@@ -32,7 +32,7 @@ public final class SelfTest {
     private static long startMs;
 
     public static void register() {
-        if (!Boolean.getBoolean("fracture.selftest")) return;
+        if (!Boolean.getBoolean("fracture.selftest", false)) return;
         ServerLifecycleEvents.SERVER_STARTED.register(server -> phase = 1);
         ServerTickEvents.END_SERVER_TICK.register(SelfTest::tick);
     }
@@ -48,7 +48,7 @@ public final class SelfTest {
                 BuildQueue.budgetPerTick = 60000;
                 FakePlayer hero = FakePlayer.get(w);
                 hero.changeGameMode(GameMode.CREATIVE);
-                BlockPos spawn = w.getSpawnPos();
+                BlockPos spawn = w.getSpawnPoint().getPos();
                 hero.refreshPositionAndAngles(spawn.getX(), spawn.getY(), spawn.getZ(), 0, 0);
                 StoryDirector.testHero = hero;
                 StoryDirector.autopilot = 2;

@@ -11,7 +11,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
@@ -25,13 +25,13 @@ public class NukeItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-        if (!(world instanceof ServerWorld sw)) return TypedActionResult.success(stack);
+        if (!(world instanceof ServerWorld sw)) return ActionResult.SUCCESS;
         HitResult hr = user.raycast(250, 0f, false);
         if (hr.getType() != HitResult.Type.BLOCK) {
             Abilities.warn(user, "No target in range (250 blocks).");
-            return TypedActionResult.fail(stack);
+            return ActionResult.FAIL;
         }
         Strikes.nuke(sw, ((BlockHitResult) hr).getBlockPos().toCenterPos(), user);
         sw.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_WITHER_SPAWN, SoundCategory.PLAYERS, 2f, 0.5f);
@@ -42,11 +42,11 @@ public class NukeItem extends Item {
             s.markDirty();
         }
         stack.decrementUnlessCreative(1, user);
-        return TypedActionResult.success(stack);
+        return ActionResult.SUCCESS;
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("One use. Ever.").formatted(Formatting.DARK_RED));
+    public void appendTooltip(ItemStack stack, TooltipContext context, net.minecraft.component.type.TooltipDisplayComponent display, java.util.function.Consumer<Text> tooltip, TooltipType type) {
+        tooltip.accept(Text.literal("One use. Ever.").formatted(Formatting.DARK_RED));
     }
 }

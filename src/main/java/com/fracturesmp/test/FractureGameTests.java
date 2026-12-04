@@ -1,5 +1,6 @@
 package com.fracturesmp.test;
 
+import com.fracturesmp.compat.NbtX;
 import com.fracturesmp.entity.FighterEntity;
 import com.fracturesmp.entity.ModEntities;
 import com.fracturesmp.story.Conditions;
@@ -8,18 +9,17 @@ import com.fracturesmp.story.StoryState;
 import com.fracturesmp.story.Structures;
 import com.fracturesmp.story.StoryDirector;
 import net.fabricmc.fabric.api.entity.FakePlayer;
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.world.GameMode;
 import net.minecraft.block.Blocks;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.test.GameTest;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.test.TestContext;
 import net.minecraft.util.math.BlockPos;
 
 /** In-game smoke tests, run on a real server in CI with -Dfabric-api.gametest. */
-public class FractureGameTests implements FabricGameTest {
+public class FractureGameTests {
 
-    @GameTest(templateName = EMPTY_STRUCTURE)
+    @GameTest
     public void playerRanks(TestContext ctx) {
         StoryState s = new StoryState();
         java.util.UUID id = java.util.UUID.randomUUID();
@@ -34,7 +34,7 @@ public class FractureGameTests implements FabricGameTest {
         ctx.complete();
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE)
+    @GameTest
     public void storyDataLoads(TestContext ctx) {
         ctx.assertTrue(StoryData.arcCount() == 13, "expected 13 arcs, got " + StoryData.arcCount());
         for (int i = 1; i <= 13; i++) ctx.assertTrue(StoryData.steps(i).size() > 5, "arc " + i + " has too few steps");
@@ -48,7 +48,7 @@ public class FractureGameTests implements FabricGameTest {
         ctx.complete();
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 400)
+    @GameTest(maxTicks = 400)
     public void fightersDuel(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
@@ -65,7 +65,7 @@ public class FractureGameTests implements FabricGameTest {
         });
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 400)
+    @GameTest(maxTicks = 400)
     public void kitsAllSpawn(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
@@ -78,7 +78,7 @@ public class FractureGameTests implements FabricGameTest {
         ctx.waitAndRun(200, ctx::complete);
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200)
+    @GameTest(maxTicks = 200)
     public void structuresBuild(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         BlockPos base = ctx.getAbsolutePos(BlockPos.ORIGIN).add(0, 0, 400);
@@ -93,17 +93,17 @@ public class FractureGameTests implements FabricGameTest {
         ctx.complete();
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 48000, batchId = "story_first_choices")
+    @GameTest(maxTicks = 48000, environment = "fracture:story_first_choices")
     public void playthroughFirstChoices(TestContext ctx) {
         playthrough(ctx, 1);
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 48000, batchId = "story_last_choices")
+    @GameTest(maxTicks = 48000, environment = "fracture:story_last_choices")
     public void playthroughLastChoices(TestContext ctx) {
         playthrough(ctx, 2);
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 6000, batchId = "cities")
+    @GameTest(maxTicks = 6000, environment = "fracture:cities")
     public void citiesBuild(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         BlockPos base = ctx.getAbsolutePos(BlockPos.ORIGIN).add(-9000, 0, 0);
@@ -152,7 +152,7 @@ public class FractureGameTests implements FabricGameTest {
         }
     }
 
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 12000, batchId = "quests")
+    @GameTest(maxTicks = 12000, environment = "fracture:quests")
     public void sideQuestsComplete(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         net.minecraft.server.MinecraftServer server = w.getServer();
@@ -176,16 +176,16 @@ public class FractureGameTests implements FabricGameTest {
                 round[0]++;
                 if (round[0] % 25 == 0) {
                     StringBuilder sb = new StringBuilder();
-                    for (com.fracturesmp.quest.QuestState.Active a : qs.active(hero.getUuid())) sb.append(a.id).append("@").append(a.step).append(a.spawned ? "S" : "").append(a.fighters.size()).append(a.chest == null ? "" : "C").append(" ");
-                    com.fracturesmp.FractureMod.LOG.info("quest test round {}: todo={} active={} done={}", round[0], todo, sb, qs.done(hero.getUuid()));
+                    for (com.fracturesmp.quest.QuestState.Active a : qs.active(NbtX.getUuid(hero, ))) sb.append(a.id).append("@").append(a.step).append(a.spawned ? "S" : "").append(a.fighters.size()).append(a.chest == null ? "" : "C").append(" ");
+                    com.fracturesmp.FractureMod.LOG.info("quest test round {}: todo={} active={} done={}", round[0], todo, sb, qs.done(NbtX.getUuid(hero, )));
                 }
-                if (qs.active(hero.getUuid()).isEmpty() && !todo.isEmpty()) com.fracturesmp.quest.SideQuests.accept(server, hero, todo.remove(0));
+                if (qs.active(NbtX.getUuid(hero, )).isEmpty() && !todo.isEmpty()) com.fracturesmp.quest.SideQuests.accept(server, hero, todo.remove(0));
                 com.fracturesmp.world.BuildQueue.flush(server);
                 com.fracturesmp.quest.SideQuests.autoComplete(server, hero);
                 com.fracturesmp.quest.SideQuests.tickPlayer(server, hero, 0);
-                if (todo.isEmpty() && qs.active(hero.getUuid()).isEmpty()) {
+                if (todo.isEmpty() && qs.active(NbtX.getUuid(hero, )).isEmpty()) {
                     round[0] = -1;
-                    for (String id : sample) ctx.assertTrue(qs.done(hero.getUuid()).contains(id), "quest not completed: " + id);
+                    for (String id : sample) ctx.assertTrue(qs.done(NbtX.getUuid(hero, )).contains(id), "quest not completed: " + id);
                     ctx.complete();
                 }
             });
@@ -205,7 +205,7 @@ public class FractureGameTests implements FabricGameTest {
         StoryDirector.autopilot = mode;
         com.fracturesmp.world.BuildQueue.budgetPerTick = 400000;
         s.started = true;
-        s.hero = hero.getUuid();
+        s.hero = NbtX.getUuid(hero, );
         s.anchor = origin;
         s.markDirty();
         for (int t = 100; t < 47900; t += 100) {

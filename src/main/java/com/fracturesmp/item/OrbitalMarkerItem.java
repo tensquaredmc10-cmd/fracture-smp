@@ -12,7 +12,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
@@ -26,33 +26,33 @@ public class OrbitalMarkerItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-        if (!(world instanceof ServerWorld sw)) return TypedActionResult.success(stack);
+        if (!(world instanceof ServerWorld sw)) return ActionResult.SUCCESS;
         if (!Abilities.has(user, Items.TNT, 64)) {
             Abilities.warn(user, "The cannon needs 64 TNT loaded.");
-            return TypedActionResult.fail(stack);
+            return ActionResult.FAIL;
         }
         HitResult hr = user.raycast(200, 0f, false);
         if (hr.getType() != HitResult.Type.BLOCK) {
             Abilities.warn(user, "No target in range (200 blocks).");
-            return TypedActionResult.fail(stack);
+            return ActionResult.FAIL;
         }
         Abilities.take(user, Items.TNT, 64);
         Strikes.orbital(sw, ((BlockHitResult) hr).getBlockPos().up().toCenterPos(), user);
         sw.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1f, 0.6f);
-        user.getItemCooldownManager().set(this, 20 * 300);
+        user.getItemCooldownManager().set(new ItemStack(this), 20 * 300);
         StoryState s = StoryState.get(sw.getServer());
         if (s.started && !s.finished) {
             s.fear = Math.min(100, s.fear + 5);
             s.markDirty();
         }
-        return TypedActionResult.success(stack);
+        return ActionResult.SUCCESS;
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("Marks a target up to 200 blocks away").formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("Costs 64 TNT. 5 minute cooldown.").formatted(Formatting.DARK_GRAY));
+    public void appendTooltip(ItemStack stack, TooltipContext context, net.minecraft.component.type.TooltipDisplayComponent display, java.util.function.Consumer<Text> tooltip, TooltipType type) {
+        tooltip.accept(Text.literal("Marks a target up to 200 blocks away").formatted(Formatting.GRAY));
+        tooltip.accept(Text.literal("Costs 64 TNT. 5 minute cooldown.").formatted(Formatting.DARK_GRAY));
     }
 }

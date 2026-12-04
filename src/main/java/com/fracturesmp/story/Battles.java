@@ -1,5 +1,6 @@
 package com.fracturesmp.story;
 
+import com.fracturesmp.compat.NbtX;
 import com.fracturesmp.entity.FighterEntity;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -47,7 +48,7 @@ public final class Battles {
             for (int k = 0; k < count; k++, j++) {
                 Vec3d p = new Vec3d(c.getX() + 0.5 + (j % 3) * 1.5 - 1.5, 0, c.getZ() + 0.5 + (j / 3) * 1.5);
                 FighterEntity f = StoryDirector.spawnFighter(w, s, hero, who, Json.str(en, "tier", "elite"), Json.str(en, "kit", "sword"), false, false, p, c.getY());
-                s.fightAllies.add(f.getUuid());
+                s.fightAllies.add(NbtX.getUuid(f, ));
             }
         }
         // the commander
@@ -63,8 +64,8 @@ public final class Battles {
                 f.setCustomNameVisible(true);
             }
             f.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.GLOWING, 20 * 60 * 30, 0, false, false));
-            s.battleCommander = f.getUuid();
-            s.fightHostiles.add(f.getUuid());
+            s.battleCommander = NbtX.getUuid(f, );
+            s.fightHostiles.add(NbtX.getUuid(f, ));
         }
         String hint = Json.str(step, "hint", "");
         if (!hint.isEmpty()) server.getPlayerManager().broadcast(Text.literal(hint).formatted(Formatting.GOLD), false);
@@ -192,7 +193,7 @@ public final class Battles {
             Vec3d p = new Vec3d(c.getX() + 0.5 + Math.cos(a) * r, 0, c.getZ() + 0.5 + Math.sin(a) * r);
             FighterEntity f = StoryDirector.spawnFighter(w, s, hero, Json.str(en, "char", "raider"), Json.str(en, "tier", "grunt"),
                     Json.str(en, "kit", "sword"), true, false, p, c.getY());
-            s.fightHostiles.add(f.getUuid());
+            s.fightHostiles.add(NbtX.getUuid(f, ));
             s.battleSpawned++;
         }
         s.markDirty();

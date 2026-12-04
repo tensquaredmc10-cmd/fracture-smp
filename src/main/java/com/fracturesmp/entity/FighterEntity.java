@@ -1,5 +1,6 @@
 package com.fracturesmp.entity;
 
+import com.fracturesmp.compat.NbtX;
 import com.fracturesmp.story.Characters;
 import com.fracturesmp.story.StoryDirector;
 import com.fracturesmp.story.StoryState;
@@ -24,7 +25,6 @@ import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.entity.projectile.TridentEntity;
 import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
-import net.minecraft.entity.projectile.thrown.PotionEntity;
 import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.ItemStack;
@@ -108,10 +108,10 @@ public class FighterEntity extends HostileEntity {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return HostileEntity.createHostileAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 20.0)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.33)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 1.0)
-                .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0);
+                .add(EntityAttributes.MAX_HEALTH, 20.0)
+                .add(EntityAttributes.MOVEMENT_SPEED, 0.33)
+                .add(EntityAttributes.ATTACK_DAMAGE, 1.0)
+                .add(EntityAttributes.FOLLOW_RANGE, 48.0);
     }
 
     @Override
@@ -209,16 +209,16 @@ public class FighterEntity extends HostileEntity {
     // ------------------------------------------------------------------ surrender / damage
 
     @Override
-    public boolean damage(DamageSource source, float amount) {
+    public boolean damage(ServerWorld world, DamageSource source, float amount) {
         boolean forced = source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY);
         if (passive && !forced) return false;
         if (surrendered && !forced) return false;
         if (yields && !forced && totemStock <= 0 && !getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)
-                && getHealth() - amount <= 3.0F && !getWorld().isClient) {
+                && getHealth() - amount <= 3.0F && !getEntityWorld().isClient()) {
             surrender();
             return false;
         }
-        boolean hurt = super.damage(source, amount);
+        boolean hurt = super.damage(world, source, amount);
         if (hurt && drinking > 0) drinking = 0; // a hit interrupts drinking, like a player
         return hurt;
     }
@@ -227,11 +227,11 @@ public class FighterEntity extends HostileEntity {
     protected net.minecraft.util.ActionResult interactMob(PlayerEntity player, Hand hand) {
         if (!questGiver.isEmpty()) {
             if (player instanceof ServerPlayerEntity sp) com.fracturesmp.quest.SideQuests.talk(sp, this);
-            return net.minecraft.util.ActionResult.success(getWorld().isClient);
+            return net.minecraft.util.ActionResult.success(getEntityWorld().isClient());
         }
         if (passive && !surrendered) {
             if (player instanceof ServerPlayerEntity sp) StoryDirector.onNpcTalk(sp, this);
-            return net.minecraft.util.ActionResult.success(getWorld().isClient);
+            return net.minecraft.util.ActionResult.success(getEntityWorld().isClient());
         }
         return super.interactMob(player, hand);
     }
@@ -244,7 +244,7 @@ public class FighterEntity extends HostileEntity {
         equipStack(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         setHealth(Math.max(getHealth(), 4.0F));
         addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 20 * 600, 0, false, false));
-        if (getWorld() instanceof ServerWorld sw) {
+        if (getEntityWorld() instanceof ServerWorld sw) {
             sw.spawnParticles(ParticleTypes.WHITE_ASH, getX(), getY() + 1, getZ(), 30, 0.4, 0.6, 0.4, 0.01);
             StoryDirector.onSurrender(sw.getServer(), this);
             com.fracturesmp.quest.SideQuests.onFighterGone(sw.getServer(), getUuid());
@@ -252,7 +252,7 @@ public class FighterEntity extends HostileEntity {
     }
 
     @Override
-    public boolean handleFallDamage(float fallDistance, float damageMultiplier, DamageSource damageSource) {
+    public boolean handleFallDamage(double fallDistance, float damageMultiplier, DamageSource damageSource) {
         if (diveImmune > 0) {
             diveImmune = 0;
             diving = false;
@@ -264,9 +264,9 @@ public class FighterEntity extends HostileEntity {
     // ------------------------------------------------------------------ the brain
 
     @Override
-    protected void mobTick() {
-        super.mobTick();
-        if (!(getWorld() instanceof ServerWorld sw)) return;
+    protected void mobTick(ServerWorld world) {
+        super.mobTick(world);
+        if (!(getEntityWorld() instanceof ServerWorld sw)) return;
         tickTimers();
 
         if (pendingTeleport != null && --teleportTicks <= 0) {
@@ -297,10 +297,10 @@ public class FighterEntity extends HostileEntity {
 
         recordHabits(sw, t);
         detectTotemPop(t);
-        if (followsPearls && lastTargetPos != null && t.getPos().distanceTo(lastTargetPos) > 8 && pearls > 0 && pearlCd <= 0) {
+        if (followsPearls && lastTargetPos != null && t.getEntityPos().distanceTo(lastTargetPos) > 8 && pearls > 0 && pearlCd <= 0) {
             pearlTo(sw, t, false); // chase a pearl like a real player
         }
-        lastTargetPos = t.getPos();
+        lastTargetPos = t.getEntityPos();
 
         if (canMedic) medicTick(sw, t);
 
@@ -331,9 +331,9 @@ public class FighterEntity extends HostileEntity {
 
         // Dodge a falling mace user (adaptive counter to the hero's mace habit).
         if (dodgesDives && t.fallDistance > 2.5F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5) {
-            Vec3d away = getPos().subtract(t.getPos()).multiply(1, 0, 1).normalize().multiply(0.7);
+            Vec3d away = getPos().subtract(t.getEntityPos()).multiply(1, 0, 1).normalize().multiply(0.7);
             setVelocity(away.x, 0.25, away.z);
-            velocityModified = true;
+            knockedBack = true;
         }
 
         // Ranged and utility options.
@@ -386,7 +386,7 @@ public class FighterEntity extends HostileEntity {
         if (attackCooldown <= 0 && inReachTicks >= reaction && timingOk && canSee(t)) {
             if (isUsingItem()) stopUsingItem();
             swingHand(Hand.MAIN_HAND);
-            tryAttack(t);
+            tryAttack(sw, t);
             attackCooldown = weaponCooldown();
             if (burstTicks > 0) attackCooldown = Math.max(8, attackCooldown - 4);
         }
@@ -471,9 +471,9 @@ public class FighterEntity extends HostileEntity {
     // ------------------------------------------------------------------ melee
 
     @Override
-    public boolean tryAttack(Entity target) {
-        if (!(getWorld() instanceof ServerWorld sw)) return false;
-        float dmg = (float) getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE);
+    public boolean tryAttack(ServerWorld world, Entity target) {
+        if (!(getEntityWorld() instanceof ServerWorld sw)) return false;
+        float dmg = (float) getAttributeValue(EntityAttributes.ATTACK_DAMAGE);
         DamageSource src = getDamageSources().mobAttack(this);
         ItemStack weapon = getMainHandStack();
         dmg = net.minecraft.enchantment.EnchantmentHelper.getDamage(sw, weapon, target, src, dmg);
@@ -481,10 +481,10 @@ public class FighterEntity extends HostileEntity {
         if (crit) dmg *= 1.5F;
         boolean maceSmash = weapon.isOf(Items.MACE) && fallDistance > 1.5F;
         if (maceSmash) {
-            float f = fallDistance;
+            float f = (float) fallDistance;
             dmg += f <= 3 ? 4 * f : f <= 8 ? 12 + 2 * (f - 3) : 22 + (f - 8);
         }
-        boolean hit = target.damage(src, dmg);
+        boolean hit = target.damage(world, src, dmg);
         if (hit) {
             if (target instanceof LivingEntity living) {
                 float kb = isSprinting() ? 0.9F : 0.45F;
@@ -495,7 +495,7 @@ public class FighterEntity extends HostileEntity {
                 sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, SoundCategory.HOSTILE, 1f, 1f);
                 fallDistance = 0;
                 setVelocity(getVelocity().x * 0.2, 0.35, getVelocity().z * 0.2);
-                velocityModified = true;
+                knockedBack = true;
             }
             onAttacking(target);
         }
@@ -524,12 +524,12 @@ public class FighterEntity extends HostileEntity {
 
     private void pearlTo(ServerWorld sw, LivingEntity t, boolean behind) {
         Vec3d look = t.getRotationVec(1f).multiply(1, 0, 1).normalize();
-        Vec3d spot = behind ? t.getPos().subtract(look.multiply(2.5)) : t.getPos().add(random.nextDouble() * 4 - 2, 0, random.nextDouble() * 4 - 2);
+        Vec3d spot = behind ? t.getEntityPos().subtract(look.multiply(2.5)) : t.getEntityPos().add(random.nextDouble() * 4 - 2, 0, random.nextDouble() * 4 - 2);
         throwPearl(sw, spot);
     }
 
     private void pearlAway(ServerWorld sw, LivingEntity t) {
-        Vec3d away = getPos().subtract(t.getPos()).multiply(1, 0, 1);
+        Vec3d away = getPos().subtract(t.getEntityPos()).multiply(1, 0, 1);
         if (away.lengthSquared() < 0.01) away = new Vec3d(1, 0, 0);
         away = away.normalize().multiply(14 + random.nextInt(6));
         throwPearl(sw, getPos().add(away));
@@ -556,11 +556,11 @@ public class FighterEntity extends HostileEntity {
 
     private void maceDive(ServerWorld sw, LivingEntity t) {
         if (mace.isEmpty()) return;
-        Vec3d d = t.getPos().subtract(getPos());
+        Vec3d d = t.getEntityPos().subtract(getPos());
         double h = Math.max(0.1, d.horizontalLength());
         double speed = Math.min(0.9, h / 9.0);
         setVelocity(d.x / h * speed, 1.45, d.z / h * speed);
-        velocityModified = true;
+        knockedBack = true;
         diving = true;
         diveImmune = 80;
         diveCd = 120 - level * 8;
@@ -578,7 +578,7 @@ public class FighterEntity extends HostileEntity {
         double dz = t.getZ() - getZ();
         double inaccuracy = Math.max(0.5, 3.0 - level * 0.5);
         arrow.setVelocity(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.06, dz, 3.15F, (float) inaccuracy);
-        arrow.setDamage(arrow.getDamage() + ("champion".equals(tier) ? 1.5 : 0.5));
+        arrow.setDamage(2.0 + ("champion".equals(tier) ? 1.5 : 0.5));
         sw.spawnEntity(arrow);
         sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_CROSSBOW_SHOOT, SoundCategory.HOSTILE, 1f, 1f);
     }
@@ -597,7 +597,7 @@ public class FighterEntity extends HostileEntity {
 
     private void callLightning(ServerWorld sw, LivingEntity t) {
         lightningCd = 240;
-        LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(sw);
+        LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(sw, net.minecraft.entity.SpawnReason.TRIGGERED);
         if (bolt == null) return;
         bolt.refreshPositionAfterTeleport(t.getX() + random.nextInt(3) - 1, t.getY(), t.getZ() + random.nextInt(3) - 1);
         sw.spawnEntity(bolt);
@@ -614,8 +614,7 @@ public class FighterEntity extends HostileEntity {
     }
 
     private void throwPotionAt(ServerWorld sw, LivingEntity t, RegistryEntry<Potion> potion) {
-        PotionEntity p = new PotionEntity(sw, this);
-        p.setItem(PotionContentsComponent.createStack(Items.SPLASH_POTION, potion));
+        net.minecraft.entity.projectile.thrown.SplashPotionEntity p = new net.minecraft.entity.projectile.thrown.SplashPotionEntity(sw, this, PotionContentsComponent.createStack(Items.SPLASH_POTION, potion));
         Vec3d v = t.getVelocity();
         double dx = t.getX() + v.x - getX();
         double dy = t.getEyeY() - 1.1 - getY();
@@ -630,7 +629,7 @@ public class FighterEntity extends HostileEntity {
     private void throwTnt(ServerWorld sw, LivingEntity t) {
         tntCd = 100 - level * 6;
         TntEntity tnt = new TntEntity(sw, getX(), getEyeY(), getZ(), this);
-        Vec3d d = t.getPos().subtract(getPos());
+        Vec3d d = t.getEntityPos().subtract(getPos());
         tnt.setVelocity(d.x * 0.09, 0.35, d.z * 0.09);
         tnt.setFuse(40);
         sw.spawnEntity(tnt);
@@ -655,8 +654,8 @@ public class FighterEntity extends HostileEntity {
     // ------------------------------------------------------------------ save / load
 
     @Override
-    public void writeCustomDataToNbt(NbtCompound nbt) {
-        super.writeCustomDataToNbt(nbt);
+    protected void writeCustomData(net.minecraft.storage.WriteView view) {
+        super.writeCustomData(view);
         NbtCompound f = new NbtCompound();
         f.putString("char", charId);
         f.putString("tier", tier);
@@ -683,40 +682,40 @@ public class FighterEntity extends HostileEntity {
         f.putBoolean("follow", followsPearls);
         f.putBoolean("axeBreaker", axeBreaker);
         f.putString("giver", questGiver);
-        if (questOwner != null) f.putUuid("owner", questOwner);
-        nbt.put("Fighter", f);
+        if (questOwner != null) NbtX.putUuid(f, "owner", questOwner);
+        view.put("Fighter", NbtCompound.CODEC, f);
     }
 
     @Override
-    public void readCustomDataFromNbt(NbtCompound nbt) {
-        super.readCustomDataFromNbt(nbt);
-        NbtCompound f = nbt.getCompound("Fighter");
-        charId = f.getString("char");
-        tier = f.getString("tier");
-        kit = f.getString("kit");
-        setSkin(f.getString("skin").isEmpty() ? "steve" : f.getString("skin"));
-        hostile = f.getBoolean("hostile");
-        passive = f.getBoolean("passive");
-        yields = f.getBoolean("yields");
-        surrendered = f.getBoolean("surrendered");
-        level = f.getInt("level");
-        totemStock = f.getInt("totems");
-        pearls = f.getInt("pearls");
-        healPotions = f.getInt("heals");
-        splashPotions = f.getInt("splash");
-        prefersShield = f.getBoolean("shield");
-        canPearl = f.getBoolean("cPearl");
-        canMace = f.getBoolean("cMace");
-        canPotion = f.getBoolean("cPotion");
-        canCrossbow = f.getBoolean("cCross");
-        canTrident = f.getBoolean("cTrident");
-        canTnt = f.getBoolean("cTnt");
-        canMedic = f.getBoolean("cMedic");
-        dodgesDives = f.getBoolean("dodge");
-        followsPearls = f.getBoolean("follow");
-        axeBreaker = f.getBoolean("axeBreaker");
-        questGiver = f.getString("giver");
-        if (f.containsUuid("owner")) questOwner = f.getUuid("owner");
+    protected void readCustomData(net.minecraft.storage.ReadView view) {
+        super.readCustomData(view);
+        NbtCompound f = view.read("Fighter", NbtCompound.CODEC).orElse(new NbtCompound());
+        charId = f.getString("char", "");
+        tier = f.getString("tier", "");
+        kit = f.getString("kit", "");
+        setSkin(f.getString("skin", "").isEmpty() ? "steve" : f.getString("skin", ""));
+        hostile = f.getBoolean("hostile", false);
+        passive = f.getBoolean("passive", false);
+        yields = f.getBoolean("yields", false);
+        surrendered = f.getBoolean("surrendered", false);
+        level = f.getInt("level", 0);
+        totemStock = f.getInt("totems", 0);
+        pearls = f.getInt("pearls", 0);
+        healPotions = f.getInt("heals", 0);
+        splashPotions = f.getInt("splash", 0);
+        prefersShield = f.getBoolean("shield", false);
+        canPearl = f.getBoolean("cPearl", false);
+        canMace = f.getBoolean("cMace", false);
+        canPotion = f.getBoolean("cPotion", false);
+        canCrossbow = f.getBoolean("cCross", false);
+        canTrident = f.getBoolean("cTrident", false);
+        canTnt = f.getBoolean("cTnt", false);
+        canMedic = f.getBoolean("cMedic", false);
+        dodgesDives = f.getBoolean("dodge", false);
+        followsPearls = f.getBoolean("follow", false);
+        axeBreaker = f.getBoolean("axeBreaker", false);
+        questGiver = f.getString("giver", "");
+        if (NbtX.hasUuid(f, "owner")) questOwner = NbtX.getUuid(f, "owner");
         primary = getMainHandStack().copy();
         if (axeBreaker) axe = new ItemStack(Items.DIAMOND_AXE);
         if (canMace) mace = new ItemStack(Items.MACE);

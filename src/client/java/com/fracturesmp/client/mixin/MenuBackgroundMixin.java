@@ -21,7 +21,7 @@ public abstract class MenuBackgroundMixin {
         int w = self.width, h = self.height;
         float scale = Math.max(w / (float) TW, h / (float) TH);
         int dw = Math.round(TW * scale), dh = Math.round(TH * scale);
-        context.drawTexture(BG, (w - dw) / 2, (h - dh) / 2, dw, dh, 0f, 0f, TW, TH, TW, TH);
+        context.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, BG, (w - dw) / 2, (h - dh) / 2, 0f, 0f, dw, dh, TW, TH, TW, TH);
         ci.cancel();
     }
 }

@@ -19,27 +19,6 @@ public final class ClientSelfTest {
             "{\"name\":\"Riven\",\"skin\":\"hero\",\"color\":11141290,\"lines\":[\"I'm what you'd be without anyone.\"],\"choices\":[\"Fight.\",\"Lower your weapon.\"],\"canChoose\":true}"
     };
 
-    /** Renders the title panorama at a fixed angle so CI can check the cube faces line up. */
-    static class PanoramaShot extends net.minecraft.client.gui.screen.Screen {
-        private static final net.minecraft.client.gui.CubeMapRenderer CUBE =
-                new net.minecraft.client.gui.CubeMapRenderer(net.minecraft.util.Identifier.ofVanilla("textures/gui/title/background/panorama"));
-        final float pitch, yaw;
-
-        PanoramaShot(float pitch, float yaw) {
-            super(net.minecraft.text.Text.empty());
-            this.pitch = pitch;
-            this.yaw = yaw;
-        }
-
-        @Override
-        public void render(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta) {
-            CUBE.draw(net.minecraft.client.MinecraftClient.getInstance(), pitch, yaw, 1f);
-        }
-
-        @Override
-        public void renderBackground(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta) {}
-    }
-
     private static final float[][] ANGLES = {};
 
     public static void register() {
@@ -49,7 +28,7 @@ public final class ClientSelfTest {
 
     private static void tick(MinecraftClient mc) {
         ticks++;
-        if (ticks == 180) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), msg -> {});
+        if (ticks == 180) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), 1, msg -> {});
         if (ticks < 200) return; // let the title screen settle
         int t = ticks - 200;
         int scene = t / 80;
@@ -57,15 +36,15 @@ public final class ClientSelfTest {
             int p = t - SCENES.length * 80;
             int idx = p / 20;
             if (idx < ANGLES.length) {
-                if (p % 20 == 0) mc.setScreen(new PanoramaShot(ANGLES[idx][0], ANGLES[idx][1]));
-                if (p % 20 == 15) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "panorama_" + idx + ".png", mc.getFramebuffer(), msg -> {});
+
+                if (p % 20 == 15) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "panorama_" + idx + ".png", mc.getFramebuffer(), 1, msg -> {});
             } else if (p == ANGLES.length * 20 + 10) mc.scheduleStop();
             return;
         }
         if (t % 80 == 0) mc.setScreen(new DialogueScreen(SCENES[scene]));
         if (t % 80 == 70) {
             String name = "dialogue_" + (++shot) + ".png";
-            ScreenshotRecorder.saveScreenshot(mc.runDirectory, name, mc.getFramebuffer(), msg -> {});
+            ScreenshotRecorder.saveScreenshot(mc.runDirectory, name, mc.getFramebuffer(), 1, msg -> {});
         }
     }
 }

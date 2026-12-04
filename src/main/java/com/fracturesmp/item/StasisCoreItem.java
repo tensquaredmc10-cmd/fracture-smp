@@ -17,8 +17,8 @@ import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
-import net.minecraft.util.UseAction;
+import net.minecraft.util.ActionResult;
+import net.minecraft.item.consume.UseAction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -34,7 +34,7 @@ public class StasisCoreItem extends Item {
     public ActionResult useOnBlock(ItemUsageContext ctx) {
         PlayerEntity p = ctx.getPlayer();
         if (p == null || !p.isSneaking()) return ActionResult.PASS;
-        if (!ctx.getWorld().isClient) {
+        if (!ctx.getWorld().isClient()) {
             BlockPos pos = ctx.getBlockPos().up();
             NbtCompound nbt = new NbtCompound();
             nbt.putLong("anchor", pos.asLong());
@@ -56,43 +56,43 @@ public class StasisCoreItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-        if (user.isSneaking()) return TypedActionResult.pass(stack);
+        if (user.isSneaking()) return ActionResult.PASS;
         NbtCompound nbt = stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT).copyNbt();
         if (!nbt.contains("anchor")) {
-            if (!world.isClient) Abilities.warn(user, "Sneak + use on a block to set your stasis anchor first.");
-            return TypedActionResult.fail(stack);
+            if (!world.isClient()) Abilities.warn(user, "Sneak + use on a block to set your stasis anchor first.");
+            return ActionResult.FAIL;
         }
         if (!Abilities.has(user, Items.ENDER_PEARL, 1)) {
-            if (!world.isClient) Abilities.warn(user, "You need an ender pearl in the chamber.");
-            return TypedActionResult.fail(stack);
+            if (!world.isClient()) Abilities.warn(user, "You need an ender pearl in the chamber.");
+            return ActionResult.FAIL;
         }
         user.setCurrentHand(hand);
-        return TypedActionResult.consume(stack);
+        return ActionResult.CONSUME;
     }
 
     @Override
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
-        if (world.isClient || !(user instanceof ServerPlayerEntity p)) return stack;
+        if (world.isClient() || !(user instanceof ServerPlayerEntity p)) return stack;
         NbtCompound nbt = stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT).copyNbt();
-        if (!nbt.getString("dim").equals(world.getRegistryKey().getValue().toString())) {
+        if (!nbt.getString("dim", "").equals(world.getRegistryKey().getValue().toString())) {
             Abilities.warn(p, "Your stasis anchor is in another dimension.");
             return stack;
         }
         Abilities.take(p, Items.ENDER_PEARL, 1);
-        BlockPos pos = BlockPos.fromLong(nbt.getLong("anchor"));
+        BlockPos pos = BlockPos.fromLong(nbt.getLong("anchor", 0L));
         world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 1f, 1f);
         p.requestTeleport(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         p.fallDistance = 0;
         world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 1f, 1f);
-        p.getItemCooldownManager().set(this, 20 * 60);
+        p.getItemCooldownManager().set(new ItemStack(this), 20 * 60);
         return stack;
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("Sneak + use a block: set anchor").formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("Hold 3 s: pearl home (costs 1 pearl, 60 s cooldown)").formatted(Formatting.GRAY));
+    public void appendTooltip(ItemStack stack, TooltipContext context, net.minecraft.component.type.TooltipDisplayComponent display, java.util.function.Consumer<Text> tooltip, TooltipType type) {
+        tooltip.accept(Text.literal("Sneak + use a block: set anchor").formatted(Formatting.GRAY));
+        tooltip.accept(Text.literal("Hold 3 s: pearl home (costs 1 pearl, 60 s cooldown)").formatted(Formatting.GRAY));
     }
 }

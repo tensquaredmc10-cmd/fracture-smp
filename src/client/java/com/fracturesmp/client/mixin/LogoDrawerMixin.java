@@ -1,6 +1,5 @@
 package com.fracturesmp.client.mixin;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.LogoDrawer;
 import net.minecraft.util.Identifier;
@@ -19,10 +18,8 @@ public class LogoDrawerMixin {
     private void fracture$drawLogo(DrawContext context, int screenWidth, float alpha, int y, CallbackInfo ci) {
         int w = 320, h = w * TH / TW;
         int x = screenWidth / 2 - w / 2;
-        RenderSystem.enableBlend();
-        context.setShaderColor(1f, 1f, 1f, alpha);
-        context.drawTexture(FRACTURE_LOGO, x, y - 6, w, h, 0f, 0f, TW, TH, TW, TH);
-        context.setShaderColor(1f, 1f, 1f, 1f);
+        context.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, FRACTURE_LOGO, x, y - 6, 0f, 0f, w, h, TW, TH, TW, TH,
+                net.minecraft.util.math.ColorHelper.getWhite(alpha));
         ci.cancel();
     }
 }
