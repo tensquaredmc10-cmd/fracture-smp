@@ -404,6 +404,7 @@ public final class StoryDirector {
             if (Conditions.test(s, Json.str(c, "if", "true"))) shownChoices.add(c);
         }
         String who = Json.str(step, "speaker", "narrator");
+        ensureSpeaker(server, s, who);
         JsonObject payload = new JsonObject();
         payload.addProperty("name", Characters.name(who));
         payload.addProperty("skin", Characters.skin(who));
@@ -566,6 +567,35 @@ public final class StoryDirector {
 
     static FighterEntity spawnFighter(ServerWorld w, StoryState s, ServerPlayerEntity hero, String who, String tier, String kit, boolean hostile, boolean yields, Vec3d xz, int nearY) {
         return spawn(w, s, hero, who, tier, kit, hostile, yields, placeOn(w, xz, nearY));
+    }
+
+    private static final java.util.Set<String> NO_BODY = java.util.Set.of("narrator", "you", "unknown", "system", "voice", "server");
+
+    /** Whoever is talking should be standing there: if they aren't nearby, they walk in and stay for the conversation. */
+    static void ensureSpeaker(MinecraftServer server, StoryState s, String who) {
+        if (who == null || who.isEmpty() || NO_BODY.contains(who) || !s.alive(who)) return;
+        ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
+        if (hero == null) return;
+        ServerWorld w = (ServerWorld) hero.getWorld();
+        for (FighterEntity f : w.getEntitiesByClass(FighterEntity.class, hero.getBoundingBox().expand(24), e -> e.isAlive() && who.equals(e.charId))) {
+            if (f.ambientIdle >= 0) f.ambientIdle = 0;
+            return;
+        }
+        Vec3d look = hero.getRotationVec(1f).multiply(1, 0, 1);
+        if (look.lengthSquared() < 1.0E-4) look = new Vec3d(0, 0, 1);
+        Vec3d at = hero.getPos().add(look.normalize().multiply(3.5));
+        Vec3d pos = placeOn(w, at, (int) Math.floor(hero.getY()));
+        FighterEntity f = ModEntities.FIGHTER.create(w);
+        if (f == null) return;
+        float yaw = (float) (Math.atan2(hero.getZ() - pos.z, hero.getX() - pos.x) * 57.2957795) - 90f;
+        f.refreshPositionAndAngles(pos.x, pos.y, pos.z, yaw, 0);
+        f.setup(who, "elite", "sword", false, false, 1, s.arc, hero, s);
+        f.passive = true;
+        f.ambientIdle = 0;
+        f.setHeadYaw(yaw);
+        f.setBodyYaw(yaw);
+        w.spawnEntity(f);
+        w.spawnParticles(ParticleTypes.POOF, pos.x, pos.y + 1, pos.z, 12, 0.3, 0.5, 0.3, 0.02);
     }
 
     private static FighterEntity spawn(ServerWorld w, StoryState s, ServerPlayerEntity hero, String who, String tier, String kit, boolean hostile, boolean yields, Vec3d pos) {

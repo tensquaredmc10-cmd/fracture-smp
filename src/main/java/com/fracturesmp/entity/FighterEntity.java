@@ -68,6 +68,8 @@ public class FighterEntity extends HostileEntity {
     public boolean passive = false;
     public boolean yields = false;
     public boolean surrendered = false;
+    /** -1 = a normal fighter; >= 0 = only here to talk, leaves after a minute of silence. */
+    public int ambientIdle = -1;
     public int level = 1;
     public String questGiver = "";
     public java.util.UUID questOwner = null;
@@ -277,6 +279,11 @@ public class FighterEntity extends HostileEntity {
         }
 
         if (passive || surrendered) {
+            if (ambientIdle >= 0 && ++ambientIdle > 1200) {
+                sw.spawnParticles(net.minecraft.particle.ParticleTypes.POOF, getX(), getY() + 1, getZ(), 12, 0.3, 0.5, 0.3, 0.02);
+                discard();
+                return;
+            }
             getNavigation().stop();
             PlayerEntity near = sw.getClosestPlayer(this, 8.0);
             if (near != null) getLookControl().lookAt(near, 30f, 30f);
@@ -683,6 +690,7 @@ public class FighterEntity extends HostileEntity {
         f.putBoolean("follow", followsPearls);
         f.putBoolean("axeBreaker", axeBreaker);
         f.putString("giver", questGiver);
+        f.putInt("ambient", ambientIdle);
         if (questOwner != null) f.putUuid("owner", questOwner);
         nbt.put("Fighter", f);
     }
@@ -716,6 +724,7 @@ public class FighterEntity extends HostileEntity {
         followsPearls = f.getBoolean("follow");
         axeBreaker = f.getBoolean("axeBreaker");
         questGiver = f.getString("giver");
+        ambientIdle = f.contains("ambient") ? f.getInt("ambient") : -1;
         if (f.containsUuid("owner")) questOwner = f.getUuid("owner");
         primary = getMainHandStack().copy();
         if (axeBreaker) axe = new ItemStack(Items.DIAMOND_AXE);
