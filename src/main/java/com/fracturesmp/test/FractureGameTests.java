@@ -103,6 +103,28 @@ public class FractureGameTests implements FabricGameTest {
         playthrough(ctx, 2);
     }
 
+    /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 2000, batchId = "showcase")
+    public void housesShowcase(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos base = ctx.getAbsolutePos(new BlockPos(0, 1, 0)).add(600, 0, 600);
+        com.fracturesmp.world.Entrances.ALL.clear();
+        com.fracturesmp.world.Palette[] pals = {com.fracturesmp.world.Palette.TIMBER, com.fracturesmp.world.Palette.COVENANT,
+                com.fracturesmp.world.Palette.STONE, com.fracturesmp.world.Palette.SUNREACH, com.fracturesmp.world.Palette.IRONVALE,
+                com.fracturesmp.world.Palette.MANDATE};
+        for (int i = 0; i < pals.length; i++) {
+            final int hx = base.getX() + (i % 3) * 14, hz = base.getZ() + (i / 3) * 14;
+            final com.fracturesmp.world.Palette pal = pals[i];
+            final int floors = 1 + (i % 2);
+            final net.minecraft.util.math.Direction dir = i % 3 == 2 ? net.minecraft.util.math.Direction.EAST : net.minecraft.util.math.Direction.SOUTH;
+            com.fracturesmp.world.BuildQueue.add(w, p -> com.fracturesmp.world.Pieces.house(p.seed(42 + hx), pal, hx, hz, 9, 8, floors, dir));
+        }
+        com.fracturesmp.world.BuildQueue.flush(w.getServer());
+        ctx.assertTrue(com.fracturesmp.world.Entrances.blocked(w) == 0, "showcase doors blocked: " + com.fracturesmp.world.Entrances.report(w));
+        SelfTest.iso(w, base.add(20, 0, 13), 26, "map_houses.png", 10);
+        ctx.complete();
+    }
+
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 6000, batchId = "cities")
     public void citiesBuild(TestContext ctx) {
         ServerWorld w = ctx.getWorld();

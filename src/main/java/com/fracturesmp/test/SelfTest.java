@@ -106,6 +106,10 @@ public final class SelfTest {
 
     /** An isometric picture of an area: every exposed block face, shaded, back to front. */
     public static void iso(ServerWorld w, BlockPos c, int r, String file) {
+        iso(w, c, r, file, 2);
+    }
+
+    public static void iso(ServerWorld w, BlockPos c, int r, String file, int px) {
         int size = 2 * r;
         int[][] top = new int[size][size];
         int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
@@ -118,7 +122,6 @@ public final class SelfTest {
                 maxY = Math.max(maxY, top[dx][dz]);
             }
         int floor = Math.max(minY - 6, w.getBottomY());
-        int px = 2;
         int width = size * 2 * px * 2 + 8, height = 2 * size * px + (maxY - floor + 2) * px * 2 + 8;
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         int sky = 0x9CC7F0;
