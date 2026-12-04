@@ -20,6 +20,27 @@ public final class Entrances {
         ALL.add(new Entry(new BlockPos(x, y, z), out));
     }
 
+    /** Last step of every region: reopen any doorway that something built later stepped on. */
+    public static void reopenAll(Plan p) {
+        ServerWorld w = p.w;
+        List<Entry> copy;
+        synchronized (Entrances.class) {
+            copy = new ArrayList<>(ALL);
+        }
+        for (Entry e : copy) {
+            BlockPos d = e.door(), out = d.offset(e.out()), in = d.offset(e.out().getOpposite());
+            if (usable(w, e)) continue;
+            for (BlockPos c : new BlockPos[]{d, out, in}) {
+                for (int k = 0; k <= 1; k++) {
+                    BlockPos q = c.up(k);
+                    if (c == d && w.getBlockState(q).getBlock() instanceof net.minecraft.block.DoorBlock) continue;
+                    if (!open(w, q)) p.set(q, net.minecraft.block.Blocks.AIR.getDefaultState());
+                }
+            }
+            if (w.getBlockState(out.down()).getCollisionShape(w, out.down()).isEmpty()) p.set(out.down(), net.minecraft.block.Blocks.STONE_BRICKS.getDefaultState());
+        }
+    }
+
     private static boolean open(ServerWorld w, BlockPos p) {
         BlockState s = w.getBlockState(p);
         return s.getCollisionShape(w, p).isEmpty() || s.getBlock() instanceof net.minecraft.block.DoorBlock;
