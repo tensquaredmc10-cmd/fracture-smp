@@ -128,7 +128,7 @@ public final class SideQuests {
         f.setCustomName(Characters.styledName(id).append(Text.literal(" [!]").formatted(Formatting.GOLD)));
         f.setCustomNameVisible(true);
         w.spawnEntity(f);
-        s.givers.put(id, NbtX.getUuid(f, ));
+        s.givers.put(id, f.getUuid());
         s.markDirty();
         // a little signpost platform
         w.setBlockState(new BlockPos(x, y - 1, z), Blocks.CHISELED_STONE_BRICKS.getDefaultState());
@@ -144,7 +144,7 @@ public final class SideQuests {
         String gid = giver.questGiver;
 
         // hand-ins
-        for (QuestState.Active a : qs.active(NbtX.getUuid(player, ))) {
+        for (QuestState.Active a : qs.active(player.getUuid())) {
             JsonObject obj = objective(a);
             if (obj != null && "talk".equals(Json.str(obj, "type", "")) && gid.equals(Json.str(obj, "giver", ""))) {
                 advance(server, player, a);
@@ -156,10 +156,10 @@ public final class SideQuests {
         for (JsonObject q : QUESTS.values()) {
             String id = Json.str(q, "id", "");
             if (!gid.equals(Json.str(q, "giver", ""))) continue;
-            if (qs.done(NbtX.getUuid(player, )).contains(id) || isActive(qs, NbtX.getUuid(player, ), id)) continue;
+            if (qs.done(player.getUuid()).contains(id) || isActive(qs, player.getUuid(), id)) continue;
             if (s.arc < Json.num(q, "minArc", 1)) continue;
             String after = Json.str(q, "after", "");
-            if (!after.isEmpty() && !qs.done(NbtX.getUuid(player, )).contains(after)) continue;
+            if (!after.isEmpty() && !qs.done(player.getUuid()).contains(after)) continue;
             if (!Conditions.test(s, Json.str(q, "if", "true"))) continue;
             list.add(id);
             if (list.size() >= 5) break;
@@ -170,14 +170,14 @@ public final class SideQuests {
         JsonArray choices = new JsonArray();
         if (list.isEmpty()) {
             int remaining = 0;
-            for (JsonObject q : QUESTS.values()) if (gid.equals(Json.str(q, "giver", "")) && !qs.done(NbtX.getUuid(player, )).contains(Json.str(q, "id", ""))) remaining++;
+            for (JsonObject q : QUESTS.values()) if (gid.equals(Json.str(q, "giver", "")) && !qs.done(player.getUuid()).contains(Json.str(q, "id", ""))) remaining++;
             lines.add(remaining == 0 ? "You've done everything I could ask. Thank you." : "Nothing more for you yet. Come back as the story moves on.");
         } else {
             lines.add("I have " + list.size() + " job" + (list.size() == 1 ? "" : "s") + " for you.");
             for (String id : list) choices.add(Json.str(QUESTS.get(id), "title", id) + "  " + stars(QUESTS.get(id)));
             choices.add("Not now.");
         }
-        offers.put(NbtX.getUuid(player, ), list);
+        offers.put(player.getUuid(), list);
         send(player, gid, lines, choices, OFFER);
     }
 
@@ -204,12 +204,12 @@ public final class SideQuests {
         MinecraftServer server = player.getEntityWorld().getServer();
         if (server == null) return;
         if (index >= CONFIRM - 1) {
-            String id = confirming.remove(NbtX.getUuid(player, ));
+            String id = confirming.remove(player.getUuid());
             if (id == null || index != CONFIRM) return;
             accept(server, player, id);
             return;
         }
-        List<String> list = offers.remove(NbtX.getUuid(player, ));
+        List<String> list = offers.remove(player.getUuid());
         int pick = index - OFFER;
         if (list == null || pick < 0 || pick >= list.size()) return;
         String id = list.get(pick);
@@ -220,7 +220,7 @@ public final class SideQuests {
         JsonArray choices = new JsonArray();
         choices.add("Accept.");
         choices.add("Decline.");
-        confirming.put(NbtX.getUuid(player, ), id);
+        confirming.put(player.getUuid(), id);
         send(player, Json.str(q, "giver", "narrator"), lines, choices, CONFIRM);
     }
 
@@ -231,12 +231,12 @@ public final class SideQuests {
 
     public static void accept(MinecraftServer server, ServerPlayerEntity player, String id) {
         QuestState qs = QuestState.get(server);
-        List<QuestState.Active> act = qs.active(NbtX.getUuid(player, ));
+        List<QuestState.Active> act = qs.active(player.getUuid());
         if (act.size() >= MAX_ACTIVE) {
             player.sendMessage(Text.literal("You already carry " + MAX_ACTIVE + " quests. Finish or abandon one (/quests).").formatted(Formatting.RED), false);
             return;
         }
-        if (isActive(qs, NbtX.getUuid(player, ), id) || !QUESTS.containsKey(id)) return;
+        if (isActive(qs, player.getUuid(), id) || !QUESTS.containsKey(id)) return;
         QuestState.Active a = new QuestState.Active();
         a.id = id;
         act.add(a);
@@ -333,14 +333,14 @@ public final class SideQuests {
         QuestState qs = QuestState.get(server);
         ServerWorld w = server.getOverworld();
         {
-            List<QuestState.Active> list = qs.active(NbtX.getUuid(player, ));
-            ServerBossBar bar = bars.get(NbtX.getUuid(player, ));
+            List<QuestState.Active> list = qs.active(player.getUuid());
+            ServerBossBar bar = bars.get(player.getUuid());
             if (list.isEmpty()) {
                 if (bar != null) bar.setVisible(false);
                 return;
             }
             for (QuestState.Active a : new ArrayList<>(list)) progress(server, w, player, a);
-            list = qs.active(NbtX.getUuid(player, ));
+            list = qs.active(player.getUuid());
             if (list.isEmpty()) {
                 if (bar != null) bar.setVisible(false);
                 return;
@@ -354,7 +354,7 @@ public final class SideQuests {
         JsonObject q = QUESTS.get(a.id);
         JsonObject obj = objective(a);
         if (q == null || obj == null) return;
-        ServerBossBar bar = bars.computeIfAbsent(NbtX.getUuid(player, ), k -> {
+        ServerBossBar bar = bars.computeIfAbsent(player.getUuid(), k -> {
             ServerBossBar b = new ServerBossBar(Text.literal(""), BossBar.Color.YELLOW, BossBar.Style.NOTCHED_6);
             b.addPlayer(player);
             return b;
@@ -446,9 +446,9 @@ public final class SideQuests {
                     f.setCustomName(Text.empty().append(com.fracturesmp.entity.FighterEntity.tierTag(f.tier, Math.max(s.arc, Json.num(QUESTS.get(a.id), "minArc", 1)), true)).append(Text.literal(name).formatted(Formatting.RED)));
                     f.setCustomNameVisible(true);
                 }
-                f.questOwner = NbtX.getUuid(player, );
+                f.questOwner = player.getUuid();
                 w.spawnEntity(f);
-                a.fighters.add(NbtX.getUuid(f, ));
+                a.fighters.add(f.getUuid());
             }
         }
         a.spawned = true;
@@ -479,8 +479,8 @@ public final class SideQuests {
 
     static void finish(MinecraftServer server, ServerPlayerEntity player, QuestState.Active a) {
         QuestState qs = QuestState.get(server);
-        qs.active(NbtX.getUuid(player, )).remove(a);
-        qs.done(NbtX.getUuid(player, )).add(a.id);
+        qs.active(player.getUuid()).remove(a);
+        qs.done(player.getUuid()).add(a.id);
         qs.markDirty();
         JsonObject q = QUESTS.get(a.id);
         StoryState s = StoryState.get(server);
@@ -488,7 +488,7 @@ public final class SideQuests {
             String op = e.getAsString();
             if (op.startsWith("give:")) {
                 ItemStack st = Ops.stack(op.substring(5));
-                if (st.isOf(net.minecraft.item.Items.EMERALD)) qs.emeraldsEarned.merge(NbtX.getUuid(player, ), st.getCount(), Integer::sum);
+                if (st.isOf(net.minecraft.item.Items.EMERALD)) qs.emeraldsEarned.merge(player.getUuid(), st.getCount(), Integer::sum);
                 if (!player.giveItemStack(st)) player.dropItem(st, false);
             } else {
                 Ops.run(server, s, op);
@@ -496,13 +496,13 @@ public final class SideQuests {
         }
         player.sendMessage(Text.literal("Quest complete: ").formatted(Formatting.GREEN, Formatting.BOLD)
                 .append(Text.literal(Json.str(q, "title", a.id)).formatted(Formatting.GREEN))
-                .append(Text.literal("  (" + qs.done(NbtX.getUuid(player, )).size() + "/" + QUESTS.size() + " side quests)").formatted(Formatting.DARK_GREEN)), false);
+                .append(Text.literal("  (" + qs.done(player.getUuid()).size() + "/" + QUESTS.size() + " side quests)").formatted(Formatting.DARK_GREEN)), false);
         player.getEntityWorld().playSound(null, player.getBlockPos(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 0.7f, 1.0f);
     }
 
     public static void abandon(MinecraftServer server, ServerPlayerEntity player, int index) {
         QuestState qs = QuestState.get(server);
-        List<QuestState.Active> list = qs.active(NbtX.getUuid(player, ));
+        List<QuestState.Active> list = qs.active(player.getUuid());
         if (index < 0 || index >= list.size()) return;
         QuestState.Active a = list.remove(index);
         ServerWorld w = server.getOverworld();
@@ -516,8 +516,8 @@ public final class SideQuests {
 
     public static void list(ServerPlayerEntity player) {
         QuestState qs = QuestState.get(player.getEntityWorld().getServer());
-        List<QuestState.Active> list = qs.active(NbtX.getUuid(player, ));
-        player.sendMessage(Text.literal("Side quests done: " + qs.done(NbtX.getUuid(player, )).size() + "/" + QUESTS.size()).formatted(Formatting.GOLD), false);
+        List<QuestState.Active> list = qs.active(player.getUuid());
+        player.sendMessage(Text.literal("Side quests done: " + qs.done(player.getUuid()).size() + "/" + QUESTS.size()).formatted(Formatting.GOLD), false);
         if (list.isEmpty()) player.sendMessage(Text.literal("No active quests. Look for people with a gold [!] in the cities.").formatted(Formatting.GRAY), false);
         for (int i = 0; i < list.size(); i++) {
             QuestState.Active a = list.get(i);
@@ -543,7 +543,7 @@ public final class SideQuests {
     public static void autoComplete(MinecraftServer server, ServerPlayerEntity player) {
         QuestState qs = QuestState.get(server);
         ServerWorld w = server.getOverworld();
-        for (QuestState.Active a : new ArrayList<>(qs.active(NbtX.getUuid(player, )))) {
+        for (QuestState.Active a : new ArrayList<>(qs.active(player.getUuid()))) {
             JsonObject obj = objective(a);
             if (obj == null) continue;
             String type = Json.str(obj, "type", "reach");

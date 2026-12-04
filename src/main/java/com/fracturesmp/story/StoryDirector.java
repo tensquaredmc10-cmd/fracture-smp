@@ -235,7 +235,7 @@ public final class StoryDirector {
                 FighterEntity f = spawn(w, s, hero, who, "elite", Json.str(step, "kit", "sword"), false, false, Vec3d.ofBottomCenter(c));
                 f.passive = true;
                 f.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-                s.npcs.put(who, NbtX.getUuid(f, ));
+                s.npcs.put(who, f.getUuid());
             }
             case "rescue" -> {
                 s.rescue.clear();
@@ -250,7 +250,7 @@ public final class StoryDirector {
                     FighterEntity f = spawn(w, s, hero, who, "grunt", "sword", false, false, Vec3d.ofBottomCenter(p));
                     f.passive = true;
                     f.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 20 * 120, 0, false, false));
-                    s.rescue.put(who, NbtX.getUuid(f, ));
+                    s.rescue.put(who, f.getUuid());
                     w.setBlockState(p.add(1, 0, 0), Blocks.FIRE.getDefaultState());
                     w.setBlockState(p.add(-1, 0, 1), Blocks.FIRE.getDefaultState());
                 }
@@ -269,7 +269,7 @@ public final class StoryDirector {
                     f.passive = true;
                     f.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, ItemStack.EMPTY);
                     f.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 20 * 60 * 30, 0, false, false));
-                    s.npcs.put(who, NbtX.getUuid(f, ));
+                    s.npcs.put(who, f.getUuid());
                     s.flags.add("_witness:" + who);
                 }
                 String hint = Json.str(step, "intro", "");
@@ -417,7 +417,7 @@ public final class StoryDirector {
         payload.add("choices", choices);
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
             JsonObject copy = payload.deepCopy();
-            copy.addProperty("canChoose", NbtX.getUuid(p, ).equals(s.hero));
+            copy.addProperty("canChoose", p.getUuid().equals(s.hero));
             ServerPlayNetworking.send(p, new DialoguePayload(copy.toString()));
         }
         dialogueSent = true;
@@ -498,7 +498,7 @@ public final class StoryDirector {
             return;
         }
         StoryState s = StoryState.get(player.getEntityWorld().getServer());
-        if (!s.started || s.finished || !NbtX.getUuid(player, ).equals(s.hero)) return;
+        if (!s.started || s.finished || !player.getUuid().equals(s.hero)) return;
         pendingChoice = index;
     }
 
@@ -523,7 +523,7 @@ public final class StoryDirector {
                 Vec3d p = new Vec3d(c.getX() + 0.5 + Math.cos(a) * 6, 0, c.getZ() + 0.5 + Math.sin(a) * 6);
                 FighterEntity f = spawn(w, s, hero, who, Json.str(en, "tier", "elite"), Json.str(en, "kit", "sword"), true,
                         Json.bool(en, "yield", false), placeOn(w, p, c.getY()));
-                s.fightHostiles.add(NbtX.getUuid(f, ));
+                s.fightHostiles.add(f.getUuid());
             }
         }
         int j = 0;
@@ -534,7 +534,7 @@ public final class StoryDirector {
             if (!Characters.generic(who) && !s.alive(who)) continue;
             Vec3d p = new Vec3d(hero.getX() + 2 - j * 1.5, 0, hero.getZ() + 2);
             FighterEntity f = spawn(w, s, hero, who, Json.str(en, "tier", "elite"), Json.str(en, "kit", "sword"), false, false, placeOn(w, p, (int) hero.getY()));
-            s.fightAllies.add(NbtX.getUuid(f, ));
+            s.fightAllies.add(f.getUuid());
             j++;
         }
         String hint = Json.str(step, "hint", "");
@@ -599,19 +599,19 @@ public final class StoryDirector {
     public static void onSurrender(MinecraftServer server, FighterEntity f) {
         StoryState s = StoryState.get(server);
         if (f.questOwner != null) return; // side quest enemy
-        s.fightHostiles.remove(NbtX.getUuid(f, ));
-        s.surrendered.put(f.charId, NbtX.getUuid(f, ));
+        s.fightHostiles.remove(f.getUuid());
+        s.surrendered.put(f.charId, f.getUuid());
         s.markDirty();
         server.getPlayerManager().broadcast(Characters.styledName(f.charId).append(Text.literal(" yields.").formatted(Formatting.GRAY)), false);
     }
 
     /** Called when any fighter dies. */
     public static void onFighterDeath(MinecraftServer server, FighterEntity f, Entity killer) {
-        com.fracturesmp.quest.SideQuests.onFighterGone(server, NbtX.getUuid(f, ));
+        com.fracturesmp.quest.SideQuests.onFighterGone(server, f.getUuid());
         StoryState s = StoryState.get(server);
         if (f.questOwner != null) return;
-        s.fightHostiles.remove(NbtX.getUuid(f, ));
-        s.fightAllies.remove(NbtX.getUuid(f, ));
+        s.fightHostiles.remove(f.getUuid());
+        s.fightAllies.remove(f.getUuid());
         if (!Characters.generic(f.charId) && s.alive(f.charId)) {
             s.dead.add(f.charId);
             if (f.hostile && killer instanceof ServerPlayerEntity) s.namedKills++;
@@ -863,7 +863,7 @@ public final class StoryDirector {
     public static void queueAutoStart(ServerPlayerEntity player) {
         StoryState s = StoryState.get(player.getEntityWorld().getServer());
         if (s.started || s.finished || !com.fracturesmp.FractureConfig.autoStart) return;
-        autoStartPlayer = NbtX.getUuid(player, );
+        autoStartPlayer = player.getUuid();
         autoStartAt = ticks + 100;
     }
 
@@ -886,7 +886,7 @@ public final class StoryDirector {
         s.clear();
         com.fracturesmp.quest.QuestState.get(server).clear();
         s.started = true;
-        s.hero = NbtX.getUuid(hero, );
+        s.hero = hero.getUuid();
         s.anchor = anchor;
         s.markDirty();
         go(s, 0);

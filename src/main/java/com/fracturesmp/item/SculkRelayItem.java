@@ -32,7 +32,7 @@ public class SculkRelayItem extends Item {
         sw.setBlockState(pos, Blocks.SCULK_SENSOR.getDefaultState());
         StoryState s = StoryState.get(sw.getServer());
         StoryState.Relay r = new StoryState.Relay();
-        r.owner = NbtX.getUuid(p, );
+        r.owner = p.getUuid();
         r.pos = pos;
         s.relays.add(r);
         s.markDirty();

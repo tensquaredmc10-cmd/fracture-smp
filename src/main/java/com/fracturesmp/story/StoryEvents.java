@@ -36,9 +36,9 @@ public final class StoryEvents {
                     p.getEntityWorld().getServer().getPlayerManager().broadcast(Text.literal("Practice mode: death doesn't end the story (oneLife=false in config/fracture.properties).").formatted(Formatting.GRAY), false);
                     return;
                 }
-                s.fallenPlayers.add(NbtX.getUuid(p, ));
+                s.fallenPlayers.add(p.getUuid());
                 s.markDirty();
-                if (NbtX.getUuid(p, ).equals(s.hero)) Endings.run(p.getEntityWorld().getServer(), s, "fallen");
+                if (p.getUuid().equals(s.hero)) Endings.run(p.getEntityWorld().getServer(), s, "fallen");
                 else p.getEntityWorld().getServer().getPlayerManager().broadcast(p.getDisplayName().copy().append(Text.literal(" has fallen. One life.").formatted(Formatting.DARK_RED)), false);
             }
         });
@@ -46,12 +46,12 @@ public final class StoryEvents {
         // One life: anyone who died during the story comes back as a spectator.
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             StoryState s = StoryState.get(newPlayer.getEntityWorld().getServer());
-            if (s.fallenPlayers.contains(NbtX.getUuid(newPlayer, )) && (s.started || "fallen".equals(s.ending))) newPlayer.changeGameMode(GameMode.SPECTATOR);
+            if (s.fallenPlayers.contains(newPlayer.getUuid()) && (s.started || "fallen".equals(s.ending))) newPlayer.changeGameMode(GameMode.SPECTATOR);
         });
 
         // Safe landing after a Breach Rig launch.
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
-            if (entity instanceof ServerPlayerEntity p && source.isOf(DamageTypes.FALL) && BreachRigItem.SAFE_LANDING.remove(NbtX.getUuid(p, ))) return false;
+            if (entity instanceof ServerPlayerEntity p && source.isOf(DamageTypes.FALL) && BreachRigItem.SAFE_LANDING.remove(p.getUuid())) return false;
             return true;
         });
 
@@ -64,12 +64,12 @@ public final class StoryEvents {
             return ActionResult.PASS;
         });
 
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> com.fracturesmp.quest.SideQuests.removeBar(NbtX.getUuid(handler.getPlayer(), )));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> com.fracturesmp.quest.SideQuests.removeBar(handler.getPlayer().getUuid()));
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             StoryState s = StoryState.get(server);
             Ranks.apply(server, handler.getPlayer());
-            if (s.started && !s.finished && NbtX.getUuid(handler.getPlayer(), ).equals(s.hero)) StoryDirector.resendDialogue();
+            if (s.started && !s.finished && handler.getPlayer().getUuid().equals(s.hero)) StoryDirector.resendDialogue();
             if (!s.started) {
                 handler.getPlayer().sendMessage(Text.literal("Welcome to Untraceable. Your story begins in a few seconds...").formatted(Formatting.GOLD), false);
                 handler.getPlayer().sendMessage(Text.literal("[Untraceable] Every fighter on this server is ranked, from LT5 (nobody) to HT1 (legend). You are unranked.").formatted(Formatting.DARK_RED), false);

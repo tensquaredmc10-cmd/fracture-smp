@@ -63,11 +63,11 @@ public final class Ranks {
 
     public static void add(MinecraftServer server, ServerPlayerEntity p, int pts) {
         StoryState s = StoryState.get(server);
-        int before = rankOf(s, NbtX.getUuid(p, ));
-        s.rankPoints.merge(NbtX.getUuid(p, ), pts, Integer::sum);
-        int after = rankOf(s, NbtX.getUuid(p, ));
+        int before = rankOf(s, p.getUuid());
+        s.rankPoints.merge(p.getUuid(), pts, Integer::sum);
+        int after = rankOf(s, p.getUuid());
         if (after > before) {
-            s.rankBest.put(NbtX.getUuid(p, ), after);
+            s.rankBest.put(p.getUuid(), after);
             server.getPlayerManager().broadcast(Text.literal("[Untraceable] ").formatted(Formatting.DARK_RED)
                     .append(Text.literal(p.getName().getString() + " is now ").formatted(Formatting.RED))
                     .append(Text.literal(NAMES[after]).formatted(COLOR[after], Formatting.BOLD)), false);
@@ -79,7 +79,7 @@ public final class Ranks {
 
     /** Puts the player on the scoreboard team for their rank (tag above head + tab list). */
     public static void apply(MinecraftServer server, ServerPlayerEntity p) {
-        int r = rankOf(StoryState.get(server), NbtX.getUuid(p, ));
+        int r = rankOf(StoryState.get(server), p.getUuid());
         Scoreboard sb = server.getScoreboard();
         String teamName = "utr_" + NAMES[r].toLowerCase();
         Team t = sb.getTeam(teamName);
@@ -92,8 +92,8 @@ public final class Ranks {
     }
 
     public static String describe(StoryState s, ServerPlayerEntity p) {
-        int r = rankOf(s, NbtX.getUuid(p, ));
-        int pts = s.rankPoints.getOrDefault(NbtX.getUuid(p, ), 0);
+        int r = rankOf(s, p.getUuid());
+        int pts = s.rankPoints.getOrDefault(p.getUuid(), 0);
         String next = r + 1 < NAMES.length ? " (next: " + NAMES[r + 1] + " at " + NEED[r + 1] + ")" : "";
         return NAMES[r] + ", " + pts + " rank points" + next;
     }

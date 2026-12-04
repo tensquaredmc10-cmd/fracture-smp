@@ -176,16 +176,16 @@ public class FractureGameTests {
                 round[0]++;
                 if (round[0] % 25 == 0) {
                     StringBuilder sb = new StringBuilder();
-                    for (com.fracturesmp.quest.QuestState.Active a : qs.active(NbtX.getUuid(hero, ))) sb.append(a.id).append("@").append(a.step).append(a.spawned ? "S" : "").append(a.fighters.size()).append(a.chest == null ? "" : "C").append(" ");
-                    com.fracturesmp.FractureMod.LOG.info("quest test round {}: todo={} active={} done={}", round[0], todo, sb, qs.done(NbtX.getUuid(hero, )));
+                    for (com.fracturesmp.quest.QuestState.Active a : qs.active(hero.getUuid())) sb.append(a.id).append("@").append(a.step).append(a.spawned ? "S" : "").append(a.fighters.size()).append(a.chest == null ? "" : "C").append(" ");
+                    com.fracturesmp.FractureMod.LOG.info("quest test round {}: todo={} active={} done={}", round[0], todo, sb, qs.done(hero.getUuid()));
                 }
-                if (qs.active(NbtX.getUuid(hero, )).isEmpty() && !todo.isEmpty()) com.fracturesmp.quest.SideQuests.accept(server, hero, todo.remove(0));
+                if (qs.active(hero.getUuid()).isEmpty() && !todo.isEmpty()) com.fracturesmp.quest.SideQuests.accept(server, hero, todo.remove(0));
                 com.fracturesmp.world.BuildQueue.flush(server);
                 com.fracturesmp.quest.SideQuests.autoComplete(server, hero);
                 com.fracturesmp.quest.SideQuests.tickPlayer(server, hero, 0);
-                if (todo.isEmpty() && qs.active(NbtX.getUuid(hero, )).isEmpty()) {
+                if (todo.isEmpty() && qs.active(hero.getUuid()).isEmpty()) {
                     round[0] = -1;
-                    for (String id : sample) ctx.assertTrue(qs.done(NbtX.getUuid(hero, )).contains(id), "quest not completed: " + id);
+                    for (String id : sample) ctx.assertTrue(qs.done(hero.getUuid()).contains(id), "quest not completed: " + id);
                     ctx.complete();
                 }
             });
@@ -205,7 +205,7 @@ public class FractureGameTests {
         StoryDirector.autopilot = mode;
         com.fracturesmp.world.BuildQueue.budgetPerTick = 400000;
         s.started = true;
-        s.hero = NbtX.getUuid(hero, );
+        s.hero = hero.getUuid();
         s.anchor = origin;
         s.markDirty();
         for (int t = 100; t < 47900; t += 100) {

@@ -41,7 +41,7 @@ public class BreachRigItem extends Item {
         if (world instanceof ServerWorld sw) {
             user.knockedBack = true;
             Abilities.take(user, Items.WIND_CHARGE, 1);
-            SAFE_LANDING.add(NbtX.getUuid(user, ));
+            SAFE_LANDING.add(user.getUuid());
             sw.spawnParticles(ParticleTypes.GUST_EMITTER_SMALL, user.getX(), user.getY(), user.getZ(), 1, 0, 0, 0, 0);
             sw.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_WIND_CHARGE_WIND_BURST, SoundCategory.PLAYERS, 1f, 0.8f);
             user.getItemCooldownManager().set(new ItemStack(this), 160);
