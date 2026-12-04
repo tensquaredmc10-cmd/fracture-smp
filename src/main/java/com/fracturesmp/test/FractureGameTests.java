@@ -52,7 +52,10 @@ public class FractureGameTests {
     @GameTest(maxTicks = 400)
     public void spearCharge(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
-        for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) {
+            ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+            for (int y = 1; y <= 4; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
+        }
         FighterEntity lancer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-4, 1, 0));
         FighterEntity dummy = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(4, 1, 0));
         StoryState state = StoryState.get(w.getServer());
