@@ -48,6 +48,28 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
+    @GameTest(maxTicks = 2000, environment = "fracture:showcase")
+    public void housesShowcase(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos base = ctx.getAbsolutePos(new BlockPos(0, 1, 0)).add(600, 0, 600);
+        com.fracturesmp.world.Entrances.ALL.clear();
+        com.fracturesmp.world.Palette[] pals = {com.fracturesmp.world.Palette.TIMBER, com.fracturesmp.world.Palette.COVENANT,
+                com.fracturesmp.world.Palette.STONE, com.fracturesmp.world.Palette.SUNREACH, com.fracturesmp.world.Palette.IRONVALE,
+                com.fracturesmp.world.Palette.MANDATE};
+        for (int i = 0; i < pals.length; i++) {
+            final int hx = base.getX() + (i % 3) * 14, hz = base.getZ() + (i / 3) * 14;
+            final com.fracturesmp.world.Palette pal = pals[i];
+            final int floors = 1 + (i % 2);
+            final net.minecraft.util.math.Direction dir = i % 3 == 2 ? net.minecraft.util.math.Direction.EAST : net.minecraft.util.math.Direction.SOUTH;
+            com.fracturesmp.world.BuildQueue.add(w, p -> com.fracturesmp.world.Pieces.house(p.seed(42 + hx), pal, hx, hz, 9, 8, floors, dir));
+        }
+        com.fracturesmp.world.BuildQueue.flush(w.getServer());
+        ctx.assertTrue(com.fracturesmp.world.Entrances.blocked(w) == 0, "showcase doors blocked: " + com.fracturesmp.world.Entrances.report(w));
+        SelfTest.iso(w, base.add(20, 0, 13), 26, "map_houses.png", 10);
+        ctx.complete();
+    }
+
     /** 1.21.11: a spear fighter charges from range (vanilla kinetic damage) and jabs at long reach. */
     @GameTest(maxTicks = 400)
     public void spearCharge(TestContext ctx) {
