@@ -67,13 +67,15 @@ public final class Cities {
             final int ax = x0, az = z0, bx = x1, bz = z1;
             BuildQueue.add(w, p -> Pieces.wall(p, ax, az, bx, bz, 9, wall, Blocks.STONE_BRICK_SLAB));
             boolean gate = !square && i % 3 == 0; // the gatehouses stand at 0, 90, 180 and 270 degrees
-            if (!gate) BuildQueue.add(w, p -> Pieces.roundTower(p, ax, az, 4, 16, wall, towerTop, banner));
+            // tower doors face the city centre, so the ring wall never blocks them
+            final Direction in = Math.abs(cx - ax) > Math.abs(cz - az) ? (cx > ax ? Direction.EAST : Direction.WEST) : (cz > az ? Direction.SOUTH : Direction.NORTH);
+            if (!gate) BuildQueue.add(w, p -> Pieces.roundTower(p, ax, az, 4, 16, wall, towerTop, banner, in));
         }
         // gates
-        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx, cz - r, true, wall, banner));
-        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx, cz + r, true, wall, banner));
-        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx - r, cz, false, wall, banner));
-        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx + r, cz, false, wall, banner));
+        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx, cz - r, true, wall, banner, Direction.SOUTH));
+        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx, cz + r, true, wall, banner, Direction.NORTH));
+        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx - r, cz, false, wall, banner, Direction.EAST));
+        BuildQueue.add(w, p -> Pieces.gatehouse(p, cx + r, cz, false, wall, banner, Direction.WEST));
         // main roads
         BuildQueue.add(w, p -> Roads.street(p, cx, cz - r, cx, cz + r, 5, styles[0].path()));
         BuildQueue.add(w, p -> Roads.street(p, cx - r, cz, cx + r, cz, 5, styles[0].path()));

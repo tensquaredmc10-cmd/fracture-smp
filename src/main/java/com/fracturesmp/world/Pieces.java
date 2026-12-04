@@ -65,72 +65,7 @@ public final class Pieces {
      * a chimney and a furnished interior. w and d are the outer size, floors 1-3.
      */
     public static void house(Plan p, Palette pal, int x0, int z0, int w, int d, int floors, Direction doorSide) {
-        int y = p.avgGround(x0, z0, x0 + w - 1, z0 + d - 1);
-        p.foundation(x0 - 1, z0 - 1, x0 + w, z0 + d, y, st(pal.foundation()), 5 * floors + w / 2 + 4);
-        int h = 4 * floors;
-        int x1 = x0 + w - 1, z1 = z0 + d - 1;
-        for (int x = x0; x <= x1; x++)
-            for (int z = z0; z <= z1; z++) {
-                boolean edgeX = x == x0 || x == x1, edgeZ = z == z0 || z == z1;
-                p.set(x, y - 1, z, st(pal.foundation()));
-                for (int f = 0; f < floors; f++) {
-                    int fy = y + f * 4;
-                    if (edgeX || edgeZ) {
-                        boolean corner = edgeX && edgeZ;
-                        for (int k = 0; k < 4; k++) {
-                            BlockState s;
-                            if (corner) s = log(pal.frame(), Direction.Axis.Y);
-                            else if (k == 3) s = log(pal.frame(), edgeX ? Direction.Axis.Z : Direction.Axis.X);
-                            else if (k == 1 && ((edgeX && (z - z0) % 2 == 0) || (edgeZ && (x - x0) % 2 == 0)) && pal.window() != Blocks.AIR) s = st(pal.window());
-                            else s = st(f == 0 && k == 0 ? pal.foundation() : pal.wall());
-                            p.set(x, fy + k, z, s);
-                        }
-                    } else {
-                        p.set(x, fy - (f == 0 ? 1 : 0), z, st(pal.floor()));
-                        if (f > 0) p.set(x, fy, z, st(pal.floor()));
-                        for (int k = (f == 0 ? 0 : 1); k < 4; k++) p.set(x, fy + k, z, AIR);
-                    }
-                }
-            }
-        // ceiling between floors + ladder
-        for (int f = 1; f < floors; f++) p.set(x1 - 1, y + f * 4, z1 - 1, Blocks.LADDER.getDefaultState().with(net.minecraft.block.LadderBlock.FACING, Direction.NORTH));
-        for (int f = 0; f < floors - 1; f++) for (int k = 0; k < 4; k++) p.set(x1 - 1, y + f * 4 + k, z1 - 1, Blocks.LADDER.getDefaultState().with(net.minecraft.block.LadderBlock.FACING, Direction.NORTH));
-
-        // door in the middle of the street side
-        int dx, dz;
-        Direction face;
-        switch (doorSide) {
-            case NORTH -> { dx = x0 + w / 2; dz = z0; face = Direction.NORTH; }
-            case SOUTH -> { dx = x0 + w / 2; dz = z1; face = Direction.SOUTH; }
-            case WEST -> { dx = x0; dz = z0 + d / 2; face = Direction.WEST; }
-            default -> { dx = x1; dz = z0 + d / 2; face = Direction.EAST; }
-        }
-        door(p, dx, y, dz, pal.door(), face);
-        p.set(dx + face.getOffsetX(), y - 1, dz + face.getOffsetZ(), st(pal.path()));
-        p.set(dx + face.getOffsetX(), y + 2, dz + face.getOffsetZ(), Blocks.LANTERN.getDefaultState().with(LanternBlock.HANGING, true));
-
-        // pitched roof along the long axis
-        roof(p, pal, x0 - 1, z0 - 1, x1 + 1, z1 + 1, y + h);
-
-        // chimney
-        int cx = x0 + 1, cz = z0 + 1;
-        for (int k = 0; k < h + Math.min(w, d) / 2 + 2; k++) p.set(cx, y + k, cz, st(Blocks.BRICKS));
-        p.set(cx, y, cz, Blocks.CAMPFIRE.getDefaultState());
-        p.set(cx, y + 1, cz, AIR);
-
-        // furniture
-        interior(p, pal, x0 + 1, z0 + 1, x1 - 1, z1 - 1, y);
-        // flower boxes under front windows
-        if (pal.window() != Blocks.AIR) {
-            int fx = dx + face.getOffsetX(), fz = dz + face.getOffsetZ();
-            if (face.getAxis() == Direction.Axis.Z) {
-                p.set(fx - 2, y, fz, Blocks.POTTED_RED_TULIP.getDefaultState());
-                p.set(fx + 2, y, fz, Blocks.POTTED_POPPY.getDefaultState());
-            } else {
-                p.set(fx, y, fz - 2, Blocks.POTTED_DANDELION.getDefaultState());
-                p.set(fx, y, fz + 2, Blocks.POTTED_BLUE_ORCHID.getDefaultState());
-            }
-        }
+        House.build(p, pal, x0, z0, w, d, floors, doorSide);
     }
 
     static void interior(Plan p, Palette pal, int x0, int z0, int x1, int z1, int y) {
@@ -176,6 +111,10 @@ public final class Pieces {
 
     /** A round tower with a door, spiral of slabs inside, crenellations and a flag. */
     public static void roundTower(Plan p, int cx, int cz, int r, int h, Block wall, Block top, Block banner) {
+        roundTower(p, cx, cz, r, h, wall, top, banner, Direction.SOUTH);
+    }
+
+    public static void roundTower(Plan p, int cx, int cz, int r, int h, Block wall, Block top, Block banner, Direction doorDir) {
         int y = p.ground(cx, cz);
         p.foundation(cx - r, cz - r, cx + r, cz + r, y, st(wall), h + 4);
         for (int x = -r; x <= r; x++)
@@ -188,10 +127,20 @@ public final class Pieces {
                 p.set(cx + x, y + h, cz + z, st(top));
                 if (shell && (x + z) % 2 == 0) p.set(cx + x, y + h + 1, cz + z, st(wall));
             }
-        // inner ladder
-        for (int k = 0; k <= h; k++) p.set(cx, y + k, cz - r + 1, Blocks.LADDER.getDefaultState().with(net.minecraft.block.LadderBlock.FACING, Direction.SOUTH));
-        p.set(cx, y + h, cz - r + 1, Blocks.LADDER.getDefaultState().with(net.minecraft.block.LadderBlock.FACING, Direction.SOUTH));
-        door(p, cx, y, cz + r, Blocks.AIR, Direction.SOUTH);
+        // inner ladder on the wall opposite the door
+        Direction back = doorDir.getOpposite();
+        int lx = cx + back.getOffsetX() * (r - 1), lz = cz + back.getOffsetZ() * (r - 1);
+        for (int k = 0; k <= h; k++) p.set(lx, y + k, lz, Blocks.LADDER.getDefaultState().with(net.minecraft.block.LadderBlock.FACING, doorDir));
+        // doorway with a cleared, paved step outside
+        int dx = cx + doorDir.getOffsetX() * r, dz = cz + doorDir.getOffsetZ() * r;
+        door(p, dx, y, dz, Blocks.AIR, doorDir);
+        int sx = dx + doorDir.getOffsetX(), sz = dz + doorDir.getOffsetZ();
+        p.set(sx, y - 1, sz, st(Blocks.STONE_BRICKS));
+        p.set(sx, y, sz, AIR);
+        p.set(sx, y + 1, sz, AIR);
+        p.set(dx - doorDir.getOffsetX(), y, dz - doorDir.getOffsetZ(), AIR);
+        p.set(dx - doorDir.getOffsetX(), y + 1, dz - doorDir.getOffsetZ(), AIR);
+        Entrances.add(dx, y, dz, doorDir);
         // flag pole
         for (int k = 1; k <= 5; k++) p.set(cx, y + h + k, cz, st(Blocks.SPRUCE_FENCE));
         p.set(cx + 1, y + h + 5, cz, st(banner));
@@ -215,6 +164,10 @@ public final class Pieces {
 
     /** A gatehouse: two square towers and an arch with a portcullis of iron bars. */
     public static void gatehouse(Plan p, int cx, int cz, boolean alongX, Block wall, Block banner) {
+        gatehouse(p, cx, cz, alongX, wall, banner, alongX ? Direction.SOUTH : Direction.EAST);
+    }
+
+    public static void gatehouse(Plan p, int cx, int cz, boolean alongX, Block wall, Block banner, Direction inward) {
         int y = p.ground(cx, cz);
         int[][] towers = alongX ? new int[][]{{cx - 5, cz}, {cx + 5, cz}} : new int[][]{{cx, cz - 5}, {cx, cz + 5}};
         for (int[] t : towers) {
@@ -225,6 +178,16 @@ public final class Pieces {
                 p.set(t[0] + x, y + 13, t[1] + z, st(wall));
                 if (shell && (x + z) % 2 == 0) p.set(t[0] + x, y + 14, t[1] + z, st(wall));
             }
+            // a door into each gate tower from the city side, with a ladder up to the roof
+            int dx = t[0] + inward.getOffsetX() * 2, dz = t[1] + inward.getOffsetZ() * 2;
+            door(p, dx, y, dz, Blocks.SPRUCE_DOOR, inward);
+            p.set(dx + inward.getOffsetX(), y - 1, dz + inward.getOffsetZ(), st(Blocks.STONE_BRICKS));
+            p.set(dx + inward.getOffsetX(), y, dz + inward.getOffsetZ(), AIR);
+            p.set(dx + inward.getOffsetX(), y + 1, dz + inward.getOffsetZ(), AIR);
+            for (int k = 0; k < 13; k++) p.set(t[0] - inward.getOffsetX(), y + k, t[1] - inward.getOffsetZ(),
+                    Blocks.LADDER.getDefaultState().with(net.minecraft.block.LadderBlock.FACING, inward));
+            p.set(t[0], y + 2, t[1], hangingLantern());
+            Entrances.add(dx, y, dz, inward);
             p.set(t[0], y + 15, t[1], st(Blocks.SPRUCE_FENCE));
             p.set(t[0], y + 16, t[1], st(banner));
         }
