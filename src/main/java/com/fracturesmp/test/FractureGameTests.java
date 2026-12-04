@@ -52,9 +52,9 @@ public class FractureGameTests {
     @GameTest(maxTicks = 400)
     public void spearCharge(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
-        for (int x = -2; x <= 30; x++) for (int z = -4; z <= 4; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
-        FighterEntity lancer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
-        FighterEntity dummy = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(13, 1, 0));
+        for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        FighterEntity lancer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-4, 1, 0));
+        FighterEntity dummy = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(4, 1, 0));
         StoryState state = StoryState.get(w.getServer());
         lancer.setup("talon", "champion", "spear", true, false, 3, 6, null, state);
         dummy.setup("draxis", "grunt", "sword", false, false, 0, 1, null, state);
