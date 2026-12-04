@@ -89,7 +89,7 @@ public class FighterEntity extends HostileEntity {
     /** 1.21.11 spear: jab at long reach, or couch it and charge (vanilla kinetic damage). */
     private ItemStack spear = ItemStack.EMPTY;
     public boolean canSpear;
-    private int chargeCd = 60, charging = 0;
+    private int chargeCd = 8, charging = 0;
     private boolean chargePassed;
     private ItemStack crossbow = ItemStack.EMPTY;
     private ItemStack trident = ItemStack.EMPTY;
