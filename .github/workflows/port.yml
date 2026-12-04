@@ -25,7 +25,7 @@ jobs:
           Y=$(curl -s $M/yarn/maven-metadata.xml | grep -o '1\.21\.11+build\.[0-9]*' | sort -V | tail -1)
           A=$(curl -s $M/fabric-api/fabric-api/maven-metadata.xml | grep -o '<version>[0-9.]*+1\.21\.11</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
           L=$(curl -s $M/fabric-loader/maven-metadata.xml | grep -o '<version>0\.[0-9]*\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
-          LOOM=$(curl -s $M/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/maven-metadata.xml | grep -o '<version>1\.1[0-9]\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          LOOM=$(curl -s $M/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/maven-metadata.xml | grep -o '<version>1\.14\.[0-9]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
           echo "yarn=$Y api=$A loader=$L loom=$LOOM" | tee versions.txt
           echo "args=-Pyarn_mappings=$Y -Pfabric_version=$A -Ploader_version=$L -Ploom_version=$LOOM" >> $GITHUB_OUTPUT
       - name: Decompiled sources (once)
