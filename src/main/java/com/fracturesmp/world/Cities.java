@@ -41,6 +41,9 @@ public final class Cities {
             default -> {
             }
         }
+        // after everything else in the region is placed: make sure every doorway still works
+        BuildQueue.add(w, p -> {});
+        BuildQueue.add(w, Entrances::reopenAll);
         BuildQueue.add(w, p -> done.run());
     }
 
