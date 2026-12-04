@@ -86,6 +86,11 @@ public class FighterEntity extends HostileEntity {
     private ItemStack primary = ItemStack.EMPTY;
     private ItemStack axe = ItemStack.EMPTY;
     private ItemStack mace = ItemStack.EMPTY;
+    /** 1.21.11 spear: jab at long reach, or couch it and charge (vanilla kinetic damage). */
+    private ItemStack spear = ItemStack.EMPTY;
+    public boolean canSpear;
+    private int chargeCd = 60, charging = 0;
+    private boolean chargePassed;
     private ItemStack crossbow = ItemStack.EMPTY;
     private ItemStack trident = ItemStack.EMPTY;
 
@@ -197,6 +202,7 @@ public class FighterEntity extends HostileEntity {
 
     public void giveAxe(ItemStack stack) { this.axe = stack; this.axeBreaker = true; }
     public void giveMace(ItemStack stack) { this.mace = stack; this.canMace = true; }
+    public void giveSpear(ItemStack stack) { this.spear = stack; this.canSpear = true; }
     public void giveCrossbow(ItemStack stack) { this.crossbow = stack; this.canCrossbow = true; }
     public void giveTrident(ItemStack stack) { this.trident = stack; this.canTrident = true; }
     public void setPrimary(ItemStack stack) { this.primary = stack.copy(); this.equipStack(EquipmentSlot.MAINHAND, stack); }
@@ -263,6 +269,7 @@ public class FighterEntity extends HostileEntity {
         super.mobTick(world);
         if (!(getEntityWorld() instanceof ServerWorld sw)) return;
         tickTimers();
+        chargeCd--;
 
         if (pendingTeleport != null && --teleportTicks <= 0) {
             requestTeleport(pendingTeleport.x, pendingTeleport.y, pendingTeleport.z);
@@ -292,6 +299,12 @@ public class FighterEntity extends HostileEntity {
 
         recordHabits(sw, t);
         detectTotemPop(t);
+
+        // Spear charge in progress: nothing else until it ends.
+        if (charging > 0) {
+            spearChargeTick(sw, t, dist);
+            return;
+        }
         if (followsPearls && lastTargetPos != null && t.getEntityPos().distanceTo(lastTargetPos) > 8 && pearls > 0 && pearlCd <= 0) {
             pearlTo(sw, t, false); // chase a pearl like a real player
         }
@@ -332,6 +345,11 @@ public class FighterEntity extends HostileEntity {
         }
 
         // Ranged and utility options.
+        if (canSpear && !spear.isEmpty() && isOnGround() && dist > 6 && dist < 16 && chargeCd <= 0 && !diving
+                && drinking <= 0 && canSee(t) && Math.abs(t.getY() - getY()) < 2.5) {
+            startCharge(sw, t);
+            return;
+        }
         if (canCrossbow && dist > 7 && dist < 32 && shotCd <= 0) shootCrossbow(sw, t, dist);
         if (canTrident && dist > 6 && dist < 24 && throwCd <= 0) throwTrident(sw, t, dist);
         if (canPotion && splashPotions > 0 && dist > 3.5 && dist < 9 && potionCd <= 0) throwSplash(sw, t, dist);
@@ -355,7 +373,9 @@ public class FighterEntity extends HostileEntity {
         }
 
         // Movement: sprint in, then strafe and circle once in range.
-        if (dist > 2.8) {
+        boolean jabbing = isSpear(getMainHandStack());
+        double holdAt = jabbing ? 3.9 : 2.8;
+        if (dist > holdAt) {
             getNavigation().startMovingTo(t, 1.15);
         } else {
             getNavigation().stop();
@@ -363,7 +383,8 @@ public class FighterEntity extends HostileEntity {
                 strafeSwitch = 15 + random.nextInt(25);
                 strafeDir = random.nextBoolean() ? 1 : -1;
             }
-            getMoveControl().strafeTo(dist < 2.0 ? -0.3F : 0.35F, 0.55F * strafeDir);
+            float fwd = jabbing ? (dist < 3.0 ? -0.4F : 0.15F) : (dist < 2.0 ? -0.3F : 0.35F);
+            getMoveControl().strafeTo(fwd, 0.55F * strafeDir);
         }
 
         // Crit timing: jump so the swing lands while falling.
@@ -381,6 +402,7 @@ public class FighterEntity extends HostileEntity {
         if (attackCooldown <= 0 && inReachTicks >= reaction && timingOk && canSee(t)) {
             if (isUsingItem()) stopUsingItem();
             swingHand(Hand.MAIN_HAND);
+            lungeOnJab(t);
             tryAttack(sw, t);
             attackCooldown = weaponCooldown();
             if (burstTicks > 0) attackCooldown = Math.max(8, attackCooldown - 4);
@@ -433,7 +455,8 @@ public class FighterEntity extends HostileEntity {
         double cy = MathHelper.clamp(eye.y, b.minY, b.maxY);
         double cz = MathHelper.clamp(eye.z, b.minZ, b.maxZ);
         double dx = eye.x - cx, dy = eye.y - cy, dz = eye.z - cz;
-        return dx * dx + dy * dy + dz * dz <= 9.0;
+        double reach = isSpear(getMainHandStack()) ? 4.5 : 3.0;
+        return dx * dx + dy * dy + dz * dz <= reach * reach;
     }
 
     private int weaponCooldown() {
@@ -441,8 +464,68 @@ public class FighterEntity extends HostileEntity {
         if (w.isOf(Items.MACE)) return 34;
         if (w.getItem() instanceof AxeItem) return w.isOf(Items.NETHERITE_AXE) || w.isOf(Items.DIAMOND_AXE) ? 20 : 23;
         if (w.isOf(Items.TRIDENT)) return 23;
+        if (isSpear(w)) {
+            if (w.isOf(Items.NETHERITE_SPEAR)) return 23;
+            if (w.isOf(Items.DIAMOND_SPEAR)) return 21;
+            if (w.isOf(Items.WOODEN_SPEAR)) return 13;
+            if (w.isOf(Items.STONE_SPEAR)) return 15;
+            if (w.isOf(Items.COPPER_SPEAR)) return 17;
+            return 19;
+        }
         if (w.isEmpty()) return 5;
         return 13; // swords
+    }
+
+    // ------------------------------------------------------------------ spear (1.21.11)
+
+    public static boolean isSpear(ItemStack stack) {
+        return stack.isIn(net.minecraft.registry.tag.ItemTags.SPEARS);
+    }
+
+    /** Couch the spear (hold "use") and sprint straight at the target; vanilla applies charge damage on contact. */
+    private void startCharge(ServerWorld sw, LivingEntity t) {
+        if (isUsingItem()) stopUsingItem();
+        equipStack(EquipmentSlot.MAINHAND, spear.copy());
+        setCurrentHand(Hand.MAIN_HAND);
+        charging = 45;
+        chargePassed = false;
+        chargeCd = 160 + random.nextInt(80);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_HORSE_BREATHE, SoundCategory.HOSTILE, 0.8f, 0.7f);
+    }
+
+    private void spearChargeTick(ServerWorld sw, LivingEntity t, double dist) {
+        charging--;
+        getNavigation().stop();
+        setSprinting(true);
+        if (!isUsingItem() || !isSpear(getMainHandStack())) setCurrentHand(Hand.MAIN_HAND);
+        Vec3d to = t.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1);
+        if (to.lengthSquared() > 1.0E-4) {
+            Vec3d dir = to.normalize();
+            if (isOnGround()) setVelocity(dir.x * 0.42, getVelocity().y, dir.z * 0.42);
+            knockedBack = true;
+            if (horizontalCollision && isOnGround()) jump();
+        }
+        if (dist < 1.6) chargePassed = true;
+        // Ends when it ran through the target, timed out, or got knocked off course.
+        if (charging <= 0 || (chargePassed && dist > 3.5) || hurtTime > 0 && dist > 6) {
+            charging = 0;
+            stopUsingItem();
+            setSprinting(false);
+            equipStack(EquipmentSlot.MAINHAND, primary.copy());
+        }
+    }
+
+    /** A jab with a Lunge spear pushes the jabber forward, like players. */
+    private void lungeOnJab(LivingEntity t) {
+        ItemStack w = getMainHandStack();
+        if (!isSpear(w) || !(getEntityWorld() instanceof ServerWorld sw)) return;
+        var lunge = sw.getRegistryManager().getOrThrow(net.minecraft.registry.RegistryKeys.ENCHANTMENT)
+                .getOptional(net.minecraft.enchantment.Enchantments.LUNGE).orElse(null);
+        int lvl = lunge == null ? 0 : net.minecraft.enchantment.EnchantmentHelper.getLevel(lunge, w);
+        if (lvl <= 0 || distanceTo(t) < 2.5) return;
+        Vec3d dir = t.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1).normalize();
+        addVelocity(dir.x * 0.35 * lvl, 0.05, dir.z * 0.35 * lvl);
+        knockedBack = true;
     }
 
     // ------------------------------------------------------------------ offhand: shield vs totem
@@ -679,12 +762,14 @@ public class FighterEntity extends HostileEntity {
         f.putString("giver", questGiver);
         if (questOwner != null) NbtX.putUuid(f, "owner", questOwner);
         view.put("Fighter", NbtCompound.CODEC, f);
+        if (!spear.isEmpty()) view.put("FighterSpear", ItemStack.CODEC, spear);
     }
 
     @Override
     protected void readCustomData(net.minecraft.storage.ReadView view) {
         super.readCustomData(view);
         NbtCompound f = view.read("Fighter", NbtCompound.CODEC).orElse(new NbtCompound());
+        view.read("FighterSpear", ItemStack.CODEC).ifPresent(this::giveSpear);
         charId = f.getString("char", "");
         tier = f.getString("tier", "");
         kit = f.getString("kit", "");

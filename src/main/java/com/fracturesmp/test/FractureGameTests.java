@@ -48,6 +48,27 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** 1.21.11: a spear fighter charges from range (vanilla kinetic damage) and jabs at long reach. */
+    @GameTest(maxTicks = 400)
+    public void spearCharge(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -2; x <= 30; x++) for (int z = -4; z <= 4; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        FighterEntity lancer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        FighterEntity dummy = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(12, 1, 0));
+        StoryState state = StoryState.get(w.getServer());
+        lancer.setup("talon", "champion", "spear", true, false, 3, 6, null, state);
+        dummy.setup("draxis", "grunt", "sword", false, false, 0, 1, null, state);
+        dummy.totemStock = 0;
+        ctx.assertTrue(FighterEntity.isSpear(lancer.getMainHandStack()), "the spear kit should hold a spear");
+        int[] usedCharge = {0};
+        ctx.runAtEveryTick(() -> { if (lancer.isUsingItem() && FighterEntity.isSpear(lancer.getActiveItem())) usedCharge[0]++; });
+        ctx.waitAndRun(160, () -> {
+            ctx.assertTrue(usedCharge[0] > 0, "the lancer never couched its spear for a charge");
+            ctx.assertTrue(!dummy.isAlive() || dummy.getHealth() < dummy.getMaxHealth(), "the spear never hurt the target");
+            ctx.complete();
+        });
+    }
+
     @GameTest(maxTicks = 400)
     public void fightersDuel(TestContext ctx) {
         ServerWorld w = ctx.getWorld();

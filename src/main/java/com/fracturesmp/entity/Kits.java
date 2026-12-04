@@ -51,7 +51,18 @@ public final class Kits {
         f.healPotions = champion ? 3 : elite ? 1 : 0;
         if (!"grunt".equals(tier)) f.giveAxe(new ItemStack(champion || lateGame ? Items.NETHERITE_AXE : Items.DIAMOND_AXE));
 
+        // ---- spears (1.21.11): a charge opener for champions, often for elites, sometimes for late-game grunts
+        Item spearItem = champion || (elite && lateGame) ? Items.NETHERITE_SPEAR : elite ? Items.DIAMOND_SPEAR : (lateGame ? Items.IRON_SPEAR : Items.COPPER_SPEAR);
+        boolean carriesSpear = champion || (elite && f.getRandom().nextFloat() < 0.6f) || (arc >= 4 && f.getRandom().nextFloat() < 0.25f);
+        if ("sword".equals(kit) && f.getRandom().nextFloat() < 0.4f) kit = "spear";
+        if (carriesSpear && !"spear".equals(kit)) f.giveSpear(spearStack(w, spearItem, sharp, champion ? 1 : 0));
+
         switch (kit) {
+            case "spear" -> {
+                ItemStack sp = spearStack(w, spearItem, sharp, champion ? 3 : elite ? 2 : 1);
+                f.setPrimary(sp);
+                f.giveSpear(sp.copy());
+            }
             case "sword_shield" -> {
                 f.prefersShield = true;
                 f.equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
@@ -99,6 +110,11 @@ public final class Kits {
             default -> {
             }
         }
+    }
+
+    private static ItemStack spearStack(World w, Item item, int sharp, int lunge) {
+        ItemStack st = ench(w, new ItemStack(item), Enchantments.SHARPNESS, sharp);
+        return ench(w, st, Enchantments.LUNGE, lunge);
     }
 
     /** Riven: wears a copy of the hero's own gear and uses every technique. */
