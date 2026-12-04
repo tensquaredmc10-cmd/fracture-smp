@@ -113,7 +113,7 @@ public class QuestState extends PersistentState {
                 s.active(id).add(a);
             }
             NbtList d = p.getListOrEmpty("done");
-            for (int i = 0; i < d.size(); i++) s.done(id).add(d.getString(i));
+            for (int i = 0; i < d.size(); i++) s.done(id).add(d.getString(i, ""));
             s.emeraldsEarned.put(id, p.getInt("emeralds", 0));
         }
         return s;

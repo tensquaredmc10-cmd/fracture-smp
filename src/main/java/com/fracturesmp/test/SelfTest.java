@@ -32,7 +32,7 @@ public final class SelfTest {
     private static long startMs;
 
     public static void register() {
-        if (!Boolean.getBoolean("fracture.selftest", false)) return;
+        if (!Boolean.getBoolean("fracture.selftest")) return;
         ServerLifecycleEvents.SERVER_STARTED.register(server -> phase = 1);
         ServerTickEvents.END_SERVER_TICK.register(SelfTest::tick);
     }

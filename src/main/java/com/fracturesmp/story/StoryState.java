@@ -224,9 +224,9 @@ public class StoryState extends PersistentState {
         s.anchor = BlockPos.fromLong(nbt.getLong("anchor", 0L));
         s.arc = Math.max(1, nbt.getInt("arc", 0));
         NbtCompound rp = nbt.getCompoundOrEmpty("rankPoints");
-        for (String k : rp.getKeys()) s.rankPoints.put(UUID.fromString(k), rp.getInt(k));
+        for (String k : rp.getKeys()) s.rankPoints.put(UUID.fromString(k), rp.getInt(k, 0));
         NbtCompound rb = nbt.getCompoundOrEmpty("rankBest");
-        for (String k : rb.getKeys()) s.rankBest.put(UUID.fromString(k), rb.getInt(k));
+        for (String k : rb.getKeys()) s.rankBest.put(UUID.fromString(k), rb.getInt(k, 0));
         s.step = nbt.getInt("step", 0);
         s.entered = nbt.getBoolean("entered", false);
         s.timer = nbt.getInt("timer", 0);
@@ -241,7 +241,7 @@ public class StoryState extends PersistentState {
         readIntMap(nbt.getCompoundOrEmpty("habits"), s.habits);
         readIntMap(nbt.getCompoundOrEmpty("meetings"), s.meetings);
         NbtCompound placesNbt = nbt.getCompoundOrEmpty("places");
-        for (String k : placesNbt.getKeys()) s.places.put(k, BlockPos.fromLong(placesNbt.getLong(k)));
+        for (String k : placesNbt.getKeys()) s.places.put(k, BlockPos.fromLong(placesNbt.getLong(k, 0L)));
         readUuids(nbt.getListOrEmpty("fightHostiles"), s.fightHostiles);
         readUuids(nbt.getListOrEmpty("fightAllies"), s.fightAllies);
         readUuidMap(nbt.getCompoundOrEmpty("surrendered"), s.surrendered);
@@ -264,7 +264,7 @@ public class StoryState extends PersistentState {
             List<String> ops = new ArrayList<>();
             Set<String> tmp = new HashSet<>();
             NbtList opsNbt = t.getListOrEmpty("ops");
-            for (int j = 0; j < opsNbt.size(); j++) ops.add(opsNbt.getString(j));
+            for (int j = 0; j < opsNbt.size(); j++) ops.add(opsNbt.getString(j, ""));
             x.ops = ops;
             s.secrets.add(x);
         }
@@ -292,7 +292,7 @@ public class StoryState extends PersistentState {
     }
 
     private static void readIntMap(NbtCompound c, Map<String, Integer> out) {
-        for (String k : c.getKeys()) out.put(k, c.getInt(k));
+        for (String k : c.getKeys()) out.put(k, c.getInt(k, 0));
     }
 
     private static NbtList writeStrings(Iterable<String> values) {
@@ -302,7 +302,7 @@ public class StoryState extends PersistentState {
     }
 
     private static void readStrings(NbtList list, Set<String> out) {
-        for (int i = 0; i < list.size(); i++) out.add(list.getString(i));
+        for (int i = 0; i < list.size(); i++) out.add(list.getString(i, ""));
     }
 
     private static NbtList writeUuids(List<UUID> ids) {

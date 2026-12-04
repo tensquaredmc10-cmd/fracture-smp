@@ -134,11 +134,6 @@ public class FighterEntity extends HostileEntity {
     }
 
     @Override
-    protected boolean isDisallowedInPeaceful() {
-        return false;
-    }
-
-    @Override
     public boolean canPickUpLoot() {
         return false;
     }
@@ -227,11 +222,11 @@ public class FighterEntity extends HostileEntity {
     protected net.minecraft.util.ActionResult interactMob(PlayerEntity player, Hand hand) {
         if (!questGiver.isEmpty()) {
             if (player instanceof ServerPlayerEntity sp) com.fracturesmp.quest.SideQuests.talk(sp, this);
-            return net.minecraft.util.ActionResult.success(getEntityWorld().isClient());
+            return net.minecraft.util.ActionResult.SUCCESS;
         }
         if (passive && !surrendered) {
             if (player instanceof ServerPlayerEntity sp) StoryDirector.onNpcTalk(sp, this);
-            return net.minecraft.util.ActionResult.success(getEntityWorld().isClient());
+            return net.minecraft.util.ActionResult.SUCCESS;
         }
         return super.interactMob(player, hand);
     }
@@ -331,7 +326,7 @@ public class FighterEntity extends HostileEntity {
 
         // Dodge a falling mace user (adaptive counter to the hero's mace habit).
         if (dodgesDives && t.fallDistance > 2.5F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5) {
-            Vec3d away = getPos().subtract(t.getEntityPos()).multiply(1, 0, 1).normalize().multiply(0.7);
+            Vec3d away = getEntityPos().subtract(t.getEntityPos()).multiply(1, 0, 1).normalize().multiply(0.7);
             setVelocity(away.x, 0.25, away.z);
             knockedBack = true;
         }
@@ -529,10 +524,10 @@ public class FighterEntity extends HostileEntity {
     }
 
     private void pearlAway(ServerWorld sw, LivingEntity t) {
-        Vec3d away = getPos().subtract(t.getEntityPos()).multiply(1, 0, 1);
+        Vec3d away = getEntityPos().subtract(t.getEntityPos()).multiply(1, 0, 1);
         if (away.lengthSquared() < 0.01) away = new Vec3d(1, 0, 0);
         away = away.normalize().multiply(14 + random.nextInt(6));
-        throwPearl(sw, getPos().add(away));
+        throwPearl(sw, getEntityPos().add(away));
     }
 
     private void throwPearl(ServerWorld sw, Vec3d spot) {
@@ -546,7 +541,7 @@ public class FighterEntity extends HostileEntity {
         EnderPearlEntity pearl = new EnderPearlEntity(EntityType.ENDER_PEARL, sw);
         pearl.setPosition(getX(), getEyeY() - 0.1, getZ());
         pearl.setItem(new ItemStack(Items.ENDER_PEARL));
-        Vec3d d = dest.subtract(getPos());
+        Vec3d d = dest.subtract(getEntityPos());
         pearl.setVelocity(d.x, d.y + d.horizontalLength() * 0.35, d.z, 1.5F, 0.5F);
         sw.spawnEntity(pearl);
         sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_ENDER_PEARL_THROW, SoundCategory.HOSTILE, 0.8F, 0.6F);
@@ -556,7 +551,7 @@ public class FighterEntity extends HostileEntity {
 
     private void maceDive(ServerWorld sw, LivingEntity t) {
         if (mace.isEmpty()) return;
-        Vec3d d = t.getEntityPos().subtract(getPos());
+        Vec3d d = t.getEntityPos().subtract(getEntityPos());
         double h = Math.max(0.1, d.horizontalLength());
         double speed = Math.min(0.9, h / 9.0);
         setVelocity(d.x / h * speed, 1.45, d.z / h * speed);
@@ -629,7 +624,7 @@ public class FighterEntity extends HostileEntity {
     private void throwTnt(ServerWorld sw, LivingEntity t) {
         tntCd = 100 - level * 6;
         TntEntity tnt = new TntEntity(sw, getX(), getEyeY(), getZ(), this);
-        Vec3d d = t.getEntityPos().subtract(getPos());
+        Vec3d d = t.getEntityPos().subtract(getEntityPos());
         tnt.setVelocity(d.x * 0.09, 0.35, d.z * 0.09);
         tnt.setFuse(40);
         sw.spawnEntity(tnt);
