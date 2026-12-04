@@ -1,6 +1,7 @@
 name: real-terrain-test
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
