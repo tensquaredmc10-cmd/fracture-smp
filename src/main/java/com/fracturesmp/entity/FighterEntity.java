@@ -478,6 +478,13 @@ public class FighterEntity extends HostileEntity {
 
     // ------------------------------------------------------------------ spear (1.21.11)
 
+    public String spearDebug() {
+        LivingEntity t = getTarget();
+        return "canSpear=" + canSpear + " spear=" + spear + " chargeCd=" + chargeCd + " charging=" + charging + " ground=" + isOnGround()
+                + " target=" + (t == null ? "none" : t.getName().getString() + " d=" + String.format("%.1f", distanceTo(t)) + " see=" + canSee(t))
+                + " using=" + isUsingItem() + " hand=" + getMainHandStack() + " aiDisabled=" + isAiDisabled();
+    }
+
     public static boolean isSpear(ItemStack stack) {
         return stack.isIn(net.minecraft.registry.tag.ItemTags.SPEARS);
     }
@@ -501,6 +508,11 @@ public class FighterEntity extends HostileEntity {
         Vec3d to = t.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1);
         if (to.lengthSquared() > 1.0E-4) {
             Vec3d dir = to.normalize();
+            float yaw = (float) (MathHelper.atan2(dir.z, dir.x) * 57.2957795) - 90f;
+            setYaw(yaw);
+            setHeadYaw(yaw);
+            setBodyYaw(yaw);
+            setPitch(0f);
             if (isOnGround()) setVelocity(dir.x * 0.42, getVelocity().y, dir.z * 0.42);
             knockedBack = true;
             if (horizontalCollision && isOnGround()) jump();

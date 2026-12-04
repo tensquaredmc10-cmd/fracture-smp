@@ -62,9 +62,11 @@ public class FractureGameTests {
         dummy.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SLOWNESS, 400, 6));
         ctx.assertTrue(FighterEntity.isSpear(lancer.getMainHandStack()), "the spear kit should hold a spear");
         int[] usedCharge = {0};
+        String[] firstState = {""};
+        ctx.runAtTick(20, () -> firstState[0] = lancer.spearDebug());
         ctx.runAtEveryTick(() -> { if (lancer.isUsingItem() && FighterEntity.isSpear(lancer.getActiveItem())) usedCharge[0]++; });
         ctx.waitAndRun(160, () -> {
-            ctx.assertTrue(usedCharge[0] > 0, "the lancer never couched its spear for a charge");
+            ctx.assertTrue(usedCharge[0] > 0, "the lancer never couched its spear for a charge: " + lancer.spearDebug() + " firstSeen=" + firstState[0]);
             ctx.assertTrue(!dummy.isAlive() || dummy.getHealth() < dummy.getMaxHealth(), "the spear never hurt the target");
             ctx.complete();
         });
