@@ -89,6 +89,7 @@ public final class SelfTest {
                 sb.append("ending=").append(s.ending).append(" arc=").append(s.arc).append('\n');
                 sb.append("regions=").append(s.regionsBuilt).append('\n');
                 sb.append("buildErrors=").append(BuildQueue.errors).append('\n');
+                sb.append("entrances=").append(com.fracturesmp.world.Entrances.report(server.getOverworld())).append('\n');
                 sb.append("seconds=").append((System.currentTimeMillis() - startMs) / 1000).append('\n');
                 try {
                     Files.writeString(new File("selftest_result.txt").toPath(), sb.toString());

@@ -135,6 +135,7 @@ public class FractureGameTests {
         ServerWorld w = ctx.getWorld();
         BlockPos base = ctx.getAbsolutePos(BlockPos.ORIGIN).add(-9000, 0, 0);
         com.fracturesmp.world.BuildQueue.errors = 0;
+        com.fracturesmp.world.Entrances.ALL.clear();
         int i = 0;
         for (com.fracturesmp.world.Regions.Region r : com.fracturesmp.world.Regions.ALL) {
             com.fracturesmp.world.Cities.queue(w, r.id(), base.add(r.x(), 0, r.z() + i * 0), () -> {});
@@ -144,6 +145,10 @@ public class FractureGameTests {
         com.fracturesmp.world.BuildQueue.flush(w.getServer());
         ctx.assertTrue(com.fracturesmp.world.BuildQueue.idle(), "build queue did not finish");
         ctx.assertTrue(com.fracturesmp.world.BuildQueue.errors == 0, com.fracturesmp.world.BuildQueue.errors + " building tasks failed");
+        String doors = com.fracturesmp.world.Entrances.report(w);
+        com.fracturesmp.FractureMod.LOG.info("Entrances: {}", doors);
+        ctx.assertTrue(com.fracturesmp.world.Entrances.ALL.size() > 100, "too few entrances recorded: " + doors);
+        ctx.assertTrue(com.fracturesmp.world.Entrances.blocked(w) == 0, "blocked entrances: " + doors);
         String[] show = {"crossroads", "ironvale", "sunreach", "fleet_haven", "mandate", "forge", "ashlands", "edge"};
         for (String id : show) {
             com.fracturesmp.world.Regions.Region r = com.fracturesmp.world.Regions.get(id);

@@ -8,6 +8,16 @@ import net.minecraft.block.Blocks;
 public record Palette(String name, Block foundation, Block wall, Block frame, Block floor, Block roofStairs, Block roofBlock,
                       Block window, Block door, Block accent, Block path, Block fence, Block trim) {
 
+    /** Shutters / sills: a trapdoor that matches the door wood. */
+    public Block trapdoor() {
+        if (door == Blocks.OAK_DOOR) return Blocks.OAK_TRAPDOOR;
+        if (door == Blocks.BIRCH_DOOR) return Blocks.BIRCH_TRAPDOOR;
+        if (door == Blocks.JUNGLE_DOOR) return Blocks.JUNGLE_TRAPDOOR;
+        if (door == Blocks.DARK_OAK_DOOR) return Blocks.DARK_OAK_TRAPDOOR;
+        if (door == Blocks.CRIMSON_DOOR) return Blocks.CRIMSON_TRAPDOOR;
+        return Blocks.SPRUCE_TRAPDOOR;
+    }
+
     public BlockState s(Block b) {
         return b.getDefaultState();
     }
@@ -25,7 +35,7 @@ public record Palette(String name, Block foundation, Block wall, Block frame, Bl
             Blocks.MOSSY_STONE_BRICKS, Blocks.ANDESITE, Blocks.OAK_FENCE, Blocks.POLISHED_ANDESITE);
 
     public static final Palette IRONVALE = new Palette("ironvale", Blocks.COBBLED_DEEPSLATE, Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.DARK_OAK_LOG,
-            Blocks.DARK_OAK_PLANKS, Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE, Blocks.IRON_BARS, Blocks.IRON_DOOR,
+            Blocks.DARK_OAK_PLANKS, Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE, Blocks.IRON_BARS, Blocks.DARK_OAK_DOOR,
             Blocks.RED_WOOL, Blocks.POLISHED_DEEPSLATE, Blocks.DARK_OAK_FENCE, Blocks.CHISELED_POLISHED_BLACKSTONE);
 
     public static final Palette SUNREACH = new Palette("sunreach", Blocks.SMOOTH_SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.STRIPPED_JUNGLE_LOG,
@@ -45,6 +55,6 @@ public record Palette(String name, Block foundation, Block wall, Block frame, Bl
             Blocks.BLACKSTONE, Blocks.GRAVEL, Blocks.DARK_OAK_FENCE, Blocks.MOSSY_COBBLESTONE);
 
     public static final Palette FORGE = new Palette("forge", Blocks.BASALT, Blocks.DEEPSLATE_BRICKS, Blocks.POLISHED_BASALT,
-            Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICKS, Blocks.ORANGE_STAINED_GLASS_PANE, Blocks.IRON_DOOR,
+            Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICKS, Blocks.ORANGE_STAINED_GLASS_PANE, Blocks.CRIMSON_DOOR,
             Blocks.ORANGE_WOOL, Blocks.POLISHED_BLACKSTONE, Blocks.NETHER_BRICK_FENCE, Blocks.CHISELED_DEEPSLATE);
 }
