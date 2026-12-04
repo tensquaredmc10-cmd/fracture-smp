@@ -29,7 +29,7 @@ jobs:
           echo "yarn=$Y api=$A loader=$L loom=$LOOM" | tee versions.txt
           echo "args=-Pyarn_mappings=$Y -Pfabric_version=$A -Ploader_version=$L -Ploom_version=$LOOM" >> $GITHUB_OUTPUT
       - name: Decompiled sources (once)
-        if: hashFiles('.port/sources_done') == ''
+        if: false
         run: |
           gradle genSourcesWithVineflower ${{ steps.v.outputs.args }} || true
           mkdir -p out
