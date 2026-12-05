@@ -48,6 +48,20 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Only major named characters get a mace; generic fighters never do. */
+    @GameTest(maxTicks = 20)
+    public void maceIsRare(TestContext ctx) {
+        StoryState state = StoryState.get(ctx.getWorld().getServer());
+        FighterEntity bandit = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
+        bandit.setup("raider", "champion", "mace", false, false, 3, 3, null, state);
+        FighterEntity boss = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(3, 1, 1));
+        boss.setup("draxis", "champion", "mace", false, false, 3, 3, null, state);
+        ctx.assertTrue(!bandit.canMace, "a generic raider must not carry a mace");
+        ctx.assertTrue(boss.canMace, "a major character keeps the mace");
+        bandit.discard(); boss.discard();
+        ctx.complete();
+    }
+
     /** Killed enemies drop loot; a named champion always leaves its weapon. */
     @GameTest(maxTicks = 100)
     public void botLoot(TestContext ctx) {
