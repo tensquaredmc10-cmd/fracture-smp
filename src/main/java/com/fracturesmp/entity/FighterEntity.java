@@ -96,7 +96,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     // player-like supplies (see BotLife)
     public int webs, blocks, food, strengthPots, strengthLevel, speedPots, firePots;
     public boolean waterBucket, lavaBucket;
-    public BlockPos home;
+    public net.minecraft.util.math.BlockPos home;
     public final BotLife.State life = new BotLife.State();
 
     // abilities
