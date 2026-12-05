@@ -559,7 +559,15 @@ public final class Cities {
     // ================================================================ hamlets and waystations along the roads
 
     static void hamlets(ServerWorld w, BlockPos c) {
-        int[][] spots = {{150, -150}, {-150, -120}, {-140, 160}, {160, 150}, {600, 30}, {-30, 210}, {200, -360}, {-300, 140}};
+        // one hamlet halfway along each road out of the Crossroads, set a little off the road
+        java.util.List<int[]> list = new java.util.ArrayList<>();
+        for (Regions.Region r : Regions.ALL) {
+            if (r.id().equals("crossroads") || r.id().equals("hamlets")) continue;
+            double len = Math.sqrt((double) r.x() * r.x() + (double) r.z() * r.z());
+            double f = Math.min(0.5, 420 / len);
+            list.add(new int[]{(int) Math.round(r.x() * f - r.z() / len * 28), (int) Math.round(r.z() * f + r.x() / len * 28)});
+        }
+        int[][] spots = list.toArray(new int[0][]);
         Random rnd = new Random(9009);
         for (int[] s : spots) {
             int hx = c.getX() + s[0], hz = c.getZ() + s[1];
