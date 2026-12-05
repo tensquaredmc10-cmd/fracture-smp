@@ -120,9 +120,13 @@ public class FractureGameTests implements FabricGameTest {
     }
 
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200)
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200, batchId = "bots")
     public void botEatsGapple(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
+        // keep this test's chunks ticking (entities freeze in chunks that are only border-loaded)
+        BlockPos o = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        for (int cx = (o.getX() >> 4) - 1; cx <= (o.getX() >> 4) + 1; cx++)
+            for (int cz = (o.getZ() >> 4) - 1; cz <= (o.getZ() >> 4) + 1; cz++) w.setChunkForced(cx, cz, true);
         for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) {
             ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
             for (int y = 1; y <= 4; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
