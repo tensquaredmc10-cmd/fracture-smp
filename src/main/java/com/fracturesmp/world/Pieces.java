@@ -326,8 +326,18 @@ public final class Pieces {
             int x = (int) Math.round(Math.cos(ang) * (r + 1)), z = (int) Math.round(Math.sin(ang) * (r + 1));
             p.set(cx + x, y + 3, cz + z, Blocks.LANTERN.getDefaultState());
         }
-        // tunnel through the stands at south
-        for (int o = r; o <= outer + 1; o++) for (int k = 0; k < 3; k++) for (int w = -1; w <= 1; w++) p.set(cx + w, y + k, cz + o, AIR);
+        // four tunnels through the stands (N, S, E, W), paved, each a real entrance
+        for (Direction dir : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
+            int dx = dir.getOffsetX(), dz = dir.getOffsetZ();
+            for (int o = r; o <= outer + 2; o++)
+                for (int w = -1; w <= 1; w++) {
+                    int x = cx + dx * o + (dz != 0 ? w : 0), z = cz + dz * o + (dx != 0 ? w : 0);
+                    p.set(x, y - 1, z, st(o <= r ? Blocks.SAND : wall));
+                    for (int k = 0; k < 3; k++) p.set(x, y + k, z, AIR);
+                    if (w == 0 && o > r + 1 && o % 3 == 0) p.set(x, y + 3, z, hangingLantern());
+                }
+            Entrances.add(cx + dx * outer, y, cz + dz * outer, dir);
+        }
     }
 
     /** A dome of quartz with a gold band and glowstone crown. */

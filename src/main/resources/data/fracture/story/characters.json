@@ -355,5 +355,10 @@
     "skin": "fracture:puppet_agent",
     "color": "dark_purple",
     "generic": true
+  },
+  "marlo": {
+    "name": "Marlo the Merchant",
+    "color": "green",
+    "skin": "fracture:marlo"
   }
 }

@@ -57,7 +57,7 @@ import java.util.List;
  * totems and reach. It wins with technique (crits, strafing, shield breaking, pearls, mace dives,
  * totem baiting, potions, crossbows, tridents, TNT) and adapts to the hero's habits.
  */
-public class FighterEntity extends HostileEntity {
+public class FighterEntity extends HostileEntity implements net.minecraft.village.Merchant {
     private static final TrackedData<String> SKIN = DataTracker.registerData(FighterEntity.class, TrackedDataHandlerRegistry.STRING);
 
     // identity
@@ -79,6 +79,10 @@ public class FighterEntity extends HostileEntity {
     public int pearls = 0;
     /** Golden apples carried (eaten when low, or as a pre-fight gap by champions); leftovers drop on death. */
     public int gapples = 0;
+    /** Non-empty = this NPC is a merchant (see Shops). */
+    public String shop = "";
+    private PlayerEntity customer;
+    private net.minecraft.village.TradeOfferList offers;
     private int eating = 0, gapCd = 0;
     private boolean preGapped = false;
     public int healPotions = 0;
@@ -239,6 +243,14 @@ public class FighterEntity extends HostileEntity {
 
     @Override
     protected net.minecraft.util.ActionResult interactMob(PlayerEntity player, Hand hand) {
+        if (!shop.isEmpty()) {
+            if (player instanceof ServerPlayerEntity sp && customer == null) {
+                offers = com.fracturesmp.shop.Shops.offers(getEntityWorld(), StoryState.get(sp.getEntityWorld().getServer()).arc);
+                setCustomer(sp);
+                sendOffers(sp, getDisplayName(), 0);
+            }
+            return net.minecraft.util.ActionResult.SUCCESS;
+        }
         if (!questGiver.isEmpty()) {
             if (player instanceof ServerPlayerEntity sp) com.fracturesmp.quest.SideQuests.talk(sp, this);
             return net.minecraft.util.ActionResult.SUCCESS;
@@ -248,6 +260,68 @@ public class FighterEntity extends HostileEntity {
             return net.minecraft.util.ActionResult.SUCCESS;
         }
         return super.interactMob(player, hand);
+    }
+
+    // ------------------------------------------------------------------ merchant (vanilla trading screen)
+
+    @Override
+    public void setCustomer(PlayerEntity c) {
+        this.customer = c;
+    }
+
+    @Override
+    public PlayerEntity getCustomer() {
+        return customer;
+    }
+
+    @Override
+    public net.minecraft.village.TradeOfferList getOffers() {
+        if (offers == null) offers = new net.minecraft.village.TradeOfferList();
+        return offers;
+    }
+
+    @Override
+    public void setOffersFromServer(net.minecraft.village.TradeOfferList list) {
+        this.offers = list;
+    }
+
+    @Override
+    public void trade(net.minecraft.village.TradeOffer offer) {
+        offer.use();
+        playSound(SoundEvents.ENTITY_VILLAGER_YES, 0.8f, 1.1f);
+    }
+
+    @Override
+    public void onSellingItem(ItemStack stack) {
+    }
+
+    @Override
+    public int getExperience() {
+        return 0;
+    }
+
+    @Override
+    public void setExperienceFromServer(int experience) {
+    }
+
+    @Override
+    public boolean isLeveledMerchant() {
+        return false;
+    }
+
+    @Override
+    public net.minecraft.sound.SoundEvent getYesSound() {
+        return SoundEvents.ENTITY_VILLAGER_YES;
+    }
+
+    @Override
+    public boolean isClient() {
+        return getEntityWorld().isClient();
+    }
+
+    @Override
+    public boolean canInteract(PlayerEntity player) {
+        return customer == player && isAlive() && player.squaredDistanceTo(this) < 64;
     }
 
     public void surrender() {
@@ -871,6 +945,7 @@ public class FighterEntity extends HostileEntity {
         f.putInt("totems", totemStock);
         f.putInt("pearls", pearls);
         f.putInt("gapples", gapples);
+        f.putString("shop", shop);
         f.putInt("heals", healPotions);
         f.putInt("splash", splashPotions);
         f.putBoolean("shield", prefersShield);
@@ -908,6 +983,7 @@ public class FighterEntity extends HostileEntity {
         totemStock = f.getInt("totems", 0);
         pearls = f.getInt("pearls", 0);
         gapples = f.getInt("gapples", 0);
+        shop = f.getString("shop", "");
         healPotions = f.getInt("heals", 0);
         splashPotions = f.getInt("splash", 0);
         prefersShield = f.getBoolean("shield", false);

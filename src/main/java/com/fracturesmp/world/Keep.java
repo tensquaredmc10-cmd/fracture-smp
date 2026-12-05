@@ -42,6 +42,8 @@ public final class Keep {
             }
         for (int x = -halfW + 6; x <= halfW - 6; x++) p.set(cx + x, y - 1, hz0 + 4, Pieces.st(Blocks.BLUE_WOOL));
         for (int k = 0; k < 4; k++) for (int x = -1; x <= 1; x++) p.set(cx + x, y + k, hz1, Pieces.AIR);
+        Entrances.add(cx, y, hz1, Direction.SOUTH);           // great hall door
+        Entrances.add(cx, y, cz + halfD, Direction.SOUTH);     // courtyard gate
         // throne
         p.set(cx, y, hz0 + 1, Pieces.st(Blocks.GOLD_BLOCK));
         p.set(cx, y + 1, hz0 + 1, Pieces.stairs(Blocks.QUARTZ_STAIRS, Direction.SOUTH, false));
