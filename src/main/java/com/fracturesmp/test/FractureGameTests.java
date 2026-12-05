@@ -113,14 +113,14 @@ public class FractureGameTests {
     }
 
     /** The mob limiter only ever touches plain natural hostile mobs. */
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    @GameTest(maxTicks = 20)
     public void mobLimiterTargets(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
-        var zombie = net.minecraft.entity.EntityType.ZOMBIE.create(w);
-        var named = net.minecraft.entity.EntityType.SKELETON.create(w);
+        var zombie = net.minecraft.entity.EntityType.ZOMBIE.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
+        var named = net.minecraft.entity.EntityType.SKELETON.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
         named.setCustomName(net.minecraft.text.Text.literal("Bones"));
-        var fighter = ModEntities.FIGHTER.create(w);
-        var cow = net.minecraft.entity.EntityType.COW.create(w);
+        var fighter = ModEntities.FIGHTER.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
+        var cow = net.minecraft.entity.EntityType.COW.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
         ctx.assertTrue(com.fracturesmp.world.MobLimiter.isLimited(zombie), "a natural zombie should be limited");
         ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(named), "named mobs must be left alone");
         ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(fighter), "story fighters must never be limited");

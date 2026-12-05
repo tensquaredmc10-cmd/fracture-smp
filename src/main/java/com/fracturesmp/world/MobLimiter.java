@@ -37,7 +37,7 @@ public final class MobLimiter {
             List<MobEntity> batch = new ArrayList<>(PENDING);
             PENDING.clear();
             for (MobEntity m : batch) {
-                if (m.isRemoved() || !(m.getWorld() instanceof ServerWorld w)) continue;
+                if (m.isRemoved() || !(m.getEntityWorld() instanceof ServerWorld w)) continue;
                 ServerPlayerEntity p = (ServerPlayerEntity) w.getClosestPlayer(m, 128);
                 if (p == null) continue; // far from everyone: vanilla despawning handles it
                 int near = w.getEntitiesByClass(MobEntity.class, p.getBoundingBox().expand(96), e -> e != m && e.isAlive() && counts(e)).size();
