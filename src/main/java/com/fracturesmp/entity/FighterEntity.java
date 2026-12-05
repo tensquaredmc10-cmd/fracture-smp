@@ -114,6 +114,9 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     private Vec3d lastTargetPos = null;
     private boolean diving = false;
     private boolean critPlan = true;
+    // HT1 signature techniques
+    private int baitTicks = 0, baitCd = 0, pearlCritCd = 200, slamTicks = 0;
+    private boolean baitSawSwing = false, baitArmed = false;
     private int sprintBack = 0;
 
     public FighterEntity(EntityType<? extends HostileEntity> type, World world) {
@@ -239,6 +242,15 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         }
         // Low-ranked fighters don't know to swap to an axe against a shield.
         if (rank < 3) axeBreaker = false;
+        // HT1 has their own techniques and the tools for them: a shield (totem bait, cooldown reading),
+        // an axe (stun slam) and pearls (pearl-crit).
+        if (rank >= 10) {
+            prefersShield = true;
+            if (axe.isEmpty()) axe = new ItemStack(Items.NETHERITE_AXE);
+            axeBreaker = true;
+            pearls = Math.max(pearls, 4);
+            canPearl = true;
+        }
         // Real SMP PvP loadouts: stacks of gaps. Important characters carry 2-3 stacks.
         this.gapples = switch (tier) {
             case "champion", "netherite" -> 100;
@@ -421,7 +433,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             return;
         }
 
-        manageOffhand();
+        if (baitTicks <= 0) manageOffhand();
 
         LivingEntity t = findTarget(sw);
         setTarget(t);
@@ -524,6 +536,11 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         boolean targetReady = targetSwingReady(t);
         boolean targetAiming = t.isUsingItem() && (t.getActiveItem().isOf(Items.BOW) || t.getActiveItem().isOf(Items.CROSSBOW) || t.getActiveItem().isOf(Items.TRIDENT));
 
+        // ---- HT1 signature techniques
+        if (rank >= 10) {
+            if (ht1Techniques(sw, t, dist, targetReady)) return;
+        }
+
         // Shield. Good players block exactly when the enemy's swing is charged or an arrow is coming, and drop it to hit back.
         // Bad players hold it up at random and get axed.
         if (getOffHandStack().isOf(Items.SHIELD)) {
@@ -539,7 +556,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
         // Movement. High ranks space: stay just outside the enemy's reach while their own swing recharges,
         // then step in the moment it's ready (hit-and-run). Everyone strafes; better players strafe faster and less predictably.
-        boolean spacing = rank >= 5 && attackCooldown > 3 && targetReady && dist < 3.6 && burstTicks <= 0;
+        // HT1 reads cooldowns perfectly: never inside your reach while your swing is charged and theirs isn't.
+        boolean spacing = rank >= 5 && attackCooldown > 3 && targetReady && dist < (rank >= 10 ? 4.3 : 3.6) && burstTicks <= 0;
         if (spacing) {
             getNavigation().stop();
             getMoveControl().strafeTo(-0.45F, (0.3F + 0.3F * sk) * strafeDir);
@@ -573,9 +591,13 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             if (random.nextFloat() < 0.22F * (1 - sk)) {
                 // whiff: a low-rank swing that misses
                 sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_NODAMAGE, SoundCategory.HOSTILE, 0.8f, 1f);
-            } else if (tryAttack(t) && rank >= 4) {
-                setSprinting(false);
-                sprintBack = 2 + random.nextInt(3); // W-tap
+            } else {
+                boolean axeOnShield = rank >= 10 && t.isBlocking() && getMainHandStack().getItem() instanceof AxeItem;
+                if (tryAttack(t) && rank >= 4) {
+                    setSprinting(false);
+                    sprintBack = 2 + random.nextInt(3); // W-tap
+                }
+                if (axeOnShield) slamTicks = 2; // stun slam: shield is down, the heavy hit comes next
             }
             attackCooldown = weaponCooldown();
             if (burstTicks > 0) attackCooldown = Math.max(8, attackCooldown - 4);
@@ -630,6 +652,85 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         double cz = MathHelper.clamp(eye.z, b.minZ, b.maxZ);
         double dx = eye.x - cx, dy = eye.y - cy, dz = eye.z - cz;
         return dx * dx + dy * dy + dz * dz <= 9.0;
+    }
+
+    /**
+     * The HT1's own techniques (nobody else uses these):
+     *  - Fake totem bait: when low, hold the shield up instead of a totem; once you commit your swing into it,
+     *    slam a totem into the off hand and punish your empty cooldown.
+     *  - Pearl-crit: pearl over your head, land behind you and crit on the way down.
+     *  - Stun slam: axe your shield to disable it, then instantly switch to the heaviest weapon for a second hit.
+     *  - Cooldown reading: handled in the spacing/shield logic (never takes a hit with your swing charged).
+     * Returns true when this tick was fully spent on a technique.
+     */
+    private boolean ht1Techniques(ServerWorld sw, LivingEntity t, double dist, boolean targetReady) {
+        baitCd--;
+        pearlCritCd--;
+
+        // Stun slam follow-up.
+        if (slamTicks > 0 && --slamTicks == 0 && dist < 4.0) {
+            ItemStack heavy = !mace.isEmpty() ? mace : primary;
+            equipStack(EquipmentSlot.MAINHAND, heavy.copy());
+            swingHand(Hand.MAIN_HAND);
+            tryAttack(t);
+            sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_SHIELD_BREAK, SoundCategory.HOSTILE, 0.8F, 0.8F);
+            attackCooldown = weaponCooldown();
+            return true;
+        }
+
+        // Fake totem bait.
+        boolean totemReady = totemStock > 0 || getOffHandStack().isOf(Items.TOTEM_OF_UNDYING);
+        if (baitTicks <= 0 && baitCd <= 0 && getHealth() < 10 && totemReady && dist < 5) {
+            baitTicks = 40;
+            baitSawSwing = false;
+            baitArmed = false;
+            if (getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) totemStock++;
+            equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        }
+        if (baitTicks > 0) {
+            baitTicks--;
+            getNavigation().stop();
+            getMoveControl().strafeTo(-0.15F, 0.4F * strafeDir);
+            if (!isUsingItem()) setCurrentHand(Hand.OFF_HAND);
+            if (targetReady) baitArmed = true;
+            else if (baitArmed) baitSawSwing = true; // they just committed a charged swing into the shield
+            if (baitSawSwing || baitTicks == 0) {
+                baitTicks = 0;
+                baitCd = 400;
+                stopUsingItem();
+                if (totemStock > 0) {
+                    totemStock--;
+                    equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                }
+                burstTicks = 50;
+                attackCooldown = Math.min(attackCooldown, 0);
+                critPlan = true;
+                sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_ARMOR_EQUIP_GENERIC.value(), SoundCategory.HOSTILE, 0.8F, 0.7F);
+            }
+            return baitTicks > 0;
+        }
+
+        // Pearl-crit.
+        if (pearlCritCd <= 0 && pearls > 0 && pendingTeleport == null && isOnGround() && dist > 4 && dist < 10 && canSee(t)) {
+            Vec3d look = t.getRotationVec(1F).multiply(1, 0, 1);
+            if (look.lengthSquared() < 1.0E-4) look = new Vec3d(0, 0, 1);
+            Vec3d spot = t.getPos().subtract(look.normalize().multiply(1.6)).add(0, 2.6, 0);
+            pearls--;
+            pearlCritCd = 240 + random.nextInt(120);
+            pearlCd = 60;
+            EnderPearlEntity pearl = new EnderPearlEntity(EntityType.ENDER_PEARL, sw);
+            pearl.setPosition(getX(), getEyeY() - 0.1, getZ());
+            pearl.setItem(new ItemStack(Items.ENDER_PEARL));
+            Vec3d d = spot.subtract(getPos());
+            pearl.setVelocity(d.x, d.y + d.horizontalLength() * 0.3, d.z, 1.5F, 0.2F);
+            sw.spawnEntity(pearl);
+            sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_ENDER_PEARL_THROW, SoundCategory.HOSTILE, 0.8F, 0.6F);
+            pendingTeleport = spot;
+            teleportTicks = Math.max(5, (int) (d.length() / 1.4));
+            critPlan = true;
+            attackCooldown = Math.min(attackCooldown, teleportTicks + 2);
+        }
+        return false;
     }
 
     /** Is the opponent's swing charged (players: attack cooldown; fighters: their timer)? */
