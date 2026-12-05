@@ -64,7 +64,6 @@ public class FractureGameTests {
         });
     }
 
->>>>>>> f899163 (Bots drop loot on death (balanced by default; botDrops=full|none in config))
     /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
     @GameTest(maxTicks = 2000, environment = "fracture:showcase")
     public void housesShowcase(TestContext ctx) {
