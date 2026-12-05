@@ -93,14 +93,19 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     public int healPotions = 0;
     public int splashPotions = 0;
     public boolean prefersShield = false;
+    // player-like supplies (see BotLife)
+    public int webs, blocks, food, strengthPots, strengthLevel, speedPots, firePots;
+    public boolean waterBucket, lavaBucket;
+    public BlockPos home;
+    public final BotLife.State life = new BotLife.State();
 
     // abilities
     public boolean canPearl, canMace, canPotion, canCrossbow, canTrident, canTnt, canMedic, dodgesDives, followsPearls, axeBreaker;
 
     // weapons
-    private ItemStack primary = ItemStack.EMPTY;
-    private ItemStack axe = ItemStack.EMPTY;
-    private ItemStack mace = ItemStack.EMPTY;
+    ItemStack primary = ItemStack.EMPTY;
+    ItemStack axe = ItemStack.EMPTY;
+    ItemStack mace = ItemStack.EMPTY;
     private ItemStack crossbow = ItemStack.EMPTY;
     private ItemStack trident = ItemStack.EMPTY;
 
@@ -251,6 +256,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             pearls = Math.max(pearls, 4);
             canPearl = true;
         }
+        BotLife.stock(this, arc);
         // Real SMP PvP loadouts: stacks of gaps. Important characters carry 2-3 stacks.
         this.gapples = switch (tier) {
             case "champion", "netherite" -> 100;
@@ -274,6 +280,17 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     public void giveMace(ItemStack stack) { this.mace = stack; this.canMace = true; }
     public void giveCrossbow(ItemStack stack) { this.crossbow = stack; this.canCrossbow = true; }
     public void giveTrident(ItemStack stack) { this.trident = stack; this.canTrident = true; }
+    /** Drop an item like a player throwing it out of their inventory. */
+    public void dropOld(ItemStack s) {
+        if (!s.isEmpty() && getWorld() instanceof ServerWorld sw) dropStack(s);
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        BotLife.cleanup(this); // take back every cobweb, block, water and lava they placed
+        super.remove(reason);
+    }
+
     public void setPrimary(ItemStack stack) { this.primary = stack.copy(); this.equipStack(EquipmentSlot.MAINHAND, stack); }
 
     // ------------------------------------------------------------------ surrender / damage
@@ -420,11 +437,16 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             pendingTeleport = null;
             fallDistance = 0;
         }
+        BotLife.everyTick(this, sw);
 
         if (passive || surrendered) {
             if (ambientIdle >= 0 && ++ambientIdle > 1200) {
                 sw.spawnParticles(net.minecraft.particle.ParticleTypes.POOF, getX(), getY() + 1, getZ(), 12, 0.3, 0.5, 0.3, 0.02);
                 discard();
+                return;
+            }
+            if (passive && !surrendered && ambientIdle < 0) {
+                BotLife.idle(this, sw);
                 return;
             }
             getNavigation().stop();
@@ -439,6 +461,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         setTarget(t);
         if (t == null) {
             if (canMedic) medicTick(sw, null);
+            BotLife.noTarget(this, sw);
             return;
         }
         double dist = distanceTo(t);
@@ -507,6 +530,9 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             equipStack(EquipmentSlot.MAINHAND, PotionContentsComponent.createStack(Items.POTION, Potions.HEALING));
             return;
         }
+
+        // Player habits beyond the sword: potting up, running to heal, cobwebs, lava, pillaring, digging.
+        if (BotLife.combat(this, sw, t, dist)) return;
 
         // Dodge a falling mace user (adaptive counter to the hero's mace habit).
         if (dodgesDives && t.fallDistance > 2.5F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5) {
@@ -780,6 +806,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         if (canMace && !mace.isEmpty() && (full || random.nextDouble() < gearChance)) dropWorn(mace, full);
         if (canSpearDrop() && (full || random.nextDouble() < gearChance)) dropWorn(spearForLoot(), full);
         if (full && !getOffHandStack().isEmpty() && !getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) dropStack(getOffHandStack().copy());
+        BotLife.dropSupplies(this, full, gearChance);
         // consumables
         if (pearls > 0) {
             int n = full ? pearls : random.nextInt(Math.min(pearls, 3) + 1);
@@ -1063,6 +1090,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         f.putBoolean("surrendered", surrendered);
         f.putInt("level", level);
         f.putInt("rank", rank);
+        BotLife.write(this, f);
         f.putInt("totems", totemStock);
         f.putInt("pearls", pearls);
         f.putInt("gapples", gapples);
@@ -1100,6 +1128,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         surrendered = f.getBoolean("surrendered");
         level = f.getInt("level");
         rank = f.contains("rank") ? f.getInt("rank") : 2;
+        BotLife.read(this, f);
         totemStock = f.getInt("totems");
         pearls = f.getInt("pearls");
         gapples = f.getInt("gapples");
