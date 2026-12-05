@@ -164,6 +164,49 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Bots pick up loot like a player: better armour goes on, golden apples and pearls go into their supplies. */
+    @GameTest(maxTicks = 200, environment = "fracture:bots")
+    public void botLootsGear(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos o = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        for (int cx = (o.getX() >> 4) - 1; cx <= (o.getX() >> 4) + 1; cx++)
+            for (int cz = (o.getZ() >> 4) - 1; cz <= (o.getZ() >> 4) + 1; cz++) w.setChunkForced(cx, cz, true);
+        for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        f.setup("raider", "grunt", "sword", true, false, 1, 1, null, state);
+        int gaps = f.gapples, pearls = f.pearls;
+        BlockPos a = ctx.getAbsolutePos(new BlockPos(3, 1, 2));
+        w.spawnEntity(new net.minecraft.entity.ItemEntity(w, a.getX() + 0.5, a.getY(), a.getZ() + 0.5, new net.minecraft.item.ItemStack(net.minecraft.item.Items.DIAMOND_CHESTPLATE)));
+        w.spawnEntity(new net.minecraft.entity.ItemEntity(w, a.getX() + 0.5, a.getY(), a.getZ() + 0.5, new net.minecraft.item.ItemStack(net.minecraft.item.Items.GOLDEN_APPLE, 5)));
+        w.spawnEntity(new net.minecraft.entity.ItemEntity(w, a.getX() + 0.5, a.getY(), a.getZ() + 0.5, new net.minecraft.item.ItemStack(net.minecraft.item.Items.ENDER_PEARL, 3)));
+        ctx.waitAndRun(120, () -> {
+            ctx.assertTrue(f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).isOf(net.minecraft.item.Items.DIAMOND_CHESTPLATE), "should wear the diamond chestplate, wears " + f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST));
+            ctx.assertTrue(f.gapples == gaps + 5 && f.pearls == pearls + 3, "gaps " + gaps + "->" + f.gapples + ", pearls " + pearls + "->" + f.pearls);
+            f.discard();
+            ctx.complete();
+        });
+    }
+
+    /** Potting up and temporary blocks: a self-splash gives the effect, and placed cobwebs are cleaned up again. */
+    @GameTest(maxTicks = 40)
+    public void botPotsAndCleansUp(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
+        f.setup("raider", "elite", "sword", true, false, 3, 6, null, state);
+        f.rank = 5;
+        f.speedPots = 1;
+        ctx.assertTrue(com.fracturesmp.entity.BotLife.tryPot(f, w, null, 10), "should pot up");
+        ctx.assertTrue(f.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.SPEED), "speed after potting");
+        BlockPos web = ctx.getAbsolutePos(new BlockPos(3, 1, 3));
+        com.fracturesmp.entity.BotLife.placeTemp(f, w, web, Blocks.COBWEB, 5);
+        ctx.assertTrue(w.getBlockState(web).isOf(Blocks.COBWEB), "web placed");
+        f.discard();
+        ctx.assertTrue(w.getBlockState(web).isAir(), "web must be removed when the bot is gone");
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(maxTicks = 20)
     public void ranksAndTotems(TestContext ctx) {
