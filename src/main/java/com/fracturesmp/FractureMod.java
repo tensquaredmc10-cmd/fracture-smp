@@ -38,6 +38,7 @@ public class FractureMod implements ModInitializer {
         FractureConfig.load();
         FractureCommands.register();
         StoryEvents.register();
+        com.fracturesmp.world.MobLimiter.register();
         com.fracturesmp.test.SelfTest.register();
         LOG.info("Untraceable SMP loaded: {} arcs, {} side quests", StoryData.arcCount(), com.fracturesmp.quest.SideQuests.count());
     }

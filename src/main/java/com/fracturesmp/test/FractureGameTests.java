@@ -165,6 +165,22 @@ public class FractureGameTests implements FabricGameTest {
         ctx.complete();
     }
 
+    /** The mob limiter only ever touches plain natural hostile mobs. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    public void mobLimiterTargets(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        var zombie = net.minecraft.entity.EntityType.ZOMBIE.create(w);
+        var named = net.minecraft.entity.EntityType.SKELETON.create(w);
+        named.setCustomName(net.minecraft.text.Text.literal("Bones"));
+        var fighter = ModEntities.FIGHTER.create(w);
+        var cow = net.minecraft.entity.EntityType.COW.create(w);
+        ctx.assertTrue(com.fracturesmp.world.MobLimiter.isLimited(zombie), "a natural zombie should be limited");
+        ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(named), "named mobs must be left alone");
+        ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(fighter), "story fighters must never be limited");
+        ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(cow), "animals must never be limited");
+        ctx.complete();
+    }
+
     /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 2000, batchId = "showcase")
     public void housesShowcase(TestContext ctx) {

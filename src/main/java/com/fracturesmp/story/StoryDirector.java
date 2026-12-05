@@ -921,7 +921,7 @@ public final class StoryDirector {
         go(s, 0);
         JsonObject echo = Echo.load();
         int runs = Json.num(echo, "runs", 0);
-        if (runs > 0) server.getPlayerManager().broadcast(Text.literal("Echo #" + runs + ". Fragments of other lives flicker at the edge of your memory.").formatted(Formatting.DARK_PURPLE, Formatting.ITALIC), false);
-        if (!server.isHardcore()) server.getPlayerManager().broadcast(Text.literal("This world is not Hardcore, but Untraceable still gives you one life. Death ends your story.").formatted(Formatting.DARK_RED), false);
+        // the opening is kept clean: the story's own welcome and rules are the only messages
+        if (runs > 0) com.fracturesmp.FractureMod.LOG.info("Echo #{}", runs);
     }
 }

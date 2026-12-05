@@ -5,8 +5,8 @@ def arc1():
     return arc("Arrival", [0, 0], [
         await_build("crossroads", teleport=True),
         title("ARC 1", "Arrival"),
-        server("Welcome to Untraceable. Reset #5. You have one life."),
-        server("Rule 1: One life. Rule 2: No admins will help you. Rule 3: The border grows when an empire falls."),
+        server("Welcome to Untraceable SMP. Reset #5."),
+        server("Rule 1: One life. Rule 2: No admins will help you. Rule 3: The border grows when an empire falls. Rule 4: Every fighter is ranked, LT5 to HT1. You are unranked."),
         msg("You stand in the Crossroads, the walled capital of the Covenant. People with a gold [!] over their heads have work for you (right-click them, /quests)."),
         build("arena", "spawn", at=[0, 0, 0], size=12, style="spawn"),
         say("orrin", "Citizens of Untraceable. Every player pays sixteen iron a week to the Covenant."),

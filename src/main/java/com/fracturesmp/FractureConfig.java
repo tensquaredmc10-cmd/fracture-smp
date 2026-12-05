@@ -17,6 +17,8 @@ public final class FractureConfig {
     public static double battleScale = 1.5;
     /** What enemy bots drop when they die: full (default, everything they carry), balanced or none. */
     public static String botDrops = "full";
+    /** Most vanilla hostile mobs (zombies, skeletons, creepers...) allowed around a player at once. -1 = vanilla. */
+    public static int mobCap = 4;
 
     public static void load() {
         Path file = FabricLoader.getInstance().getConfigDir().resolve("fracture.properties");
@@ -30,6 +32,8 @@ public final class FractureConfig {
             battleScale = Double.parseDouble(p.getProperty("battleScale", "1.5"));
             oneLife = Boolean.parseBoolean(p.getProperty("oneLife", "true"));
             botDrops = p.getProperty("botDrops", "full").trim().toLowerCase();
+            mobCap = Integer.parseInt(p.getProperty("mobCap", "4").trim());
+            p.setProperty("mobCap", String.valueOf(mobCap));
             p.setProperty("botDrops", botDrops);
             p.setProperty("oneLife", String.valueOf(oneLife));
             p.setProperty("battleScale", String.valueOf(battleScale));
