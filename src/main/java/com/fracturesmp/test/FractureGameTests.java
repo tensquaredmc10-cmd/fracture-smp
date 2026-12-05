@@ -48,6 +48,80 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+<<<<<<< HEAD
+=======
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 400)
+    public void fightersDuel(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        FighterEntity a = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-3, 1, 0));
+        FighterEntity b = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(3, 1, 0));
+        StoryState state = StoryState.get(w.getServer());
+        a.setup("talon", "champion", "sword_shield", true, false, 3, 3, null, state);
+        b.setup("draxis", "champion", "mace", false, false, 3, 3, null, state);
+        ctx.waitAndRun(300, () -> {
+            boolean fought = !a.isAlive() || !b.isAlive() || a.getHealth() < a.getMaxHealth() || b.getHealth() < b.getMaxHealth()
+                    || a.totemStock < 7 || b.totemStock < 7;
+            ctx.assertTrue(fought, "the two fighters never damaged each other");
+            ctx.complete();
+        });
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 400)
+    public void kitsAllSpawn(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        String[] kits = {"sword", "sword_shield", "axe_shield", "mace", "crossbow", "potion", "assassin", "trident", "tnt", "pearl", "medic"};
+        StoryState state = StoryState.get(w.getServer());
+        for (int i = 0; i < kits.length; i++) {
+            FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-8 + i * 1, 1, i % 2 == 0 ? -6 : 6));
+            f.setup("raider", i % 3 == 0 ? "grunt" : i % 3 == 1 ? "elite" : "champion", kits[i], i % 2 == 0, true, 2, 7, null, state);
+        }
+        ctx.waitAndRun(200, ctx::complete);
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200)
+    public void structuresBuild(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos base = ctx.getAbsolutePos(BlockPos.ORIGIN).add(0, 0, 400);
+        String[] types = {"arena", "room", "house", "burned", "cellar", "vault", "ruin", "railway", "tower", "bridge", "maze", "ship", "sunken", "engine", "crater", "glitch"};
+        int i = 0;
+        for (String t : types) {
+            BlockPos c = base.add(i * 60, 0, 0);
+            Structures.Result r = Structures.build(w, t, c, 10, "spawn");
+            ctx.assertTrue(r.center != null, "no center for " + t);
+            i++;
+        }
+        ctx.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 48000, batchId = "story_first_choices")
+    public void playthroughFirstChoices(TestContext ctx) {
+        playthrough(ctx, 1);
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 48000, batchId = "story_last_choices")
+    public void playthroughLastChoices(TestContext ctx) {
+        playthrough(ctx, 2);
+    }
+
+    /** Killed enemies drop loot; a named champion always leaves its weapon. */
+    @GameTest(maxTicks = 100)
+    public void botLoot(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        f.setup("talon", "champion", "sword", true, false, 3, 6, null, StoryState.get(w.getServer()));
+        net.minecraft.item.Item weapon = f.getMainHandStack().getItem();
+        f.kill(w);
+        ctx.waitAndRun(3, () -> {
+            var drops = w.getEntitiesByClass(net.minecraft.entity.ItemEntity.class, f.getBoundingBox().expand(4), e -> true);
+            ctx.assertTrue(drops.stream().anyMatch(e -> e.getStack().isOf(weapon)), "the champion did not drop its weapon (" + drops.size() + " items dropped)");
+            ctx.complete();
+        });
+    }
+
+>>>>>>> f899163 (Bots drop loot on death (balanced by default; botDrops=full|none in config))
     /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
     @GameTest(maxTicks = 2000, environment = "fracture:showcase")
     public void housesShowcase(TestContext ctx) {

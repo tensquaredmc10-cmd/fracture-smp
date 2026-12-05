@@ -15,6 +15,8 @@ public final class FractureConfig {
     public static boolean oneLife = true;
     /** Multiplies army size and how many enemies are on the field at once in war battles (0.5 = half, 2 = double). */
     public static double battleScale = 1.5;
+    /** What enemy bots drop when they die: balanced (default), full (everything they carry) or none. */
+    public static String botDrops = "balanced";
 
     public static void load() {
         Path file = FabricLoader.getInstance().getConfigDir().resolve("fracture.properties");
@@ -27,6 +29,8 @@ public final class FractureConfig {
             com.fracturesmp.world.BuildQueue.budgetPerTick = Integer.parseInt(p.getProperty("buildSpeed", "3500"));
             battleScale = Double.parseDouble(p.getProperty("battleScale", "1.5"));
             oneLife = Boolean.parseBoolean(p.getProperty("oneLife", "true"));
+            botDrops = p.getProperty("botDrops", "balanced").trim().toLowerCase();
+            p.setProperty("botDrops", botDrops);
             p.setProperty("oneLife", String.valueOf(oneLife));
             p.setProperty("battleScale", String.valueOf(battleScale));
             p.setProperty("autoStart", String.valueOf(autoStart));

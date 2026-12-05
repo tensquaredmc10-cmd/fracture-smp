@@ -483,6 +483,7 @@ public class FighterEntity extends HostileEntity {
         return 13; // swords
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------------ spear (1.21.11)
 
     public String spearDebug() {
@@ -545,6 +546,65 @@ public class FighterEntity extends HostileEntity {
         Vec3d dir = t.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1).normalize();
         addVelocity(dir.x * 0.35 * lvl, 0.05, dir.z * 0.35 * lvl);
         knockedBack = true;
+=======
+    // ------------------------------------------------------------------ loot
+
+    /**
+     * Enemies drop part of what they carried. "balanced": a chance per piece that grows with tier, worn-down gear,
+     * a few consumables; named characters always drop their weapon as a trophy. "full": everything. "none": nothing.
+     */
+    public void dropBattleLoot() {
+        String mode = com.fracturesmp.FractureConfig.botDrops;
+        if ("none".equals(mode) || passive || ambientIdle >= 0 || !hostile || !(getEntityWorld() instanceof ServerWorld sw)) return;
+        boolean full = "full".equals(mode);
+        boolean named = !com.fracturesmp.story.Characters.generic(charId);
+        double gearChance = switch (tier) {
+            case "champion", "netherite" -> 0.20;
+            case "elite", "diamond" -> 0.10;
+            default -> 0.06;
+        };
+        double weaponChance = gearChance * 1.75;
+        // weapon (the trophy)
+        ItemStack weapon = primary.isEmpty() ? getMainHandStack() : primary;
+        if (!weapon.isEmpty() && (full || named || random.nextDouble() < weaponChance)) dropWorn(sw, weapon, full);
+        // armour: each piece rolls; named characters always leave one piece behind
+        EquipmentSlot[] armour = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        int guaranteed = named && !full ? random.nextInt(4) : -1;
+        for (int i = 0; i < armour.length; i++) {
+            ItemStack a = getEquippedStack(armour[i]);
+            if (!a.isEmpty() && (full || i == guaranteed || random.nextDouble() < gearChance)) dropWorn(sw, a, full);
+        }
+        // side weapons
+        if (canMace && !mace.isEmpty() && (full || random.nextDouble() < gearChance)) dropWorn(sw, mace, full);
+        if (canSpearDrop() && (full || random.nextDouble() < gearChance)) dropWorn(sw, spearForLoot(), full);
+        if (full && !getOffHandStack().isEmpty() && !getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) dropStack(sw, getOffHandStack().copy());
+        // consumables
+        if (pearls > 0) {
+            int n = full ? pearls : random.nextInt(Math.min(pearls, 3) + 1);
+            if (n > 0) dropStack(sw, new ItemStack(Items.ENDER_PEARL, n));
+        }
+        int totems = totemStock + (getOffHandStack().isOf(Items.TOTEM_OF_UNDYING) ? 1 : 0);
+        if (totems > 0 && (full || (named && random.nextDouble() < 0.25) || random.nextDouble() < 0.05)) dropStack(sw, new ItemStack(Items.TOTEM_OF_UNDYING, full ? totems : 1));
+        if (full || random.nextDouble() < ("champion".equals(tier) ? 0.5 : "elite".equals(tier) ? 0.2 : 0.05))
+            dropStack(sw, new ItemStack(Items.GOLDEN_APPLE, full ? 2 + random.nextInt(3) : 1));
+        if (canCrossbow && (full || random.nextDouble() < 0.5)) dropStack(sw, new ItemStack(Items.ARROW, 2 + random.nextInt(6)));
+        if (random.nextDouble() < 0.35) dropStack(sw, new ItemStack(random.nextBoolean() ? Items.BREAD : Items.COOKED_BEEF, 1 + random.nextInt(3)));
+    }
+
+    private boolean canSpearDrop() {
+        return canSpear && !spear.isEmpty() && !isSpear(primary);
+    }
+
+    private ItemStack spearForLoot() {
+        return spear;
+    }
+
+    /** Battle-worn: dropped gear has lost 25-70% of its durability (unless drops are "full"). */
+    private void dropWorn(ServerWorld sw, ItemStack stack, boolean full) {
+        ItemStack copy = stack.copy();
+        if (!full && copy.isDamageable()) copy.setDamage((int) (copy.getMaxDamage() * (0.25 + random.nextDouble() * 0.45)));
+        dropStack(sw, copy);
+>>>>>>> f899163 (Bots drop loot on death (balanced by default; botDrops=full|none in config))
     }
 
     // ------------------------------------------------------------------ offhand: shield vs totem
