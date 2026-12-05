@@ -23,15 +23,15 @@ public final class Regions {
     public static final List<Region> ALL = List.of(
             new Region("crossroads", "The Crossroads", 0, 0, 1),
             new Region("hamlets", "The Hamlets", 0, 0, 1),
-            new Region("ironvale", "Ironvale", 320, -260, 3),
-            new Region("sunreach", "Sunreach", -220, 300, 3),
-            new Region("ashlands", "The Ashlands", 300, 0, 3),
-            new Region("undervault", "The Undervault", 0, -300, 4),
-            new Region("fleet_haven", "Fleet Haven", -380, -70, 7),
-            new Region("forge", "The Forge", 0, 360, 8),
-            new Region("edge", "The Edge", 900, 0, 9),
-            new Region("mandate", "The Mandate", -260, -260, 11),
-            new Region("engine_waste", "The Hollow Waste", 300, 300, 12));
+            new Region("ironvale", "Ironvale", 600, -450, 3),
+            new Region("sunreach", "Sunreach", -450, 600, 3),
+            new Region("ashlands", "The Ashlands", 650, 150, 3),
+            new Region("undervault", "The Undervault", 0, -650, 4),
+            new Region("fleet_haven", "Fleet Haven", -700, -150, 7),
+            new Region("forge", "The Forge", 150, 750, 8),
+            new Region("edge", "The Edge", 1500, 0, 9),
+            new Region("mandate", "The Mandate", -550, -650, 11),
+            new Region("engine_waste", "The Hollow Waste", 650, 750, 12));
 
     private static boolean restarted = true;
 
@@ -57,12 +57,9 @@ public final class Regions {
         for (Region r : ALL) {
             if (s.regionsQueued.contains(r.id)) continue;
             if (!r.id.equals("crossroads") && !s.regionsBuilt.contains("crossroads")) return; // spawn city first
+            // a place only appears when the story reaches it (walking near it early spoils nothing)
             boolean due = r.arc <= s.arc;
             BlockPos c = center(s, r);
-            for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
-                double dx = p.getX() - c.getX(), dz = p.getZ() - c.getZ();
-                if (dx * dx + dz * dz < 400 * 400) due = true;
-            }
             if (!due) continue;
             s.regionsQueued.add(r.id);
             s.markDirty();
@@ -82,16 +79,15 @@ public final class Regions {
     /** Roads from the Crossroads' gates out to every region. */
     static void queueRoads(ServerWorld w, StoryState s) {
         BlockPos o = s.anchor;
-        BlockPos north = o.add(0, 0, -106), south = o.add(0, 0, 106), east = o.add(106, 0, 0), west = o.add(-106, 0, 0);
-        Roads.road(w, east, o.add(300 - 50, 0, 0));
-        Roads.road(w, o.add(300 + 50, 0, 0), o.add(900 - 20, 0, 0));
-        Roads.road(w, north, o.add(0, 0, -280));
-        Roads.road(w, north.add(10, 0, 0), o.add(320 - 70, 0, -260 + 70));
-        Roads.road(w, north.add(-10, 0, 0), o.add(-260 + 66, 0, -260 + 66));
-        Roads.road(w, west, o.add(-380 + 50, 0, -70));
-        Roads.road(w, south, o.add(0, 0, 360 - 40));
-        Roads.road(w, south.add(-10, 0, 0), o.add(-220 + 50, 0, 300 - 50));
-        Roads.road(w, south.add(10, 0, 0), o.add(300 - 30, 0, 300 - 30));
+        for (Region r : ALL) {
+            if (r.id.equals("crossroads") || r.id.equals("hamlets")) continue;
+            double len = Math.sqrt((double) r.x * r.x + (double) r.z * r.z);
+            double ux = r.x / len, uz = r.z / len;
+            // leave the city through the gate closest to the road's direction
+            BlockPos gate = Math.abs(ux) > Math.abs(uz) ? o.add(ux > 0 ? 106 : -106, 0, 0) : o.add(0, 0, uz > 0 ? 106 : -106);
+            BlockPos end = o.add((int) Math.round(r.x - ux * 90), 0, (int) Math.round(r.z - uz * 90));
+            Roads.road(w, gate, end);
+        }
     }
 
     public static boolean busy() {
