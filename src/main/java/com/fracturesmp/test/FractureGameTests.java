@@ -65,7 +65,7 @@ public class FractureGameTests {
     }
 
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
-    @GameTest(maxTicks = 200)
+    @GameTest(maxTicks = 200, environment = "fracture:bots")
     public void botEatsGapple(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) {
@@ -111,7 +111,7 @@ public class FractureGameTests {
     }
 
     /** 1.21.11: a spear fighter charges from range (vanilla kinetic damage) and jabs at long reach. */
-    @GameTest(maxTicks = 400)
+    @GameTest(maxTicks = 400, environment = "fracture:spear")
     public void spearCharge(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) {
