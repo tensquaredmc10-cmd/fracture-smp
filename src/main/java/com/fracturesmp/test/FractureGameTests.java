@@ -119,6 +119,30 @@ public class FractureGameTests implements FabricGameTest {
         });
     }
 
+    /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200)
+    public void botEatsGapple(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) {
+            ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+            for (int y = 1; y <= 4; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
+        }
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity eater = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-3, 1, 0));
+        FighterEntity foe = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(3, 1, 0));
+        eater.setup("draxis", "elite", "sword", true, false, 2, 4, null, state);
+        foe.setup("talon", "grunt", "sword", false, false, 0, 1, null, state);
+        foe.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SLOWNESS, 400, 6));
+        int before = eater.gapples;
+        ctx.assertTrue(before >= 3, "an elite named fighter should carry gaps, had " + before);
+        eater.setHealth(6F);
+        ctx.waitAndRun(80, () -> {
+            ctx.assertTrue(eater.gapples == before - 1, "the hurt fighter did not eat a gapple (" + before + " -> " + eater.gapples + ")");
+            ctx.assertTrue(eater.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.ABSORPTION), "no Absorption after eating");
+            ctx.complete();
+        });
+    }
+
     /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 2000, batchId = "showcase")
     public void housesShowcase(TestContext ctx) {

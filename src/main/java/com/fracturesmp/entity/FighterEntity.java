@@ -77,6 +77,10 @@ public class FighterEntity extends HostileEntity {
     // resources
     public int totemStock = 0;
     public int pearls = 0;
+    /** Golden apples carried (eaten when low, or as a pre-fight gap by champions); leftovers drop on death. */
+    public int gapples = 0;
+    private int eating = 0, gapCd = 0;
+    private boolean preGapped = false;
     public int healPotions = 0;
     public int splashPotions = 0;
     public boolean prefersShield = false;
@@ -190,6 +194,12 @@ public class FighterEntity extends HostileEntity {
         this.setCustomName(net.minecraft.text.Text.empty().append(tierTag(tier, arc, named)).append(Characters.styledName(charId)));
         this.setCustomNameVisible(true);
         Kits.apply(this, kit, tier, arc, hero);
+        this.gapples = switch (tier) {
+            case "champion", "netherite" -> 6 + random.nextInt(3);
+            case "elite", "diamond" -> 3 + random.nextInt(2);
+            default -> 1 + random.nextInt(2);
+        };
+        if (!com.fracturesmp.story.Characters.generic(charId)) this.gapples += 2;
 
         // Adapt to how the hero fights (gets sharper with every rematch).
         if (state != null) {
@@ -310,6 +320,31 @@ public class FighterEntity extends HostileEntity {
         lastTargetPos = t.getPos();
 
         if (canMedic) medicTick(sw, t);
+
+        // Eating a golden apple: 32 ticks like a player, moving slowly away while chewing.
+        gapCd--;
+        if (eating > 0) {
+            getNavigation().stop();
+            getMoveControl().strafeTo(dist < 6 ? -0.3F : 0F, 0.2F * strafeDir);
+            if (eating % 4 == 0) sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_GENERIC_EAT, SoundCategory.HOSTILE, 0.7f, 0.9f + random.nextFloat() * 0.2f);
+            if (--eating == 0) {
+                addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 100, 1));
+                addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 2400, 0));
+                sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.HOSTILE, 0.6f, 1f);
+                equipStack(EquipmentSlot.MAINHAND, primary.copy());
+            }
+            return;
+        }
+        boolean lowHp = getHealth() < ("champion".equals(tier) ? 12 : 10);
+        boolean preFight = !preGapped && "champion".equals(tier) && dist < 18 && dist > 6 && gapples > 3;
+        if (gapples > 0 && gapCd <= 0 && drinking <= 0 && getAbsorptionAmount() < 1F && (lowHp || preFight)) {
+            if (preFight) preGapped = true;
+            gapples--;
+            gapCd = 120;
+            eating = 32;
+            equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_APPLE, gapples + 1));
+            return;
+        }
 
         // Drinking a potion: stand and drink, exactly 32 ticks like a player.
         if (drinking > 0) {
@@ -495,8 +530,11 @@ public class FighterEntity extends HostileEntity {
         }
         int totems = totemStock + (getOffHandStack().isOf(Items.TOTEM_OF_UNDYING) ? 1 : 0);
         if (totems > 0 && (full || (named && random.nextDouble() < 0.25) || random.nextDouble() < 0.05)) dropStack(new ItemStack(Items.TOTEM_OF_UNDYING, full ? totems : 1));
-        if (full || random.nextDouble() < ("champion".equals(tier) ? 0.5 : "elite".equals(tier) ? 0.2 : 0.05))
-            dropStack(new ItemStack(Items.GOLDEN_APPLE, full ? 2 + random.nextInt(3) : 1));
+        int gaps = gapples + (eating > 0 ? 1 : 0);
+        if (gaps > 0) {
+            int n = full ? gaps : random.nextInt(gaps + 1) / 2;
+            if (n > 0) dropStack(new ItemStack(Items.GOLDEN_APPLE, n));
+        }
         if (canCrossbow && (full || random.nextDouble() < 0.5)) dropStack(new ItemStack(Items.ARROW, 2 + random.nextInt(6)));
         if (random.nextDouble() < 0.35) dropStack(new ItemStack(random.nextBoolean() ? Items.BREAD : Items.COOKED_BEEF, 1 + random.nextInt(3)));
     }
@@ -735,6 +773,7 @@ public class FighterEntity extends HostileEntity {
         f.putInt("level", level);
         f.putInt("totems", totemStock);
         f.putInt("pearls", pearls);
+        f.putInt("gapples", gapples);
         f.putInt("heals", healPotions);
         f.putInt("splash", splashPotions);
         f.putBoolean("shield", prefersShield);
@@ -769,6 +808,7 @@ public class FighterEntity extends HostileEntity {
         level = f.getInt("level");
         totemStock = f.getInt("totems");
         pearls = f.getInt("pearls");
+        gapples = f.getInt("gapples");
         healPotions = f.getInt("heals");
         splashPotions = f.getInt("splash");
         prefersShield = f.getBoolean("shield");
