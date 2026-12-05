@@ -340,7 +340,7 @@ public class FighterEntity extends HostileEntity {
         // chain gaps back to back when really low, and pre-gap before engaging.
         boolean critical = getHealth() < 8;
         boolean regap = getAbsorptionAmount() < 1F && getHealth() < getMaxHealth() - 4;
-        boolean preFight = !preGapped && !"grunt".equals(tier) && dist < 20 && dist > 6;
+        boolean preFight = !preGapped && !"grunt".equals(tier) && dist < 22 && dist > 12; // far enough to finish chewing before contact
         if (gapples > 0 && drinking <= 0 && (critical || (gapCd <= 0 && (regap || preFight)))) {
             if (preFight) preGapped = true;
             gapples--;
