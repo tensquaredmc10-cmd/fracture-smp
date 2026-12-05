@@ -631,10 +631,26 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         return ItemStack.EMPTY;
     }
 
+    /**
+     * Fighters' armour wears down exactly like a player's: every hit the armour absorbs costs each piece
+     * max(1, damage / 4) durability (Unbreaking applies), and pieces break mid-fight.
+     */
+    @Override
+    protected void damageArmor(net.minecraft.entity.damage.DamageSource source, float amount) {
+        if (amount <= 0 || source.isIn(net.minecraft.registry.tag.DamageTypeTags.BYPASSES_ARMOR)) return;
+        int dmg = Math.max(1, (int) (amount / 4.0F));
+        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack piece = getEquippedStack(slot);
+            if (piece.isEmpty() || !piece.isDamageable()) continue;
+            if (source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_FIRE) && piece.contains(net.minecraft.component.DataComponentTypes.FIRE_RESISTANT)) continue;
+            piece.damage(dmg, this, slot);
+        }
+    }
+
     /** Battle-worn: dropped gear has lost 25-70% of its durability (unless drops are "full"). */
     private void dropWorn(ItemStack stack, boolean full) {
         ItemStack copy = stack.copy();
-        if (!full && copy.isDamageable()) copy.setDamage((int) (copy.getMaxDamage() * (0.25 + random.nextDouble() * 0.45)));
+        if (!full && copy.isDamageable()) copy.setDamage(Math.max(copy.getDamage(), (int) (copy.getMaxDamage() * (0.25 + random.nextDouble() * 0.45))));
         dropStack(copy);
     }
 
