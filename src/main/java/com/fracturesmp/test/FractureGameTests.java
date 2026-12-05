@@ -152,6 +152,18 @@ public class FractureGameTests {
         });
     }
 
+    /** The HT1 fighter carries the tools for their own techniques (shield, axe, pearls). */
+    @GameTest(maxTicks = 20)
+    public void ht1Kit(TestContext ctx) {
+        StoryState state = StoryState.get(ctx.getWorld().getServer());
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
+        f.setup("riven", "champion", "sword", true, false, 6, 12, null, state);
+        ctx.assertTrue(f.rank == 10, "Riven should be HT1 at the end, was " + f.rank);
+        ctx.assertTrue(f.prefersShield && f.axeBreaker && f.pearls >= 4, "HT1 should carry shield, axe and pearls");
+        f.discard();
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(maxTicks = 20)
     public void ranksAndTotems(TestContext ctx) {
