@@ -72,6 +72,7 @@ public final class Regions {
                 s.regionsBuilt.add(r.id);
                 s.markDirty();
                 SideQuests.onRegionBuilt(server, r.id);
+                com.fracturesmp.shop.Shops.onRegionBuilt(server, r.id);
                 if (r.id.equals("crossroads")) queueRoads(w, s);
             });
             return; // one region at a time

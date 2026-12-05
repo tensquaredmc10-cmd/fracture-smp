@@ -1,0 +1,141 @@
+package com.fracturesmp.shop;
+
+import com.fracturesmp.entity.FighterEntity;
+import com.fracturesmp.entity.ModEntities;
+import com.fracturesmp.story.StoryState;
+import com.fracturesmp.world.Regions;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.ItemEnchantmentsComponent;
+import net.minecraft.component.type.PotionContentsComponent;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.Enchantments;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.Potions;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.village.TradeOffer;
+import net.minecraft.village.TradeOfferList;
+import net.minecraft.village.TradedItem;
+import net.minecraft.world.Heightmap;
+import net.minecraft.world.World;
+
+/**
+ * Marlo the Merchant: a story NPC with his own skin who trades for emeralds at the Crossroads market.
+ * His stock grows as the story goes on; prices never change.
+ */
+public final class Shops {
+    private Shops() {}
+
+    public static final String MARLO = "marlo";
+
+    /** Spawn Marlo at the market once the Crossroads is built. */
+    public static void onRegionBuilt(MinecraftServer server, String region) {
+        if (!"crossroads".equals(region)) return;
+        StoryState s = StoryState.get(server);
+        if (s.flags.contains("shop_spawned_marlo")) return;
+        ServerWorld w = server.getOverworld();
+        BlockPos c = Regions.center(s, Regions.get("crossroads"));
+        BlockPos at = w.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, new BlockPos(c.getX() - 60, 0, c.getZ() + 21));
+        FighterEntity f = createMerchant(w);
+        if (f == null) return;
+        f.refreshPositionAndAngles(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180f, 0f);
+        f.setup(MARLO, "grunt", "merchant", false, false, 0, s.arc, null, s);
+        f.passive = true;
+        f.shop = MARLO;
+        f.setPersistent();
+        w.spawnEntity(f);
+        s.flags.add("shop_spawned_marlo");
+        s.markDirty();
+    }
+
+    private static FighterEntity createMerchant(ServerWorld w) {
+        return ModEntities.FIGHTER.create(w);
+    }
+
+    /** The current stock: base goods always, more unlocks with each part of the story. */
+    public static TradeOfferList offers(World w, int arc) {
+        TradeOfferList o = new TradeOfferList();
+        // ---- supplies (always)
+        add(o, 1, new ItemStack(Items.BREAD, 6));
+        add(o, 1, new ItemStack(Items.COOKED_BEEF, 4));
+        add(o, 2, new ItemStack(Items.GOLDEN_CARROT, 4));
+        add(o, 1, new ItemStack(Items.ARROW, 16));
+        add(o, 3, new ItemStack(Items.ENDER_PEARL, 2));
+        add(o, 2, new ItemStack(Items.GOLDEN_APPLE, 1));
+        add(o, 3, new ItemStack(Items.EXPERIENCE_BOTTLE, 6));
+        add(o, 2, new ItemStack(Items.WATER_BUCKET));
+        add(o, 3, new ItemStack(Items.COBWEB, 4));
+        add(o, 4, new ItemStack(Items.SHIELD));
+        add(o, 4, new ItemStack(Items.CROSSBOW));
+        add(o, 4, potion(Items.SPLASH_POTION, Potions.STRONG_HEALING));
+        add(o, 5, potion(Items.POTION, Potions.LONG_FIRE_RESISTANCE));
+        // ---- iron kit
+        add(o, 4, new ItemStack(Items.IRON_SWORD));
+        add(o, 5, new ItemStack(Items.IRON_HELMET));
+        add(o, 8, new ItemStack(Items.IRON_CHESTPLATE));
+        add(o, 7, new ItemStack(Items.IRON_LEGGINGS));
+        add(o, 4, new ItemStack(Items.IRON_BOOTS));
+        extraEarly(o);
+        // ---- from Arc 3: diamond-tier gear and PvP books
+        if (arc >= 3) {
+            add(o, 6, new ItemStack(Items.DIAMOND));
+            add(o, 14, new ItemStack(Items.DIAMOND_SWORD));
+            add(o, 18, book(w, Enchantments.PROTECTION, 4));
+            add(o, 18, book(w, Enchantments.SHARPNESS, 5));
+            add(o, 12, book(w, Enchantments.UNBREAKING, 3));
+            add(o, 6, potion(Items.SPLASH_POTION, Potions.STRONG_STRENGTH));
+            add(o, 5, potion(Items.SPLASH_POTION, Potions.STRONG_SWIFTNESS));
+            add(o, 6, new ItemStack(Items.WIND_CHARGE, 8));
+            extraMid(o);
+        }
+        // ---- from Arc 5: rare goods
+        if (arc >= 5) {
+            add(o, 24, book(w, Enchantments.MENDING, 1));
+            add(o, 10, book(w, Enchantments.FEATHER_FALLING, 4));
+            add(o, 14, book(w, Enchantments.BLAST_PROTECTION, 4));
+            add(o, 32, new ItemStack(Items.TOTEM_OF_UNDYING));
+        }
+        // ---- from Arc 8: endgame
+        if (arc >= 8) {
+            add(o, 18, new ItemStack(Items.NETHERITE_SCRAP));
+            add(o, 20, new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE));
+            add(o, 40, new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
+        }
+        return o;
+    }
+
+    /** Version-specific extras (spears on 1.21.11). */
+    private static void extraEarly(TradeOfferList o) {
+    }
+
+    private static void extraMid(TradeOfferList o) {
+    }
+
+    private static void add(TradeOfferList o, int emeralds, ItemStack sell) {
+        if (sell.isEmpty()) return;
+        // 9999 uses: effectively unlimited stock; no price multiplier, so prices never change
+        o.add(new TradeOffer(new TradedItem(Items.EMERALD, Math.min(64, emeralds)), sell, 9999, 0, 0f));
+    }
+
+    private static ItemStack potion(Item item, RegistryEntry<Potion> p) {
+        return PotionContentsComponent.createStack(item, p);
+    }
+
+    private static ItemStack book(World w, RegistryKey<Enchantment> key, int level) {
+        var reg = w.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
+        var entry = reg.getEntry(key).orElse(null);
+        if (entry == null) return ItemStack.EMPTY;
+        ItemStack b = new ItemStack(Items.ENCHANTED_BOOK);
+        ItemEnchantmentsComponent.Builder builder = new ItemEnchantmentsComponent.Builder(ItemEnchantmentsComponent.DEFAULT);
+        builder.add(entry, level);
+        b.set(DataComponentTypes.STORED_ENCHANTMENTS, builder.build());
+        return b;
+    }
+}

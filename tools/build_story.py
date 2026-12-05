@@ -36,6 +36,7 @@ chars = json.load(open(os.path.join(OUT, "characters.json")))
 chars.setdefault("unknown", {"name": "???", "skin": "steve", "color": "dark_gray"})
 chars.update(quests.characters())
 chars.update(story_chapters.CHARACTERS)
+chars.setdefault("marlo", {"name": "Marlo the Merchant", "color": "green"})
 import skins as _skins
 for cid in chars:
     if cid in _skins.CHARACTERS:

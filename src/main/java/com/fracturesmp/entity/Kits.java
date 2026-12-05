@@ -27,6 +27,13 @@ public final class Kits {
         boolean elite = "elite".equals(tier);
         boolean lateGame = arc >= 6;
 
+        // ---- a merchant carries goods, not gear
+        if ("merchant".equals(kit)) {
+            f.setPrimary(new ItemStack(Items.EMERALD));
+            f.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.EMERALD));
+            return;
+        }
+
         // ---- armour
         if ("copy".equals(kit) && hero != null) {
             copyHero(f, hero);

@@ -143,6 +143,24 @@ public class FractureGameTests implements FabricGameTest {
         });
     }
 
+    /** Marlo's stock: plenty to buy from the start, more as the story goes on. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    public void merchantStock(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        int early = com.fracturesmp.shop.Shops.offers(w, 1).size();
+        int late = com.fracturesmp.shop.Shops.offers(w, 9).size();
+        ctx.assertTrue(early >= 18, "too few early trades: " + early);
+        ctx.assertTrue(late >= early + 12, "stock should grow with the story: " + early + " -> " + late);
+        boolean books = com.fracturesmp.shop.Shops.offers(w, 9).stream().anyMatch(o -> o.getSellItem().isOf(net.minecraft.item.Items.ENCHANTED_BOOK)
+                && o.getSellItem().contains(net.minecraft.component.DataComponentTypes.STORED_ENCHANTMENTS));
+        ctx.assertTrue(books, "enchanted books are missing their enchantments");
+        FighterEntity m = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 2, 0));
+        m.setup("marlo", "grunt", "merchant", false, false, 0, 1, null, StoryState.get(w.getServer()));
+        m.shop = "marlo";
+        ctx.assertTrue(m.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).isEmpty(), "the merchant should not wear armour");
+        ctx.complete();
+    }
+
     /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 2000, batchId = "showcase")
     public void housesShowcase(TestContext ctx) {

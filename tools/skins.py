@@ -407,6 +407,8 @@ CHARACTERS = {
     "cultist_seer": dict(tone="grey", hair="#e8e8e8", hairstyle="long", shirt="#4a0a0a", shirt2="#d83a1a", pattern="robe", pants="#2a0a0a",
                          face=[("redeyes", "#ff4a1a"), ("paint", "#d83a1a")], long_coat=True, coat="#3a0808"),
     "rescue_civ": dict(tone="light", hair="#a86a2a", hairstyle="long", shirt="#c8a46a", pants="#5a4a3a"),
+    "marlo": dict(tone="tan", hair="#5a3a1a", eyes="#3a7a3a", shirt="#2e6b3a", shirt2="#d4af37", pattern="vest", trim="#d4af37",
+                  coat="#6b4220", pants="#4a3a2a", shoes="#2a1e12", belt="#3a2614", hat=("cap", "#7a2a2a"), face=[("beard", "#5a3a1a")]),
     "narrator": dict(tone="grey", hair="#101010", shirt="#101010", pants="#101010", hat=("hood", "#0a0a0a"), face=[("fullmask", "#0a0a0a", "#c82a2a")]),
 }
 
