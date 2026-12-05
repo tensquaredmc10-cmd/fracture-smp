@@ -283,7 +283,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         if (hurt && rank >= 6 && source.getAttacker() != null && random.nextFloat() < 0.3F + 0.6F * skill()) {
             Vec3d v = getVelocity();
             setVelocity(v.x * 0.55, Math.max(v.y, 0.36), v.z * 0.55);
-            velocityModified = true;
+            knockedBack = true;
         }
         return hurt;
     }
