@@ -85,8 +85,10 @@ public class FractureGameTests {
         int before = eater.gapples;
         ctx.assertTrue(before >= 128, "an important fighter should carry 2+ stacks of gaps, had " + before);
         eater.setHealth(6F);
+        String[] first = {""};
+        ctx.runAtTick(10, () -> first[0] = eater.spearDebug() + " hp=" + eater.getHealth());
         ctx.waitAndRun(80, () -> {
-            ctx.assertTrue(eater.gapples < before, "the hurt fighter did not eat a gapple (" + before + " -> " + eater.gapples + ")");
+            ctx.assertTrue(eater.gapples < before, "the hurt fighter did not eat a gapple (" + before + " -> " + eater.gapples + ") alive=" + eater.isAlive() + " hp=" + eater.getHealth() + " " + eater.spearDebug() + " first=" + first[0]);
             ctx.assertTrue(eater.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.ABSORPTION), "no Absorption after eating");
             ctx.complete();
         });
