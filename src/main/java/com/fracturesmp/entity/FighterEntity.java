@@ -71,6 +71,11 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     /** -1 = a normal fighter; >= 0 = only here to talk, leaves after a minute of silence. */
     public int ambientIdle = -1;
     public int level = 1;
+    /**
+     * PvP skill rank, independent of gear: 1 = LT5 ... 10 = HT1 (same scale as {@link com.fracturesmp.story.Ranks#NAMES}).
+     * Most fighters sit around HT5-LT4, LT3 and above is rare, HT1 is the single best fighter alive.
+     */
+    public int rank = 2;
     public String questGiver = "";
     public java.util.UUID questOwner = null;
 
@@ -108,6 +113,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     private float lastTargetAbsorption = 0f;
     private Vec3d lastTargetPos = null;
     private boolean diving = false;
+    private boolean critPlan = true;
+    private int sprintBack = 0;
 
     public FighterEntity(EntityType<? extends HostileEntity> type, World world) {
         super(type, world);
@@ -165,7 +172,29 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
     // ------------------------------------------------------------------ setup
 
-    /** PvP-style tier label over every bot: LT5 (weakest) ... HT1 (strongest). */
+    /** The rank tag shown over a fighter: their real PvP skill, not their gear. */
+    public net.minecraft.text.MutableText rankTag() {
+        return com.fracturesmp.story.Ranks.tag(rank);
+    }
+
+    /** 0 (LT5) .. 1 (HT1). Every skill-based decision scales with this. */
+    private float skill() {
+        return (MathHelper.clamp(rank, 1, 10) - 1) / 9f;
+    }
+
+    /**
+     * A big fight (bounty target, battle commander): this fighter is better than the crowd and carries totems.
+     * Re-applies the name tag with the new rank.
+     */
+    public void makeBoss(int minRank, int totems, net.minecraft.text.Text name) {
+        rank = Math.max(rank, minRank);
+        totemStock = Math.max(totemStock, totems);
+        setCustomName(net.minecraft.text.Text.empty().append(rankTag()).append(name));
+        setCustomNameVisible(true);
+    }
+
+    /** Old gear-based label, kept for reference; fighters now show {@link #rankTag()}. */
+    @Deprecated
     public static net.minecraft.text.MutableText tierTag(String tier, int arc, boolean named) {
         int t; // 5 = weakest band, 1 = strongest
         switch (tier) {
@@ -198,9 +227,18 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         this.level = level;
         this.setSkin(Characters.skin(charId));
         boolean named = !Characters.generic(charId);
-        this.setCustomName(net.minecraft.text.Text.empty().append(tierTag(tier, arc, named)).append(Characters.styledName(charId)));
+        this.rank = com.fracturesmp.story.Ranks.fighterRank(charId, arc, random);
+        this.setCustomName(net.minecraft.text.Text.empty().append(rankTag()).append(Characters.styledName(charId)));
         this.setCustomNameVisible(true);
         Kits.apply(this, kit, tier, arc, hero);
+        // Totems are rare: only plot characters carry them, and only enough for a real boss fight.
+        if (!"copy".equals(kit)) {
+            if (!named) totemStock = 0;
+            else if ("champion".equals(tier)) totemStock = rank >= 9 ? 3 : rank >= 6 ? 2 : 1;
+            else totemStock = arc >= 8 ? 1 : 0;
+        }
+        // Low-ranked fighters don't know to swap to an axe against a shield.
+        if (rank < 3) axeBreaker = false;
         // Real SMP PvP loadouts: stacks of gaps. Important characters carry 2-3 stacks.
         this.gapples = switch (tier) {
             case "champion", "netherite" -> 100;
@@ -240,6 +278,12 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         }
         boolean hurt = super.damage(source, amount);
         if (hurt && drinking > 0) drinking = 0; // a hit interrupts drinking, like a player
+        // Jump reset: good players jump the moment they're hit to take less knockback.
+        if (hurt && rank >= 6 && source.getAttacker() != null && random.nextFloat() < 0.3F + 0.6F * skill()) {
+            Vec3d v = getVelocity();
+            setVelocity(v.x * 0.55, Math.max(v.y, 0.36), v.z * 0.55);
+            velocityModified = true;
+        }
         return hurt;
     }
 
@@ -414,9 +458,10 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         }
         // Like a real PvP player: re-gap whenever the absorption is gone and they've taken damage,
         // chain gaps back to back when really low, and pre-gap before engaging.
-        boolean critical = getHealth() < 8;
-        boolean regap = getAbsorptionAmount() < 1F && getHealth() < getMaxHealth() - 4;
-        boolean preFight = !preGapped && !"grunt".equals(tier) && dist < 22 && dist > 12; // far enough to finish chewing before contact
+        // Low ranks only panic-eat; good players re-gap the moment absorption is gone and pre-gap before engaging.
+        boolean critical = getHealth() < (rank >= 6 ? 10 : 7);
+        boolean regap = rank >= 4 && getAbsorptionAmount() < 1F && getHealth() < getMaxHealth() - 4;
+        boolean preFight = rank >= 5 && !preGapped && dist < 22 && dist > 12; // far enough to finish chewing before contact
         if (gapples > 0 && drinking <= 0 && (critical || (gapCd <= 0 && (regap || preFight)))) {
             if (preFight) preGapped = true;
             gapples--;
@@ -439,7 +484,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         }
 
         // Low health: escape with a pearl, or back off and drink.
-        if (getHealth() < 8 && pearls > 0 && pearlCd <= 0 && totemStock <= 1) {
+        if (rank >= 6 && getHealth() < 8 && pearls > 0 && pearlCd <= 0 && totemStock <= 0 && !getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
             pearlAway(sw, t);
             return;
         }
@@ -469,48 +514,72 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
         // Weapon choice: axe against a raised shield, crossbow at range, main weapon up close.
         ItemStack want = primary;
-        if (t.isBlocking() && !axe.isEmpty()) want = axe;
+        if (axeBreaker && t.isBlocking() && !axe.isEmpty()) want = axe;
         else if (diving && !mace.isEmpty()) want = mace;
         else if (canCrossbow && dist > 7 && !crossbow.isEmpty()) want = crossbow;
         if (!ItemStack.areItemsEqual(getMainHandStack(), want) && !want.isEmpty()) equipStack(EquipmentSlot.MAINHAND, want.copy());
 
-        // Shield: raise between hits, lower to swing.
+        // What the opponent can do right now: a fully charged swing, or a drawn bow/crossbow.
+        float sk = skill();
+        boolean targetReady = targetSwingReady(t);
+        boolean targetAiming = t.isUsingItem() && (t.getActiveItem().isOf(Items.BOW) || t.getActiveItem().isOf(Items.CROSSBOW) || t.getActiveItem().isOf(Items.TRIDENT));
+
+        // Shield. Good players block exactly when the enemy's swing is charged or an arrow is coming, and drop it to hit back.
+        // Bad players hold it up at random and get axed.
         if (getOffHandStack().isOf(Items.SHIELD)) {
-            boolean raise = dist < 5 && attackCooldown > 5 && !diving;
+            boolean raise;
+            if (rank >= 4) raise = !diving && ((targetAiming && dist > 4) || (dist < 4.5 && targetReady && attackCooldown > 2));
+            else raise = !diving && dist < 5 && attackCooldown > 5 && random.nextFloat() < 0.6F;
             if (raise && !isUsingItem()) setCurrentHand(Hand.OFF_HAND);
             else if (!raise && isUsingItem() && getActiveHand() == Hand.OFF_HAND) stopUsingItem();
         }
 
-        // Movement: sprint in, then strafe and circle once in range.
-        if (dist > 2.8) {
-            getNavigation().startMovingTo(t, 1.15);
+        // Sprint resets (W-tap): good players re-sprint right after every hit so each hit deals sprint knockback.
+        if (sprintBack > 0 && --sprintBack == 0) setSprinting(true);
+
+        // Movement. High ranks space: stay just outside the enemy's reach while their own swing recharges,
+        // then step in the moment it's ready (hit-and-run). Everyone strafes; better players strafe faster and less predictably.
+        boolean spacing = rank >= 5 && attackCooldown > 3 && targetReady && dist < 3.6 && burstTicks <= 0;
+        if (spacing) {
+            getNavigation().stop();
+            getMoveControl().strafeTo(-0.45F, (0.3F + 0.3F * sk) * strafeDir);
+        } else if (dist > 2.8) {
+            if (sprintBack <= 0) setSprinting(true);
+            getNavigation().startMovingTo(t, 1.1 + 0.15 * sk);
         } else {
             getNavigation().stop();
             if (--strafeSwitch <= 0) {
-                strafeSwitch = 15 + random.nextInt(25);
+                int base = (int) (40 - 28 * sk);
+                strafeSwitch = base + random.nextInt(base + 1);
                 strafeDir = random.nextBoolean() ? 1 : -1;
             }
-            getMoveControl().strafeTo(dist < 2.0 ? -0.3F : 0.35F, 0.55F * strafeDir);
+            getMoveControl().strafeTo(dist < 2.0 ? -0.3F : 0.35F, (0.2F + 0.45F * sk) * strafeDir);
         }
 
-        // Crit timing: jump so the swing lands while falling.
-        boolean critMode = !"grunt".equals(tier) || random.nextInt(3) == 0;
-        if (critMode && isOnGround() && dist < 3.6 && attackCooldown <= 6 && attackCooldown >= 3 && !isTouchingWater()) {
+        // Crit timing: jump so the swing lands while falling. High ranks crit almost every hit; LT5s rarely bother.
+        if (critPlan && isOnGround() && dist < 3.6 && attackCooldown <= 6 && attackCooldown >= 3 && !isTouchingWater()) {
             getJumpControl().setActive();
         }
 
-        // Swing.
+        // Swing: reaction time and aim both scale with rank.
         if (inReach(t)) inReachTicks++;
         else inReachTicks = 0;
-        int reaction = Math.max(2, 7 - level);
+        int reaction = Math.round(9 - 7 * sk);
         boolean falling = !isOnGround() && getVelocity().y < 0;
-        boolean timingOk = falling || !critMode || attackCooldown < -6 || burstTicks > 0;
+        boolean timingOk = falling || !critPlan || attackCooldown < -6 || burstTicks > 0;
         if (attackCooldown <= 0 && inReachTicks >= reaction && timingOk && canSee(t)) {
             if (isUsingItem()) stopUsingItem();
             swingHand(Hand.MAIN_HAND);
-            tryAttack(t);
+            if (random.nextFloat() < 0.22F * (1 - sk)) {
+                // whiff: a low-rank swing that misses
+                sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_NODAMAGE, SoundCategory.HOSTILE, 0.8f, 1f);
+            } else if (tryAttack(t) && rank >= 4) {
+                setSprinting(false);
+                sprintBack = 2 + random.nextInt(3); // W-tap
+            }
             attackCooldown = weaponCooldown();
             if (burstTicks > 0) attackCooldown = Math.max(8, attackCooldown - 4);
+            critPlan = random.nextFloat() < 0.15F + 0.85F * sk;
         }
     }
 
@@ -561,6 +630,13 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         double cz = MathHelper.clamp(eye.z, b.minZ, b.maxZ);
         double dx = eye.x - cx, dy = eye.y - cy, dz = eye.z - cz;
         return dx * dx + dy * dy + dz * dz <= 9.0;
+    }
+
+    /** Is the opponent's swing charged (players: attack cooldown; fighters: their timer)? */
+    private boolean targetSwingReady(LivingEntity t) {
+        if (t instanceof PlayerEntity p) return p.getAttackCooldownProgress(0.5F) >= 0.9F;
+        if (t instanceof FighterEntity f) return f.attackCooldown <= 1;
+        return true;
     }
 
     private int weaponCooldown() {
@@ -656,19 +732,32 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
     // ------------------------------------------------------------------ offhand: shield vs totem
 
+    /**
+     * Off-hand switching like a player: shield up while healthy, totem in the off hand when the fight gets dangerous,
+     * shield back once they're safe again. Re-totems after a pop. Every swap takes a moment (faster for high ranks):
+     * that is the window good players bait.
+     */
     private void manageOffhand() {
         ItemStack off = getOffHandStack();
-        boolean wantTotem = totemStock > 0 && (!prefersShield || getHealth() < 9);
-        if (wantTotem && !off.isOf(Items.TOTEM_OF_UNDYING)) {
-            if (swapDelay < 0) swapDelay = 7 + random.nextInt(6); // the swap window players bait
-            else if (--swapDelay <= 0) {
-                if (isUsingItem() && getActiveHand() == Hand.OFF_HAND) stopUsingItem();
-                equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.TOTEM_OF_UNDYING));
-                totemStock--;
-                swapDelay = -1;
-            }
-        } else if (!wantTotem && prefersShield && off.isEmpty()) {
-            equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        boolean hasTotem = off.isOf(Items.TOTEM_OF_UNDYING);
+        float danger = rank >= 6 ? 12F : rank >= 3 ? 9F : 6F;
+        boolean wantTotem = (totemStock > 0 || hasTotem) && (!prefersShield || getHealth() < danger);
+        ItemStack goal;
+        if (wantTotem) goal = hasTotem || totemStock > 0 ? new ItemStack(Items.TOTEM_OF_UNDYING) : ItemStack.EMPTY;
+        else if (prefersShield) goal = hasTotem && getHealth() < danger + 4 ? off : new ItemStack(Items.SHIELD); // don't flicker back too early
+        else goal = off;
+        if (ItemStack.areItemsEqual(off, goal)) {
+            swapDelay = -1;
+            return;
+        }
+        if (swapDelay < 0) swapDelay = Math.max(3, 14 - rank) + random.nextInt(4);
+        else if (--swapDelay <= 0) {
+            if (isUsingItem() && getActiveHand() == Hand.OFF_HAND) stopUsingItem();
+            if (hasTotem) totemStock++; // the totem goes back to the inventory
+            if (goal.isOf(Items.TOTEM_OF_UNDYING)) totemStock--;
+            equipStack(EquipmentSlot.OFFHAND, goal.copy());
+            playSound(SoundEvents.ITEM_ARMOR_EQUIP_GENERIC.value(), 0.5F, 1.2F);
+            swapDelay = -1;
         }
     }
 
@@ -710,6 +799,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         float h = t.getHealth();
         float abs = t.getAbsorptionAmount();
         if (lastTargetHealth <= 3.0F && h >= 1.0F && abs >= 3.0F && lastTargetAbsorption < 1.0F) {
+            if (rank < 5) return;
             burstTicks = 60; // totem popped: punish the swap window
             attackCooldown = Math.min(attackCooldown, 2);
         }
@@ -871,6 +961,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         f.putBoolean("yields", yields);
         f.putBoolean("surrendered", surrendered);
         f.putInt("level", level);
+        f.putInt("rank", rank);
         f.putInt("totems", totemStock);
         f.putInt("pearls", pearls);
         f.putInt("gapples", gapples);
@@ -907,6 +998,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         yields = f.getBoolean("yields");
         surrendered = f.getBoolean("surrendered");
         level = f.getInt("level");
+        rank = f.contains("rank") ? f.getInt("rank") : 2;
         totemStock = f.getInt("totems");
         pearls = f.getInt("pearls");
         gapples = f.getInt("gapples");

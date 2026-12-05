@@ -178,6 +178,58 @@ public class FractureGameTests implements FabricGameTest {
         });
     }
 
+    /** A shield fighter keeps the shield up while healthy, swaps a totem into the off hand when low, and back again. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200, batchId = "bots")
+    public void botSwapsOffhand(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos o = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        for (int cx = (o.getX() >> 4) - 1; cx <= (o.getX() >> 4) + 1; cx++)
+            for (int cz = (o.getZ() >> 4) - 1; cz <= (o.getZ() >> 4) + 1; cz++) w.setChunkForced(cx, cz, true);
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        f.setup("draxis", "champion", "sword_shield", true, false, 3, 6, null, state);
+        ctx.assertTrue(f.totemStock >= 1, "a plot champion should carry a totem");
+        ctx.waitAndRun(25, () -> {
+            ctx.assertTrue(f.getOffHandStack().isOf(net.minecraft.item.Items.SHIELD), "healthy: shield expected, had " + f.getOffHandStack());
+            f.setHealth(5F);
+            ctx.waitAndRun(25, () -> {
+                ctx.assertTrue(f.getOffHandStack().isOf(net.minecraft.item.Items.TOTEM_OF_UNDYING), "low: totem expected, had " + f.getOffHandStack());
+                f.setHealth(20F);
+                ctx.waitAndRun(25, () -> {
+                    ctx.assertTrue(f.getOffHandStack().isOf(net.minecraft.item.Items.SHIELD), "healed: shield expected again, had " + f.getOffHandStack());
+                    f.discard();
+                    ctx.complete();
+                });
+            });
+        });
+    }
+
+    /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    public void ranksAndTotems(TestContext ctx) {
+        var rnd = net.minecraft.util.math.random.Random.create(42);
+        int sum = 0, high = 0, n = 4000;
+        for (int i = 0; i < n; i++) {
+            int r = com.fracturesmp.story.Ranks.fighterRank("raider", 8, rnd);
+            sum += r;
+            if (r >= 5) high++;
+            ctx.assertTrue(r <= 5, "a generic fighter rolled above LT3: " + r);
+        }
+        double avg = sum / (double) n;
+        ctx.assertTrue(avg >= 2.0 && avg <= 3.0, "generic average should be HT5-LT4, was " + avg);
+        ctx.assertTrue(high < n * 0.05, "LT3 should be rare, got " + high + "/" + n);
+        ctx.assertTrue(com.fracturesmp.story.Ranks.fighterRank("riven", 12, rnd) == 10, "Riven is HT1 at the end");
+        for (String c : new String[]{"draxis", "corr", "sola", "talon", "riven"})
+            ctx.assertTrue(com.fracturesmp.story.Ranks.fighterRank(c, 11, rnd) < 10, c + " must not be HT1");
+        StoryState state = StoryState.get(ctx.getWorld().getServer());
+        FighterEntity grunt = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
+        grunt.setup("raider", "champion", "sword", true, false, 3, 10, null, state);
+        ctx.assertTrue(grunt.totemStock == 0 && !grunt.getOffHandStack().isOf(net.minecraft.item.Items.TOTEM_OF_UNDYING), "generic fighters carry no totems");
+        grunt.discard();
+        ctx.complete();
+    }
+
     /** Marlo's stock: plenty to buy from the start, more as the story goes on. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
     public void merchantStock(TestContext ctx) {

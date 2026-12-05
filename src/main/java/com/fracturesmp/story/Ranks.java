@@ -45,14 +45,51 @@ public final class Ranks {
         return Math.min(r, Math.max(cap(s.arc), s.rankBest.getOrDefault(id, 0)));
     }
 
+    /** Rank points for beating a fighter of each rank (index = rank). Skill counts, not gear. */
+    private static final int[] KILL_POINTS = {0, 1, 1, 2, 3, 6, 10, 16, 25, 40, 80};
+
     public static void onKill(MinecraftServer server, FighterEntity f, Entity attacker) {
         if (!(attacker instanceof ServerPlayerEntity p) || !f.hostile) return;
-        int pts = switch (f.tier) {
-            case "champion", "netherite" -> Characters.generic(f.charId) ? 5 : 20;
-            case "elite", "diamond" -> 2;
-            default -> 1;
-        };
-        add(server, p, pts);
+        add(server, p, KILL_POINTS[Math.max(1, Math.min(10, f.rank))]);
+    }
+
+    public static Text tagText(int rank) {
+        return tag(rank);
+    }
+
+    public static net.minecraft.text.MutableText tag(int rank) {
+        int r = Math.max(1, Math.min(10, rank));
+        return Text.literal("[" + NAMES[r] + "] ").formatted(COLOR[r], Formatting.BOLD);
+    }
+
+    /**
+     * Fixed skill ranks for the story's characters (1 = LT5 ... 10 = HT1). Riven is the only HT1, and only once he
+     * has adapted to everything (arc 12+). Characters not listed are solid but ordinary (HT4).
+     */
+    private static final java.util.Map<String, Integer> CHARACTER_RANK = java.util.Map.ofEntries(
+            java.util.Map.entry("riven", 9), java.util.Map.entry("draxis", 8), java.util.Map.entry("corr", 7),
+            java.util.Map.entry("sola", 6), java.util.Map.entry("kael", 6), java.util.Map.entry("mara", 6), java.util.Map.entry("wick", 6),
+            java.util.Map.entry("silas", 5), java.util.Map.entry("brine", 5), java.util.Map.entry("hexel", 5), java.util.Map.entry("glitch", 5),
+            java.util.Map.entry("talon", 4), java.util.Map.entry("orrin", 4), java.util.Map.entry("ivy", 4), java.util.Map.entry("tess", 4),
+            java.util.Map.entry("quill", 4), java.util.Map.entry("bolt", 4), java.util.Map.entry("ember_a", 4), java.util.Map.entry("ember_b", 4),
+            java.util.Map.entry("garrick", 3));
+
+    /**
+     * The skill rank a fighter gets. Generic soldiers, bandits and raiders roll on a curve centred on HT5-LT4:
+     * LT5 22%, HT5 34%, LT4 30%, HT4 12%, LT3 2%. Gear has nothing to do with it.
+     */
+    public static int fighterRank(String charId, int arc, net.minecraft.util.math.random.Random random) {
+        if (!Characters.generic(charId)) {
+            int r = CHARACTER_RANK.getOrDefault(charId, 4);
+            if ("riven".equals(charId) && arc >= 12) r = 10;
+            return r;
+        }
+        int roll = random.nextInt(100);
+        if (roll < 22) return 1;
+        if (roll < 56) return 2;
+        if (roll < 86) return 3;
+        if (roll < 98) return 4;
+        return 5;
     }
 
     /** Wars and arcs reward everyone in the story. */
