@@ -483,7 +483,6 @@ public class FighterEntity extends HostileEntity {
         return 13; // swords
     }
 
-<<<<<<< HEAD
     // ------------------------------------------------------------------ spear (1.21.11)
 
     public String spearDebug() {
@@ -546,7 +545,8 @@ public class FighterEntity extends HostileEntity {
         Vec3d dir = t.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1).normalize();
         addVelocity(dir.x * 0.35 * lvl, 0.05, dir.z * 0.35 * lvl);
         knockedBack = true;
-=======
+    }
+
     // ------------------------------------------------------------------ loot
 
     /**
@@ -604,7 +604,6 @@ public class FighterEntity extends HostileEntity {
         ItemStack copy = stack.copy();
         if (!full && copy.isDamageable()) copy.setDamage((int) (copy.getMaxDamage() * (0.25 + random.nextDouble() * 0.45)));
         dropStack(sw, copy);
->>>>>>> f899163 (Bots drop loot on death (balanced by default; botDrops=full|none in config))
     }
 
     // ------------------------------------------------------------------ offhand: shield vs totem

@@ -25,14 +25,9 @@ public final class StoryEvents {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity.getEntityWorld().getServer() == null) return;
             if (entity instanceof FighterEntity f) {
-<<<<<<< HEAD
                 Ranks.onKill(entity.getEntityWorld().getServer(), f, source.getAttacker());
-                StoryDirector.onFighterDeath(entity.getEntityWorld().getServer(), f, source.getAttacker());
-=======
-                Ranks.onKill(entity.getServer(), f, source.getAttacker());
                 f.dropBattleLoot();
-                StoryDirector.onFighterDeath(entity.getServer(), f, source.getAttacker());
->>>>>>> f899163 (Bots drop loot on death (balanced by default; botDrops=full|none in config))
+                StoryDirector.onFighterDeath(entity.getEntityWorld().getServer(), f, source.getAttacker());
                 return;
             }
             if (entity instanceof ServerPlayerEntity p) {
