@@ -250,6 +250,7 @@ public class FractureGameTests implements FabricGameTest {
         f.setup("raider", "elite", "sword", true, false, 3, 6, null, state);
         f.rank = 5;
         f.speedPots = 1;
+        com.fracturesmp.entity.BotLife.resetCooldowns(f);
         ctx.assertTrue(com.fracturesmp.entity.BotLife.tryPot(f, w, null, 10), "should pot up");
         ctx.assertTrue(f.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.SPEED), "speed after potting");
         BlockPos web = ctx.getAbsolutePos(new BlockPos(3, 1, 3));
