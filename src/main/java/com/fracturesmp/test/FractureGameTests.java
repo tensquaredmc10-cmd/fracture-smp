@@ -134,10 +134,10 @@ public class FractureGameTests implements FabricGameTest {
         foe.setup("talon", "grunt", "sword", false, false, 0, 1, null, state);
         foe.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SLOWNESS, 400, 6));
         int before = eater.gapples;
-        ctx.assertTrue(before >= 3, "an elite named fighter should carry gaps, had " + before);
+        ctx.assertTrue(before >= 128, "an important fighter should carry 2+ stacks of gaps, had " + before);
         eater.setHealth(6F);
         ctx.waitAndRun(80, () -> {
-            ctx.assertTrue(eater.gapples == before - 1, "the hurt fighter did not eat a gapple (" + before + " -> " + eater.gapples + ")");
+            ctx.assertTrue(eater.gapples < before, "the hurt fighter did not eat a gapple (" + before + " -> " + eater.gapples + ")");
             ctx.assertTrue(eater.hasStatusEffect(net.minecraft.entity.effect.StatusEffects.ABSORPTION), "no Absorption after eating");
             ctx.complete();
         });

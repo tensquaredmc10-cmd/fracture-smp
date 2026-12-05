@@ -194,12 +194,13 @@ public class FighterEntity extends HostileEntity {
         this.setCustomName(net.minecraft.text.Text.empty().append(tierTag(tier, arc, named)).append(Characters.styledName(charId)));
         this.setCustomNameVisible(true);
         Kits.apply(this, kit, tier, arc, hero);
+        // Real SMP PvP loadouts: stacks of gaps. Important characters carry 2-3 stacks.
         this.gapples = switch (tier) {
-            case "champion", "netherite" -> 6 + random.nextInt(3);
-            case "elite", "diamond" -> 3 + random.nextInt(2);
-            default -> 1 + random.nextInt(2);
+            case "champion", "netherite" -> 100;
+            case "elite", "diamond" -> 64;
+            default -> 32;
         };
-        if (!com.fracturesmp.story.Characters.generic(charId)) this.gapples += 2;
+        if (!com.fracturesmp.story.Characters.generic(charId)) this.gapples = 128 + random.nextInt(69);
 
         // Adapt to how the hero fights (gets sharper with every rematch).
         if (state != null) {
@@ -335,14 +336,17 @@ public class FighterEntity extends HostileEntity {
             }
             return;
         }
-        boolean lowHp = getHealth() < ("champion".equals(tier) ? 12 : 10);
-        boolean preFight = !preGapped && "champion".equals(tier) && dist < 18 && dist > 6 && gapples > 3;
-        if (gapples > 0 && gapCd <= 0 && drinking <= 0 && getAbsorptionAmount() < 1F && (lowHp || preFight)) {
+        // Like a real PvP player: re-gap whenever the absorption is gone and they've taken damage,
+        // chain gaps back to back when really low, and pre-gap before engaging.
+        boolean critical = getHealth() < 8;
+        boolean regap = getAbsorptionAmount() < 1F && getHealth() < getMaxHealth() - 4;
+        boolean preFight = !preGapped && !"grunt".equals(tier) && dist < 20 && dist > 6;
+        if (gapples > 0 && drinking <= 0 && (critical || (gapCd <= 0 && (regap || preFight)))) {
             if (preFight) preGapped = true;
             gapples--;
-            gapCd = 120;
+            gapCd = 40;
             eating = 32;
-            equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_APPLE, gapples + 1));
+            equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_APPLE, Math.min(64, gapples + 1)));
             return;
         }
 
@@ -533,6 +537,10 @@ public class FighterEntity extends HostileEntity {
         int gaps = gapples + (eating > 0 ? 1 : 0);
         if (gaps > 0) {
             int n = full ? gaps : random.nextInt(gaps + 1) / 2;
+            while (n > 64) {
+                dropStack(new ItemStack(Items.GOLDEN_APPLE, 64));
+                n -= 64;
+            }
             if (n > 0) dropStack(new ItemStack(Items.GOLDEN_APPLE, n));
         }
         if (canCrossbow && (full || random.nextDouble() < 0.5)) dropStack(new ItemStack(Items.ARROW, 2 + random.nextInt(6)));
