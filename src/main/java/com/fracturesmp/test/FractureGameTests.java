@@ -54,13 +54,14 @@ public class FractureGameTests {
         ServerWorld w = ctx.getWorld();
         StoryState state = StoryState.get(w.getServer());
         FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
-        f.setup("raider", "elite", "sword", false, false, 3, 3, null, state);
+        f.setup("raider", "elite", "sword", true, false, 3, 3, null, state);
         f.totemStock = 0;
+        var hitter = ctx.spawnEntity(net.minecraft.entity.EntityType.ZOMBIE, new BlockPos(3, 1, 1));
         int before = f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).getDamage();
-        f.damage(w, w.getDamageSources().generic(), 8.0F);
+        f.damage(w, w.getDamageSources().mobAttack(hitter), 8.0F);
         int after = f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).getDamage();
         ctx.assertTrue(after > before, "chestplate durability did not drop (" + before + " -> " + after + ")");
-        f.discard();
+        f.discard(); hitter.discard();
         ctx.complete();
     }
 
