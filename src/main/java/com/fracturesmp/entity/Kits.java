@@ -26,6 +26,9 @@ public final class Kits {
         boolean champion = "champion".equals(tier);
         boolean elite = "elite".equals(tier);
         boolean lateGame = arc >= 6;
+        // Gear grows with the story, not just the tier: early game (arcs 1-2) is iron/diamond, mid game (3-5)
+        // diamond, late game (6+) netherite. A champion is always a step above the people around them.
+        int g = arc <= 2 ? 0 : arc <= 5 ? 1 : 2;
 
         // ---- a merchant carries goods, not gear
         if ("merchant".equals(kit)) {
@@ -40,14 +43,18 @@ public final class Kits {
             return;
         }
         if (!"assassin".equals(kit)) {
-            if (champion || (elite && lateGame)) armor(f, w, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, champion ? 4 : 3);
-            else if (elite) armor(f, w, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, 2);
-            else armor(f, w, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, 0);
+            int armourLevel = champion ? g + 1 : elite ? g : g - 1; // -1 chain, 0 iron, 1 diamond, 2+ netherite
+            if (armourLevel >= 2) armor(f, w, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, champion ? 4 : 3);
+            else if (armourLevel == 1) armor(f, w, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, champion ? 2 : 1 + g);
+            else if (armourLevel == 0) armor(f, w, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, elite ? 1 : 0);
+            else armor(f, w, Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.CHAINMAIL_BOOTS, 0);
         }
 
         // ---- main weapon
-        Item swordItem = champion || (elite && lateGame) ? Items.NETHERITE_SWORD : elite ? Items.DIAMOND_SWORD : Items.IRON_SWORD;
-        int sharp = champion ? 5 : elite ? (lateGame ? 4 : 2) : 0;
+        int weaponLevel = champion ? g + 1 : elite ? g : g - 1; // -1 stone, 0 iron, 1 diamond, 2+ netherite
+        Item swordItem = weaponLevel >= 2 ? Items.NETHERITE_SWORD : weaponLevel == 1 ? Items.DIAMOND_SWORD : weaponLevel == 0 ? Items.IRON_SWORD : Items.STONE_SWORD;
+        int sharp = g == 0 ? (champion ? 1 : 0) : g == 1 ? (champion ? 3 : elite ? 2 : 0) : (champion ? 5 : elite ? 4 : 1);
+        Item axeItem = weaponLevel >= 2 ? Items.NETHERITE_AXE : weaponLevel == 1 ? Items.DIAMOND_AXE : Items.IRON_AXE;
         ItemStack sword = ench(w, new ItemStack(swordItem), Enchantments.SHARPNESS, sharp);
         f.setPrimary(sword);
 
@@ -56,17 +63,17 @@ public final class Kits {
         f.pearls = champion ? 4 : elite ? 1 : 0;
         f.canPearl = f.pearls > 0;
         f.healPotions = champion ? 3 : elite ? 1 : 0;
-        if (!"grunt".equals(tier)) f.giveAxe(new ItemStack(champion || lateGame ? Items.NETHERITE_AXE : Items.DIAMOND_AXE));
+        if (!"grunt".equals(tier)) f.giveAxe(new ItemStack(axeItem));
 
         // ---- spears (1.21.11): a charge opener for champions, often for elites, sometimes for late-game grunts
-        Item spearItem = champion || (elite && lateGame) ? Items.NETHERITE_SPEAR : elite ? Items.DIAMOND_SPEAR : (lateGame ? Items.IRON_SPEAR : Items.COPPER_SPEAR);
+        Item spearItem = weaponLevel >= 2 ? Items.NETHERITE_SPEAR : weaponLevel == 1 ? Items.DIAMOND_SPEAR : weaponLevel == 0 ? Items.IRON_SPEAR : Items.COPPER_SPEAR;
         boolean carriesSpear = champion || (elite && f.getRandom().nextFloat() < 0.6f) || (arc >= 4 && f.getRandom().nextFloat() < 0.25f);
         if ("sword".equals(kit) && f.getRandom().nextFloat() < 0.4f) kit = "spear";
-        if (carriesSpear && !"spear".equals(kit)) f.giveSpear(spearStack(w, spearItem, sharp, champion ? 1 : 0));
+        if (carriesSpear && !"spear".equals(kit)) f.giveSpear(spearStack(w, spearItem, sharp, champion && g > 0 ? 1 : 0));
 
         switch (kit) {
             case "spear" -> {
-                ItemStack sp = spearStack(w, spearItem, sharp, champion ? 3 : elite ? 2 : 1);
+                ItemStack sp = spearStack(w, spearItem, sharp, Math.min(3, g + (champion ? 1 : 0)));
                 f.setPrimary(sp);
                 f.giveSpear(sp.copy());
             }
@@ -77,9 +84,9 @@ public final class Kits {
             case "axe_shield" -> {
                 f.prefersShield = true;
                 f.equipStack(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
-                f.setPrimary(ench(w, new ItemStack(champion ? Items.NETHERITE_AXE : Items.DIAMOND_AXE), Enchantments.SHARPNESS, sharp));
+                f.setPrimary(ench(w, new ItemStack(axeItem), Enchantments.SHARPNESS, sharp));
             }
-            case "mace" -> f.giveMace(ench(w, new ItemStack(Items.MACE), Enchantments.DENSITY, champion ? 3 : 1));
+            case "mace" -> f.giveMace(ench(w, new ItemStack(Items.MACE), Enchantments.DENSITY, champion ? 1 + g : g == 0 ? 0 : 1));
             case "crossbow" -> {
                 f.giveCrossbow(ench(w, new ItemStack(Items.CROSSBOW), Enchantments.PIERCING, champion ? 3 : 1));
                 f.canPotion = true;
