@@ -25,6 +25,8 @@ public final class StoryEvents {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity.getEntityWorld().getServer() == null) return;
             if (entity instanceof FighterEntity f) {
+                // Death message in chat, exactly like a player's ("X was slain by You using [Sword]").
+                entity.getEntityWorld().getServer().getPlayerManager().broadcast(f.getDamageTracker().getDeathMessage(), false);
                 Ranks.onKill(entity.getEntityWorld().getServer(), f, source.getAttacker());
                 f.dropBattleLoot();
                 StoryDirector.onFighterDeath(entity.getEntityWorld().getServer(), f, source.getAttacker());
