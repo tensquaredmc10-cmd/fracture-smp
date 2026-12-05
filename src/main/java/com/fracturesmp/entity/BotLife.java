@@ -305,6 +305,13 @@ public final class BotLife {
 
     // ------------------------------------------------------------------ potting up
 
+    /** Clears the potion/web/lava cooldowns (tests, and story moments that want an instant reaction). */
+    public static void resetCooldowns(FighterEntity f) {
+        f.life.potCd = 0;
+        f.life.webCd = 0;
+        f.life.lavaCd = 0;
+    }
+
     /** Splash strength / speed / fire resistance on yourself like a player. Returns true if it potted this tick. */
     public static boolean tryPot(FighterEntity f, ServerWorld sw, LivingEntity t, double dist) {
         State st = f.life;
