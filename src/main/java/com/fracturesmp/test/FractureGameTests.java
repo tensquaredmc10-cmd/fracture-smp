@@ -65,6 +65,20 @@ public class FractureGameTests implements FabricGameTest {
         });
     }
 
+    /** Only major named characters get a mace; generic fighters never do. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    public void maceIsRare(TestContext ctx) {
+        StoryState state = StoryState.get(ctx.getWorld().getServer());
+        FighterEntity bandit = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
+        bandit.setup("raider", "champion", "mace", false, false, 3, 3, null, state);
+        FighterEntity boss = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(3, 1, 1));
+        boss.setup("draxis", "champion", "mace", false, false, 3, 3, null, state);
+        ctx.assertTrue(!bandit.canMace, "a generic raider must not carry a mace");
+        ctx.assertTrue(boss.canMace, "a major character keeps the mace");
+        bandit.discard(); boss.discard();
+        ctx.complete();
+    }
+
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 400)
     public void kitsAllSpawn(TestContext ctx) {
         ServerWorld w = ctx.getWorld();

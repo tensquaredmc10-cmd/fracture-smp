@@ -187,6 +187,9 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
     /** Called once when the story spawns this fighter. */
     public void setup(String charId, String tier, String kit, boolean hostile, boolean yields, int level, int arc, ServerPlayerEntity hero, StoryState state) {
+        // The mace is rare: only major named characters carry one. Generic soldiers, bandits and raiders
+        // who were written with a mace kit fight with an axe and shield instead.
+        if ("mace".equals(kit) && Characters.generic(charId)) kit = "axe_shield";
         this.charId = charId;
         this.tier = tier;
         this.kit = kit;
