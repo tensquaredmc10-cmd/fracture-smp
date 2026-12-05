@@ -103,6 +103,22 @@ public class FractureGameTests implements FabricGameTest {
         playthrough(ctx, 2);
     }
 
+    /** Killed enemies drop loot; a named champion always leaves its weapon. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 100)
+    public void botLoot(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        f.setup("talon", "champion", "sword", true, false, 3, 6, null, StoryState.get(w.getServer()));
+        net.minecraft.item.Item weapon = f.getMainHandStack().getItem();
+        f.kill();
+        ctx.waitAndRun(3, () -> {
+            var drops = w.getEntitiesByClass(net.minecraft.entity.ItemEntity.class, f.getBoundingBox().expand(4), e -> true);
+            ctx.assertTrue(drops.stream().anyMatch(e -> e.getStack().isOf(weapon)), "the champion did not drop its weapon (" + drops.size() + " items dropped)");
+            ctx.complete();
+        });
+    }
+
     /** Builds one detailed house per district style and renders a close-up (map_houses.png). Every door must work. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 2000, batchId = "showcase")
     public void housesShowcase(TestContext ctx) {

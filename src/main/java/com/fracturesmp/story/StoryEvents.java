@@ -25,6 +25,7 @@ public final class StoryEvents {
             if (entity.getServer() == null) return;
             if (entity instanceof FighterEntity f) {
                 Ranks.onKill(entity.getServer(), f, source.getAttacker());
+                f.dropBattleLoot();
                 StoryDirector.onFighterDeath(entity.getServer(), f, source.getAttacker());
                 return;
             }
