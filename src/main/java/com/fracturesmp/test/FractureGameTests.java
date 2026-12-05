@@ -146,13 +146,13 @@ public class FractureGameTests {
             ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
             for (int y = 1; y <= 4; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
         }
-        FighterEntity lancer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-4, 1, 0));
-        FighterEntity dummy = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(4, 1, 0));
+        FighterEntity lancer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-6, 1, 0));
+        FighterEntity dummy = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(6, 1, 0));
         StoryState state = StoryState.get(w.getServer());
         lancer.setup("talon", "champion", "spear", true, false, 3, 6, null, state);
         dummy.setup("draxis", "grunt", "sword", false, false, 0, 1, null, state);
         dummy.totemStock = 0;
-        dummy.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SLOWNESS, 400, 6));
+        dummy.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SLOWNESS, 400, 10));
         ctx.assertTrue(FighterEntity.isSpear(lancer.getMainHandStack()), "the spear kit should hold a spear");
         int[] usedCharge = {0};
         String[] firstState = {""};
