@@ -48,6 +48,22 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Fighters' armour loses durability when they take hits, like a player's. */
+    @GameTest(maxTicks = 40)
+    public void botArmorWears(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
+        f.setup("raider", "elite", "sword", false, false, 3, 3, null, state);
+        f.totemStock = 0;
+        int before = f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).getDamage();
+        f.damage(w, w.getDamageSources().generic(), 8.0F);
+        int after = f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).getDamage();
+        ctx.assertTrue(after > before, "chestplate durability did not drop (" + before + " -> " + after + ")");
+        f.discard();
+        ctx.complete();
+    }
+
     /** Only major named characters get a mace; generic fighters never do. */
     @GameTest(maxTicks = 20)
     public void maceIsRare(TestContext ctx) {
