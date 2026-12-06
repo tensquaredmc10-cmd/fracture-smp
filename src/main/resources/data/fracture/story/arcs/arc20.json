@@ -189,6 +189,15 @@
    "choices": []
   },
   {
+   "type": "revive",
+   "speaker": "smith",
+   "lines": [
+    "Before you choose. The anvil owes the winner one thing.",
+    "It can forge anything. Even someone who's gone. But only once, and only one.",
+    "Name a name."
+   ]
+  },
+  {
    "type": "ending_select",
    "speaker": "you",
    "lines": [

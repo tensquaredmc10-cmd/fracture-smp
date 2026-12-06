@@ -1,5 +1,7 @@
 package com.fracturesmp.story;
 
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.sound.SoundCategory;
 import com.fracturesmp.entity.FighterEntity;
 import com.fracturesmp.item.LorePageItem;
 import com.fracturesmp.item.Strikes;
@@ -53,6 +55,7 @@ public final class Ops {
             case "renown" -> s.renown = clamp(s.renown + Integer.parseInt(arg.replace("+", "")));
             case "crown" -> s.crown = clamp(s.crown + Integer.parseInt(arg.replace("+", "")));
             case "kill" -> kill(server, s, arg);
+            case "revive" -> revive(server, s, arg);
             case "spare" -> spare(server, s, arg, false);
             case "escape" -> spare(server, s, arg, true);
             case "despawn" -> despawn(server, s, arg);
@@ -170,6 +173,25 @@ public final class Ops {
             if (e instanceof FighterEntity f) return f;
         }
         return null;
+    }
+
+    /** The Forge brings one fallen character back. Only once per playthrough. */
+    private static void revive(MinecraftServer server, StoryState s, String who) {
+        if (s.alive(who) || s.flags.contains("_forge_revived")) return;
+        s.dead.remove(who);
+        s.flags.add("_forge_revived");
+        s.flags.add("revived_" + who);
+        s.markDirty();
+        server.getPlayerManager().broadcast(Text.literal("The anvil rings once. ").formatted(Formatting.GOLD)
+                .append(Characters.styledName(who)).append(Text.literal(" is back.").formatted(Formatting.GOLD)), false);
+        StoryDirector.ensureSpeaker(server, s, who);
+        ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
+        if (hero != null) {
+            ServerWorld w = (ServerWorld) hero.getWorld();
+            w.playSound(null, hero.getX(), hero.getY(), hero.getZ(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.PLAYERS, 1.2f, 0.6f);
+            w.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, hero.getX(), hero.getY() + 1, hero.getZ(), 80, 2, 1.5, 2, 0.4);
+        }
+        server.getPlayerManager().broadcast(Characters.styledName(who).append(Text.literal(": ...I was gone. I remember being gone. You brought me back.").formatted(Formatting.WHITE)), false);
     }
 
     private static void kill(MinecraftServer server, StoryState s, String who) {
