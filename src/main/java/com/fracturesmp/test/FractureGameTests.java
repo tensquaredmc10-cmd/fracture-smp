@@ -11,6 +11,8 @@ import com.fracturesmp.story.StoryDirector;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.world.GameMode;
 import net.minecraft.block.Blocks;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.server.world.ServerWorld;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.test.TestContext;
@@ -334,6 +336,38 @@ public class FractureGameTests {
         boolean ok = s.alive("ivy") && !s.alive("orrin") && s.flags.contains("_forge_revived");
         s.dead.clear(); s.dead.addAll(oldDead); s.flags.clear(); s.flags.addAll(oldFlags);
         ctx.assertTrue(ok, "exactly one revive expected");
+        ctx.complete();
+    }
+
+    private static ItemStack forgeBook(TestContext ctx, net.minecraft.registry.RegistryKey<net.minecraft.enchantment.Enchantment> k, int lvl) {
+        var entry = ctx.getWorld().getRegistryManager().getOrThrow(net.minecraft.registry.RegistryKeys.ENCHANTMENT).getOrThrow(k);
+        var b = new net.minecraft.component.type.ItemEnchantmentsComponent.Builder(net.minecraft.component.type.ItemEnchantmentsComponent.DEFAULT);
+        b.set(entry, lvl);
+        ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+        book.set(net.minecraft.component.DataComponentTypes.STORED_ENCHANTMENTS, b.build());
+        return book;
+    }
+
+    /** The Forge puts forbidden enchantments on things, pushes levels past the cap, and stops at its limits. */
+    @GameTest(maxTicks = 20)
+    public void forgeIllegalEnchants(TestContext ctx) {
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        var plan = com.fracturesmp.story.ForgeSmith.plan(sword, forgeBook(ctx, net.minecraft.enchantment.Enchantments.PROTECTION, 4));
+        ctx.assertTrue(plan.problem() == null, "protection on a sword should be allowed at the Forge: " + plan.problem());
+        com.fracturesmp.story.ForgeSmith.apply(sword, plan);
+        ctx.assertTrue(com.fracturesmp.story.ForgeSmith.lvl(sword, net.minecraft.enchantment.Enchantments.PROTECTION) == 4, "sword should have Protection IV");
+        ctx.assertTrue(sword.get(net.minecraft.component.DataComponentTypes.LORE) != null, "forged items explain themselves");
+        for (int i = 0; i < 4; i++) {
+            var p2 = com.fracturesmp.story.ForgeSmith.plan(sword, forgeBook(ctx, net.minecraft.enchantment.Enchantments.SHARPNESS, 5));
+            if (p2.problem() == null) com.fracturesmp.story.ForgeSmith.apply(sword, p2);
+        }
+        ctx.assertTrue(com.fracturesmp.story.ForgeSmith.lvl(sword, net.minecraft.enchantment.Enchantments.SHARPNESS) == 8, "sharpness should stop at VIII, got " + com.fracturesmp.story.ForgeSmith.lvl(sword, net.minecraft.enchantment.Enchantments.SHARPNESS));
+        com.fracturesmp.story.ForgeSmith.apply(sword, com.fracturesmp.story.ForgeSmith.plan(sword, forgeBook(ctx, net.minecraft.enchantment.Enchantments.DENSITY, 1)));
+        com.fracturesmp.story.ForgeSmith.apply(sword, com.fracturesmp.story.ForgeSmith.plan(sword, forgeBook(ctx, net.minecraft.enchantment.Enchantments.THORNS, 1)));
+        var fourth = com.fracturesmp.story.ForgeSmith.plan(sword, forgeBook(ctx, net.minecraft.enchantment.Enchantments.LURE, 1));
+        ctx.assertTrue(fourth.problem() != null, "a fourth forbidden enchantment should be refused");
+        ItemStack osc = com.fracturesmp.story.ForgeSmith.makeForgedOsc(new ItemStack(com.fracturesmp.item.ModItems.ORBITAL_MARKER));
+        ctx.assertTrue(com.fracturesmp.story.ForgeSmith.forgedOsc(osc), "forged cannon should be marked");
         ctx.complete();
     }
 

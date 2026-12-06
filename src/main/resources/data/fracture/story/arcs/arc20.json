@@ -198,6 +198,12 @@
    ]
   },
   {
+   "type": "do",
+   "do": [
+    "msg:The anvil at the Forge is yours now. Bring it an enchanted book in your off-hand and it will forge what the rules forbid. /forge brings you back here."
+   ]
+  },
+  {
    "type": "ending_select",
    "speaker": "you",
    "lines": [
