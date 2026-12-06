@@ -178,6 +178,11 @@ public final class BotLife {
             }
             return n;
         }
+        if (item == Items.WIND_CHARGE) {
+            if (!f.canMace) return 0;
+            if (apply) f.windCharges += n;
+            return n;
+        }
         if (item == Items.COBWEB) {
             if (apply) f.webs += n;
             return n;
@@ -803,6 +808,7 @@ public final class BotLife {
         if (f.webs > 0 && (full || f.getRandom().nextDouble() < chance)) drop.accept(new ItemStack(Items.COBWEB, Math.min(64, f.webs)));
         if (f.blocks > 0 && (full || f.getRandom().nextDouble() < chance)) drop.accept(new ItemStack(Items.COBBLESTONE, Math.min(64, f.blocks)));
         if (f.food > 0 && (full || f.getRandom().nextDouble() < chance)) drop.accept(new ItemStack(Items.COOKED_BEEF, Math.min(64, f.food)));
+        if (f.windCharges > 0 && (full || f.getRandom().nextDouble() < chance)) drop.accept(new ItemStack(Items.WIND_CHARGE, Math.min(64, f.windCharges)));
         if (f.waterBucket && (full || f.getRandom().nextDouble() < chance)) drop.accept(new ItemStack(Items.WATER_BUCKET));
         if (f.lavaBucket && (full || f.getRandom().nextDouble() < chance)) drop.accept(new ItemStack(Items.LAVA_BUCKET));
         for (int i = 0; i < f.strengthPots; i++) if (full || f.getRandom().nextDouble() < chance)
