@@ -605,6 +605,15 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         }
 
         // Crit timing: jump so the swing lands while falling. High ranks crit almost every hit; LT5s rarely bother.
+        // Cobwebs: like a player, a fighter can't hit through a web (its own or yours) and can't crit while stuck in one.
+        // It swings at the web to cut it first.
+        BlockPos web = BotLife.webInTheWay(this, sw, t);
+        if (web != null) {
+            BotLife.cutWeb(this, web);
+            return;
+        }
+        boolean webbed = BotLife.inWeb(this, sw);
+        if (webbed) critPlan = false;
         if (critPlan && isOnGround() && dist < 3.6 && attackCooldown <= 6 && attackCooldown >= 3 && !isTouchingWater()) {
             getJumpControl().setActive();
         }
