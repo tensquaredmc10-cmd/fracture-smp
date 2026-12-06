@@ -352,6 +352,7 @@ public class FractureGameTests {
         FighterEntity dummy = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(6, 1, 0));
         StoryState state = StoryState.get(w.getServer());
         lancer.setup("talon", "champion", "spear", true, false, 3, 6, null, state);
+        lancer.speedPots = 0; // a Speed II pot would close the gap before the charge is ready
         dummy.setup("draxis", "grunt", "sword", false, false, 0, 1, null, state);
         dummy.totemStock = 0;
         dummy.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SLOWNESS, 400, 10));
