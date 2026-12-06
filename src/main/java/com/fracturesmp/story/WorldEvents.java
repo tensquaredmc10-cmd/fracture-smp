@@ -44,7 +44,7 @@ public final class WorldEvents {
             for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
                 if (quake % 3 == 0 && p.isOnGround())
                     p.addVelocity((r.nextDouble() - 0.5) * 0.12, 0.04, (r.nextDouble() - 0.5) * 0.12);
-                p.velocityModified = true;
+                p.knockedBack = true;
                 if (quake % 20 == 0) p.getEntityWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_WARDEN_EMERGE, SoundCategory.AMBIENT, 0.6f, 0.5f);
                 if (quake % 6 == 0 && p.getEntityWorld() instanceof ServerWorld sw)
                     sw.spawnParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + r.nextInt(17) - 8, p.getY(), p.getZ() + r.nextInt(17) - 8, 2, 0.5, 0.1, 0.5, 0.01);
