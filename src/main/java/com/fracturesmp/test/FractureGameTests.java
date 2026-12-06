@@ -233,6 +233,27 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Marlo buys loot and changes money; Rook sells TNT minecarts and fireworks. */
+    @GameTest(maxTicks = 20)
+    public void tradersStock(TestContext ctx) {
+        var marlo = com.fracturesmp.shop.Shops.offersFor(ctx.getWorld(), 1, "marlo");
+        boolean buysSword = false, exchange = false;
+        for (var o : marlo) {
+            if (o.getOriginalFirstBuyItem().isOf(net.minecraft.item.Items.IRON_SWORD) && o.getSellItem().isOf(net.minecraft.item.Items.IRON_INGOT)) buysSword = true;
+            if (o.getOriginalFirstBuyItem().isOf(net.minecraft.item.Items.IRON_INGOT) && o.getSellItem().isOf(net.minecraft.item.Items.DIAMOND)) exchange = true;
+        }
+        ctx.assertTrue(buysSword, "Marlo should buy an iron sword for iron");
+        ctx.assertTrue(exchange, "Marlo should exchange iron for diamonds");
+        var arms = com.fracturesmp.shop.Shops.offersFor(ctx.getWorld(), 9, "arms");
+        boolean cart = false, rockets = false;
+        for (var o : arms) {
+            if (o.getSellItem().isOf(net.minecraft.item.Items.TNT_MINECART)) cart = o.getOriginalFirstBuyItem().getCount() >= 16 || cart;
+            if (o.getSellItem().isOf(net.minecraft.item.Items.FIREWORK_ROCKET)) rockets = true;
+        }
+        ctx.assertTrue(cart && rockets, "Rook should sell expensive TNT minecarts and fireworks");
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(maxTicks = 20)
     public void ranksAndTotems(TestContext ctx) {

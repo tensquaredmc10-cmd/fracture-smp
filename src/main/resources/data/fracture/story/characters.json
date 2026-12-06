@@ -382,5 +382,15 @@
     "skin": "fracture:enforcer",
     "color": "dark_purple",
     "generic": true
+  },
+  "juno": {
+    "name": "Juno of the Notice Board",
+    "skin": "fracture:citizen_b",
+    "color": "aqua"
+  },
+  "rook": {
+    "name": "Rook the Arms Dealer",
+    "skin": "fracture:outlaw",
+    "color": "dark_red"
   }
 }
