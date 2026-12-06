@@ -48,7 +48,6 @@ public final class Shops {
     }
 
     private static void marlo(MinecraftServer server) {
-        if (!"crossroads".equals(region)) return;
         StoryState s = StoryState.get(server);
         if (s.flags.contains("shop_spawned_marlo")) return;
         ServerWorld w = server.getOverworld();
