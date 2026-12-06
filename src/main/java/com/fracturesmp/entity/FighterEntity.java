@@ -124,6 +124,10 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     private Vec3d lastTargetPos = null;
     private boolean diving = false;
     private boolean critPlan = true;
+    /** Wind charges for mace launches (a mace fighter without them has to fight on the ground). */
+    public int windCharges = 0;
+    /** Shield disabled by an axe hit (ticks), shield locked down right after its own swing, and reaction delay to raise it. */
+    private int shieldOff = 0, shieldLock = 0, shieldReact = 0;
     // HT1 signature techniques
     private int baitTicks = 0, baitCd = 0, pearlCritCd = 200, slamTicks = 0;
     private boolean baitSawSwing = false, baitArmed = false;
@@ -277,7 +281,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     }
 
     public void giveAxe(ItemStack stack) { this.axe = stack; this.axeBreaker = true; }
-    public void giveMace(ItemStack stack) { this.mace = stack; this.canMace = true; }
+    public void giveMace(ItemStack stack) { this.mace = stack; this.canMace = true; this.windCharges = Math.max(this.windCharges, 16); }
     public void giveSpear(ItemStack stack) { this.spear = stack; this.canSpear = true; }
     public void giveCrossbow(ItemStack stack) { this.crossbow = stack; this.canCrossbow = true; }
     public void giveTrident(ItemStack stack) { this.trident = stack; this.canTrident = true; }
@@ -304,6 +308,14 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         if (yields && !forced && totemStock <= 0 && !getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)
                 && getHealth() - amount <= 3.0F && !getEntityWorld().isClient()) {
             surrender();
+            return false;
+        }
+        // Shield stun: an axe hit on a raised shield knocks it down for 5 seconds (like a player's), and the hit is blocked.
+        // That is what makes a stun slam (axe, then mace in the same moment) work against fighters.
+        if (isBlocking() && source.getAttacker() instanceof LivingEntity atk && atk.getMainHandStack().getItem() instanceof AxeItem && facing(atk)) {
+            stopUsingItem();
+            shieldOff = 100;
+            getEntityWorld().playSound(null, getX(), getY(), getZ(), SoundEvents.ITEM_SHIELD_BREAK, SoundCategory.HOSTILE, 1.0F, 0.8F + random.nextFloat() * 0.4F);
             return false;
         }
         boolean hurt = super.damage(world, source, amount);
@@ -564,7 +576,23 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         if (canTrident && dist > 6 && dist < 24 && throwCd <= 0) throwTrident(sw, t, dist);
         if (canPotion && splashPotions > 0 && dist > 3.5 && dist < 9 && potionCd <= 0) throwSplash(sw, t, dist);
         if (canPearl && pearls > 0 && dist > 14 && pearlCd <= 0) pearlTo(sw, t, true);
-        if (canMace && isOnGround() && dist > 3.5 && dist < 10 && diveCd <= 0) maceDive(sw, t);
+        if (canMace && windCharges > 0 && isOnGround() && dist > 3.5 && dist < 10 && diveCd <= 0) maceDive(sw, t);
+        if (diving && !isOnGround()) {
+            // in the air: steer toward the target like a player aiming the slam, and smash the moment it's in reach on the way down
+            Vec3d to = t.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1);
+            if (to.lengthSquared() > 0.04) {
+                Vec3d v = getVelocity(), d = to.normalize().multiply(0.06);
+                setVelocity(MathHelper.clamp(v.x + d.x, -0.7, 0.7), v.y, MathHelper.clamp(v.z + d.z, -0.7, 0.7));
+                knockedBack = true;
+            }
+            if (getVelocity().y < 0 && fallDistance > 1.5 && inReach(t) && canSee(t) && attackCooldown <= 12) {
+                if (!getMainHandStack().isOf(Items.MACE) && !mace.isEmpty()) equipStack(EquipmentSlot.MAINHAND, mace.copy());
+                swingHand(Hand.MAIN_HAND);
+                tryAttack(sw, t);
+                attackCooldown = weaponCooldown();
+                diving = false;
+            }
+        }
         if (canTnt && dist < 12 && dist > 3 && tntCd <= 0) throwTnt(sw, t);
         if (canTrident && sw.isThundering() && lightningCd <= 0 && dist < 20) callLightning(sw, t);
 
@@ -591,7 +619,12 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             boolean raise;
             if (rank >= 4) raise = !diving && ((targetAiming && dist > 4) || (dist < 4.5 && targetReady && attackCooldown > 2));
             else raise = !diving && dist < 5 && attackCooldown > 5 && random.nextFloat() < 0.6F;
-            if (raise && !isUsingItem()) setCurrentHand(Hand.OFF_HAND);
+            // human limits: a shield knocked down by an axe stays down, it can't come up right after a swing,
+            // and it takes a moment to react (faster for high ranks) - that's the window to bait and punish
+            if (shieldOff > 0 || shieldLock > 0) raise = false;
+            if (raise && !isUsingItem()) {
+                if (++shieldReact >= Math.max(1, 7 - rank / 2)) setCurrentHand(Hand.OFF_HAND);
+            } else if (!raise) shieldReact = 0;
             else if (!raise && isUsingItem() && getActiveHand() == Hand.OFF_HAND) stopUsingItem();
         }
 
@@ -657,6 +690,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
                 if (axeOnShield) slamTicks = 2; // stun slam: shield is down, the heavy hit comes next
             }
             attackCooldown = weaponCooldown();
+            shieldLock = 4 + (10 - rank) / 2;
             if (burstTicks > 0) attackCooldown = Math.max(8, attackCooldown - 4);
             critPlan = random.nextFloat() < 0.15F + 0.85F * sk;
         }
@@ -673,6 +707,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         healCd--;
         lightningCd--;
         if (burstTicks > 0) burstTicks--;
+        if (shieldOff > 0) shieldOff--;
+        if (shieldLock > 0) shieldLock--;
         if (diveImmune > 0) {
             diveImmune--;
             if (isOnGround() && diveImmune < 70) {
@@ -749,7 +785,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             baitTicks--;
             getNavigation().stop();
             getMoveControl().strafeTo(-0.15F, 0.4F * strafeDir);
-            if (!isUsingItem()) setCurrentHand(Hand.OFF_HAND);
+            if (!isUsingItem() && shieldOff <= 0) setCurrentHand(Hand.OFF_HAND);
             if (targetReady) baitArmed = true;
             else if (baitArmed) baitSawSwing = true; // they just committed a charged swing into the shield
             if (baitSawSwing || baitTicks == 0) {
@@ -1008,11 +1044,14 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             float f = (float) fallDistance;
             dmg += f <= 3 ? 4 * f : f <= 8 ? 12 + 2 * (f - 3) : 22 + (f - 8);
         }
+        if (maceSmash) dmg += densityBonus(weapon) * (float) fallDistance;
+        faceTarget(target);
         boolean hit = target.damage(world, src, dmg);
         if (hit) {
             if (target instanceof LivingEntity living) {
                 float kb = isSprinting() ? 0.9F : 0.45F;
-                living.takeKnockback(kb, MathHelper.sin(getYaw() * 0.017453292F), -MathHelper.cos(getYaw() * 0.017453292F));
+                // pushed straight away from the attacker, whatever way its body is turned
+                living.takeKnockback(kb, getX() - target.getX(), getZ() - target.getZ());
             }
             if (crit) sw.spawnParticles(ParticleTypes.CRIT, target.getX(), target.getBodyY(0.5), target.getZ(), 12, 0.3, 0.3, 0.3, 0.2);
             if (maceSmash) {
@@ -1024,6 +1063,30 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             onAttacking(target);
         }
         return hit;
+    }
+
+    /** Density: +0.5 damage per block fallen per level. */
+    private static float densityBonus(ItemStack weapon) {
+        for (var e : weapon.getEnchantments().getEnchantmentEntries())
+            if (e.getKey().getKey().map(k -> k.getValue().getPath().equals("density")).orElse(false)) return 0.5F * e.getIntValue();
+        return 0F;
+    }
+
+    /** Turn head and body to the target, so every hit visibly comes from the front. */
+    private void faceTarget(Entity target) {
+        double dx = target.getX() - getX(), dz = target.getZ() - getZ();
+        float yaw = (float) (MathHelper.atan2(dz, dx) * 57.2957795) - 90f;
+        setYaw(yaw);
+        setHeadYaw(yaw);
+        setBodyYaw(yaw);
+    }
+
+    /** Is this attacker in front of us (inside the shield's cover)? */
+    private boolean facing(Entity attacker) {
+        Vec3d look = getRotationVec(1f).multiply(1, 0, 1);
+        Vec3d to = attacker.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1);
+        if (look.lengthSquared() < 1.0E-4 || to.lengthSquared() < 1.0E-4) return true;
+        return look.normalize().dotProduct(to.normalize()) > 0;
     }
 
     private void detectTotemPop(LivingEntity t) {
@@ -1081,10 +1144,16 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
     private void maceDive(ServerWorld sw, LivingEntity t) {
         if (mace.isEmpty()) return;
+        // a real wind charge thrown at its own feet: it shows in the hand and gets used up
+        windCharges--;
+        equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.WIND_CHARGE));
+        swingHand(Hand.MAIN_HAND);
+        setPitch(90F);
+        sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_WIND_CHARGE_THROW, SoundCategory.HOSTILE, 0.8f, 1f);
         Vec3d d = t.getEntityPos().subtract(getEntityPos());
         double h = Math.max(0.1, d.horizontalLength());
         double speed = Math.min(0.9, h / 9.0);
-        setVelocity(d.x / h * speed, 1.45, d.z / h * speed);
+        setVelocity(d.x / h * speed, 1.15, d.z / h * speed); // about a wind charge jump: 6-7 blocks
         knockedBack = true;
         diving = true;
         diveImmune = 80;
@@ -1192,6 +1261,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         f.putBoolean("surrendered", surrendered);
         f.putInt("level", level);
         f.putInt("rank", rank);
+        f.putInt("wind", windCharges);
         BotLife.write(this, f);
         f.putInt("totems", totemStock);
         f.putInt("pearls", pearls);
@@ -1232,6 +1302,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         surrendered = f.getBoolean("surrendered", false);
         level = f.getInt("level", 0);
         rank = f.getInt("rank", 2);
+        windCharges = f.getInt("wind", 0);
         BotLife.read(this, f);
         totemStock = f.getInt("totems", 0);
         pearls = f.getInt("pearls", 0);

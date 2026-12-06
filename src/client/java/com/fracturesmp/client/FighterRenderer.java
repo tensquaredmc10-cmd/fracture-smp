@@ -34,6 +34,26 @@ public class FighterRenderer extends BipedEntityRenderer<FighterEntity, PlayerEn
                     null, null, net.minecraft.entity.player.PlayerSkinType.WIDE, false);
         }
         state.capeVisible = false;
+        // Spear charge: show the couched-spear pose while the fighter holds "use" with a spear.
+        if (entity.isUsingItem() && FighterEntity.isSpear(entity.getActiveItem())) {
+            net.minecraft.client.render.entity.model.BipedEntityModel.ArmPose pose = SPEAR_POSE;
+            boolean rightHanded = entity.getMainArm() == net.minecraft.util.Arm.RIGHT;
+            boolean main = entity.getActiveHand() == net.minecraft.util.Hand.MAIN_HAND;
+            if (main == rightHanded) state.rightArmPose = pose;
+            else state.leftArmPose = pose;
+        }
+    }
+
+    private static final net.minecraft.client.render.entity.model.BipedEntityModel.ArmPose SPEAR_POSE = spearPose();
+
+    private static net.minecraft.client.render.entity.model.BipedEntityModel.ArmPose spearPose() {
+        for (String n : new String[]{"SPEAR", "THROW_SPEAR", "ITEM"}) {
+            try {
+                return net.minecraft.client.render.entity.model.BipedEntityModel.ArmPose.valueOf(n);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        return net.minecraft.client.render.entity.model.BipedEntityModel.ArmPose.ITEM;
     }
 
     @Override

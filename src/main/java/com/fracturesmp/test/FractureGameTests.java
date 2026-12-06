@@ -255,6 +255,39 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Shield stun works on fighters: an axe hit on their raised shield is blocked and knocks the shield down. */
+    @GameTest(maxTicks = 100, environment = "fracture:bots")
+    public void botShieldStun(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos o = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        for (int cx = (o.getX() >> 4) - 1; cx <= (o.getX() >> 4) + 1; cx++)
+            for (int cz = (o.getZ() >> 4) - 1; cz <= (o.getZ() >> 4) + 1; cz++) w.setChunkForced(cx, cz, true);
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity blocker = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        blocker.setup("raider", "elite", "sword_shield", true, false, 3, 3, null, state);
+        FighterEntity axer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 2));
+        axer.setup("raider", "elite", "sword", true, false, 3, 3, null, state);
+        axer.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.IRON_AXE));
+        blocker.equipStack(net.minecraft.entity.EquipmentSlot.OFFHAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.SHIELD));
+        blocker.setYaw(0F); blocker.setHeadYaw(0F); blocker.setBodyYaw(0F); // facing +z, toward the axe
+        blocker.setCurrentHand(net.minecraft.util.Hand.OFF_HAND);
+        ctx.waitAndRun(10, () -> {
+            blocker.setYaw(0F); blocker.setHeadYaw(0F); blocker.setBodyYaw(0F);
+            if (!blocker.isUsingItem()) blocker.setCurrentHand(net.minecraft.util.Hand.OFF_HAND);
+        });
+        ctx.waitAndRun(20, () -> {
+            blocker.setYaw(0F); blocker.setHeadYaw(0F); blocker.setBodyYaw(0F);
+            ctx.assertTrue(blocker.isBlocking(), "the fighter should be blocking before the axe hit");
+            float hp = blocker.getHealth();
+            boolean hurt = blocker.damage(w, w.getDamageSources().mobAttack(axer), 6F);
+            ctx.assertTrue(!hurt && blocker.getHealth() == hp, "the axe hit on the shield should be blocked");
+            ctx.assertTrue(!blocker.isUsingItem(), "the shield should be knocked down");
+            blocker.discard(); axer.discard();
+            ctx.complete();
+        });
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(maxTicks = 20)
     public void ranksAndTotems(TestContext ctx) {
