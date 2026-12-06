@@ -585,7 +585,9 @@ public final class BotLife {
             st.lootTarget = findLoot(f, sw, 16);
         }
         if (st.lootTarget != null && st.lootTarget.isAlive()) {
-            f.getNavigation().startMovingTo(st.lootTarget, 1.0);
+            // the last couple of blocks: step right onto it (path-finding stops a little short)
+            if (f.squaredDistanceTo(st.lootTarget) < 6) f.getMoveControl().moveTo(st.lootTarget.getX(), st.lootTarget.getY(), st.lootTarget.getZ(), 1.0);
+            else f.getNavigation().startMovingTo(st.lootTarget, 1.0);
             return;
         }
         st.lootTarget = null;
