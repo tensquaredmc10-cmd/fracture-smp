@@ -448,7 +448,7 @@ public final class BotLife {
         if (away.lengthSquared() < 1.0E-4) away = new Vec3d(1, 0, 0);
         Vec3d to = f.getPos().add(away.normalize().multiply(10));
         f.setSprinting(true);
-        f.getNavigation().startMovingTo(to.x, to.y, to.z, 1.3);
+        f.getNavigation().startMovingTo(to.x, to.y, to.z, 1.04);
     }
 
     private static void web(FighterEntity f, ServerWorld sw, LivingEntity t) {
@@ -580,7 +580,7 @@ public final class BotLife {
             st.lootTarget = findLoot(f, sw, 16);
         }
         if (st.lootTarget != null && st.lootTarget.isAlive()) {
-            f.getNavigation().startMovingTo(st.lootTarget, 1.1);
+            f.getNavigation().startMovingTo(st.lootTarget, 1.0);
             return;
         }
         st.lootTarget = null;

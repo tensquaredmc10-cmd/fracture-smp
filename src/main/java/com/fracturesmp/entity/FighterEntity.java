@@ -134,7 +134,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     public static DefaultAttributeContainer.Builder createAttributes() {
         return HostileEntity.createHostileAttributes()
                 .add(EntityAttributes.GENERIC_MAX_HEALTH, 20.0)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.33)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.275)
                 .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 1.0)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0);
     }
@@ -589,7 +589,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             getMoveControl().strafeTo(-0.45F, (0.3F + 0.3F * sk) * strafeDir);
         } else if (dist > 2.8) {
             if (sprintBack <= 0) setSprinting(true);
-            getNavigation().startMovingTo(t, 1.1 + 0.15 * sk);
+            getNavigation().startMovingTo(t, 1.0 + 0.04 * sk); // sprinting bots run at player sprint speed
         } else {
             getNavigation().stop();
             if (--strafeSwitch <= 0) {
