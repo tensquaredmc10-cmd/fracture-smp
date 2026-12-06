@@ -151,7 +151,7 @@ public final class StoryDirector {
     private static void autoAssist(ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step, String type) {
         switch (type) {
             case "title", "chat", "wait" -> s.timer = 1_000_000;
-            case "dialogue", "ending_select" -> {
+            case "dialogue", "ending_select", "revive" -> {
                 if (dialogueSent && pendingChoice == Integer.MIN_VALUE)
                     pendingChoice = shownChoices.isEmpty() ? -1 : (autopilot == 1 ? 0 : shownChoices.size() - 1);
             }
@@ -311,7 +311,7 @@ public final class StoryDirector {
                 String hint = Json.str(step, "intro", "");
                 if (!hint.isEmpty()) hero.sendMessage(Text.literal(hint).formatted(Formatting.GOLD), false);
             }
-            case "dialogue", "ending_select" -> sendDialogue(server, s, step, type);
+            case "dialogue", "ending_select", "revive" -> sendDialogue(server, s, step, type);
             default -> {
             }
         }
@@ -361,6 +361,7 @@ public final class StoryDirector {
                 return null;
             case "dialogue":
             case "ending_select":
+            case "revive":
                 return updateDialogue(server, s, step, type);
             case "fight":
                 return updateFight(server, w, s, hero, step);
@@ -447,6 +448,27 @@ public final class StoryDirector {
                 ch.add("do", d);
                 source.add(ch);
             }
+        } else if ("revive".equals(type)) {
+            // The Forge can bring back exactly one fallen character, once per playthrough.
+            if (!s.flags.contains("_forge_revived")) {
+                java.util.List<String> fallen = new java.util.ArrayList<>(s.dead);
+                java.util.Collections.sort(fallen);
+                int n = 0;
+                for (String who : fallen) {
+                    if (n >= 7 || Characters.generic(who) || "smith".equals(who) || !s.flags.contains("met_" + who)) continue;
+                    JsonObject ch = new JsonObject();
+                    ch.addProperty("text", "Bring back " + Characters.name(who) + ".");
+                    JsonArray d = new JsonArray();
+                    d.add("revive:" + who);
+                    ch.add("do", d);
+                    source.add(ch);
+                    n++;
+                }
+            }
+            JsonObject rest = new JsonObject();
+            rest.addProperty("text", source.isEmpty() ? "There's no one to bring back." : "Let the dead rest.");
+            rest.add("do", new JsonArray());
+            source.add(rest);
         } else {
             source = Json.arr(step, "choices");
         }

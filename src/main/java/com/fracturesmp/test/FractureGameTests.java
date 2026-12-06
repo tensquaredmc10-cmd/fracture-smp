@@ -322,6 +322,21 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** The Forge revives exactly one fallen character, once. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    public void forgeReviveOnce(TestContext ctx) {
+        StoryState s = StoryState.get(ctx.getWorld().getServer());
+        java.util.Set<String> oldDead = new java.util.HashSet<>(s.dead);
+        java.util.Set<String> oldFlags = new java.util.HashSet<>(s.flags);
+        s.dead.add("ivy"); s.dead.add("orrin");
+        s.flags.remove("_forge_revived");
+        com.fracturesmp.story.Ops.run(ctx.getWorld().getServer(), s, java.util.List.of("revive:ivy", "revive:orrin"));
+        boolean ok = s.alive("ivy") && !s.alive("orrin") && s.flags.contains("_forge_revived");
+        s.dead.clear(); s.dead.addAll(oldDead); s.flags.clear(); s.flags.addAll(oldFlags);
+        ctx.assertTrue(ok, "exactly one revive expected");
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(maxTicks = 20)
     public void ranksAndTotems(TestContext ctx) {

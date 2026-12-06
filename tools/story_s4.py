@@ -345,6 +345,10 @@ def arc20():
         dialogue("smith", ["...Nobody has ever won. Not in six resets.",
                            "The hammer. The anvil. The switch for every world that will ever be. They answer to you now.",
                            "Decide what happens to my server. Forever."]),
+        {"type": "revive", "speaker": "smith",
+         "lines": ["Before you choose. The anvil owes the winner one thing.",
+                   "It can forge anything. Even someone who's gone. But only once, and only one.",
+                   "Name a name."]},
         ending_select("you", ["The hammer. The anvil. Every world that ever was, and every one that could be.",
                               "Choose the fate of Untraceable. Forever."]),
     ])
