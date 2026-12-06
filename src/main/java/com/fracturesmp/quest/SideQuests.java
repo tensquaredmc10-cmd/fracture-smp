@@ -186,6 +186,7 @@ public final class SideQuests {
     }
 
     private static void send(ServerPlayerEntity player, String speaker, JsonArray lines, JsonArray choices, int offset) {
+        com.fracturesmp.story.StoryState.get(player.getServer()).flags.add("met_" + speaker); // for the Codex
         JsonObject payload = new JsonObject();
         payload.addProperty("name", Characters.name(speaker));
         payload.addProperty("skin", Characters.skin(speaker));

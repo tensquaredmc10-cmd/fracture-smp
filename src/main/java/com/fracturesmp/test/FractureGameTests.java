@@ -340,6 +340,20 @@ public class FractureGameTests implements FabricGameTest {
         });
     }
 
+    /** The Codex writes pages; death messages use the plain name (no rank tag). */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    public void codexAndDeathNames(TestContext ctx) {
+        var server = ctx.getWorld().getServer();
+        StoryState state = StoryState.get(server);
+        ctx.assertTrue(!com.fracturesmp.story.Codex.pages(server).isEmpty(), "the Codex should always have a title page");
+        FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(1, 1, 1));
+        f.setup("talon", "champion", "sword", true, false, 3, 2, null, state);
+        String plain = f.plainName().getString();
+        ctx.assertTrue(!plain.contains("[") && plain.contains("Talon"), "plain name should be 'Talon', was '" + plain + "'");
+        f.discard();
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
     public void ranksAndTotems(TestContext ctx) {

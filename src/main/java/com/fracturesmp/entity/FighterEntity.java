@@ -184,6 +184,19 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
     // ------------------------------------------------------------------ setup
 
+    /** The fighter's name without the [rank] tag in front. */
+    public net.minecraft.text.Text plainName() {
+        net.minecraft.text.Text n = getCustomName();
+        if (n == null) return getName();
+        java.util.List<net.minecraft.text.Text> parts = n.getSiblings();
+        if (parts.size() >= 2 && parts.get(0).getString().startsWith("[")) {
+            net.minecraft.text.MutableText out = net.minecraft.text.Text.empty();
+            for (int i = 1; i < parts.size(); i++) out.append(parts.get(i));
+            return out;
+        }
+        return n;
+    }
+
     /** The rank tag shown over a fighter: their real PvP skill, not their gear. */
     public net.minecraft.text.MutableText rankTag() {
         return com.fracturesmp.story.Ranks.tag(rank);
@@ -708,7 +721,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     }
 
     private boolean valid(LivingEntity e) {
-        if (e instanceof PlayerEntity p) return hostile && !p.isSpectator() && !p.isCreative();
+        if (e instanceof PlayerEntity p) return hostile && !p.isSpectator() && !p.isCreative() && !com.fracturesmp.story.Cinema.playing();
         if (e instanceof FighterEntity f) return !f.passive && !f.surrendered && f.hostile != this.hostile;
         return false;
     }

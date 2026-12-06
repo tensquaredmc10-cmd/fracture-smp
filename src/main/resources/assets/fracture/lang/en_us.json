@@ -14,5 +14,7 @@
   "item.fracture.railgun_part": "Railgun Part",
   "item.fracture.crown_ledger": "The Crown Ledger",
   "item.fracture.ember_key": "Ember Key",
-  "item.fracture.forge_heart": "Heart of the First Forge"
+  "item.fracture.forge_heart": "Heart of the First Forge",
+  "item.fracture.codex": "The Untraceable Codex",
+  "entity.fracture.camera": "Camera"
 }

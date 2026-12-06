@@ -237,6 +237,9 @@ public final class StoryDirector {
                 if (r.chest != null) s.secrets.add(sec);
             }
             case "fight" -> spawnFight(server, w, s, hero, step);
+            case "cutscene" -> {
+                if (!testing()) Cinema.start(server, w, s, hero, step);
+            }
             case "battle" -> Battles.enter(server, w, s, hero, step, resolve(w, s, step, hero));
             case "npc" -> {
                 BlockPos c = resolve(w, s, step, hero);
@@ -303,6 +306,8 @@ public final class StoryDirector {
                 return s.timer >= Json.num(step, "pause", 50) ? -1 : null;
             case "wait":
                 return s.timer >= Json.num(step, "ticks", 100) ? -1 : null;
+            case "cutscene":
+                return Cinema.playing() ? null : -1;
             case "label":
             case "build":
             case "secret":
@@ -584,6 +589,7 @@ public final class StoryDirector {
 
     /** Whoever is talking should be standing there: if they aren't nearby, they walk in and stay for the conversation. */
     static void ensureSpeaker(MinecraftServer server, StoryState s, String who) {
+        if (who != null && !who.isEmpty()) s.flags.add("met_" + who); // for the Codex
         if (who == null || who.isEmpty() || NO_BODY.contains(who) || !s.alive(who)) return;
         ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
         if (hero == null) return;
@@ -935,6 +941,7 @@ public final class StoryDirector {
         com.fracturesmp.quest.QuestState.get(server).clear();
         s.started = true;
         s.hero = hero.getUuid();
+        hero.giveItemStack(new net.minecraft.item.ItemStack(com.fracturesmp.item.ModItems.CODEX));
         s.anchor = anchor;
         s.markDirty();
         go(s, 0);

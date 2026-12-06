@@ -24,7 +24,9 @@ public final class StoryEvents {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity.getServer() == null) return;
             if (entity instanceof FighterEntity f) {
-                // Death message in chat, exactly like a player's ("X was slain by You using [Sword]").
+                // Death message in chat, exactly like a player's: "Talon was slain by Steve using [Diamond Sword]"
+                // (the name without the rank tag, the killer by their player name)
+                f.setCustomName(f.plainName());
                 entity.getServer().getPlayerManager().broadcast(f.getDamageTracker().getDeathMessage(), false);
                 Ranks.onKill(entity.getServer(), f, source.getAttacker());
                 if (f.hostile && source.getAttacker() instanceof net.minecraft.server.network.ServerPlayerEntity) com.fracturesmp.shop.DailyQuests.onKill(entity.getServer());

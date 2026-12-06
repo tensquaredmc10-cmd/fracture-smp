@@ -29,6 +29,9 @@ public class FractureMod implements ModInitializer {
         ModItems.register();
 
         PayloadTypeRegistry.playS2C().register(DialoguePayload.ID, DialoguePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(com.fracturesmp.net.CinemaPayload.ID, com.fracturesmp.net.CinemaPayload.CODEC);
+        com.fracturesmp.story.Cinema.register();
+        com.fracturesmp.story.WorldEvents.register();
         PayloadTypeRegistry.playC2S().register(ChoicePayload.ID, ChoicePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ChoicePayload.ID, (payload, context) ->
                 context.server().execute(() -> StoryDirector.onChoice(context.player(), payload.index())));
