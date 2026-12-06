@@ -194,6 +194,234 @@
   {
    "type": "title",
    "text": "",
+   "sub": "Ashfall 17.1: The Cinder Road",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The Ashborn are burning their way west. Stop them on the road."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "ashfall_1",
+   "size": 16,
+   "style": "ash",
+   "region": [
+    4017,
+    701
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Cinder Road",
+   "radius": 12,
+   "height": 8,
+   "place": "ashfall_1"
+  },
+  {
+   "type": "battle",
+   "name": "The Cinder Road",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "ashborn",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "axe",
+     "weight": 2
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 32,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "ashfall_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Ashfall 17.2: The Kiln",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Their kiln makes the fire that falls from the sky. Take it."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "ashfall_2",
+   "size": 16,
+   "style": "ash",
+   "region": [
+    3530,
+    608
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Kiln",
+   "radius": 12,
+   "height": 8,
+   "place": "ashfall_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Kiln",
+   "mode": "capture",
+   "army": [
+    {
+     "char": "ashborn",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "axe",
+     "weight": 2
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 80,
+   "radius": 6,
+   "allies": [],
+   "hint": "Clear the flag and stand on it until it is yours (80 s).",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "ashfall_2"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Ashfall 17.3: The Pyre Captain",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Kesh's pyre captain leads the next wave. Cut her down."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "ashfall_3",
+   "size": 16,
+   "style": "ash",
+   "region": [
+    3685,
+    255
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Pyre Captain",
+   "radius": 12,
+   "height": 8,
+   "place": "ashfall_3"
+  },
+  {
+   "type": "battle",
+   "name": "The Pyre Captain",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "ashborn",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "axe",
+     "weight": 2
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 34,
+   "maxAlive": 9,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Cut through the army and kill their commander.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "ashborn",
+    "tier": "champion",
+    "kit": "axe",
+    "name": "Pyre Captain Ilsa"
+   },
+   "place": "ashfall_3"
+  },
+  {
+   "type": "title",
+   "text": "",
    "sub": "Chapter 17.3: The Caldera",
    "pause": 60
   },

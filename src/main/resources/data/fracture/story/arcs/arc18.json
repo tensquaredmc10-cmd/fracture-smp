@@ -282,6 +282,142 @@
   {
    "type": "title",
    "text": "",
+   "sub": "Black Mass 18.1: Candles",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The Choir is holding a mass in the dark. Break it up."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "mass_1",
+   "size": 16,
+   "style": "core",
+   "region": [
+    2707,
+    -334
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Candles",
+   "radius": 12,
+   "height": 8,
+   "place": "mass_1"
+  },
+  {
+   "type": "battle",
+   "name": "Candles",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "chorister",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 130,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 130 seconds against endless waves.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "mass_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Black Mass 18.2: The Bell Tower",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Their bell calls more of them every time it rings. Take the tower."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "mass_2",
+   "size": 16,
+   "style": "ash",
+   "region": [
+    2941,
+    -596
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Bell Tower",
+   "radius": 12,
+   "height": 8,
+   "place": "mass_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Bell Tower",
+   "mode": "capture",
+   "army": [
+    {
+     "char": "chorister",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "potion",
+     "weight": 2
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 80,
+   "radius": 6,
+   "allies": [],
+   "hint": "Clear the flag and stand on it until it is yours (80 s).",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "mass_2"
+  },
+  {
+   "type": "title",
+   "text": "",
    "sub": "Chapter 18.4: The Remnant Gathers",
    "pause": 60
   },

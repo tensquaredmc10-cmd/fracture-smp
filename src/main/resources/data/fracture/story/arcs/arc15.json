@@ -233,6 +233,158 @@
   {
    "type": "title",
    "text": "",
+   "sub": "Riot 15.1: Ink and Fire",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "wren",
+   "lines": [
+    "The paper city is rioting. The enforcers are coming down hard."
+   ],
+   "choices": [],
+   "if": "alive:wren"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The paper city is rioting. The enforcers are coming down hard."
+   ],
+   "if": "dead:wren"
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "riot_1",
+   "size": 16,
+   "style": "law",
+   "region": [
+    3933,
+    -311
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Ink and Fire",
+   "radius": 12,
+   "height": 8,
+   "place": "riot_1"
+  },
+  {
+   "type": "battle",
+   "name": "Ink and Fire",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "ledger_guard",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 120 seconds against endless waves.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "riot_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Riot 15.2: The Clerk Captain",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Their clerk-captain is coordinating the crackdown. End it."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "riot_2",
+   "size": 16,
+   "style": "law",
+   "region": [
+    3540,
+    -604
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Clerk Captain",
+   "radius": 12,
+   "height": 8,
+   "place": "riot_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Clerk Captain",
+   "mode": "commander",
+   "army": [
+    {
+     "char": "ledger_guard",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Cut through the army and kill their commander.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "commander": {
+    "char": "ledger_guard",
+    "tier": "champion",
+    "kit": "sword_shield",
+    "name": "Clerk-Captain Marsh"
+   },
+   "place": "riot_2"
+  },
+  {
+   "type": "title",
+   "text": "",
    "sub": "Chapter 15.3: The Registrar",
    "pause": 60
   },

@@ -445,6 +445,153 @@
   {
    "type": "title",
    "text": "",
+   "sub": "Sweep 14.1: Papers, Please",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "old_tomas",
+   "lines": [
+    "Enforcers are dragging people out of their homes.",
+    "Not on my watch."
+   ],
+   "choices": [],
+   "if": "alive:old_tomas"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Not on my watch."
+   ],
+   "if": "dead:old_tomas"
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "sweep_1",
+   "size": 16,
+   "style": "law",
+   "region": [
+    3387,
+    173
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Papers, Please",
+   "radius": 12,
+   "height": 8,
+   "place": "sweep_1"
+  },
+  {
+   "type": "battle",
+   "name": "Papers, Please",
+   "mode": "annihilate",
+   "army": [
+    {
+     "char": "ledger_guard",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 26,
+   "maxAlive": 7,
+   "seconds": 120,
+   "radius": 6,
+   "allies": [],
+   "hint": "Destroy the whole army. They will keep coming.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "sweep_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Sweep 14.2: The Census Square",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:They're registering people at sword-point in the square. Hold it until the crowd escapes."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "sweep_2",
+   "size": 16,
+   "style": "law",
+   "region": [
+    2913,
+    -21
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Census Square",
+   "radius": 12,
+   "height": 8,
+   "place": "sweep_2"
+  },
+  {
+   "type": "battle",
+   "name": "The Census Square",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "ledger_guard",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 100,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 100 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "sweep_2"
+  },
+  {
+   "type": "title",
+   "text": "",
    "sub": "Chapter 14.4: The Ledger's Shadow",
    "pause": 60
   },
