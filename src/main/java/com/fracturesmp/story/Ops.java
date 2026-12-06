@@ -187,7 +187,7 @@ public final class Ops {
         StoryDirector.ensureSpeaker(server, s, who);
         ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
         if (hero != null) {
-            ServerWorld w = (ServerWorld) hero.getWorld();
+            ServerWorld w = (ServerWorld) hero.getEntityWorld();
             w.playSound(null, hero.getX(), hero.getY(), hero.getZ(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.PLAYERS, 1.2f, 0.6f);
             w.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, hero.getX(), hero.getY() + 1, hero.getZ(), 80, 2, 1.5, 2, 0.4);
         }

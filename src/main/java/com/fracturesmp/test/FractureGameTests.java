@@ -323,7 +323,7 @@ public class FractureGameTests {
     }
 
     /** The Forge revives exactly one fallen character, once. */
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    @GameTest(maxTicks = 20)
     public void forgeReviveOnce(TestContext ctx) {
         StoryState s = StoryState.get(ctx.getWorld().getServer());
         java.util.Set<String> oldDead = new java.util.HashSet<>(s.dead);
