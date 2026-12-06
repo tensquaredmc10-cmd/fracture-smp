@@ -33,6 +33,7 @@ public class FractureMod implements ModInitializer {
         com.fracturesmp.story.Cinema.register();
         com.fracturesmp.story.WorldEvents.register();
         com.fracturesmp.story.GodFight.register();
+        com.fracturesmp.story.ForgeSmith.register();
         PayloadTypeRegistry.playC2S().register(ChoicePayload.ID, ChoicePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ChoicePayload.ID, (payload, context) ->
                 context.server().execute(() -> StoryDirector.onChoice(context.player(), payload.index())));

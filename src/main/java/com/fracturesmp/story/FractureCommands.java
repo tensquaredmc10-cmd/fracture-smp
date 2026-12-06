@@ -20,6 +20,11 @@ public final class FractureCommands {
                     return 1;
                 })));
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
+                CommandManager.literal("forge").executes(ctx -> {
+                    ForgeSmith.travel(ctx.getSource().getPlayerOrThrow());
+                    return 1;
+                })));
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
                 CommandManager.literal("quests")
                         .executes(ctx -> {
                             com.fracturesmp.quest.SideQuests.list(ctx.getSource().getPlayerOrThrow());

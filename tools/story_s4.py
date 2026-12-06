@@ -349,6 +349,7 @@ def arc20():
          "lines": ["Before you choose. The anvil owes the winner one thing.",
                    "It can forge anything. Even someone who's gone. But only once, and only one.",
                    "Name a name."]},
+        do("msg:The anvil at the Forge is yours now. Bring it an enchanted book in your off-hand and it will forge what the rules forbid. /forge brings you back here."),
         ending_select("you", ["The hammer. The anvil. Every world that ever was, and every one that could be.",
                               "Choose the fate of Untraceable. Forever."]),
     ])

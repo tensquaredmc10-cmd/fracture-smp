@@ -33,15 +33,18 @@ public class OrbitalMarkerItem extends Item {
             Abilities.warn(user, "The cannon needs 64 TNT loaded.");
             return TypedActionResult.fail(stack);
         }
-        HitResult hr = user.raycast(200, 0f, false);
+        boolean forged = com.fracturesmp.story.ForgeSmith.forgedOsc(stack);
+        int range = forged ? 400 : 200;
+        HitResult hr = user.raycast(range, 0f, false);
         if (hr.getType() != HitResult.Type.BLOCK) {
-            Abilities.warn(user, "No target in range (200 blocks).");
+            Abilities.warn(user, "No target in range (" + range + " blocks).");
             return TypedActionResult.fail(stack);
         }
         Abilities.take(user, Items.TNT, 64);
-        Strikes.orbital(sw, ((BlockHitResult) hr).getBlockPos().up().toCenterPos(), user);
+        if (forged) Strikes.annihilate(sw, ((BlockHitResult) hr).getBlockPos().up().toCenterPos(), user);
+        else Strikes.orbital(sw, ((BlockHitResult) hr).getBlockPos().up().toCenterPos(), user);
         sw.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1f, 0.6f);
-        user.getItemCooldownManager().set(this, 20 * 300);
+        user.getItemCooldownManager().set(this, 20 * (forged ? 600 : 300));
         StoryState s = StoryState.get(sw.getServer());
         if (s.started && !s.finished) {
             s.fear = Math.min(100, s.fear + 5);
@@ -52,6 +55,12 @@ public class OrbitalMarkerItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
+        if (com.fracturesmp.story.ForgeSmith.forgedOsc(stack)) {
+            tooltip.add(Text.literal("Marks a target up to 400 blocks away").formatted(Formatting.GRAY));
+            tooltip.add(Text.literal("Bores to bedrock, then levels everything around it").formatted(Formatting.DARK_RED));
+            tooltip.add(Text.literal("Costs 64 TNT. 10 minute cooldown.").formatted(Formatting.DARK_GRAY));
+            return;
+        }
         tooltip.add(Text.literal("Marks a target up to 200 blocks away").formatted(Formatting.GRAY));
         tooltip.add(Text.literal("Costs 64 TNT. 5 minute cooldown.").formatted(Formatting.DARK_GRAY));
     }

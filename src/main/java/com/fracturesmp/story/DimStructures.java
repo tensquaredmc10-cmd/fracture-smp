@@ -457,6 +457,7 @@ public final class DimStructures {
                 set(w, c.add(x, 0, z), Blocks.SOUL_SOIL);
                 set(w, c.add(x, 1, z), Blocks.SOUL_FIRE);
             }
+        set(w, c.add(0, 0, 12), Blocks.ANVIL); // the smithing anvil: what the rules won't allow
         r.center = c;
         r.top = c.add(0, 0, 22);
     }
