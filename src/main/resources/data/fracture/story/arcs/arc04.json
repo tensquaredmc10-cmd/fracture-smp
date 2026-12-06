@@ -237,6 +237,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "undervault",
+     "from": [
+      -6,
+      3,
+      0
+     ],
+     "to": [
+      0,
+      3,
+      -6
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "Under the world, the doors are older than the walls."
+    },
+    {
+     "place": "undervault",
+     "from": [
+      0,
+      3,
+      -6
+     ],
+     "to": [
+      6,
+      2,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Find the Undervault shaft north of spawn, then climb down",
    "radius": 10,
@@ -416,6 +461,51 @@
     0,
     -34,
     45
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "dark_hall",
+     "from": [
+      -6,
+      2,
+      0
+     ],
+     "to": [
+      0,
+      2,
+      -6
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 60,
+     "text": "Someone has been living down here."
+    },
+    {
+     "place": "dark_hall",
+     "from": [
+      0,
+      2,
+      -6
+     ],
+     "to": [
+      6,
+      1,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 60,
+     "text": ""
+    }
    ]
   },
   {

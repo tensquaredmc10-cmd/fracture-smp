@@ -1,0 +1,318 @@
+{
+ "title": "The Seam",
+ "region": [
+  4500,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 19",
+   "sub": "The Seam",
+   "pause": 80
+  },
+  {
+   "type": "do",
+   "do": [
+    "quake:200",
+    "lightning:hero:6"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 19.1: Where the World Tears",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "glitch",
+   "name": "seam",
+   "size": 14,
+   "style": "edge",
+   "at": [
+    -175,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "seam",
+     "from": [
+      -36,
+      26,
+      -36
+     ],
+     "to": [
+      36,
+      26,
+      -36
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 110,
+     "text": "The Seam."
+    },
+    {
+     "place": "seam",
+     "from": [
+      36,
+      15,
+      18
+     ],
+     "to": [
+      12,
+      4,
+      12
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 110,
+     "text": "The world stops making sense here."
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Travel east to the Seam",
+   "radius": 14,
+   "height": 8,
+   "place": "seam"
+  },
+  {
+   "type": "do",
+   "do": [
+    "lightning:seam:10"
+   ]
+  },
+  {
+   "type": "battle",
+   "name": "The Seam Wardens",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "seam_warden",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "weight": 2
+    },
+    {
+     "char": "seam_warden",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    },
+    {
+     "char": "seam_warden",
+     "tier": "champion",
+     "kit": "spear",
+     "weight": 1
+    }
+   ],
+   "total": 26,
+   "maxAlive": 7,
+   "seconds": 110,
+   "radius": 6,
+   "allies": [
+    {
+     "char": "remnant",
+     "tier": "elite",
+     "kit": "sword",
+     "if": "flag:remnant_trusted"
+    },
+    {
+     "char": "remnant",
+     "tier": "elite",
+     "kit": "crossbow",
+     "if": "flag:remnant_trusted"
+    }
+   ],
+   "hint": "Hold the tear open while the Remnant crosses.",
+   "win": [],
+   "perWave": 3,
+   "ring": 20,
+   "place": "seam"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 19.2: Wren's Choice",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "wren",
+   "lines": [
+    "I came to stop you. The Ledger says you're the last unfinished name.",
+    "...But I read the books you copied. I was crossed out too. Four resets ago.",
+    "I don't want to write anymore. I want to see who's holding the pen."
+   ],
+   "choices": [
+    {
+     "text": "Come with me.",
+     "do": [
+      "trust:wren:+10",
+      "flag:wren_with_you"
+     ]
+    },
+    {
+     "text": "Go home, Wren.",
+     "do": []
+    }
+   ],
+   "if": "alive:wren && trust:wren>=10"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "wren",
+     "tier": "champion",
+     "kit": "potion",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Wren came to finish the Ledger's work.",
+   "win": [],
+   "if": "alive:wren && trust:wren<10",
+   "place": "seam"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 19.3: Through the Seam",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "tower",
+   "name": "seam_spire",
+   "size": 8,
+   "style": "spawn",
+   "at": [
+    -130,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Climb the spire at the heart of the Seam",
+   "radius": 6,
+   "height": 24,
+   "place": "seam_spire"
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "seam_spire",
+     "from": [
+      -20,
+      30,
+      -30
+     ],
+     "to": [
+      20,
+      40,
+      -10
+     ],
+     "look": [
+      80,
+      30,
+      0
+     ],
+     "ticks": 140,
+     "text": "Beyond the Seam, something enormous is glowing."
+    },
+    {
+     "place": "seam_spire",
+     "from": [
+      10,
+      34,
+      0
+     ],
+     "to": [
+      30,
+      36,
+      0
+     ],
+     "look": [
+      120,
+      30,
+      0
+     ],
+     "ticks": 120,
+     "text": "A hammer the size of a mountain, rising and falling."
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "That's it. That's the Forge.",
+    "Every reset. Every world. Made there."
+   ],
+   "choices": []
+  },
+  {
+   "type": "secret",
+   "name": "Seam Relic",
+   "structure": "ruin",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#21",
+    "minecraft:totem_of_undying"
+   ],
+   "do": [
+    "page:21"
+   ],
+   "place": "seam",
+   "offset": [
+    -12,
+    0,
+    12
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "rift",
+   "name": "forge_rift",
+   "size": 10,
+   "style": "spawn",
+   "place": "seam_spire",
+   "offset": [
+    0,
+    0,
+    12
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Step into the rift at the foot of the spire",
+   "radius": 3,
+   "height": 8,
+   "place": "forge_rift"
+  }
+ ]
+}

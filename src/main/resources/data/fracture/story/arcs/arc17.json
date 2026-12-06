@@ -1,0 +1,346 @@
+{
+ "title": "Ashborn",
+ "region": [
+  3800,
+  520
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 17",
+   "sub": "Ashborn",
+   "pause": 80
+  },
+  {
+   "type": "do",
+   "do": [
+    "meteors:hero:6",
+    "quake:100"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 17.1: Falling Fire",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Fire falls from the sky over the eastern hills."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "ash_camp",
+   "size": 12,
+   "style": "ash",
+   "at": [
+    -170,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "ash_camp",
+     "from": [
+      -30,
+      20,
+      -30
+     ],
+     "to": [
+      30,
+      20,
+      -30
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "The Ashborn."
+    },
+    {
+     "place": "ash_camp",
+     "from": [
+      30,
+      12,
+      15
+     ],
+     "to": [
+      10,
+      4,
+      10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "They burn so something will notice them."
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Reach the Ashborn camp in the burning hills",
+   "radius": 12,
+   "height": 8,
+   "place": "ash_camp"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kesh",
+   "lines": [
+    "You're the one who remembers. The Smith remembers too, you know.",
+    "It forged this world. It will forge the next. We just want it to forge it HOT.",
+    "Join us. Burn with us. Or burn anyway."
+   ],
+   "choices": [
+    {
+     "text": "Show me what you're planning.",
+     "do": [
+      "trust:kesh:+5",
+      "flag:kesh_listened"
+     ]
+    },
+    {
+     "text": "No.",
+     "do": [
+      "trust:kesh:-10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 17.2: The Burning Town",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "burning_town",
+   "size": 12,
+   "style": "spawn",
+   "at": [
+    -180,
+    0,
+    -175
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "burn:burning_town:16"
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Save the town the Ashborn set on fire",
+   "radius": 12,
+   "height": 8,
+   "place": "burning_town"
+  },
+  {
+   "type": "battle",
+   "name": "The Burning Town",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "tnt",
+     "weight": 1
+    },
+    {
+     "char": "ashborn",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "weight": 2
+    }
+   ],
+   "total": 24,
+   "maxAlive": 7,
+   "seconds": 100,
+   "radius": 6,
+   "allies": [
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "if": "flag:neris_ally"
+    }
+   ],
+   "hint": "Hold the town until the Ashborn break.",
+   "win": [],
+   "perWave": 3,
+   "ring": 20,
+   "place": "burning_town"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 17.3: The Caldera",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "crater",
+   "name": "caldera",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    170,
+    0,
+    165
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Climb to the caldera where Kesh holds his rite",
+   "radius": 10,
+   "height": 8,
+   "place": "caldera"
+  },
+  {
+   "type": "do",
+   "do": [
+    "meteors:caldera:8",
+    "quake:80"
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "caldera",
+     "from": [
+      -10,
+      8,
+      0
+     ],
+     "to": [
+      0,
+      8,
+      -10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "Kesh of the Ashborn."
+    },
+    {
+     "place": "caldera",
+     "from": [
+      0,
+      8,
+      -10
+     ],
+     "to": [
+      10,
+      7,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "kesh",
+     "tier": "champion",
+     "kit": "axe",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Kesh fights in the fire. Bring fire resistance.",
+   "win": [],
+   "place": "caldera"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kesh",
+   "lines": [
+    "...It didn't notice. It never notices us. It only ever noticed YOU.",
+    "Go ask the Choir. They sing to it. Maybe it answers songs."
+   ],
+   "choices": [
+    {
+     "text": "Your fire's out. Go home.",
+     "do": [
+      "spare:kesh",
+      "renown:+10"
+     ]
+    },
+    {
+     "text": "You burned a town.",
+     "do": [
+      "kill:kesh",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "secret",
+   "name": "Caldera Shrine",
+   "structure": "ruin",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#19",
+    "minecraft:netherite_scrap*2"
+   ],
+   "do": [
+    "page:19"
+   ],
+   "place": "caldera",
+   "offset": [
+    -9,
+    0,
+    9
+   ]
+  }
+ ]
+}

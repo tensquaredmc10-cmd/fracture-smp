@@ -17,7 +17,7 @@ import java.util.Map;
 /** Loads the story script (arcs, characters, endings, lore) bundled inside the mod jar. */
 public final class StoryData {
     private static final String ROOT = "/data/fracture/story/";
-    public static final int ARC_COUNT = 13;
+    public static final int ARC_COUNT = 20;
 
     private static final List<JsonObject> ARCS = new ArrayList<>();
     private static final List<Map<String, Integer>> LABELS = new ArrayList<>();

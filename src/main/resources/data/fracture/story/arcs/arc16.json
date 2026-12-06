@@ -1,0 +1,363 @@
+{
+ "title": "The Drowned Sea",
+ "region": [
+  3150,
+  650
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 16",
+   "sub": "The Drowned Sea",
+   "pause": 80
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 16.1: Harbor of Rumors",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "tide_dock",
+   "size": 11,
+   "style": "spawn",
+   "at": [
+    -160,
+    0,
+    -60
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "tide_dock",
+     "from": [
+      -30,
+      18,
+      -30
+     ],
+     "to": [
+      30,
+      18,
+      -30
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "The Drowned Sea."
+    },
+    {
+     "place": "tide_dock",
+     "from": [
+      30,
+      11,
+      15
+     ],
+     "to": [
+      10,
+      4,
+      10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "The Tide Courts never come ashore."
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Reach the Tide Courts' harbor to the south",
+   "radius": 12,
+   "height": 8,
+   "place": "tide_dock"
+  },
+  {
+   "type": "do",
+   "do": [
+    "weather:thunder"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "brine",
+   "lines": [
+    "I know your face. From a dream, maybe. A ship, a storm, a debt.",
+    "Neris rules this water now. Her fleet never docks. She says the sea talks to her."
+   ],
+   "choices": [],
+   "if": "alive:brine"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "neris",
+   "lines": [
+    "A landwalker who remembers. The sea told me you'd come.",
+    "Every night the water glows red far to the east. Something under the world is burning.",
+    "Prove you can fight and I'll tell you what the sea knows."
+   ],
+   "choices": [
+    {
+     "text": "I'll prove it.",
+     "do": [
+      "trust:neris:+10"
+     ]
+    },
+    {
+     "text": "Tell me now, or I sink your fleet.",
+     "do": [
+      "trust:neris:-10",
+      "fear:+5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 16.2: Storm Raiders",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "ship",
+   "name": "raider_ship",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    -120,
+    0,
+    175
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Board the raider ship anchored off the coast",
+   "radius": 8,
+   "height": 8,
+   "place": "raider_ship"
+  },
+  {
+   "type": "do",
+   "do": [
+    "lightning:raider_ship:6"
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Storm raiders. Watch the tridents.",
+   "win": [],
+   "place": "raider_ship"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 16.3: The Sunken Vault",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "sunken",
+   "name": "sunken_vault",
+   "size": 8,
+   "style": "spawn",
+   "at": [
+    -225,
+    -8,
+    140
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Dive to the sunken vault under the harbor",
+   "radius": 8,
+   "height": 14,
+   "place": "sunken_vault"
+  },
+  {
+   "type": "secret",
+   "name": "Drowned Chest",
+   "structure": "vault",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#18",
+    "minecraft:heart_of_the_sea",
+    "minecraft:trident"
+   ],
+   "do": [
+    "page:18"
+   ],
+   "place": "sunken_vault",
+   "offset": [
+    5,
+    0,
+    -5
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Carvings on the walls. A hammer over an anvil, over and over.",
+    "And a line, repeated in every language I know: THE SMITH CHOOSES."
+   ],
+   "choices": []
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 16.4: Admiral Neris",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "ship",
+   "name": "flag_ship",
+   "size": 11,
+   "style": "spawn",
+   "at": [
+    165,
+    0,
+    170
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Meet Neris on her flagship",
+   "radius": 8,
+   "height": 8,
+   "place": "flag_ship"
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "flag_ship",
+     "from": [
+      -12,
+      7,
+      0
+     ],
+     "to": [
+      0,
+      7,
+      -12
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": "Admiral Neris. The sea listens to her."
+    },
+    {
+     "place": "flag_ship",
+     "from": [
+      0,
+      7,
+      -12
+     ],
+     "to": [
+      12,
+      6,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "neris",
+   "lines": [
+    "The Smith. You found the name. Then you know what the red water means.",
+    "The Ashborn in the east worship it. They burn whatever they touch so it will notice them."
+   ],
+   "choices": [
+    {
+     "text": "Then we stop the Ashborn together.",
+     "do": [
+      "flag:neris_ally",
+      "trust:neris:+10"
+     ]
+    },
+    {
+     "text": "Your fleet is next.",
+     "do": [
+      "flag:neris_enemy"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "neris",
+     "tier": "champion",
+     "kit": "trident",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Admiral Neris fights you on her own deck.",
+   "win": [],
+   "if": "flag:neris_enemy",
+   "place": "flag_ship"
+  },
+  {
+   "type": "do",
+   "do": [
+    "weather:clear"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:To the east, the sky is orange. The Ashborn are moving."
+   ]
+  }
+ ]
+}

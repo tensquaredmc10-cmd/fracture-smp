@@ -74,7 +74,9 @@ public final class Ranks {
             java.util.Map.entry("talon", 4), java.util.Map.entry("orrin", 4), java.util.Map.entry("ivy", 4), java.util.Map.entry("tess", 4),
             java.util.Map.entry("quill", 4), java.util.Map.entry("bolt", 4), java.util.Map.entry("ember_a", 4), java.util.Map.entry("ember_b", 4),
             java.util.Map.entry("garrick", 3),
-            java.util.Map.entry("varn", 5), java.util.Map.entry("forgekeeper", 7));
+            java.util.Map.entry("varn", 5), java.util.Map.entry("forgekeeper", 7),
+            java.util.Map.entry("wren", 5), java.util.Map.entry("hollis", 5), java.util.Map.entry("sallow", 6), java.util.Map.entry("neris", 6),
+            java.util.Map.entry("kesh", 7), java.util.Map.entry("vey", 8), java.util.Map.entry("smith", 9));
 
     /**
      * The skill rank a fighter gets. Generic soldiers, bandits and raiders roll on a curve centred on HT5-LT4:
@@ -83,7 +85,9 @@ public final class Ranks {
     public static int fighterRank(String charId, int arc, net.minecraft.util.math.random.Random random) {
         if (!Characters.generic(charId)) {
             int r = CHARACTER_RANK.getOrDefault(charId, 4);
-            if ("riven".equals(charId) && arc >= 12) r = 10;
+            // only one HT1 at a time: Riven at the end of Season 1, the Smith at the end of Season 2
+            if ("riven".equals(charId) && arc >= 12 && arc <= 13) r = 10;
+            if ("smith".equals(charId) && arc >= 20) r = 10;
             return r;
         }
         int roll = random.nextInt(100);

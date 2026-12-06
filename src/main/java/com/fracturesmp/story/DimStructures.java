@@ -34,6 +34,7 @@ public final class DimStructures {
             case "uw_vault" -> heartVault(w, c, r);
             case "observatory" -> observatory(w, c, r);
             case "rift" -> rift(w, c, r);
+            case "true_forge" -> trueForge(w, c, r);
             default -> {
                 return false;
             }
@@ -399,6 +400,65 @@ public final class DimStructures {
         box(w, c.add(-1, -1, 18), c.add(1, -1, 20), Blocks.CRYING_OBSIDIAN.getDefaultState());
         r.center = c;
         r.top = c.add(0, 0, 12);
+    }
+
+    // ------------------------------------------------------------------ the Forge (Season 2 finale)
+
+    /** The true Forge: a floating platform in the void, a city-sized anvil, and a hammer hanging over it. */
+    private static void trueForge(ServerWorld w, BlockPos c, Structures.Result r) {
+        Random rnd = new Random(c.asLong());
+        for (int x = -30; x <= 30; x++)
+            for (int z = -30; z <= 30; z++) {
+                double d = Math.sqrt(x * x + z * z);
+                if (d > 30) continue;
+                for (int y = 0; y <= 40; y++) set(w, c.add(x, y, z), Blocks.AIR);
+                BlockState floor = d < 8 ? Blocks.POLISHED_BLACKSTONE_BRICKS.getDefaultState()
+                        : (int) d % 6 == 0 ? Blocks.GILDED_BLACKSTONE.getDefaultState()
+                        : rnd.nextInt(9) == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.getDefaultState() : Blocks.POLISHED_BLACKSTONE.getDefaultState();
+                set(w, c.add(x, -1, z), floor);
+                int depth = (int) ((30 - d) / 2.2) + rnd.nextInt(2);
+                for (int y = 2; y <= depth + 1; y++) set(w, c.add(x, -y, z), y > depth - 1 ? Blocks.MAGMA_BLOCK.getDefaultState() : Blocks.BLACKSTONE.getDefaultState());
+                if (d > 28 && d <= 29.3) {
+                    set(w, c.add(x, 0, z), Blocks.POLISHED_BLACKSTONE_WALL);
+                    if ((x + z) % 5 == 0) {
+                        set(w, c.add(x, 1, z), Blocks.POLISHED_BLACKSTONE_WALL);
+                        set(w, c.add(x, 2, z), Blocks.SOUL_LANTERN);
+                    }
+                }
+            }
+        // the anvil, three storeys tall
+        box(w, c.add(-6, 0, -4), c.add(6, 1, 4), Blocks.POLISHED_BLACKSTONE_BRICKS.getDefaultState());
+        box(w, c.add(-4, 2, -3), c.add(4, 2, 3), Blocks.IRON_BLOCK.getDefaultState());
+        box(w, c.add(-2, 3, -2), c.add(2, 5, 2), Blocks.IRON_BLOCK.getDefaultState());
+        box(w, c.add(-7, 6, -3), c.add(7, 7, 3), Blocks.IRON_BLOCK.getDefaultState());
+        box(w, c.add(-9, 6, -1), c.add(-8, 6, 1), Blocks.IRON_BLOCK.getDefaultState());
+        set(w, c.add(0, 8, 0), Blocks.CRYING_OBSIDIAN);
+        // the hammer, hanging over the anvil on chains
+        box(w, c.add(-3, 18, -3), c.add(3, 22, 3), Blocks.NETHERITE_BLOCK.getDefaultState());
+        for (int y = 23; y <= 34; y++) set(w, c.add(0, y, 0), Blocks.DARK_OAK_LOG);
+        for (int[] ch : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}})
+            for (int y = 23; y <= 38; y++) set(w, c.add(ch[0], y, ch[1]), Blocks.CHAIN.getDefaultState().with(ChainBlock.AXIS, Direction.Axis.Y));
+        // four chimneys with lava falls
+        for (int i = 0; i < 4; i++) {
+            double a = Math.PI / 4 + i * Math.PI / 2;
+            int px = (int) (Math.cos(a) * 20), pz = (int) (Math.sin(a) * 20);
+            for (int dx = -2; dx <= 2; dx++)
+                for (int dz = -2; dz <= 2; dz++)
+                    for (int y = 0; y <= 26; y++) {
+                        boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                        if (edge) set(w, c.add(px + dx, y, pz + dz), y % 7 == 6 ? Blocks.CHISELED_POLISHED_BLACKSTONE.getDefaultState() : Blocks.BASALT.getDefaultState());
+                    }
+            set(w, c.add(px, 26, pz), Blocks.LAVA);
+            set(w, c.add(px, -1, pz), Blocks.MAGMA_BLOCK);
+        }
+        // braziers on the way in
+        for (int z = 10; z <= 26; z += 4)
+            for (int x : new int[]{-4, 4}) {
+                set(w, c.add(x, 0, z), Blocks.SOUL_SOIL);
+                set(w, c.add(x, 1, z), Blocks.SOUL_FIRE);
+            }
+        r.center = c;
+        r.top = c.add(0, 0, 22);
     }
 
     /** The rift in the overworld that the story opens to the End: a ring of crying obsidian and end rods. */

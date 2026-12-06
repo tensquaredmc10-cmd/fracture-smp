@@ -31,7 +31,19 @@ public final class Regions {
             new Region("forge", "The Forge", 150, 750, 8),
             new Region("edge", "The Edge", 1500, 0, 9),
             new Region("mandate", "The Mandate", -550, -650, 11),
-            new Region("engine_waste", "The Hollow Waste", 650, 750, 12));
+            new Region("engine_waste", "The Hollow Waste", 650, 750, 12),
+            // Season 2: the Outlands, far east of the old world
+            new Region("outlands", "The Outlands", 3200, 0, 14),
+            new Region("ledger", "The Ledger", 3750, -450, 15),
+            new Region("tide_courts", "The Tide Courts", 3150, 650, 16),
+            new Region("ashborn", "The Ashborn Hills", 3800, 520, 17),
+            new Region("choir", "The Hollow Choir", 2650, -560, 18),
+            new Region("seam", "The Seam", 4500, 0, 19));
+
+    /** Season 2 regions get their roads from the Outlands, not from the old Crossroads. */
+    public static boolean seasonTwo(Region r) {
+        return r.arc >= 14;
+    }
 
     private static boolean restarted = true;
 
@@ -71,6 +83,7 @@ public final class Regions {
                 SideQuests.onRegionBuilt(server, r.id);
                 com.fracturesmp.shop.Shops.onRegionBuilt(server, r.id);
                 if (r.id.equals("crossroads")) queueRoads(w, s);
+                if (r.id.equals("outlands")) queueOutlandRoads(w, s);
             });
             return; // one region at a time
         }
@@ -80,12 +93,26 @@ public final class Regions {
     static void queueRoads(ServerWorld w, StoryState s) {
         BlockPos o = s.anchor;
         for (Region r : ALL) {
-            if (r.id.equals("crossroads") || r.id.equals("hamlets")) continue;
+            if (r.id.equals("crossroads") || r.id.equals("hamlets") || seasonTwo(r)) continue;
             double len = Math.sqrt((double) r.x * r.x + (double) r.z * r.z);
             double ux = r.x / len, uz = r.z / len;
             // leave the city through the gate closest to the road's direction
             BlockPos gate = Math.abs(ux) > Math.abs(uz) ? o.add(ux > 0 ? 106 : -106, 0, 0) : o.add(0, 0, uz > 0 ? 106 : -106);
             BlockPos end = o.add((int) Math.round(r.x - ux * 90), 0, (int) Math.round(r.z - uz * 90));
+            Roads.road(w, gate, end);
+        }
+    }
+
+    /** Roads from the Outlands' gates to the other Season 2 regions. */
+    static void queueOutlandRoads(ServerWorld w, StoryState s) {
+        Region hub = get("outlands");
+        BlockPos o = center(s, hub);
+        for (Region r : ALL) {
+            if (!seasonTwo(r) || r == hub) continue;
+            double dx = r.x - hub.x, dz = r.z - hub.z, len = Math.sqrt(dx * dx + dz * dz);
+            double ux = dx / len, uz = dz / len;
+            BlockPos gate = Math.abs(ux) > Math.abs(uz) ? o.add(ux > 0 ? 106 : -106, 0, 0) : o.add(0, 0, uz > 0 ? 106 : -106);
+            BlockPos end = o.add((int) Math.round(dx - ux * 90), 0, (int) Math.round(dz - uz * 90));
             Roads.road(w, gate, end);
         }
     }

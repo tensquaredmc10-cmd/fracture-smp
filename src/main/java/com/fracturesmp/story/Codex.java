@@ -32,7 +32,13 @@ public final class Codex {
             Map.entry("mandate", "The Mandate|Law, order, and someone deciding what those mean."),
             Map.entry("engine_waste", "The Hollow Waste|Ground that looks eaten."),
             Map.entry("@underworld_seen", "The Underworld|No sky, no wind. A world under the world."),
-            Map.entry("@far_shore_seen", "The Far Shore|An island in the void, lit like a lighthouse."));
+            Map.entry("@far_shore_seen", "The Far Shore|An island in the void, lit like a lighthouse."),
+            Map.entry("outlands", "The Outlands|Where Reset #6 began. Everyone is new. Except you."),
+            Map.entry("ledger", "The Ledger|A city of paper. Every name is written somewhere in it."),
+            Map.entry("tide_courts", "The Tide Courts|A fleet that never docks, and a sea that talks."),
+            Map.entry("ashborn", "The Ashborn Hills|They burn so something will notice them."),
+            Map.entry("choir", "The Hollow Choir|A cathedral that sings to the dark."),
+            Map.entry("seam", "The Seam|Where the world was never finished."));
 
     /** Pages of the book for the current story. */
     public static List<RawFilteredPair<Text>> pages(MinecraftServer server) {
@@ -44,7 +50,7 @@ public final class Codex {
                 .append(Text.literal("Reset #5\n").formatted(Formatting.BLACK))
                 .append(Text.literal(s.started ? "Arc " + s.arc + "\n\n" : "Not started\n\n").formatted(Formatting.DARK_GRAY))
                 .append(Text.literal("Fear " + s.fear + "\nRenown " + s.renown + "\nCrown " + s.crown + "\n\n").formatted(Formatting.DARK_GRAY))
-                .append(Text.literal("Lore pages " + s.count("page_") + "/15\nSecrets " + s.count("secret_")).formatted(Formatting.DARK_GRAY)));
+                .append(Text.literal("Lore pages " + s.count("page_") + "/" + StoryData.lore().size() + "\nSecrets " + s.count("secret_")).formatted(Formatting.DARK_GRAY)));
 
         // people
         JsonObject chars = StoryData.characters();

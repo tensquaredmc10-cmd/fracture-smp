@@ -1,0 +1,469 @@
+{
+ "title": "Reset #6",
+ "region": [
+  3200,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "SEASON 2",
+   "sub": "Reset #6",
+   "pause": 80
+  },
+  {
+   "type": "do",
+   "do": [
+    "quake:160",
+    "eclipse:200"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The server resets. Again. Every block you knew dissolves."
+   ]
+  },
+  {
+   "type": "await_build",
+   "region": "outlands",
+   "teleport": true
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "outlands",
+     "from": [
+      -36,
+      24,
+      -36
+     ],
+     "to": [
+      36,
+      24,
+      -36
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 110,
+     "text": "UNTRACEABLE SMP"
+    },
+    {
+     "place": "outlands",
+     "from": [
+      36,
+      14,
+      18
+     ],
+     "to": [
+      12,
+      4,
+      12
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 110,
+     "text": "Reset #6. You remember. Nobody else does."
+    }
+   ]
+  },
+  {
+   "type": "chat",
+   "text": "Welcome to Untraceable SMP. Reset #6. Register at the Ledger desk.",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Your Codex is still in your pocket. Every page you wrote is still there."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "landing",
+   "size": 12,
+   "style": "law",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "wren",
+   "lines": [
+    "Name? ...No? You're not in the Ledger.",
+    "Everyone who arrives gets written down. That's how we keep this world honest.",
+    "Unregistered players have a way of... disappearing at the next reset."
+   ],
+   "choices": [
+    {
+     "text": "Write me down.",
+     "do": [
+      "flag:registered",
+      "renown:+5"
+     ]
+    },
+    {
+     "text": "I'll stay off your books.",
+     "do": [
+      "flag:unregistered",
+      "fear:+5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "kael",
+   "lines": [
+    "Do I know you? You looked at me like you do.",
+    "Weird. Welcome to the Outlands, I guess."
+   ],
+   "choices": [],
+   "if": "alive:kael"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "He doesn't remember. Nobody remembers.",
+    "Except me. Why me?"
+   ],
+   "choices": []
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 14.1: The Graffiti",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "burned",
+   "name": "graffiti_wall",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    160,
+    0,
+    -60
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Someone painted something on a ruined wall north-east of the landing",
+   "radius": 6,
+   "height": 8,
+   "place": "graffiti_wall"
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "graffiti_wall",
+     "from": [
+      -6,
+      2,
+      0
+     ],
+     "to": [
+      0,
+      2,
+      -6
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "WE REMEMBER."
+    },
+    {
+     "place": "graffiti_wall",
+     "from": [
+      0,
+      2,
+      -6
+     ],
+     "to": [
+      6,
+      1,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "old_tomas",
+   "lines": [
+    "You saw it too. Good.",
+    "Some of us keep pieces. A face, a name, a smell of smoke.",
+    "You kept everything, didn't you? Come. There are others."
+   ],
+   "choices": [
+    {
+     "text": "Who are you people?",
+     "do": [
+      "trust:old_tomas:+10"
+     ]
+    },
+    {
+     "text": "I don't trust anyone this reset.",
+     "do": []
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "cellar",
+   "name": "remnant_cellar",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    -170,
+    0,
+    80
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Follow Old Tomas to the Remnant's cellar",
+   "radius": 6,
+   "height": 8,
+   "place": "remnant_cellar"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "old_tomas",
+   "lines": [
+    "We call ourselves the Remnant. We remember a little. You remember a lot.",
+    "The Ledger writes everyone down. Every reset, the people it crossed out never come back.",
+    "We think the Ledger isn't keeping records. We think it's choosing."
+   ],
+   "choices": []
+  },
+  {
+   "type": "secret",
+   "name": "Remnant Stash",
+   "structure": "vault",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#16",
+    "minecraft:golden_apple*4"
+   ],
+   "do": [
+    "page:16"
+   ],
+   "place": "remnant_cellar",
+   "offset": [
+    6,
+    0,
+    6
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 14.2: Unregistered",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Ledger enforcers are sweeping the streets for unregistered players."
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Ledger enforcers. They ask questions after.",
+   "win": [],
+   "at": "hero"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 14.3: Captain Hollis",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "checkpoint",
+   "size": 10,
+   "style": "law",
+   "at": [
+    0,
+    0,
+    -175
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Break the Ledger checkpoint north of the landing",
+   "radius": 10,
+   "height": 8,
+   "place": "checkpoint"
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "checkpoint",
+     "from": [
+      -9,
+      4,
+      0
+     ],
+     "to": [
+      0,
+      4,
+      -9
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "Captain Hollis. He never forgets a face."
+    },
+    {
+     "place": "checkpoint",
+     "from": [
+      0,
+      4,
+      -9
+     ],
+     "to": [
+      9,
+      3,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "hollis",
+   "lines": [
+    "Unregistered. Or registered under a lie. Either way, you're coming with me.",
+    "Funny. I feel like I've arrested you before."
+   ],
+   "choices": []
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "hollis",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Hollis yields when he's beaten.",
+   "win": [],
+   "place": "checkpoint"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "hollis",
+   "lines": [
+    "...Archivist Wren will hear about this.",
+    "So will the Registrar. Run while you can."
+   ],
+   "choices": [
+    {
+     "text": "Let him go.",
+     "do": [
+      "spare:hollis",
+      "trust:wren:+5"
+     ]
+    },
+    {
+     "text": "Make an example of him.",
+     "do": [
+      "kill:hollis",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 14.4: The Ledger's Shadow",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "old_tomas",
+   "lines": [
+    "The Ledger has a city to the north-east. An archive older than this reset.",
+    "If they're choosing who comes back, the proof is in there."
+   ],
+   "choices": []
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Then that's where I'm going."
+   ],
+   "choices": []
+  }
+ ]
+}

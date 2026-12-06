@@ -45,6 +45,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "spawn",
+     "from": [
+      -34,
+      22,
+      -34
+     ],
+     "to": [
+      34,
+      22,
+      -34
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 110,
+     "text": "UNTRACEABLE SMP"
+    },
+    {
+     "place": "spawn",
+     "from": [
+      34,
+      13,
+      17
+     ],
+     "to": [
+      11,
+      4,
+      11
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 110,
+     "text": "Reset #5. Nobody remembers the first four."
+    }
+   ]
+  },
+  {
    "type": "chat",
    "speaker": "orrin",
    "text": "Citizens of Untraceable. Every player pays sixteen iron a week to the Covenant.",
@@ -264,6 +309,51 @@
    "place": "spawn"
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "spawn",
+     "from": [
+      -7,
+      3,
+      0
+     ],
+     "to": [
+      0,
+      3,
+      -7
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "The arena champion. Undefeated."
+    },
+    {
+     "place": "spawn",
+     "from": [
+      0,
+      3,
+      -7
+     ],
+     "to": [
+      7,
+      2,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
    "type": "fight",
    "enemies": [
     {
@@ -327,6 +417,57 @@
    "size": 10,
    "style": "spawn",
    "place": "kael_base"
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "kael_burned",
+     "from": [
+      -8,
+      5,
+      0
+     ],
+     "to": [
+      0,
+      5,
+      -8
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": "Smoke where a house stood."
+    },
+    {
+     "place": "kael_burned",
+     "from": [
+      0,
+      5,
+      -8
+     ],
+     "to": [
+      8,
+      4,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "weather:rain"
+   ]
   },
   {
    "type": "reach",

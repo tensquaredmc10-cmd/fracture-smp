@@ -25,13 +25,20 @@ public final class Endings {
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
             p.networkHandler.sendPacket(new TitleFadeS2CPacket(20, 140, 40));
             p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal(title).formatted(Formatting.GOLD)));
-            p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal("Ending " + Json.str(e, "number", "?") + " of 14").formatted(Formatting.GRAY)));
+            p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal("Ending " + Json.str(e, "number", "?") + " of " + StoryData.endings().size()).formatted(Formatting.GRAY)));
         }
         server.getPlayerManager().broadcast(Text.literal("========== " + title + " ==========").formatted(Formatting.GOLD, Formatting.BOLD), false);
         if (e != null) for (String line : Json.lines(e, "lines")) server.getPlayerManager().broadcast(Text.literal(line).formatted(Formatting.YELLOW), false);
         if ("fallen".equals(id)) recap(server, s);
         if (e != null && e.has("server")) server.getPlayerManager().broadcast(Text.literal("[Untraceable] " + Json.str(e, "server", "")).formatted(Formatting.DARK_RED), false);
-        server.getPlayerManager().broadcast(Text.literal("Your story is over. Run /fracture echo to begin again as an Echo.").formatted(Formatting.DARK_GRAY), false);
+        boolean seasonOne = e == null || Json.num(e, "season", 1) == 1;
+        if (seasonOne && !"fallen".equals(id) && StoryData.arcCount() >= 14) {
+            s.flags.add("_s2_pending");
+            s.flags.add("s1_end_" + id);
+            server.getPlayerManager().broadcast(Text.literal("Season 1 complete. But the server is not done with you...").formatted(Formatting.DARK_RED, Formatting.ITALIC), false);
+        } else {
+            server.getPlayerManager().broadcast(Text.literal("Your story is over. Run /fracture echo to begin again as an Echo.").formatted(Formatting.DARK_GRAY), false);
+        }
         Echo.record(s);
     }
 
@@ -41,7 +48,7 @@ public final class Endings {
                 "Named players killed by your hand: " + s.namedKills,
                 "Characters dead: " + s.dead.size(),
                 "Fear " + s.fear + "  Renown " + s.renown + "  Crown " + s.crown,
-                "Secrets found: " + s.count("secret_") + "   Lore pages: " + s.count("page_") + "/15   Vault keys: " + s.count("key_") + "/5"
+                "Secrets found: " + s.count("secret_") + "   Lore pages: " + s.count("page_") + "/" + StoryData.lore().size() + "   Vault keys: " + s.count("key_") + "/5"
         };
         for (String l : lines) server.getPlayerManager().broadcast(Text.literal("  " + l).formatted(Formatting.GRAY), false);
     }

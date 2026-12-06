@@ -294,6 +294,57 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "flagship",
+     "from": [
+      -26,
+      12,
+      -26
+     ],
+     "to": [
+      26,
+      12,
+      -26
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "The flagship."
+    },
+    {
+     "place": "flagship",
+     "from": [
+      26,
+      8,
+      13
+     ],
+     "to": [
+      8,
+      4,
+      8
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "The only navy on the server."
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "lightning:flagship:4"
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Travel west past Fleet Haven to Brine's flagship",
    "radius": 14,
