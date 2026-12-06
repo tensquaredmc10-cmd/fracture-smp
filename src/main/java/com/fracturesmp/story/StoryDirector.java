@@ -53,6 +53,20 @@ public final class StoryDirector {
     /** Test harness only: a fake hero and an autopilot that plays the script (1 = first choices, 2 = last choices). */
     public static ServerPlayerEntity testHero = null;
     public static int autopilot = 0;
+    private static int season2Wait = 0;
+
+    /** Reset #6: the story goes on into Season 2 (arcs 14-20). */
+    static void beginSeason2(MinecraftServer server, StoryState s) {
+        s.flags.remove("_s2_pending");
+        s.flags.add("season2");
+        s.finished = false;
+        s.arc = 14;
+        s.surrendered.clear();
+        s.npcs.clear();
+        go(s, 0);
+        server.getPlayerManager().broadcast(Text.literal("— Season 2 —").formatted(Formatting.DARK_RED, Formatting.BOLD), false);
+        com.fracturesmp.FractureMod.LOG.info("Season 2 begins");
+    }
     private static final java.util.Set<String> SPATIAL = java.util.Set.of("reach", "fight", "battle", "rescue", "destroy", "clues", "await_build");
 
     /** True while the story is being driven by a test (no real player to teleport between dimensions). */
@@ -73,6 +87,14 @@ public final class StoryDirector {
         if (ticks % 20 == 0) {
             tickSecrets(server, s);
             tickRelays(server, s);
+        }
+        // Season 2 starts a little while after a Season 1 ending
+        if (s.started && s.finished && s.flags.contains("_s2_pending")) {
+            if (++season2Wait > 600) {
+                season2Wait = 0;
+                beginSeason2(server, s);
+            }
+            return;
         }
         if (!s.started || s.finished) return;
         ServerPlayerEntity hero = testHero != null ? testHero : server.getPlayerManager().getPlayer(s.hero);
@@ -401,9 +423,11 @@ public final class StoryDirector {
         shownChoices.clear();
         JsonArray source = new JsonArray();
         if ("ending_select".equals(type)) {
+            int season = s.arc >= 14 ? 2 : 1;
             for (Map.Entry<String, JsonElement> e : StoryData.endings().entrySet()) {
                 JsonObject end = e.getValue().getAsJsonObject();
                 if (!Json.bool(end, "selectable", false)) continue;
+                if (Json.num(end, "season", 1) != season) continue;
                 JsonObject ch = new JsonObject();
                 ch.addProperty("text", Json.str(end, "choice", Json.str(end, "title", e.getKey())));
                 ch.addProperty("if", Json.str(end, "cond", "true"));
@@ -863,7 +887,7 @@ public final class StoryDirector {
 
     public static BlockPos ground(ServerWorld w, int x, int z, int dy) {
         // other dimensions have fixed building levels: the pieces there carve and build their own floors
-        if (w.getRegistryKey() == net.minecraft.world.World.NETHER || w.getRegistryKey() == net.minecraft.world.World.END) return new BlockPos(x, 70 + dy, z);
+        if (w.getRegistryKey() == net.minecraft.world.World.NETHER || w.getRegistryKey() == net.minecraft.world.World.END || w.getRegistryKey() == Dims.FORGE) return new BlockPos(x, 70 + dy, z);
         if (w.getRegistryKey() == Dims.UNDERWORLD) return new BlockPos(x, 20 + dy, z);
         w.getChunk(x >> 4, z >> 4);
         int y = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);

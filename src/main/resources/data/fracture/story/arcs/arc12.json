@@ -34,6 +34,58 @@
    ]
   },
   {
+   "type": "do",
+   "do": [
+    "quake:100",
+    "eclipse:300"
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "hole1",
+     "from": [
+      -10,
+      10,
+      0
+     ],
+     "to": [
+      0,
+      10,
+      -10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "The ground is being eaten."
+    },
+    {
+     "place": "hole1",
+     "from": [
+      0,
+      10,
+      -10
+     ],
+     "to": [
+      10,
+      9,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Investigate the first hole in the world",
    "radius": 14,
@@ -464,6 +516,32 @@
    "do": [
     "tp:end:far_shore.top"
    ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "far_shore",
+     "from": [
+      -30,
+      18,
+      30
+     ],
+     "to": [
+      -12,
+      6,
+      14
+     ],
+     "look": [
+      0,
+      3,
+      0
+     ],
+     "ticks": 120,
+     "text": "The Far Shore."
+    }
+   ],
+   "dim": "end"
   },
   {
    "type": "title",
@@ -1166,6 +1244,58 @@
     0,
     0,
     0
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "engine",
+     "from": [
+      -30,
+      20,
+      -30
+     ],
+     "to": [
+      30,
+      20,
+      -30
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "The Hollow Engine."
+    },
+    {
+     "place": "engine",
+     "from": [
+      30,
+      12,
+      15
+     ],
+     "to": [
+      10,
+      4,
+      10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "It is hungry."
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "meteors:engine:8",
+    "quake:120"
    ]
   },
   {

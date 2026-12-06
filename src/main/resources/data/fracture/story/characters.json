@@ -7,102 +7,122 @@
   "kael": {
     "name": "Kael",
     "skin": "fracture:kael",
-    "color": "gold"
+    "color": "gold",
+    "bio": "Friendly face at spawn. The first person who talked to you like you belonged here."
   },
   "ivy": {
     "name": "Ivy",
     "skin": "fracture:ivy",
-    "color": "green"
+    "color": "green",
+    "bio": "Patches people up at the Crossroads. Sees more than she says."
   },
   "orrin": {
     "name": "Orrin Vale",
     "skin": "fracture:orrin",
-    "color": "blue"
+    "color": "blue",
+    "bio": "Leads the Covenant that runs spawn. Measured, watchful, always counting."
   },
   "garrick": {
     "name": "Garrick",
     "skin": "fracture:garrick",
-    "color": "dark_aqua"
+    "color": "dark_aqua",
+    "bio": "Covenant tax collector. Sixteen iron, no exceptions."
   },
   "talon": {
     "name": "Talon",
     "skin": "fracture:talon",
-    "color": "aqua"
+    "color": "aqua",
+    "bio": "The arena's champion. Had never lost a duel."
   },
   "hexel": {
     "name": "Hexel",
     "skin": "fracture:hexel",
-    "color": "light_purple"
+    "color": "light_purple",
+    "bio": "Lives in a tower of pearls and secrets. Knows things he shouldn't."
   },
   "draxis": {
     "name": "Draxis",
     "skin": "fracture:draxis",
-    "color": "red"
+    "color": "red",
+    "bio": "Warlord of Ironvale. Takes whatever is left open."
   },
   "sola": {
     "name": "Queen Sola",
     "skin": "fracture:sola",
-    "color": "yellow"
+    "color": "yellow",
+    "bio": "Queen of Sunreach. Pays better than Ironvale bleeds."
   },
   "mara": {
     "name": "Nobody",
     "skin": "fracture:mara",
-    "color": "dark_gray"
+    "color": "dark_gray",
+    "bio": "Calls herself Nobody. Nobody ever finds her."
   },
   "brine": {
     "name": "Captain Brine",
     "skin": "fracture:brine",
-    "color": "dark_aqua"
+    "color": "dark_aqua",
+    "bio": "Captain of the only navy on the server."
   },
   "tess": {
     "name": "Tess Kardo",
     "skin": "fracture:tess",
-    "color": "gold"
+    "color": "gold",
+    "bio": "Runs the Forge. Builds what everyone else only draws."
   },
   "riven": {
     "name": "Riven",
     "skin": "hero",
-    "color": "dark_purple"
+    "color": "dark_purple",
+    "bio": "A fighter who learns from every duel. Not bad. Not yet."
   },
   "corr": {
     "name": "Marshal Corr",
     "skin": "fracture:corr",
-    "color": "white"
+    "color": "white",
+    "bio": "Marshal of the Mandate. Believes every king dies by the sword."
   },
   "wick": {
     "name": "Wick",
     "skin": "fracture:wick",
-    "color": "dark_red"
+    "color": "dark_red",
+    "bio": "Calls the world a cage, and means it."
   },
   "quill": {
     "name": "Quill",
     "skin": "fracture:quill",
-    "color": "gray"
+    "color": "gray",
+    "bio": "Glitch's crew. Fast hands."
   },
   "bolt": {
     "name": "Bolt",
     "skin": "fracture:bolt",
-    "color": "gold"
+    "color": "gold",
+    "bio": "Glitch's crew. Faster feet."
   },
   "ember_a": {
     "name": "Ember (Shield)",
     "skin": "fracture:ember_a",
-    "color": "red"
+    "color": "red",
+    "bio": "One of the Ember twins. Carries the shield."
   },
   "ember_b": {
     "name": "Ember (Bow)",
     "skin": "fracture:ember_b",
-    "color": "red"
+    "color": "red",
+    "bio": "One of the Ember twins. Carries the bow."
   },
   "glitch": {
     "name": "Glitch",
     "skin": "fracture:glitch",
-    "color": "dark_purple"
+    "color": "dark_purple",
+    "bio": "Leader of a crew that shouldn't exist."
   },
   "ansel": {
     "name": "Ansel",
     "skin": "fracture:ansel",
-    "color": "white"
+    "color": "white",
+    "bio": "The name in the margins of every page."
   },
   "you": {
     "name": "You",
@@ -183,77 +203,92 @@
   "captain_aldric": {
     "name": "Captain Aldric",
     "skin": "fracture:captain_aldric",
-    "color": "blue"
+    "color": "blue",
+    "bio": "A soldier who still believes in orders."
   },
   "mira": {
     "name": "Mira the Merchant",
     "skin": "fracture:mira",
-    "color": "yellow"
+    "color": "yellow",
+    "bio": "The Syndicate's banker. Somebody has to count the money."
   },
   "vex": {
     "name": "Arena Master Vex",
     "skin": "fracture:vex",
-    "color": "red"
+    "color": "red",
+    "bio": "Runs the Arena Ladder. Everyone starts at the bottom."
   },
   "old_tomas": {
     "name": "Old Tomas",
     "skin": "fracture:old_tomas",
-    "color": "gray"
+    "color": "gray",
+    "bio": "Remembers more resets than he admits."
   },
   "pell": {
     "name": "Courier Pell",
     "skin": "fracture:pell",
-    "color": "aqua"
+    "color": "aqua",
+    "bio": "A courier who carries more than letters."
   },
   "brann": {
     "name": "Quartermaster Brann",
     "skin": "fracture:brann",
-    "color": "dark_red"
+    "color": "dark_red",
+    "bio": "Quartermaster. Counts every ingot twice."
   },
   "kora": {
     "name": "Sergeant Kora",
     "skin": "fracture:kora",
-    "color": "red"
+    "color": "red",
+    "bio": "Sergeant. Shouts first, asks later."
   },
   "lin": {
     "name": "Treasurer Lin",
     "skin": "fracture:lin",
-    "color": "gold"
+    "color": "gold",
+    "bio": "Treasurer. The ledgers never lie, she says."
   },
   "odette": {
     "name": "Spymaster Odette",
     "skin": "fracture:odette",
-    "color": "light_purple"
+    "color": "light_purple",
+    "bio": "A spymaster who admits what others hide."
   },
   "grell": {
     "name": "Bosun Grell",
     "skin": "fracture:grell",
-    "color": "dark_aqua"
+    "color": "dark_aqua",
+    "bio": "Bosun of Fleet Haven. Smells like the sea and bad decisions."
   },
   "nim": {
     "name": "Cartographer Nim",
     "skin": "fracture:nim",
-    "color": "aqua"
+    "color": "aqua",
+    "bio": "Cartographer. Draws the world before it changes."
   },
   "hale": {
     "name": "Deputy Hale",
     "skin": "fracture:hale",
-    "color": "white"
+    "color": "white",
+    "bio": "A deputy who wants the law to mean something."
   },
   "ottar": {
     "name": "Smith Ottar",
     "skin": "fracture:ottar",
-    "color": "gold"
+    "color": "gold",
+    "bio": "Smith. Good steel, bad jokes."
   },
   "edda": {
     "name": "Farmer Edda",
     "skin": "fracture:edda",
-    "color": "green"
+    "color": "green",
+    "bio": "Farmer. Feeds people who never thank her."
   },
   "sable": {
     "name": "Wanderer Sable",
     "skin": "fracture:sable",
-    "color": "dark_purple"
+    "color": "dark_purple",
+    "bio": "A wanderer who walks the roads alone."
   },
   "duelist": {
     "name": "Duelist",
@@ -276,7 +311,8 @@
   "silas": {
     "name": "Inquisitor Silas",
     "skin": "fracture:silas",
-    "color": "dark_blue"
+    "color": "dark_blue",
+    "bio": "An inquisitor who swears someone pulls strings every reset. Nobody believes him."
   },
   "bo": {
     "name": "Farmer Bo",
@@ -359,17 +395,20 @@
   "marlo": {
     "name": "Marlo the Merchant",
     "color": "green",
-    "skin": "fracture:marlo"
+    "skin": "fracture:marlo",
+    "bio": "Merchant at the Crossroads market. Buys anything, sells most things."
   },
   "varn": {
     "name": "Varn the Cinder Warden",
     "skin": "fracture:cultist_seer",
-    "color": "red"
+    "color": "red",
+    "bio": "Warden of a keep in the Nether."
   },
   "forgekeeper": {
     "name": "The Forgekeeper",
     "skin": "fracture:smith_dov",
-    "color": "gold"
+    "color": "gold",
+    "bio": "Guardian of the forge beneath the forge."
   },
   "ashbound": {
     "name": "Ashbound",
@@ -386,11 +425,91 @@
   "juno": {
     "name": "Juno of the Notice Board",
     "skin": "fracture:citizen_b",
-    "color": "aqua"
+    "color": "aqua",
+    "bio": "Keeps the notice board. Pays in iron for honest work."
   },
   "rook": {
     "name": "Rook the Arms Dealer",
     "skin": "fracture:outlaw",
-    "color": "dark_red"
+    "color": "dark_red",
+    "bio": "An arms dealer at the edge of the world. Everything is expensive."
+  },
+  "wren": {
+    "name": "Archivist Wren",
+    "color": "aqua",
+    "bio": "Archivist of the Ledger. Writes down every newcomer. Wrote you down too.",
+    "skin": "fracture:wren"
+  },
+  "hollis": {
+    "name": "Captain Hollis",
+    "color": "gray",
+    "bio": "Captain of the Ledger's enforcers. Hunts the unregistered.",
+    "skin": "fracture:hollis"
+  },
+  "sallow": {
+    "name": "Registrar Sallow",
+    "color": "dark_aqua",
+    "bio": "Keeper of the Ledger's archive. Very careful about what gets written.",
+    "skin": "fracture:sallow"
+  },
+  "neris": {
+    "name": "Admiral Neris",
+    "color": "blue",
+    "bio": "Rules the Tide Courts from a fleet that never docks.",
+    "skin": "fracture:neris"
+  },
+  "kesh": {
+    "name": "Kesh of the Ashborn",
+    "color": "gold",
+    "bio": "Leader of the Ashborn. Burned once. Wants the world to burn with him.",
+    "skin": "fracture:kesh"
+  },
+  "vey": {
+    "name": "Cantor Vey",
+    "color": "dark_purple",
+    "bio": "Sings for the Hollow Choir. Every song is a prayer to something listening.",
+    "skin": "fracture:vey"
+  },
+  "smith": {
+    "name": "The Smith",
+    "color": "dark_red",
+    "bio": "The one who has been listening.",
+    "skin": "fracture:smith"
+  },
+  "ledger_guard": {
+    "name": "Ledger Enforcer",
+    "skin": "fracture:enforcer",
+    "color": "gray",
+    "generic": true
+  },
+  "tide_sailor": {
+    "name": "Tide Sailor",
+    "skin": "fracture:fleet",
+    "color": "blue",
+    "generic": true
+  },
+  "ashborn": {
+    "name": "Ashborn",
+    "skin": "fracture:raider",
+    "color": "gold",
+    "generic": true
+  },
+  "chorister": {
+    "name": "Chorister",
+    "skin": "fracture:cultist",
+    "color": "dark_purple",
+    "generic": true
+  },
+  "seam_warden": {
+    "name": "Seam Warden",
+    "skin": "fracture:enforcer",
+    "color": "dark_red",
+    "generic": true
+  },
+  "remnant": {
+    "name": "Remnant",
+    "skin": "fracture:citizen_a",
+    "color": "green",
+    "generic": true
   }
 }

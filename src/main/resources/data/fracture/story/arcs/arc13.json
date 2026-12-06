@@ -623,6 +623,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "core",
+     "from": [
+      -6,
+      3,
+      0
+     ],
+     "to": [
+      0,
+      3,
+      -6
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "The switch. Every reset began here."
+    },
+    {
+     "place": "core",
+     "from": [
+      0,
+      3,
+      -6
+     ],
+     "to": [
+      6,
+      2,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": ""
+    }
+   ]
+  },
+  {
    "type": "secret",
    "name": "Core Corridor",
    "structure": "vault",

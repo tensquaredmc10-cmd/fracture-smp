@@ -12,12 +12,14 @@ public final class Dims {
     private Dims() {}
 
     public static final RegistryKey<World> UNDERWORLD = RegistryKey.of(RegistryKeys.WORLD, Identifier.of("fracture", "underworld"));
+    public static final RegistryKey<World> FORGE = RegistryKey.of(RegistryKeys.WORLD, Identifier.of("fracture", "the_forge"));
 
     public static RegistryKey<World> key(String dim) {
         return switch (dim) {
             case "nether" -> World.NETHER;
             case "end" -> World.END;
             case "underworld" -> UNDERWORLD;
+            case "forge" -> FORGE;
             default -> World.OVERWORLD;
         };
     }
@@ -32,6 +34,7 @@ public final class Dims {
             case "nether" -> "the Nether";
             case "end" -> "the End";
             case "underworld" -> "the Underworld";
+            case "forge" -> "the Forge";
             default -> "the Overworld";
         };
     }

@@ -304,6 +304,21 @@ def draw(spec, seed):
 
 CHARACTERS = {
     # ---- main cast
+    # ---- season 2
+    "wren": dict(tone="light", hair="#3a2a1a", eyes="#3a8aa5", shirt="#2a6a7a", shirt2="#e8e0c8", pattern="robe", coat="#1e4a55",
+                 pants="#1e3a44", shoes="#111111", face=[("glasses", "#c8b070")]),
+    "hollis": dict(tone="tan", hair="#2a2a2a", eyes="#555555", shirt="#6a6e74", shirt2="#2a6a7a", pattern="plate", pants="#3a3e44",
+                   shoes="#1a1a1a", hat=("helmet", "#6a6e74"), face=[("scar",)]),
+    "sallow": dict(tone="pale", hair="#d8d8c8", eyes="#2a7a7a", shirt="#1e3a3a", shirt2="#c8c8a8", pattern="robe", coat="#102a2a",
+                   pants="#102a2a", shoes="#0a0a0a", long_coat=True),
+    "neris": dict(tone="brown", hair="#e8e8f0", hairstyle="long", eyes="#2a5ac8", shirt="#1a2a6a", shirt2="#d4af37", pattern="vest",
+                  trim="#d4af37", pants="#101a44", shoes="#0a0a1a", hat=("crown", "#d4af37")),
+    "kesh": dict(tone="brown", hair="#1a0e08", hairstyle="bald", eyes="#e8a01a", shirt="#3a1a0a", shirt2="#e86a1a", pattern="plate",
+                 pants="#2a1a10", shoes="#140a06", sleeve="#e86a1a", face=[("scar",), ("beard", "#1a0e08")]),
+    "vey": dict(tone="pale", hair="#1a1a2a", eyes="#a01ad8", shirt="#2a0e3a", shirt2="#a01ad8", pattern="robe", coat="#1a0826",
+                pants="#1a0826", shoes="#0a0a0a", long_coat=True, hat=("hood", "#2a0e3a")),
+    "smith": dict(tone="tan", hair="#8a2a0a", eyes="#ff7a1a", shirt="#2a1a12", shirt2="#c8501a", pattern="plate", pants="#1a120e",
+                  shoes="#0e0a08", glove="#3a3a3a", belt="#5a2a10", face=[("beard", "#6a2a0a"), ("scar",)]),
     "kael": dict(tone="light", hair="#c88a2a", eyes="#3a7a3a", shirt="#6b4a2a", shirt2="#d4a03a", pattern="vest", trim="#d4a03a",
                  pants="#4a3a2a", shoes="#2a1e12", belt="#3a2614", face=[("freckles",)]),
     "ivy": dict(tone="pale", hair="#6b3a1e", hairstyle="long", eyes="#2e8a4a", shirt="#f2f2f2", shirt2="#cc2b2b", pattern="cross",

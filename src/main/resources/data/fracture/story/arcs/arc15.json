@@ -1,0 +1,391 @@
+{
+ "title": "The Ledger",
+ "region": [
+  3750,
+  -450
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 15",
+   "sub": "The Ledger",
+   "pause": 80
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 15.1: The Paper City",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "ledger_gate",
+   "size": 12,
+   "style": "law",
+   "at": [
+    -150,
+    0,
+    130
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "ledger_gate",
+     "from": [
+      -30,
+      20,
+      -30
+     ],
+     "to": [
+      30,
+      20,
+      -30
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "The Ledger."
+    },
+    {
+     "place": "ledger_gate",
+     "from": [
+      30,
+      12,
+      15
+     ],
+     "to": [
+      10,
+      4,
+      10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "Every name on the server is written somewhere in here."
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Reach the gates of the Ledger city",
+   "radius": 12,
+   "height": 8,
+   "place": "ledger_gate"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "wren",
+   "lines": [
+    "You actually came. Most people avoid the archive.",
+    "Look, I write names. I don't decide anything. That's the Registrar's job.",
+    "But some of the names I wrote... I can't find them anymore."
+   ],
+   "choices": [
+    {
+     "text": "Help me get into the archive.",
+     "do": [
+      "trust:wren:+10",
+      "flag:wren_ally"
+     ]
+    },
+    {
+     "text": "You're part of this.",
+     "do": [
+      "trust:wren:-10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 15.2: Missing Names",
+   "pause": 60
+  },
+  {
+   "type": "clues",
+   "intro": "Ask the clerks about the missing names.",
+   "hint": "Question the witnesses (right-click the glowing people)",
+   "npcs": [
+    {
+     "char": "lin",
+     "at": [
+      -6,
+      0,
+      4
+     ],
+     "lines": [
+      "I balance the books. Some pages come back from the archive blank.",
+      "Not torn. Blank."
+     ]
+    },
+    {
+     "char": "hale",
+     "at": [
+      5,
+      0,
+      -3
+     ],
+     "lines": [
+      "People get crossed out after they cause trouble.",
+      "Next reset, they're just... gone."
+     ]
+    },
+    {
+     "char": "nim",
+     "at": [
+      2,
+      0,
+      7
+     ],
+     "lines": [
+      "The archive has a lower floor. It's not on any of my maps.",
+      "Maps don't lie. People lie to maps."
+     ]
+    }
+   ],
+   "place": "ledger_gate"
+  },
+  {
+   "type": "build",
+   "structure": "vault",
+   "name": "archive",
+   "size": 8,
+   "style": "spawn",
+   "at": [
+    -190,
+    -10,
+    220
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Find the archive's hidden lower floor",
+   "radius": 6,
+   "height": 12,
+   "place": "archive"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Archive guards.",
+   "win": [],
+   "place": "archive"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Rows of books. Every reset, every player.",
+    "Red lines through hundreds of names. And next to each one, the same stamp: UNWRITTEN."
+   ],
+   "choices": []
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "What do I do with this?"
+   ],
+   "choices": [
+    {
+     "text": "Copy the records and take them.",
+     "do": [
+      "flag:archive_copied",
+      "renown:+10"
+     ]
+    },
+    {
+     "text": "Burn the archive to the ground.",
+     "do": [
+      "flag:archive_burned",
+      "fear:+10",
+      "burn:archive:14"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 15.3: The Registrar",
+   "pause": 60
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "registry",
+   "size": 11,
+   "style": "law",
+   "at": [
+    -235,
+    0,
+    60
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Confront the Registrar in the registry hall",
+   "radius": 10,
+   "height": 8,
+   "place": "registry"
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "registry",
+     "from": [
+      -10,
+      5,
+      0
+     ],
+     "to": [
+      0,
+      5,
+      -10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": "Registrar Sallow. Keeper of the pen."
+    },
+    {
+     "place": "registry",
+     "from": [
+      0,
+      5,
+      -10
+     ],
+     "to": [
+      10,
+      4,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "sallow",
+   "lines": [
+    "You read the books. Of course you did. You're the one who remembers.",
+    "We don't choose who disappears. We're told. A voice gives us the names every reset.",
+    "You think I like this? The voice gave us YOUR name too. Six resets in a row."
+   ],
+   "choices": []
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "sallow",
+     "tier": "champion",
+     "kit": "potion",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Registrar Sallow throws potions and hides behind guards.",
+   "win": [],
+   "place": "registry"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "sallow",
+   "lines": [
+    "The voice... it doesn't come from the server. It comes from under it. From the heat.",
+    "Find where the heat comes from and you'll find who's choosing."
+   ],
+   "choices": [
+    {
+     "text": "Spare him.",
+     "do": [
+      "spare:sallow",
+      "trust:wren:+5"
+     ]
+    },
+    {
+     "text": "He chose who lived. Now I choose.",
+     "do": [
+      "kill:sallow",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "secret",
+   "name": "Registrar's Desk",
+   "structure": "cellar",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#17",
+    "minecraft:ender_pearl*8"
+   ],
+   "do": [
+    "page:17"
+   ],
+   "place": "registry",
+   "offset": [
+    -8,
+    0,
+    8
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "wren",
+   "lines": [
+    "The voice. The heat. Ships come in from the west sea with talk of fire on the water.",
+    "Maybe that's where to start."
+   ],
+   "choices": [],
+   "if": "alive:wren"
+  }
+ ]
+}

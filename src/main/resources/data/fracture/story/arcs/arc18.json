@@ -1,0 +1,310 @@
+{
+ "title": "The Choir",
+ "region": [
+  2650,
+  -560
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 18",
+   "sub": "The Choir",
+   "pause": 80
+  },
+  {
+   "type": "do",
+   "do": [
+    "eclipse:600"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 18.1: The Eclipse",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The sun goes out in the middle of the day. Somewhere to the north-west, people are singing."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "vault",
+   "name": "cathedral",
+   "size": 12,
+   "style": "core",
+   "at": [
+    170,
+    0,
+    -90
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "cathedral",
+     "from": [
+      -30,
+      20,
+      -30
+     ],
+     "to": [
+      30,
+      20,
+      -30
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "The Hollow Choir."
+    },
+    {
+     "place": "cathedral",
+     "from": [
+      30,
+      12,
+      15
+     ],
+     "to": [
+      10,
+      4,
+      10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "Every song is a prayer to something listening."
+    }
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Follow the singing to the Choir's cathedral",
+   "radius": 12,
+   "height": 8,
+   "place": "cathedral"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "vey",
+   "lines": [
+    "Hush. Listen. Under the song there's a hammer. Clang. Clang.",
+    "The Smith forges every reset. We sing so it will forge the next one gentler.",
+    "You... it sings back when you're near. Why does it sing back to you?"
+   ],
+   "choices": []
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 18.2: Choristers",
+   "pause": 60
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "potion",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "The Choir does not like questions.",
+   "win": [],
+   "place": "cathedral"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "riven",
+   "lines": [
+    "Not bad. Still not yet.",
+    "I remember you. Not from this reset. From all of them.",
+    "The Smith made me to test you. Every time. Let's see if you've improved."
+   ],
+   "choices": [],
+   "if": "alive:riven"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "riven",
+     "tier": "champion",
+     "kit": "copy",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Riven. He learns from you.",
+   "win": [],
+   "if": "alive:riven",
+   "at": "hero"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 18.3: Cantor Vey",
+   "pause": 60
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "cathedral",
+     "from": [
+      -8,
+      3,
+      0
+     ],
+     "to": [
+      0,
+      3,
+      -8
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "Cantor Vey."
+    },
+    {
+     "place": "cathedral",
+     "from": [
+      0,
+      3,
+      -8
+     ],
+     "to": [
+      8,
+      2,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "vey",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Vey sings while he fights. The song hurts.",
+   "win": [],
+   "place": "cathedral"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "vey",
+   "lines": [
+    "The First Forge under the old world was a copy. A practice anvil.",
+    "The real one is past the Seam, where the world tears open in the east.",
+    "Don't go. Please. Whatever goes in comes out... reforged."
+   ],
+   "choices": [
+    {
+     "text": "Spare him.",
+     "do": [
+      "spare:vey",
+      "flag:vey_spared"
+     ]
+    },
+    {
+     "text": "End the song.",
+     "do": [
+      "kill:vey",
+      "fear:+10"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "secret",
+   "name": "Hymnal Vault",
+   "structure": "cellar",
+   "size": 3,
+   "style": "spawn",
+   "items": [
+    "fracture:lore_page#20",
+    "minecraft:enchanted_golden_apple"
+   ],
+   "do": [
+    "page:20"
+   ],
+   "place": "cathedral",
+   "offset": [
+    0,
+    -6,
+    -9
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 18.4: The Remnant Gathers",
+   "pause": 60
+  },
+  {
+   "type": "dialogue",
+   "speaker": "old_tomas",
+   "lines": [
+    "Everyone who remembers anything is coming with you. All of us.",
+    "If the Smith is real, we want to look it in the eye."
+   ],
+   "choices": [
+    {
+     "text": "Then we go together.",
+     "do": [
+      "flag:remnant_trusted",
+      "trust:old_tomas:+10"
+     ]
+    },
+    {
+     "text": "This is mine to finish alone.",
+     "do": []
+    }
+   ]
+  }
+ ]
+}

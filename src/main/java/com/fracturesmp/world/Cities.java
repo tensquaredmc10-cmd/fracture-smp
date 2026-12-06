@@ -27,7 +27,12 @@ public final class Cities {
 
     public static void queue(ServerWorld w, String id, BlockPos c, Runnable done) {
         switch (id) {
-            case "crossroads" -> crossroads(w, c);
+            case "crossroads", "outlands" -> crossroads(w, c);
+            case "ledger" -> mandate(w, c);
+            case "tide_courts" -> fleetHaven(w, c);
+            case "ashborn" -> ashlands(w, c);
+            case "choir" -> undervault(w, c);
+            case "seam" -> edge(w, c);
             case "ironvale" -> ironvale(w, c);
             case "sunreach" -> sunreach(w, c);
             case "fleet_haven" -> fleetHaven(w, c);

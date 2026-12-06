@@ -24,6 +24,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "throne",
+     "from": [
+      -26,
+      16,
+      -26
+     ],
+     "to": [
+      26,
+      16,
+      -26
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "An empty throne."
+    },
+    {
+     "place": "throne",
+     "from": [
+      26,
+      10,
+      13
+     ],
+     "to": [
+      8,
+      4,
+      8
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "Everyone wants it."
+    }
+   ]
+  },
+  {
    "type": "if",
    "cond": "dead:orrin",
    "then": "after_throne"
@@ -355,6 +400,12 @@
    "region": [
     313,
     100
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "burn:ashwar_1:10"
    ]
   },
   {
@@ -900,6 +951,57 @@
    "region": [
     374,
     -62
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "ashwar_7",
+     "from": [
+      -14,
+      8,
+      0
+     ],
+     "to": [
+      0,
+      8,
+      -14
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "The Ashen Keep."
+    },
+    {
+     "place": "ashwar_7",
+     "from": [
+      0,
+      8,
+      -14
+     ],
+     "to": [
+      14,
+      7,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "quake:80"
    ]
   },
   {

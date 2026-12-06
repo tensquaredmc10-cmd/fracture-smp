@@ -116,6 +116,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "forge",
+     "from": [
+      -28,
+      16,
+      -28
+     ],
+     "to": [
+      28,
+      16,
+      -28
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "The Forge."
+    },
+    {
+     "place": "forge",
+     "from": [
+      28,
+      10,
+      14
+     ],
+     "to": [
+      9,
+      4,
+      9
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "Fire that never goes out."
+    }
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Find Tess Kardo's forge at the foot of the volcano, far to the south",
    "radius": 6,
@@ -345,6 +390,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "undergate",
+     "from": [
+      -5,
+      2,
+      0
+     ],
+     "to": [
+      0,
+      2,
+      -5
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "Older than the first reset."
+    },
+    {
+     "place": "undergate",
+     "from": [
+      0,
+      2,
+      -5
+     ],
+     "to": [
+      5,
+      1,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Find the sealed gate deep under the forge (north side)",
    "radius": 6,
@@ -531,6 +621,52 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "uw_hall",
+     "from": [
+      -14,
+      8,
+      -14
+     ],
+     "to": [
+      -4,
+      3,
+      -4
+     ],
+     "look": [
+      0,
+      1,
+      0
+     ],
+     "ticks": 110,
+     "text": "The Underworld."
+    },
+    {
+     "place": "uw_hall",
+     "from": [
+      4,
+      3,
+      4
+     ],
+     "to": [
+      10,
+      5,
+      12
+     ],
+     "look": [
+      0,
+      3,
+      17
+     ],
+     "ticks": 90,
+     "text": "No sky. No wind. Only heat."
+    }
+   ],
+   "dim": "underworld"
+  },
+  {
    "type": "title",
    "text": "",
    "sub": "Interlude: The Underworld",
@@ -589,6 +725,32 @@
    "radius": 14,
    "height": 12,
    "place": "uw_forge",
+   "dim": "underworld"
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "uw_forge",
+     "from": [
+      -24,
+      14,
+      -24
+     ],
+     "to": [
+      -10,
+      6,
+      0
+     ],
+     "look": [
+      0,
+      4,
+      0
+     ],
+     "ticks": 110,
+     "text": "The First Forge."
+    }
+   ],
    "dim": "underworld"
   },
   {

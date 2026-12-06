@@ -111,6 +111,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "hold",
+     "from": [
+      -12,
+      7,
+      0
+     ],
+     "to": [
+      0,
+      7,
+      -12
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": "The Hold. Home, for now."
+    },
+    {
+     "place": "hold",
+     "from": [
+      0,
+      7,
+      -12
+     ],
+     "to": [
+      12,
+      6,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 70,
+     "text": ""
+    }
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Return to your hold south-west of the Crossroads for the victory feast",
    "radius": 6,
@@ -297,6 +342,12 @@
    "text": "",
    "sub": "Knives 10.1: The Burning Hold",
    "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "burn:hold:14"
+   ]
   },
   {
    "type": "do",

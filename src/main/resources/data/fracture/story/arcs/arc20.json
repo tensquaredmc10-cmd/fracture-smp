@@ -1,0 +1,224 @@
+{
+ "title": "The Forge",
+ "region": [
+  6000,
+  0
+ ],
+ "steps": [
+  {
+   "type": "title",
+   "text": "ARC 20",
+   "sub": "The Forge",
+   "pause": 80
+  },
+  {
+   "type": "build",
+   "structure": "true_forge",
+   "name": "true_forge",
+   "size": 14,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "dim": "forge"
+  },
+  {
+   "type": "do",
+   "do": [
+    "tp:forge:true_forge.top"
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "true_forge",
+     "from": [
+      -40,
+      30,
+      -40
+     ],
+     "to": [
+      -16,
+      14,
+      -16
+     ],
+     "look": [
+      0,
+      10,
+      0
+     ],
+     "ticks": 140,
+     "text": "The Forge."
+    },
+    {
+     "place": "true_forge",
+     "from": [
+      16,
+      12,
+      -16
+     ],
+     "to": [
+      8,
+      6,
+      -6
+     ],
+     "look": [
+      0,
+      8,
+      0
+     ],
+     "ticks": 110,
+     "text": "Every world you've ever stood in was hammered out here."
+    }
+   ],
+   "dim": "forge"
+  },
+  {
+   "type": "do",
+   "do": [
+    "quake:120"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 20.1: The Anvil",
+   "pause": 60
+  },
+  {
+   "type": "reach",
+   "hint": "Walk to the anvil at the heart of the Forge",
+   "radius": 10,
+   "height": 16,
+   "place": "true_forge",
+   "dim": "forge"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "smith",
+   "lines": [
+    "You remember. Good. That was the test. It was always the test.",
+    "I was the last player of the first world. It burned, and I kept the fire.",
+    "Every reset I forge a new world and wait for someone who remembers it all.",
+    "Six resets. Thousands of players. One of you."
+   ],
+   "choices": []
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "You erased people. You made the Ledger cross them out."
+   ],
+   "choices": [
+    {
+     "text": "Why?",
+     "do": []
+    },
+    {
+     "text": "It doesn't matter why.",
+     "do": [
+      "fear:+5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "smith",
+   "lines": [
+    "Every name I keep makes the next world heavier. I kept only what I needed.",
+    "Now you're here. So prove you can carry it."
+   ],
+   "choices": []
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 20.2: The Smith",
+   "pause": 60
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "true_forge",
+     "from": [
+      12,
+      6,
+      12
+     ],
+     "to": [
+      6,
+      4,
+      6
+     ],
+     "look": [
+      0,
+      3,
+      0
+     ],
+     "ticks": 90,
+     "text": "The Smith."
+    }
+   ],
+   "dim": "forge"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "smith",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": false
+    }
+   ],
+   "allies": [
+    {
+     "char": "remnant",
+     "tier": "elite",
+     "kit": "sword",
+     "if": "flag:remnant_trusted"
+    },
+    {
+     "char": "wren",
+     "tier": "elite",
+     "kit": "potion",
+     "if": "flag:wren_with_you"
+    }
+   ],
+   "hint": "The Smith. The best fighter who ever lived.",
+   "win": [],
+   "place": "true_forge",
+   "dim": "forge"
+  },
+  {
+   "type": "do",
+   "do": [
+    "quake:100"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "smith",
+   "lines": [
+    "...There. You carried it.",
+    "The hammer is yours. The fire is yours. The choice is yours."
+   ],
+   "choices": []
+  },
+  {
+   "type": "ending_select",
+   "speaker": "you",
+   "lines": [
+    "The hammer. The anvil. Every world that ever was, and every one that could be.",
+    "Choose what happens to the Forge."
+   ]
+  }
+ ]
+}

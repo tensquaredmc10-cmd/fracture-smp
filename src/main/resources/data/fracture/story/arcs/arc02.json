@@ -79,6 +79,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "pearl_tower",
+     "from": [
+      -12,
+      10,
+      0
+     ],
+     "to": [
+      0,
+      10,
+      -12
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": "A tower built out of other people's secrets."
+    },
+    {
+     "place": "pearl_tower",
+     "from": [
+      0,
+      10,
+      -12
+     ],
+     "to": [
+      12,
+      9,
+      0
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 80,
+     "text": ""
+    }
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Follow the ender pearl trails to the old tower",
    "radius": 6,
@@ -554,6 +599,12 @@
    "text": "",
    "sub": "Chapter 2.6: The Pearl Rain",
    "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "lightning:hero:5"
+   ]
   },
   {
    "type": "do",

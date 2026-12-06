@@ -57,7 +57,7 @@ public final class SelfTest {
                 phase = 2;
             }
             case 2 -> {
-                if (s.finished || ticks > 20 * 60 * 40) {
+                if ((s.finished && !s.flags.contains("_s2_pending")) || ticks > 20 * 60 * 60) {
                     FractureMod.LOG.info("SELFTEST: story ended '{}' at arc {} after {} s", s.ending, s.arc, (System.currentTimeMillis() - startMs) / 1000);
                     StoryDirector.autopilot = 0;
                     StoryDirector.testHero = null;

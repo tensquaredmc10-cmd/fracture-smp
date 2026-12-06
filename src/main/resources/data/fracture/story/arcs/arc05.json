@@ -175,6 +175,51 @@
    ]
   },
   {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "summit",
+     "from": [
+      -30,
+      18,
+      -30
+     ],
+     "to": [
+      30,
+      18,
+      -30
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "Every leader on the server, in one place."
+    },
+    {
+     "place": "summit",
+     "from": [
+      30,
+      11,
+      15
+     ],
+     "to": [
+      10,
+      4,
+      10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 90,
+     "text": "What could go wrong."
+    }
+   ]
+  },
+  {
    "type": "reach",
    "hint": "Every leader is meeting at the summit in the central plaza",
    "radius": 6,
@@ -230,6 +275,39 @@
    "type": "do",
    "do": [
     "bombard:18:25"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "quake:140",
+    "burn:summit:24",
+    "meteors:summit:6"
+   ]
+  },
+  {
+   "type": "cutscene",
+   "shots": [
+    {
+     "place": "summit",
+     "from": [
+      -26,
+      20,
+      -26
+     ],
+     "to": [
+      -10,
+      12,
+      -10
+     ],
+     "look": [
+      0,
+      2,
+      0
+     ],
+     "ticks": 100,
+     "text": "Spawn is burning."
+    }
    ]
   },
   {
