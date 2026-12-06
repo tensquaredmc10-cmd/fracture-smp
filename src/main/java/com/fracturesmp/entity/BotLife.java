@@ -443,6 +443,28 @@ public final class BotLife {
         return false;
     }
 
+    /** A cobweb between this fighter's eyes and the target (including one it stands in), or null. */
+    public static BlockPos webInTheWay(FighterEntity f, ServerWorld sw, LivingEntity t) {
+        if (f.getEyePos().squaredDistanceTo(t.getEyePos()) > 36) return null;
+        for (BlockPos p : new BlockPos[]{f.getBlockPos(), f.getBlockPos().up()}) {
+            if (sw.getBlockState(p).isOf(Blocks.COBWEB)) return p;
+        }
+        var hit = sw.raycast(new net.minecraft.world.RaycastContext(f.getEyePos(), t.getBoundingBox().getCenter(),
+                net.minecraft.world.RaycastContext.ShapeType.OUTLINE, net.minecraft.world.RaycastContext.FluidHandling.NONE, f));
+        if (hit.getType() == net.minecraft.util.hit.HitResult.Type.BLOCK && sw.getBlockState(hit.getBlockPos()).isOf(Blocks.COBWEB)) return hit.getBlockPos();
+        return null;
+    }
+
+    public static boolean inWeb(FighterEntity f, ServerWorld sw) {
+        return sw.getBlockState(f.getBlockPos()).isOf(Blocks.COBWEB) || sw.getBlockState(f.getBlockPos().up()).isOf(Blocks.COBWEB);
+    }
+
+    /** Start cutting a web (a sword cuts it in a few swings; it's mined like a player would). */
+    public static void cutWeb(FighterEntity f, BlockPos p) {
+        startBreak(f, p);
+        f.getNavigation().stop();
+    }
+
     private static double horizontal(FighterEntity f, LivingEntity t) {
         double dx = f.getX() - t.getX(), dz = f.getZ() - t.getZ();
         return Math.sqrt(dx * dx + dz * dz);
