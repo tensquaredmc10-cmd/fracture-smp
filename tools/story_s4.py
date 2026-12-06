@@ -361,3 +361,78 @@ LORE = {
            "The Smith is not a god. It is a player who would not let go.",
            "Whatever you choose at the anvil, choose it as yourself. That is the only thing it cannot forge."],
 }
+
+
+# ---------------------------------------------------------------- Season 2 war campaigns
+def _campaigns():
+    import random
+    import war_campaigns as wc
+    saved, wc.R = wc.R, random.Random(2026)  # own dice, so Season 1's battlefields stay where they were
+    try:
+        return _campaigns_inner(wc)
+    finally:
+        wc.R = saved
+
+
+def _campaigns_inner(wc):
+    S, A = soldier, ally
+    out = {}
+    led = [S("ledger_guard", "grunt", "sword", 3), S("ledger_guard", "elite", "sword_shield", 2), S("ledger_guard", "elite", "crossbow", 2)]
+    o = (3200, 0)
+    out[14] = wc.war("sweep", 1, "Sweep 14.1: Papers, Please", ["Enforcers are dragging people out of their homes.", "Not on my watch."], "old_tomas",
+                     wc.site(o, 210, 300), "annihilate", led, total=26, max_alive=7, style="law") + \
+              wc.war("sweep", 2, "Sweep 14.2: The Census Square", ["They're registering people at sword-point in the square.", "Hold it until the crowd escapes."], None,
+                     wc.site(o, 210, 300), "hold", led, seconds=100, max_alive=8, style="law")
+    l = (3750, -450)
+    out[15] = wc.war("riot", 1, "Riot 15.1: Ink and Fire", ["The paper city is rioting. The enforcers are coming down hard."], "wren",
+                     wc.site(l, 210, 300), "survive", led, seconds=120, max_alive=8, style="law") + \
+              wc.war("riot", 2, "Riot 15.2: The Clerk Captain", ["Their clerk-captain is coordinating the crackdown. End it."], None,
+                     wc.site(l, 210, 300), "commander", led, total=30, max_alive=8, style="law",
+                     commander={"char": "ledger_guard", "tier": "champion", "kit": "sword_shield", "name": "Clerk-Captain Marsh"})
+    t = (3150, 650)
+    tide = [S("tide_sailor", "grunt", "sword", 3), S("tide_sailor", "elite", "trident", 3), S("tide_sailor", "elite", "crossbow", 1)]
+    out[16] = wc.war("tide", 1, "Tide 16.1: The Breakwater", ["Raiders are landing on the breakwater.", "Push them back into the sea."], None,
+                     wc.site(t, 210, 300), "hold", tide, seconds=110, max_alive=8, style="spawn") + \
+              wc.war("tide", 2, "Tide 16.2: Boarding Party", ["A raider ship ran aground. Take it."], None,
+                     wc.site(t, 210, 300), "capture", tide, seconds=70, max_alive=8, structure="ship") + \
+              wc.war("tide", 3, "Tide 16.3: The Storm Line", ["The storm is bringing the whole raider fleet in."], None,
+                     wc.site(t, 220, 320), "survive", tide, seconds=150, max_alive=9, style="spawn")
+    a = (3800, 520)
+    ash = [S("ashborn", "grunt", "sword", 3), S("ashborn", "elite", "tnt", 1), S("ashborn", "elite", "axe", 2), S("ashborn", "elite", "crossbow", 1)]
+    out[17] = wc.war("ashfall", 1, "Ashfall 17.1: The Cinder Road", ["The Ashborn are burning their way west.", "Stop them on the road."], None,
+                     wc.site(a, 210, 300), "annihilate", ash, total=32, max_alive=8, style="ash") + \
+              wc.war("ashfall", 2, "Ashfall 17.2: The Kiln", ["Their kiln makes the fire that falls from the sky. Take it."], None,
+                     wc.site(a, 210, 300), "capture", ash, seconds=80, max_alive=8, style="ash") + \
+              wc.war("ashfall", 3, "Ashfall 17.3: The Pyre Captain", ["Kesh's pyre captain leads the next wave. Cut her down."], None,
+                     wc.site(a, 220, 320), "commander", ash, total=34, max_alive=9, style="ash",
+                     commander={"char": "ashborn", "tier": "champion", "kit": "axe", "name": "Pyre Captain Ilsa"})
+    c = (2650, -560)
+    choir = [S("chorister", "grunt", "sword", 3), S("chorister", "elite", "potion", 2), S("chorister", "elite", "sword_shield", 2)]
+    out[18] = wc.war("mass", 1, "Black Mass 18.1: Candles", ["The Choir is holding a mass in the dark. Break it up."], None,
+                     wc.site(c, 210, 300), "survive", choir, seconds=130, max_alive=8, style="core") + \
+              wc.war("mass", 2, "Black Mass 18.2: The Bell Tower", ["Their bell calls more of them every time it rings. Take the tower."], None,
+                     wc.site(c, 210, 300), "capture", choir, seconds=80, max_alive=8, structure="tower")
+    sm = (4500, 0)
+    seam = [S("seam_warden", "elite", "sword_shield", 2), S("seam_warden", "elite", "crossbow", 2), S("seam_warden", "grunt", "sword", 3)]
+    out[19] = wc.war("march", 1, "March 19.1: The Broken Road", ["The road east breaks apart into floating pieces.", "Fight across it."], None,
+                     wc.site(sm, 230, 320), "annihilate", seam, total=34, max_alive=9, style="edge") + \
+              wc.war("march", 2, "March 19.2: Glass Rain", ["The sky is raining shards of the world. Survive it."], None,
+                     wc.site(sm, 230, 320), "survive", seam, seconds=150, max_alive=9, style="edge")
+    return out
+
+
+def _insert_campaigns(arcs_):
+    camp = _campaigns()
+    for n, steps in camp.items():
+        a = arcs_[n - 14]["steps"]
+        last_chapter = max(i for i, s in enumerate(a) if s.get("type") == "title" and s.get("sub", "").startswith("Chapter"))
+        a[last_chapter:last_chapter] = steps
+
+
+_plain_arcs = arcs
+
+
+def arcs():
+    out = _plain_arcs()
+    _insert_campaigns(out)
+    return out

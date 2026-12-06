@@ -233,6 +233,210 @@
   {
    "type": "title",
    "text": "",
+   "sub": "Tide 16.1: The Breakwater",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Raiders are landing on the breakwater. Push them back into the sea."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "tide_1",
+   "size": 16,
+   "style": "spawn",
+   "region": [
+    3203,
+    396
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Breakwater",
+   "radius": 12,
+   "height": 8,
+   "place": "tide_1"
+  },
+  {
+   "type": "battle",
+   "name": "The Breakwater",
+   "mode": "hold",
+   "army": [
+    {
+     "char": "tide_sailor",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "weight": 3
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 110,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stand on the point for 110 seconds. Leaving pauses the clock.",
+   "win": [
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_carrot*8"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "tide_1"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Tide 16.2: Boarding Party",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:A raider ship ran aground. Take it."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "ship",
+   "name": "tide_2",
+   "size": 16,
+   "style": "ash",
+   "region": [
+    3115,
+    372
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: Boarding Party",
+   "radius": 12,
+   "height": 8,
+   "place": "tide_2"
+  },
+  {
+   "type": "battle",
+   "name": "Boarding Party",
+   "mode": "capture",
+   "army": [
+    {
+     "char": "tide_sailor",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "weight": 3
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 8,
+   "seconds": 70,
+   "radius": 6,
+   "allies": [],
+   "hint": "Clear the flag and stand on it until it is yours (70 s).",
+   "win": [
+    "give:minecraft:golden_carrot*12",
+    "give:minecraft:golden_apple*3"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "tide_2"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Tide 16.3: The Storm Line",
+   "pause": 60
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The storm is bringing the whole raider fleet in."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "arena",
+   "name": "tide_3",
+   "size": 16,
+   "style": "spawn",
+   "region": [
+    3167,
+    930
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "March to the battlefield: The Storm Line",
+   "radius": 12,
+   "height": 8,
+   "place": "tide_3"
+  },
+  {
+   "type": "battle",
+   "name": "The Storm Line",
+   "mode": "survive",
+   "army": [
+    {
+     "char": "tide_sailor",
+     "tier": "grunt",
+     "kit": "sword",
+     "weight": 3
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "weight": 3
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "crossbow",
+     "weight": 1
+    }
+   ],
+   "total": 30,
+   "maxAlive": 9,
+   "seconds": 150,
+   "radius": 6,
+   "allies": [],
+   "hint": "Stay alive for 150 seconds against endless waves.",
+   "win": [
+    "give:minecraft:ender_pearl*4",
+    "give:minecraft:cooked_porkchop*16"
+   ],
+   "perWave": 3,
+   "ring": 20,
+   "place": "tide_3"
+  },
+  {
+   "type": "title",
+   "text": "",
    "sub": "Chapter 16.4: Admiral Neris",
    "pause": 60
   },
