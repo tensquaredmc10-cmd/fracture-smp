@@ -97,6 +97,14 @@ public final class StoryData {
         return endings.has(id) ? endings.getAsJsonObject(id) : null;
     }
 
+    public static JsonObject characters() {
+        return characters;
+    }
+
+    public static JsonObject lore() {
+        return lore;
+    }
+
     public static JsonObject endings() {
         return endings;
     }

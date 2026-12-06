@@ -19,7 +19,19 @@ public final class ModEntities {
                     .maxTrackingRange(10)
                     .build(net.minecraft.registry.RegistryKey.of(net.minecraft.registry.RegistryKeys.ENTITY_TYPE, FractureMod.id("fighter"))));
 
+    /** The cutscene camera: an invisible stand that syncs its position every tick, for smooth camera moves. */
+    public static final EntityType<net.minecraft.entity.decoration.ArmorStandEntity> CAMERA = Registry.register(
+            Registries.ENTITY_TYPE,
+            FractureMod.id("camera"),
+            EntityType.Builder.<net.minecraft.entity.decoration.ArmorStandEntity>create(net.minecraft.entity.decoration.ArmorStandEntity::new, SpawnGroup.MISC)
+                    .dimensions(0.1F, 0.1F)
+                    .eyeHeight(0.05F)
+                    .maxTrackingRange(16)
+                    .trackingTickInterval(1)
+                    .build("camera"));
+
     public static void register() {
+        FabricDefaultAttributeRegistry.register(CAMERA, net.minecraft.entity.decoration.ArmorStandEntity.createArmorStandAttributes());
         FabricDefaultAttributeRegistry.register(FIGHTER, FighterEntity.createAttributes());
     }
 }

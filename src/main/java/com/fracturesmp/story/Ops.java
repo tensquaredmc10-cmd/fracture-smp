@@ -86,6 +86,19 @@ public final class Ops {
             }
             case "ending" -> Endings.run(server, s, arg);
             case "tp" -> teleport(server, s, arg);
+            case "quake" -> WorldEvents.quake(arg.isEmpty() ? 100 : Integer.parseInt(arg));
+            case "eclipse" -> WorldEvents.eclipse(server, arg.isEmpty() ? 400 : Integer.parseInt(arg));
+            case "meteors", "burn", "lightning" -> {
+                // meteors:place:count   burn:place:radius   lightning:place:count  (place = a story place, or "hero")
+                String[] a = arg.split(":");
+                ServerPlayerEntityHolder h = ServerPlayerEntityHolder.of(server, s);
+                BlockPos c = a[0].equals("hero") || !s.places.containsKey(a[0]) ? h.pos : s.places.get(a[0]);
+                ServerWorld w = h.world;
+                int n = a.length > 1 ? Integer.parseInt(a[1]) : 8;
+                if (key.equals("meteors")) WorldEvents.meteors(w, c, n, 24);
+                else if (key.equals("burn")) WorldEvents.burn(w, c, n, n * 2);
+                else WorldEvents.lightning(w, c, n, 16);
+            }
             case "removegiver" -> {
                 UUID gid = s.givers.remove(arg);
                 if (gid != null) {
@@ -188,5 +201,14 @@ public final class Ops {
 
     private static void despawn(MinecraftServer server, StoryState s, String who) {
         spare(server, s, who, false);
+    }
+
+    /** Where the hero is (or spawn when nobody is online). */
+    private record ServerPlayerEntityHolder(ServerWorld world, BlockPos pos) {
+        static ServerPlayerEntityHolder of(MinecraftServer server, StoryState s) {
+            net.minecraft.server.network.ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
+            if (hero != null) return new ServerPlayerEntityHolder((ServerWorld) hero.getWorld(), hero.getBlockPos());
+            return new ServerPlayerEntityHolder(server.getOverworld(), s.anchor == null ? server.getOverworld().getSpawnPos() : s.anchor);
+        }
     }
 }
