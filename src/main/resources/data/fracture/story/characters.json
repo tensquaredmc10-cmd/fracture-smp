@@ -473,7 +473,7 @@
   "smith": {
     "name": "The Smith",
     "color": "dark_red",
-    "bio": "The one who has been listening.",
+    "bio": "The owner of the server. The one who has been listening.",
     "skin": "fracture:smith"
   },
   "ledger_guard": {

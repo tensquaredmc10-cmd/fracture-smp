@@ -85,7 +85,7 @@
   {
    "type": "title",
    "text": "",
-   "sub": "Chapter 20.1: The Anvil",
+   "sub": "Chapter 20.1: The Owner",
    "pause": 60
   },
   {
@@ -101,7 +101,7 @@
    "speaker": "smith",
    "lines": [
     "You remember. Good. That was the test. It was always the test.",
-    "I was the last player of the first world. It burned, and I kept the fire.",
+    "I own this server. I was its first player, back when it was another world, and when that world burned I kept the fire.",
     "Every reset I forge a new world and wait for someone who remembers it all.",
     "Six resets. Thousands of players. One of you."
    ],
@@ -131,14 +131,14 @@
    "speaker": "smith",
    "lines": [
     "Every name I keep makes the next world heavier. I kept only what I needed.",
-    "Now you're here. So prove you can carry it."
+    "You want to decide this server's fate? Then take it from its god."
    ],
    "choices": []
   },
   {
    "type": "title",
    "text": "",
-   "sub": "Chapter 20.2: The Smith",
+   "sub": "Chapter 20.2: The God of the Server",
    "pause": 60
   },
   {
@@ -147,68 +147,44 @@
     {
      "place": "true_forge",
      "from": [
-      12,
-      6,
-      12
+      14,
+      7,
+      14
      ],
      "to": [
       6,
-      4,
+      5,
       6
      ],
      "look": [
       0,
-      3,
+      10,
       0
      ],
-     "ticks": 90,
-     "text": "The Smith."
+     "ticks": 100,
+     "text": "The Owner of Untraceable."
     }
    ],
    "dim": "forge"
   },
   {
-   "type": "fight",
-   "enemies": [
-    {
-     "char": "smith",
-     "tier": "champion",
-     "kit": "mace",
-     "count": 1,
-     "yield": false
-    }
-   ],
-   "allies": [
-    {
-     "char": "remnant",
-     "tier": "elite",
-     "kit": "sword",
-     "if": "flag:remnant_trusted"
-    },
-    {
-     "char": "wren",
-     "tier": "elite",
-     "kit": "potion",
-     "if": "flag:wren_with_you"
-    }
-   ],
-   "hint": "The Smith. The best fighter who ever lived.",
-   "win": [],
+   "type": "godfight",
    "place": "true_forge",
    "dim": "forge"
   },
   {
    "type": "do",
    "do": [
-    "quake:100"
+    "quake:60"
    ]
   },
   {
    "type": "dialogue",
    "speaker": "smith",
    "lines": [
-    "...There. You carried it.",
-    "The hammer is yours. The fire is yours. The choice is yours."
+    "...Nobody has ever won. Not in six resets.",
+    "The hammer. The anvil. The switch for every world that will ever be. They answer to you now.",
+    "Decide what happens to my server. Forever."
    ],
    "choices": []
   },
@@ -217,7 +193,7 @@
    "speaker": "you",
    "lines": [
     "The hammer. The anvil. Every world that ever was, and every one that could be.",
-    "Choose what happens to the Forge."
+    "Choose the fate of Untraceable. Forever."
    ]
   }
  ]

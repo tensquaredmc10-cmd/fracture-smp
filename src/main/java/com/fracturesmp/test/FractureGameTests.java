@@ -354,6 +354,25 @@ public class FractureGameTests implements FabricGameTest {
         ctx.complete();
     }
 
+    /** The god fight sets up its anchors and runes, summons a giant invulnerable owner, and cleans up when it ends. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 40)
+    public void godFightSetup(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        StoryState state = StoryState.get(w.getServer());
+        BlockPos c = ctx.getAbsolutePos(new BlockPos(0, 1, 0)).add(0, 20, 0);
+        com.fracturesmp.story.GodFight.start(w.getServer(), w, state, null, c);
+        int beacons = 0;
+        for (BlockPos p : BlockPos.iterate(c.add(-16, 0, -16), c.add(16, 2, 16))) if (w.getBlockState(p).isOf(Blocks.BEACON)) beacons++;
+        ctx.assertTrue(beacons == 4, "expected 4 anchor beacons, found " + beacons);
+        ctx.assertTrue(com.fracturesmp.story.GodFight.active(), "the fight should be running");
+        var gods = w.getEntitiesByClass(FighterEntity.class, new net.minecraft.util.math.Box(c).expand(4, 12, 4), f -> "smith".equals(f.charId));
+        ctx.assertTrue(gods.size() == 1 && gods.get(0).isInvulnerable() && gods.get(0).getScale() > 3.0F, "one giant invulnerable owner expected");
+        com.fracturesmp.story.GodFight.finish(w.getServer(), state);
+        ctx.assertTrue(!com.fracturesmp.story.GodFight.active() && state.flags.contains("_godfight_done"), "finish should end the fight");
+        state.flags.remove("_godfight_done");
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
     public void ranksAndTotems(TestContext ctx) {
