@@ -569,7 +569,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             if (to.lengthSquared() > 0.04) {
                 Vec3d v = getVelocity(), d = to.normalize().multiply(0.06);
                 setVelocity(MathHelper.clamp(v.x + d.x, -0.7, 0.7), v.y, MathHelper.clamp(v.z + d.z, -0.7, 0.7));
-                knockedBack = true;
+                velocityModified = true;
             }
             if (getVelocity().y < 0 && fallDistance > 1.5 && inReach(t) && canSee(t) && attackCooldown <= 12) {
                 if (!getMainHandStack().isOf(Items.MACE) && !mace.isEmpty()) equipStack(EquipmentSlot.MAINHAND, mace.copy());
