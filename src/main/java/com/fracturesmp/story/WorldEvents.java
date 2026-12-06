@@ -45,8 +45,8 @@ public final class WorldEvents {
                 if (quake % 3 == 0 && p.isOnGround())
                     p.addVelocity((r.nextDouble() - 0.5) * 0.12, 0.04, (r.nextDouble() - 0.5) * 0.12);
                 p.velocityModified = true;
-                if (quake % 20 == 0) p.getWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_WARDEN_EMERGE, SoundCategory.AMBIENT, 0.6f, 0.5f);
-                if (quake % 6 == 0 && p.getWorld() instanceof ServerWorld sw)
+                if (quake % 20 == 0) p.getEntityWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_WARDEN_EMERGE, SoundCategory.AMBIENT, 0.6f, 0.5f);
+                if (quake % 6 == 0 && p.getEntityWorld() instanceof ServerWorld sw)
                     sw.spawnParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + r.nextInt(17) - 8, p.getY(), p.getZ() + r.nextInt(17) - 8, 2, 0.5, 0.1, 0.5, 0.01);
             }
         }
@@ -103,7 +103,7 @@ public final class WorldEvents {
         Random r = w.random;
         for (int i = 0; i < count; i++) {
             int x = c.getX() + r.nextInt(radius * 2 + 1) - radius, z = c.getZ() + r.nextInt(radius * 2 + 1) - radius;
-            LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(w);
+            LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
             if (bolt == null) continue;
             bolt.refreshPositionAfterTeleport(x + 0.5, w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z), z + 0.5);
             bolt.setCosmetic(true);
@@ -116,7 +116,7 @@ public final class WorldEvents {
         server.getOverworld().setTimeOfDay(18000);
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
             p.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, ticks, 0, false, false));
-            p.getWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMBIENT_CAVE.value(), SoundCategory.AMBIENT, 1f, 0.5f);
+            p.getEntityWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMBIENT_CAVE.value(), SoundCategory.AMBIENT, 1f, 0.5f);
         }
     }
 }

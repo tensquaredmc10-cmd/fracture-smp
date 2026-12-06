@@ -207,7 +207,7 @@ public final class Ops {
     private record ServerPlayerEntityHolder(ServerWorld world, BlockPos pos) {
         static ServerPlayerEntityHolder of(MinecraftServer server, StoryState s) {
             net.minecraft.server.network.ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
-            if (hero != null) return new ServerPlayerEntityHolder((ServerWorld) hero.getWorld(), hero.getBlockPos());
+            if (hero != null) return new ServerPlayerEntityHolder((ServerWorld) hero.getEntityWorld(), hero.getBlockPos());
             return new ServerPlayerEntityHolder(server.getOverworld(), s.anchor == null ? server.getOverworld().getSpawnPos() : s.anchor);
         }
     }

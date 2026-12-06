@@ -290,7 +290,7 @@ public class FractureGameTests {
     }
 
     /** The Codex writes pages; death messages use the plain name (no rank tag). */
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    @GameTest(maxTicks = 20)
     public void codexAndDeathNames(TestContext ctx) {
         var server = ctx.getWorld().getServer();
         StoryState state = StoryState.get(server);

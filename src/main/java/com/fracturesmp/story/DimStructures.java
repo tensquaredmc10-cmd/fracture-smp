@@ -437,7 +437,7 @@ public final class DimStructures {
         box(w, c.add(-3, 18, -3), c.add(3, 22, 3), Blocks.NETHERITE_BLOCK.getDefaultState());
         for (int y = 23; y <= 34; y++) set(w, c.add(0, y, 0), Blocks.DARK_OAK_LOG);
         for (int[] ch : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}})
-            for (int y = 23; y <= 38; y++) set(w, c.add(ch[0], y, ch[1]), Blocks.CHAIN.getDefaultState().with(ChainBlock.AXIS, Direction.Axis.Y));
+            for (int y = 23; y <= 38; y++) set(w, c.add(ch[0], y, ch[1]), Blocks.IRON_CHAIN.getDefaultState().with(ChainBlock.AXIS, Direction.Axis.Y));
         // four chimneys with lava falls
         for (int i = 0; i < 4; i++) {
             double a = Math.PI / 4 + i * Math.PI / 2;

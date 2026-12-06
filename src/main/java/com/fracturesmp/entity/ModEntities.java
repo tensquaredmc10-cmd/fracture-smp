@@ -28,7 +28,7 @@ public final class ModEntities {
                     .eyeHeight(0.05F)
                     .maxTrackingRange(16)
                     .trackingTickInterval(1)
-                    .build("camera"));
+                    .build(net.minecraft.registry.RegistryKey.of(net.minecraft.registry.RegistryKeys.ENTITY_TYPE, FractureMod.id("camera"))));
 
     public static void register() {
         FabricDefaultAttributeRegistry.register(CAMERA, net.minecraft.entity.decoration.ArmorStandEntity.createArmorStandAttributes());

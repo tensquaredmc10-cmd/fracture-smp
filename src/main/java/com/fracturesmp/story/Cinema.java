@@ -70,7 +70,7 @@ public final class Cinema {
         place(first.from(), first.look());
         w.spawnEntity(cam);
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
-            held.put(p.getUuid(), p.getPos());
+            held.put(p.getUuid(), p.getEntityPos());
             p.setInvulnerable(true);
             p.setCameraEntity(cam);
             ServerPlayNetworking.send(p, new CinemaPayload(1, first.text()));
@@ -99,14 +99,14 @@ public final class Cinema {
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
             Vec3d hold = held.get(p.getUuid());
             if (hold == null) {
-                held.put(p.getUuid(), p.getPos());
+                held.put(p.getUuid(), p.getEntityPos());
                 p.setInvulnerable(true);
                 ServerPlayNetworking.send(p, new CinemaPayload(1, sh.text()));
                 continue;
             }
             if (p.getCameraEntity() != cam) p.setCameraEntity(cam);
             p.setVelocity(Vec3d.ZERO);
-            if (p.getPos().squaredDistanceTo(hold) > 0.25) p.requestTeleport(hold.x, hold.y, hold.z);
+            if (p.getEntityPos().squaredDistanceTo(hold) > 0.25) p.requestTeleport(hold.x, hold.y, hold.z);
         }
         if (++t > sh.ticks()) {
             t = 0;

@@ -14,7 +14,7 @@ public class FractureClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.CAMERA, net.minecraft.client.render.entity.EmptyEntityRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(com.fracturesmp.net.CinemaPayload.ID, (payload, context) ->
                 context.client().execute(() -> CinemaOverlay.set(payload.on() == 1, payload.subtitle())));
-        net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((ctx, tick) -> CinemaOverlay.render(ctx));
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(com.fracturesmp.FractureMod.id("cinema"), (ctx, tick) -> CinemaOverlay.render(ctx));
         ClientPlayNetworking.registerGlobalReceiver(DialoguePayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new DialogueScreen(payload.json()))));
     }
