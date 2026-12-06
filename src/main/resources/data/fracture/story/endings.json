@@ -204,6 +204,34 @@
   ],
   "server": "Reset #7. Everyone remembers."
  },
+ "sacrifice": {
+  "number": "19",
+  "season": 2,
+  "title": "The Last Reset",
+  "selectable": true,
+  "cond": "true",
+  "choice": "Sacrifice yourself. Become the fire, so nobody else ever has to.",
+  "lines": [
+   "You step onto the anvil and let the hammer fall on you instead of the world.",
+   "The Forge takes your memories as fuel. All of them. It will never need another player again.",
+   "Untraceable keeps running. Nobody on it remembers your name. That was the price, and you paid it."
+  ],
+  "server": "Player [you] left the game."
+ },
+ "chunkban": {
+  "number": "20",
+  "season": 2,
+  "title": "Chunk-Banned",
+  "selectable": true,
+  "cond": "true",
+  "choice": "Chunk-ban the owner. Lock it in a chunk that no one can ever load.",
+  "lines": [
+   "You carve a single chunk out of the world, fill it with every crash the server ever had, and throw the owner inside.",
+   "The chunk will never load again. Nobody owns Untraceable now. Nobody can reset it.",
+   "Somewhere in the save file, a god is waiting for a chunk that will never come."
+  ],
+  "server": "Untraceable SMP: owner not found."
+ },
  "unwritten": {
   "number": "18",
   "season": 2,

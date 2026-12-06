@@ -331,6 +331,16 @@ public final class StoryDirector {
                 return s.timer >= Json.num(step, "ticks", 100) ? -1 : null;
             case "cutscene":
                 return Cinema.playing() ? null : -1;
+            case "godfight":
+                if (s.flags.contains("_godfight_done")) return -1;
+                if (!GodFight.active()) {
+                    if (testing()) {
+                        s.flags.add("_godfight_done");
+                        return -1;
+                    }
+                    GodFight.start(server, w, s, hero, resolve(w, s, step, hero));
+                }
+                return null;
             case "label":
             case "build":
             case "secret":
