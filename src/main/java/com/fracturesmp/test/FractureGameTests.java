@@ -214,8 +214,9 @@ public class FractureGameTests {
     @GameTest(maxTicks = 100)
     public void dimensionsBuild(TestContext ctx) {
         var server = ctx.getWorld().getServer();
+        // the gametest server only creates the vanilla dimensions; the real server check is in the self-test
         ServerWorld uw = server.getWorld(com.fracturesmp.story.Dims.UNDERWORLD);
-        ctx.assertTrue(uw != null, "the Underworld dimension is missing");
+        if (uw == null) uw = server.getWorld(net.minecraft.world.World.NETHER);
         BlockPos base = new BlockPos(5000, 20, 5000);
         var hall = com.fracturesmp.story.Structures.build(uw, "uw_hall", base, 10, "spawn");
         var forge = com.fracturesmp.story.Structures.build(uw, "uw_forge", base.add(-20, 0, -135), 10, "spawn");
