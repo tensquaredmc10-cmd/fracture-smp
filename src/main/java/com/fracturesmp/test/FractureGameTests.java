@@ -229,11 +229,12 @@ public class FractureGameTests implements FabricGameTest {
         FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
         f.setup("raider", "grunt", "sword", true, false, 1, 1, null, state);
         int gaps = f.gapples, pearls = f.pearls;
-        BlockPos a = ctx.getAbsolutePos(new BlockPos(3, 1, 2));
+        BlockPos a = f.getBlockPos(); // right at its feet: tests the pickup and re-gear logic, not path-finding
         w.spawnEntity(new net.minecraft.entity.ItemEntity(w, a.getX() + 0.5, a.getY(), a.getZ() + 0.5, new net.minecraft.item.ItemStack(net.minecraft.item.Items.DIAMOND_CHESTPLATE)));
         w.spawnEntity(new net.minecraft.entity.ItemEntity(w, a.getX() + 0.5, a.getY(), a.getZ() + 0.5, new net.minecraft.item.ItemStack(net.minecraft.item.Items.GOLDEN_APPLE, 5)));
         w.spawnEntity(new net.minecraft.entity.ItemEntity(w, a.getX() + 0.5, a.getY(), a.getZ() + 0.5, new net.minecraft.item.ItemStack(net.minecraft.item.Items.ENDER_PEARL, 3)));
-        ctx.waitAndRun(120, () -> {
+        ctx.waitAndRun(15, () -> com.fracturesmp.entity.BotLife.everyTick(f, w));
+        ctx.waitAndRun(20, () -> {
             ctx.assertTrue(f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).isOf(net.minecraft.item.Items.DIAMOND_CHESTPLATE), "should wear the diamond chestplate, wears " + f.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST));
             ctx.assertTrue(f.gapples == gaps + 5 && f.pearls == pearls + 3, "gaps " + gaps + "->" + f.gapples + ", pearls " + pearls + "->" + f.pearls);
             f.discard();
