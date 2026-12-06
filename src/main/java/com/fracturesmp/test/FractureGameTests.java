@@ -304,7 +304,7 @@ public class FractureGameTests {
     }
 
     /** The god fight sets up its anchors and runes, summons a giant invulnerable owner, and cleans up when it ends. */
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 40)
+    @GameTest(maxTicks = 40)
     public void godFightSetup(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         StoryState state = StoryState.get(w.getServer());

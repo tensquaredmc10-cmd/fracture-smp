@@ -116,12 +116,12 @@ public final class GodFight {
         if (phase == 0 || world == null) return;
         StoryState s = StoryState.get(server);
         ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
-        if (hero == null || hero.getWorld() != world) return;
+        if (hero == null || hero.getEntityWorld() != world) return;
         t++;
         Random r = world.random;
         FighterEntity g = god == null ? null : (FighterEntity) world.getEntity(god);
         if (g != null) { // always faces you
-            Vec3d d = hero.getPos().subtract(g.getPos());
+            Vec3d d = hero.getEntityPos().subtract(g.getEntityPos());
             float yaw = (float) (MathHelper.atan2(d.z, d.x) * 57.2957795) - 90f;
             g.setYaw(yaw);
             g.setHeadYaw(yaw);
@@ -132,7 +132,7 @@ public final class GodFight {
         if (hero.getY() < center.getY() - 8) {
             hero.requestTeleport(center.getX() + 0.5, center.getY() + 1, center.getZ() + 8.5);
             hero.fallDistance = 0;
-            hero.damage(world.getDamageSources().magic(), 6F);
+            hero.damage(world, world.getDamageSources().magic(), 6F);
             say(server, Characters.name("smith"), "Falling isn't leaving.", Formatting.DARK_RED);
         }
         switch (phase) {
@@ -175,7 +175,7 @@ public final class GodFight {
     private static Vec3d lightningPos = null;
 
     private static void markLightning(ServerPlayerEntity hero) {
-        lightningPos = hero.getPos();
+        lightningPos = hero.getEntityPos();
         lightningAt = 30;
     }
 
@@ -183,7 +183,7 @@ public final class GodFight {
         if (lightningPos == null) return;
         world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, lightningPos.x, lightningPos.y + 0.2, lightningPos.z, 6, 1.0, 0.1, 1.0, 0.01);
         if (--lightningAt <= 0) {
-            LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world);
+            LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world, net.minecraft.entity.SpawnReason.TRIGGERED);
             if (bolt != null) {
                 bolt.refreshPositionAfterTeleport(lightningPos.x, lightningPos.y, lightningPos.z);
                 world.spawnEntity(bolt);
@@ -195,13 +195,13 @@ public final class GodFight {
     private static void judgementPhase(MinecraftServer server, ServerPlayerEntity hero, Random r) {
         lightningTick();
         if (markTimer < 0 && --attackCd <= 0) {
-            mark = hero.getPos();
+            mark = hero.getEntityPos();
             markTimer = 55;
             world.playSound(null, mark.x, mark.y, mark.z, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.HOSTILE, 2f, 0.5f);
             hero.sendMessage(Text.literal("The Owner raises its hand. Get to a rune!").formatted(Formatting.RED, Formatting.BOLD), true);
         }
         if (markTimer >= 0) {
-            ring(mark, 2.5, new DustParticleEffect(new org.joml.Vector3f(1f, 0.1f, 0.1f), 1.5f));
+            ring(mark, 2.5, new DustParticleEffect(0xFF1A1A, 1.5f));
             for (BlockPos rn : runes) if (t % 5 == 0) ring(Vec3d.ofCenter(rn).add(0, 0.6, 0), 1.0, ParticleTypes.END_ROD);
             if (--markTimer < 0) strike(server, hero);
         }
@@ -213,7 +213,7 @@ public final class GodFight {
         attackCd = 80;
         if (onRune) {
             reflections++;
-            beam(hero.getPos().add(0, 1, 0), Vec3d.ofCenter(heart), ParticleTypes.FLAME);
+            beam(hero.getEntityPos().add(0, 1, 0), Vec3d.ofCenter(heart), ParticleTypes.FLAME);
             world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, heart.getX() + 0.5, heart.getY() + 1, heart.getZ() + 0.5, 1, 0, 0, 0, 0);
             world.playSound(null, heart, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.HOSTILE, 3f, 0.7f);
             say(server, Characters.name("smith"), reflections >= 3 ? "...My own fire. You turned my own fire on me." : "You... used my strike?", Formatting.DARK_RED);
@@ -224,7 +224,7 @@ public final class GodFight {
             }
         } else {
             world.createExplosion(null, mark.x, mark.y, mark.z, 2.0F, false, net.minecraft.world.World.ExplosionSourceType.NONE);
-            if (hero.getPos().squaredDistanceTo(mark) < 9) hero.damage(world.getDamageSources().magic(), 6F);
+            if (hero.getEntityPos().squaredDistanceTo(mark) < 9) hero.damage(world, world.getDamageSources().magic(), 6F);
         }
     }
 
@@ -241,7 +241,7 @@ public final class GodFight {
         }
         int i = (t - 20) / 25;
         if (t >= 20 && (t - 20) % 25 == 0 && i < Math.min(14, memories.size())) {
-            beam(hero.getPos().add(0, 1.5, 0), Vec3d.ofCenter(heart).add(0, 2, 0), ParticleTypes.ENCHANT);
+            beam(hero.getEntityPos().add(0, 1.5, 0), Vec3d.ofCenter(heart).add(0, 2, 0), ParticleTypes.ENCHANT);
             world.playSound(null, heart, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 2f, 0.6f + i * 0.05f);
             hero.sendMessage(Text.literal("Memory: " + memories.get(i)).formatted(Formatting.LIGHT_PURPLE), true);
         }
@@ -325,5 +325,5 @@ public final class GodFight {
     }
 
     private static final net.minecraft.registry.entry.RegistryEntry<net.minecraft.entity.attribute.EntityAttribute> SCALE =
-            net.minecraft.entity.attribute.EntityAttributes.GENERIC_SCALE;
+            net.minecraft.entity.attribute.EntityAttributes.SCALE;
 }
