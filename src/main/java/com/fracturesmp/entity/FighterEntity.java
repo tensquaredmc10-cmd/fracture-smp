@@ -318,9 +318,13 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
     @Override
     protected net.minecraft.util.ActionResult interactMob(PlayerEntity player, Hand hand) {
+        if (com.fracturesmp.shop.Shops.DAILY.equals(shop)) {
+            if (player instanceof ServerPlayerEntity sp) com.fracturesmp.shop.DailyQuests.talk(sp, this);
+            return net.minecraft.util.ActionResult.success(getWorld().isClient);
+        }
         if (!shop.isEmpty()) {
             if (player instanceof ServerPlayerEntity sp && customer == null) {
-                offers = com.fracturesmp.shop.Shops.offers(getWorld(), StoryState.get(sp.getServer()).arc);
+                offers = com.fracturesmp.shop.Shops.offersFor(getWorld(), StoryState.get(sp.getServer()).arc, shop);
                 setCustomer(sp);
                 sendOffers(sp, getDisplayName(), 0);
             }

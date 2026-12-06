@@ -155,9 +155,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*6",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "6 emerald, renown",
+   "rewardText": "6 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -194,9 +196,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "8 emerald, renown",
+   "rewardText": "8 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1,
    "after": "ladder_01"
@@ -234,9 +238,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*10",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "10 emerald, renown",
+   "rewardText": "10 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1,
    "after": "ladder_02"
@@ -274,9 +280,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, renown",
+   "rewardText": "12 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1,
    "after": "ladder_03"
@@ -315,9 +323,11 @@
    "reward": [
     "give:minecraft:emerald*14",
     "renown:+2",
-    "give:minecraft:golden_apple*4"
+    "give:minecraft:golden_apple*4",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown, 4 golden apple",
+   "rewardText": "14 emerald, renown, 4 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1,
    "after": "ladder_04"
@@ -355,9 +365,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*16",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, renown",
+   "rewardText": "16 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1,
    "after": "ladder_05"
@@ -395,9 +407,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "18 emerald, renown",
+   "rewardText": "18 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 1,
    "difficulty": 2,
    "after": "ladder_06"
@@ -435,9 +451,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 1,
    "difficulty": 2,
    "after": "ladder_07"
@@ -475,9 +495,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*22",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "22 emerald, renown",
+   "rewardText": "22 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 1,
    "difficulty": 2,
    "after": "ladder_08"
@@ -517,9 +541,13 @@
     "give:minecraft:emerald*24",
     "renown:+2",
     "give:minecraft:diamond_sword",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "24 emerald, renown, 1 diamond sword, 1 totem of undying",
+   "rewardText": "24 emerald, renown, 1 diamond sword, 1 totem of undying, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 1,
    "difficulty": 2,
    "after": "ladder_09"
@@ -557,9 +585,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*26",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "26 emerald, renown",
+   "rewardText": "26 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 4,
    "difficulty": 2,
    "after": "ladder_10"
@@ -605,9 +637,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*28",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "28 emerald, renown",
+   "rewardText": "28 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 4,
    "difficulty": 2,
    "after": "ladder_11"
@@ -645,9 +680,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*30",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "30 emerald, renown",
+   "rewardText": "30 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 4,
    "difficulty": 2,
    "after": "ladder_12"
@@ -685,9 +723,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*32",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "32 emerald, renown",
+   "rewardText": "32 emerald, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3,
    "after": "ladder_13"
@@ -727,9 +769,13 @@
     "give:minecraft:emerald*34",
     "renown:+2",
     "give:minecraft:diamond*8",
-    "give:minecraft:ender_pearl*16"
+    "give:minecraft:ender_pearl*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 8 diamond, 16 ender pearl",
+   "rewardText": "34 emerald, renown, 8 diamond, 16 ender pearl, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3,
    "after": "ladder_14"
@@ -767,9 +813,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*36",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "36 emerald, renown",
+   "rewardText": "36 emerald, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 4,
    "difficulty": 3,
    "after": "ladder_15"
@@ -807,9 +858,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*38",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "38 emerald, renown",
+   "rewardText": "38 emerald, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 4,
    "difficulty": 3,
    "after": "ladder_16"
@@ -847,9 +903,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*40",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "40 emerald, renown",
+   "rewardText": "40 emerald, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3,
    "after": "ladder_17"
@@ -887,9 +947,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*42",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "42 emerald, renown",
+   "rewardText": "42 emerald, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3,
    "after": "ladder_18"
@@ -929,9 +993,13 @@
     "give:minecraft:emerald*44",
     "renown:+2",
     "give:minecraft:netherite_upgrade_smithing_template",
-    "give:minecraft:netherite_ingot"
+    "give:minecraft:netherite_ingot",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "44 emerald, renown, 1 netherite upgrade smithing template, 1 netherite ingot",
+   "rewardText": "44 emerald, renown, 1 netherite upgrade smithing template, 1 netherite ingot, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3,
    "after": "ladder_19"
@@ -969,9 +1037,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*46",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "46 emerald, renown",
+   "rewardText": "46 emerald, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4,
    "after": "ladder_20"
@@ -1009,9 +1082,15 @@
    ],
    "reward": [
     "give:minecraft:emerald*48",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "48 emerald, renown",
+   "rewardText": "48 emerald, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4,
    "after": "ladder_21"
@@ -1049,9 +1128,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*50",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "50 emerald, renown",
+   "rewardText": "50 emerald, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4,
    "after": "ladder_22"
@@ -1097,9 +1181,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*52",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "52 emerald, renown",
+   "rewardText": "52 emerald, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4,
    "after": "ladder_23"
@@ -1139,9 +1228,15 @@
     "give:minecraft:emerald*54",
     "renown:+2",
     "give:minecraft:totem_of_undying*2",
-    "give:minecraft:mace"
+    "give:minecraft:mace",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "54 emerald, renown, 2 totem of undying, 1 mace",
+   "rewardText": "54 emerald, renown, 2 totem of undying, 1 mace, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4,
    "after": "ladder_24"
@@ -1179,9 +1274,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*56",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "56 emerald, renown",
+   "rewardText": "56 emerald, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4,
    "after": "ladder_25"
@@ -1219,9 +1319,15 @@
    ],
    "reward": [
     "give:minecraft:emerald*58",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "58 emerald, renown",
+   "rewardText": "58 emerald, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4,
    "after": "ladder_26"
@@ -1259,9 +1365,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*60",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "60 emerald, renown",
+   "rewardText": "60 emerald, renown, 18 iron ingot, 14 cooked beef, 10 gold ingot, 1 golden apple, 3 diamond",
    "minArc": 8,
    "difficulty": 5,
    "after": "ladder_27"
@@ -1299,9 +1410,15 @@
    ],
    "reward": [
     "give:minecraft:emerald*62",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "62 emerald, renown",
+   "rewardText": "62 emerald, renown, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 8,
    "difficulty": 5,
    "after": "ladder_28"
@@ -1342,9 +1459,14 @@
     "renown:+2",
     "give:minecraft:netherite_ingot*3",
     "give:minecraft:enchanted_golden_apple*2",
-    "give:minecraft:totem_of_undying*3"
+    "give:minecraft:totem_of_undying*3",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "64 emerald, renown, 3 netherite ingot, 2 enchanted golden apple, 3 totem of undying",
+   "rewardText": "64 emerald, renown, 3 netherite ingot, 2 enchanted golden apple, 3 totem of undying, 18 iron ingot, 14 cooked beef, 10 gold ingot, 1 golden apple, 3 diamond",
    "minArc": 8,
    "difficulty": 5,
    "after": "ladder_29"
@@ -1410,9 +1532,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 16 wind charge",
+   "rewardText": "18 emerald, renown, 16 wind charge, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -1477,9 +1601,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 16 wind charge",
+   "rewardText": "18 emerald, renown, 16 wind charge, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -1544,9 +1670,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 2 golden apple",
+   "rewardText": "18 emerald, renown, 2 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 2,
    "difficulty": 1
   },
@@ -1611,9 +1739,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:diamond*2"
+    "give:minecraft:diamond*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 2 diamond",
+   "rewardText": "18 emerald, renown, 2 diamond, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -1678,9 +1808,13 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "26 emerald, renown, 16 experience bottle",
+   "rewardText": "26 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -1745,9 +1879,12 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:diamond*2"
+    "give:minecraft:diamond*2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "26 emerald, renown, 2 diamond",
+   "rewardText": "26 emerald, renown, 2 diamond, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 4,
    "difficulty": 2
   },
@@ -1812,9 +1949,12 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "26 emerald, renown, 16 wind charge",
+   "rewardText": "26 emerald, renown, 16 wind charge, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 5,
    "difficulty": 2
   },
@@ -1879,9 +2019,12 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:ender_pearl*8"
+    "give:minecraft:ender_pearl*8",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "26 emerald, renown, 8 ender pearl",
+   "rewardText": "26 emerald, renown, 8 ender pearl, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 6,
    "difficulty": 2
   },
@@ -1946,9 +2089,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 1 totem of undying",
+   "rewardText": "34 emerald, renown, 1 totem of undying, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 6,
    "difficulty": 3
   },
@@ -2013,9 +2160,14 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:ender_pearl*8"
+    "give:minecraft:ender_pearl*8",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 8 ender pearl",
+   "rewardText": "34 emerald, renown, 8 ender pearl, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -2080,9 +2232,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 16 experience bottle",
+   "rewardText": "34 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 8,
    "difficulty": 3
   },
@@ -2147,9 +2303,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:ender_pearl*8"
+    "give:minecraft:ender_pearl*8",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 8 ender pearl",
+   "rewardText": "34 emerald, renown, 8 ender pearl, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 9,
    "difficulty": 3
   },
@@ -2214,9 +2374,14 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:diamond*2"
+    "give:minecraft:diamond*2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "42 emerald, renown, 2 diamond",
+   "rewardText": "42 emerald, renown, 2 diamond, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple",
    "minArc": 9,
    "difficulty": 4
   },
@@ -2281,9 +2446,13 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:diamond*2"
+    "give:minecraft:diamond*2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "42 emerald, renown, 2 diamond",
+   "rewardText": "42 emerald, renown, 2 diamond, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple",
    "minArc": 10,
    "difficulty": 4
   },
@@ -2348,9 +2517,14 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "42 emerald, renown, 2 golden apple",
+   "rewardText": "42 emerald, renown, 2 golden apple, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 2 diamond",
    "minArc": 11,
    "difficulty": 4
   },
@@ -2415,9 +2589,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 2 golden apple",
+   "rewardText": "18 emerald, renown, 2 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -2482,9 +2658,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:ender_pearl*8"
+    "give:minecraft:ender_pearl*8",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 8 ender pearl",
+   "rewardText": "18 emerald, renown, 8 ender pearl, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -2549,9 +2727,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 2 golden apple",
+   "rewardText": "18 emerald, renown, 2 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -2616,9 +2796,12 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "26 emerald, renown, 16 wind charge",
+   "rewardText": "26 emerald, renown, 16 wind charge, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 4,
    "difficulty": 2
   },
@@ -2683,9 +2866,13 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "26 emerald, renown, 2 golden apple",
+   "rewardText": "26 emerald, renown, 2 golden apple, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 5,
    "difficulty": 2
   },
@@ -2750,9 +2937,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 1 totem of undying",
+   "rewardText": "34 emerald, renown, 1 totem of undying, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 6,
    "difficulty": 3
   },
@@ -2817,9 +3008,14 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 16 wind charge",
+   "rewardText": "34 emerald, renown, 16 wind charge, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -2884,9 +3080,14 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 1 totem of undying",
+   "rewardText": "34 emerald, renown, 1 totem of undying, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 8,
    "difficulty": 3
   },
@@ -2951,9 +3152,15 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "42 emerald, renown, 1 totem of undying",
+   "rewardText": "42 emerald, renown, 1 totem of undying, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -3018,9 +3225,13 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "42 emerald, renown, 2 golden apple",
+   "rewardText": "42 emerald, renown, 2 golden apple, 15 iron ingot, 12 cooked beef, 8 gold ingot, 2 diamond",
    "minArc": 10,
    "difficulty": 4
   },
@@ -3085,9 +3296,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 16 wind charge",
+   "rewardText": "18 emerald, renown, 16 wind charge, 6 iron ingot, 6 cooked beef",
    "minArc": 11,
    "difficulty": 1
   },
@@ -3152,9 +3365,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 16 experience bottle",
+   "rewardText": "18 emerald, renown, 16 experience bottle, 6 iron ingot, 6 cooked beef",
    "minArc": 11,
    "difficulty": 1
   },
@@ -3219,9 +3434,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 16 wind charge",
+   "rewardText": "18 emerald, renown, 16 wind charge, 6 iron ingot, 6 cooked beef",
    "minArc": 11,
    "difficulty": 1
   },
@@ -3286,9 +3503,13 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "26 emerald, renown, 16 experience bottle",
+   "rewardText": "26 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 11,
    "difficulty": 2
   },
@@ -3353,9 +3574,13 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "26 emerald, renown, 16 experience bottle",
+   "rewardText": "26 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 11,
    "difficulty": 2
   },
@@ -3420,9 +3645,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 1 totem of undying",
+   "rewardText": "34 emerald, renown, 1 totem of undying, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 11,
    "difficulty": 3
   },
@@ -3487,9 +3716,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:ender_pearl*8"
+    "give:minecraft:ender_pearl*8",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 8 ender pearl",
+   "rewardText": "34 emerald, renown, 8 ender pearl, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 11,
    "difficulty": 3
   },
@@ -3554,9 +3787,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 16 experience bottle",
+   "rewardText": "34 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 11,
    "difficulty": 3
   },
@@ -3621,9 +3858,14 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "42 emerald, renown, 16 wind charge",
+   "rewardText": "42 emerald, renown, 16 wind charge, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 11,
    "difficulty": 4
   },
@@ -3688,9 +3930,14 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "42 emerald, renown, 1 totem of undying",
+   "rewardText": "42 emerald, renown, 1 totem of undying, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 11,
    "difficulty": 4
   },
@@ -3755,9 +4002,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 16 experience bottle",
+   "rewardText": "18 emerald, renown, 16 experience bottle, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -3822,9 +4071,11 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+3",
-    "give:minecraft:wind_charge*16"
+    "give:minecraft:wind_charge*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, renown, 16 wind charge",
+   "rewardText": "18 emerald, renown, 16 wind charge, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -3889,9 +4140,13 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "26 emerald, renown, 1 totem of undying",
+   "rewardText": "26 emerald, renown, 1 totem of undying, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 7,
    "difficulty": 2
   },
@@ -3956,9 +4211,12 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "26 emerald, renown, 2 golden apple",
+   "rewardText": "26 emerald, renown, 2 golden apple, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 7,
    "difficulty": 2
   },
@@ -4023,9 +4281,13 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:totem_of_undying"
+    "give:minecraft:totem_of_undying",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 1 totem of undying",
+   "rewardText": "34 emerald, renown, 1 totem of undying, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -4090,9 +4352,14 @@
    "reward": [
     "give:minecraft:emerald*34",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "34 emerald, renown, 16 experience bottle",
+   "rewardText": "34 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -4157,9 +4424,13 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "42 emerald, renown, 2 golden apple",
+   "rewardText": "42 emerald, renown, 2 golden apple, 15 iron ingot, 12 cooked beef, 8 gold ingot, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -4224,9 +4495,15 @@
    "reward": [
     "give:minecraft:emerald*42",
     "renown:+3",
-    "give:minecraft:ender_pearl*8"
+    "give:minecraft:ender_pearl*8",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "42 emerald, renown, 8 ender pearl",
+   "rewardText": "42 emerald, renown, 8 ender pearl, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 10,
    "difficulty": 4
   },
@@ -4252,9 +4529,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -4280,9 +4559,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -4327,9 +4608,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -4355,9 +4639,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -4383,9 +4669,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -4430,9 +4718,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 11,
    "difficulty": 2
   },
@@ -4458,9 +4749,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -4486,9 +4779,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -4533,9 +4828,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 11,
    "difficulty": 2
   },
@@ -4561,9 +4860,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -4589,9 +4890,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 8,
    "difficulty": 1
   },
@@ -4636,9 +4939,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 8,
    "difficulty": 2
   },
@@ -4664,9 +4971,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 11,
    "difficulty": 1
   },
@@ -4692,9 +5001,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -4739,9 +5050,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -4767,9 +5082,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 11,
    "difficulty": 1
   },
@@ -4795,9 +5112,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -4842,9 +5161,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -4870,9 +5192,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -4898,9 +5222,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -4945,9 +5271,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 7,
    "difficulty": 2
   },
@@ -4973,9 +5302,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 8,
    "difficulty": 1
   },
@@ -5001,9 +5332,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 9,
    "difficulty": 1
   },
@@ -5029,9 +5362,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 9,
    "difficulty": 1
   },
@@ -5057,9 +5392,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 8,
    "difficulty": 1
   },
@@ -5104,9 +5441,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 7,
    "difficulty": 2
   },
@@ -5132,9 +5472,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -5160,9 +5502,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -5207,9 +5551,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*20",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown",
+   "rewardText": "20 emerald, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 7,
    "difficulty": 2
   },
@@ -5235,9 +5583,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*14",
-    "renown:+1"
+    "renown:+1",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown",
+   "rewardText": "14 emerald, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -5259,9 +5609,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -5283,9 +5635,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -5307,9 +5661,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -5331,9 +5687,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 6 iron ingot, 6 cooked beef",
    "minArc": 2,
    "difficulty": 1
   },
@@ -5355,9 +5713,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 2,
    "difficulty": 2
   },
@@ -5379,9 +5740,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 2,
    "difficulty": 2
   },
@@ -5403,9 +5768,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -5427,9 +5796,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -5451,9 +5824,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 3,
    "difficulty": 3
   },
@@ -5475,9 +5853,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3
   },
@@ -5499,9 +5881,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3
   },
@@ -5523,9 +5909,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*12",
-    "give:minecraft:golden_carrot*16"
+    "give:minecraft:golden_carrot*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "12 emerald, 16 golden carrot",
+   "rewardText": "12 emerald, 16 golden carrot, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 4,
    "difficulty": 3
   },
@@ -5548,9 +5939,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -5573,9 +5966,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -5598,9 +5993,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -5623,9 +6020,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -5648,9 +6047,12 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -5673,9 +6075,12 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -5698,9 +6103,12 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -5723,9 +6131,13 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -5748,9 +6160,13 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 3,
    "difficulty": 3
   },
@@ -5773,9 +6189,14 @@
    "reward": [
     "give:minecraft:emerald*16",
     "give:minecraft:diamond*2",
-    "trust:draxis:+2"
+    "trust:draxis:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "16 emerald, 2 diamond, Draxis's trust",
+   "rewardText": "16 emerald, 2 diamond, Draxis's trust, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 4,
    "difficulty": 3
   },
@@ -5797,9 +6218,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 6 iron ingot, 6 cooked beef",
    "minArc": 8,
    "difficulty": 1
   },
@@ -5821,9 +6244,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 6 iron ingot, 6 cooked beef",
    "minArc": 8,
    "difficulty": 1
   },
@@ -5845,9 +6270,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 6 iron ingot, 6 cooked beef",
    "minArc": 8,
    "difficulty": 1
   },
@@ -5869,9 +6296,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 6 iron ingot, 6 cooked beef",
    "minArc": 8,
    "difficulty": 1
   },
@@ -5893,9 +6322,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 8,
    "difficulty": 2
   },
@@ -5917,9 +6349,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 8,
    "difficulty": 2
   },
@@ -5941,9 +6376,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 8,
    "difficulty": 2
   },
@@ -5965,9 +6403,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 8,
    "difficulty": 2
   },
@@ -5989,9 +6431,14 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 8,
    "difficulty": 3
   },
@@ -6013,9 +6460,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*18",
-    "give:minecraft:experience_bottle*24"
+    "give:minecraft:experience_bottle*24",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "18 emerald, 24 experience bottle",
+   "rewardText": "18 emerald, 24 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 8,
    "difficulty": 3
   },
@@ -6037,9 +6488,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -6061,9 +6514,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -6085,9 +6540,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -6109,9 +6566,11 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 6 iron ingot, 6 cooked beef",
    "minArc": 2,
    "difficulty": 1
   },
@@ -6133,9 +6592,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 2,
    "difficulty": 2
   },
@@ -6157,9 +6619,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 2,
    "difficulty": 2
   },
@@ -6181,9 +6646,12 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -6205,9 +6673,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -6229,9 +6701,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow",
    "minArc": 3,
    "difficulty": 3
   },
@@ -6253,9 +6729,13 @@
    ],
    "reward": [
     "give:minecraft:emerald*8",
-    "give:minecraft:golden_apple*2"
+    "give:minecraft:golden_apple*2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24"
    ],
-   "rewardText": "8 emerald, 2 golden apple",
+   "rewardText": "8 emerald, 2 golden apple, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow",
    "minArc": 4,
    "difficulty": 3
   },
@@ -6278,9 +6758,11 @@
    "reward": [
     "give:minecraft:emerald*24",
     "give:minecraft:ender_pearl*8",
-    "trust:sola:+2"
+    "trust:sola:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "24 emerald, 8 ender pearl, Sola's trust",
+   "rewardText": "24 emerald, 8 ender pearl, Sola's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -6303,9 +6785,11 @@
    "reward": [
     "give:minecraft:emerald*24",
     "give:minecraft:ender_pearl*8",
-    "trust:sola:+2"
+    "trust:sola:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "24 emerald, 8 ender pearl, Sola's trust",
+   "rewardText": "24 emerald, 8 ender pearl, Sola's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -6328,9 +6812,11 @@
    "reward": [
     "give:minecraft:emerald*24",
     "give:minecraft:ender_pearl*8",
-    "trust:sola:+2"
+    "trust:sola:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "24 emerald, 8 ender pearl, Sola's trust",
+   "rewardText": "24 emerald, 8 ender pearl, Sola's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -6353,9 +6839,11 @@
    "reward": [
     "give:minecraft:emerald*24",
     "give:minecraft:ender_pearl*8",
-    "trust:sola:+2"
+    "trust:sola:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "24 emerald, 8 ender pearl, Sola's trust",
+   "rewardText": "24 emerald, 8 ender pearl, Sola's trust, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1
   },
@@ -6378,9 +6866,12 @@
    "reward": [
     "give:minecraft:emerald*24",
     "give:minecraft:ender_pearl*8",
-    "trust:sola:+2"
+    "trust:sola:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "24 emerald, 8 ender pearl, Sola's trust",
+   "rewardText": "24 emerald, 8 ender pearl, Sola's trust, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -6403,9 +6894,13 @@
    "reward": [
     "give:minecraft:emerald*24",
     "give:minecraft:ender_pearl*8",
-    "trust:sola:+2"
+    "trust:sola:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "24 emerald, 8 ender pearl, Sola's trust",
+   "rewardText": "24 emerald, 8 ender pearl, Sola's trust, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -6456,9 +6951,11 @@
    "reward": [
     "give:minecraft:emerald*12",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, renown, 1 map",
+   "rewardText": "12 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -6509,9 +7006,11 @@
    "reward": [
     "give:minecraft:emerald*13",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "13 emerald, renown, 1 map",
+   "rewardText": "13 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1
   },
@@ -6562,9 +7061,11 @@
    "reward": [
     "give:minecraft:emerald*14",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown, 1 map",
+   "rewardText": "14 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 2,
    "difficulty": 1
   },
@@ -6634,9 +7135,11 @@
    "reward": [
     "give:minecraft:emerald*15",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "15 emerald, renown, 1 map",
+   "rewardText": "15 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 2,
    "difficulty": 1
   },
@@ -6687,9 +7190,13 @@
    "reward": [
     "give:minecraft:emerald*16",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "16 emerald, renown, 1 map",
+   "rewardText": "16 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -6740,9 +7247,12 @@
    "reward": [
     "give:minecraft:emerald*17",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "17 emerald, renown, 1 map",
+   "rewardText": "17 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 3,
    "difficulty": 2
   },
@@ -6793,9 +7303,13 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "18 emerald, renown, 1 map",
+   "rewardText": "18 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 4,
    "difficulty": 2
   },
@@ -6865,9 +7379,13 @@
    "reward": [
     "give:minecraft:emerald*19",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "19 emerald, renown, 1 map",
+   "rewardText": "19 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 4,
    "difficulty": 2
   },
@@ -6918,9 +7436,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 1 map",
+   "rewardText": "20 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 5,
    "difficulty": 3
   },
@@ -6971,9 +7493,13 @@
    "reward": [
     "give:minecraft:emerald*21",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "21 emerald, renown, 1 map",
+   "rewardText": "21 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 5,
    "difficulty": 3
   },
@@ -7024,9 +7550,13 @@
    "reward": [
     "give:minecraft:emerald*22",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "22 emerald, renown, 1 map",
+   "rewardText": "22 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 6,
    "difficulty": 3
   },
@@ -7096,9 +7626,14 @@
    "reward": [
     "give:minecraft:emerald*23",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "23 emerald, renown, 1 map",
+   "rewardText": "23 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 6,
    "difficulty": 3
   },
@@ -7149,9 +7684,14 @@
    "reward": [
     "give:minecraft:emerald*24",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "24 emerald, renown, 1 map",
+   "rewardText": "24 emerald, renown, 1 map, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 7,
    "difficulty": 4
   },
@@ -7202,9 +7742,15 @@
    "reward": [
     "give:minecraft:emerald*25",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "25 emerald, renown, 1 map",
+   "rewardText": "25 emerald, renown, 1 map, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 7,
    "difficulty": 4
   },
@@ -7255,9 +7801,15 @@
    "reward": [
     "give:minecraft:emerald*26",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "26 emerald, renown, 1 map",
+   "rewardText": "26 emerald, renown, 1 map, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4
   },
@@ -7308,9 +7860,11 @@
    "reward": [
     "give:minecraft:emerald*12",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, renown, 1 map",
+   "rewardText": "12 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -7361,9 +7915,11 @@
    "reward": [
     "give:minecraft:emerald*13",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "13 emerald, renown, 1 map",
+   "rewardText": "13 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -7414,9 +7970,11 @@
    "reward": [
     "give:minecraft:emerald*14",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown, 1 map",
+   "rewardText": "14 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -7486,9 +8044,11 @@
    "reward": [
     "give:minecraft:emerald*15",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "15 emerald, renown, 1 map",
+   "rewardText": "15 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1
   },
@@ -7539,9 +8099,12 @@
    "reward": [
     "give:minecraft:emerald*16",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "16 emerald, renown, 1 map",
+   "rewardText": "16 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 7,
    "difficulty": 2
   },
@@ -7592,9 +8155,12 @@
    "reward": [
     "give:minecraft:emerald*17",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "17 emerald, renown, 1 map",
+   "rewardText": "17 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 7,
    "difficulty": 2
   },
@@ -7645,9 +8211,13 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "18 emerald, renown, 1 map",
+   "rewardText": "18 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 7,
    "difficulty": 2
   },
@@ -7717,9 +8287,13 @@
    "reward": [
     "give:minecraft:emerald*19",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "19 emerald, renown, 1 map",
+   "rewardText": "19 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 7,
    "difficulty": 2
   },
@@ -7770,9 +8344,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 1 map",
+   "rewardText": "20 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -7823,9 +8401,13 @@
    "reward": [
     "give:minecraft:emerald*21",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "21 emerald, renown, 1 map",
+   "rewardText": "21 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -7876,9 +8458,14 @@
    "reward": [
     "give:minecraft:emerald*22",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "22 emerald, renown, 1 map",
+   "rewardText": "22 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -7948,9 +8535,13 @@
    "reward": [
     "give:minecraft:emerald*23",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "23 emerald, renown, 1 map",
+   "rewardText": "23 emerald, renown, 1 map, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -8020,9 +8611,11 @@
    "reward": [
     "give:minecraft:emerald*12",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "12 emerald, renown, 1 map",
+   "rewardText": "12 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 9,
    "difficulty": 1
   },
@@ -8092,9 +8685,11 @@
    "reward": [
     "give:minecraft:emerald*13",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "13 emerald, renown, 1 map",
+   "rewardText": "13 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 9,
    "difficulty": 1
   },
@@ -8164,9 +8759,11 @@
    "reward": [
     "give:minecraft:emerald*14",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "14 emerald, renown, 1 map",
+   "rewardText": "14 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 9,
    "difficulty": 1
   },
@@ -8236,9 +8833,11 @@
    "reward": [
     "give:minecraft:emerald*15",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "15 emerald, renown, 1 map",
+   "rewardText": "15 emerald, renown, 1 map, 6 iron ingot, 6 cooked beef",
    "minArc": 9,
    "difficulty": 1
   },
@@ -8308,9 +8907,12 @@
    "reward": [
     "give:minecraft:emerald*16",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "16 emerald, renown, 1 map",
+   "rewardText": "16 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 9,
    "difficulty": 2
   },
@@ -8380,9 +8982,12 @@
    "reward": [
     "give:minecraft:emerald*17",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "17 emerald, renown, 1 map",
+   "rewardText": "17 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 9,
    "difficulty": 2
   },
@@ -8452,9 +9057,13 @@
    "reward": [
     "give:minecraft:emerald*18",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "18 emerald, renown, 1 map",
+   "rewardText": "18 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 9,
    "difficulty": 2
   },
@@ -8524,9 +9133,13 @@
    "reward": [
     "give:minecraft:emerald*19",
     "renown:+2",
-    "give:minecraft:map"
+    "give:minecraft:map",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "19 emerald, renown, 1 map",
+   "rewardText": "19 emerald, renown, 1 map, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 9,
    "difficulty": 2
   },
@@ -8577,9 +9190,12 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 1,
    "difficulty": 2
   },
@@ -8630,9 +9246,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 1,
    "difficulty": 2
   },
@@ -8683,9 +9303,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 2,
    "difficulty": 2
   },
@@ -8736,9 +9360,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 2,
    "difficulty": 2
   },
@@ -8789,9 +9417,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -8842,9 +9474,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 3,
    "difficulty": 2
   },
@@ -8895,9 +9531,12 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 4,
    "difficulty": 2
   },
@@ -8948,9 +9587,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 4,
    "difficulty": 3
   },
@@ -9001,9 +9644,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 5,
    "difficulty": 3
   },
@@ -9054,9 +9701,14 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 5,
    "difficulty": 3
   },
@@ -9107,9 +9759,14 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 6,
    "difficulty": 3
   },
@@ -9160,9 +9817,14 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 6,
    "difficulty": 3
   },
@@ -9213,9 +9875,14 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -9266,9 +9933,13 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 7,
    "difficulty": 3
   },
@@ -9319,9 +9990,15 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4
   },
@@ -9372,9 +10049,14 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 8,
    "difficulty": 4
   },
@@ -9425,9 +10107,15 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -9478,9 +10166,15 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -9531,9 +10225,14 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 10,
    "difficulty": 4
   },
@@ -9584,9 +10283,14 @@
    "reward": [
     "give:minecraft:emerald*20",
     "renown:+3",
-    "give:minecraft:experience_bottle*16"
+    "give:minecraft:experience_bottle*16",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "20 emerald, renown, 16 experience bottle",
+   "rewardText": "20 emerald, renown, 16 experience bottle, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 10,
    "difficulty": 4
   },
@@ -9649,9 +10353,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:orrin:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Orrin's trust, renown",
+   "rewardText": "16 emerald, Orrin's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1,
    "if": "alive:orrin || !flag:covenant_member"
@@ -9702,9 +10408,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:orrin:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Orrin's trust, renown",
+   "rewardText": "16 emerald, Orrin's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1,
    "after": "chain_covenant_1",
@@ -9769,9 +10477,12 @@
    "reward": [
     "give:minecraft:emerald*22",
     "trust:orrin:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "22 emerald, Orrin's trust, renown",
+   "rewardText": "22 emerald, Orrin's trust, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 5,
    "difficulty": 2,
    "after": "chain_covenant_2",
@@ -9796,9 +10507,14 @@
    "reward": [
     "give:minecraft:emerald*28",
     "trust:orrin:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "28 emerald, Orrin's trust, renown",
+   "rewardText": "28 emerald, Orrin's trust, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3,
    "after": "chain_covenant_3",
@@ -9863,9 +10579,15 @@
    "reward": [
     "give:minecraft:emerald*34",
     "trust:orrin:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "34 emerald, Orrin's trust, renown",
+   "rewardText": "34 emerald, Orrin's trust, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4,
    "after": "chain_covenant_4",
@@ -9905,9 +10627,15 @@
     "renown:+2",
     "give:minecraft:totem_of_undying*2",
     "give:minecraft:enchanted_golden_apple",
-    "flag:chain_covenant_done"
+    "flag:chain_covenant_done",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "40 emerald, Orrin's trust, renown, 2 totem of undying, 1 enchanted golden apple",
+   "rewardText": "40 emerald, Orrin's trust, renown, 2 totem of undying, 1 enchanted golden apple, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5,
    "after": "chain_covenant_5",
@@ -9944,9 +10672,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:draxis:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Draxis's trust, renown",
+   "rewardText": "16 emerald, Draxis's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1,
    "if": "alive:draxis || flag:side_ironvale"
@@ -9970,9 +10700,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:draxis:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Draxis's trust, renown",
+   "rewardText": "16 emerald, Draxis's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1,
    "after": "chain_ironvale_1",
@@ -10037,9 +10769,12 @@
    "reward": [
     "give:minecraft:emerald*22",
     "trust:draxis:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "22 emerald, Draxis's trust, renown",
+   "rewardText": "22 emerald, Draxis's trust, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 5,
    "difficulty": 2,
    "after": "chain_ironvale_2",
@@ -10091,9 +10826,13 @@
    "reward": [
     "give:minecraft:emerald*28",
     "trust:draxis:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "28 emerald, Draxis's trust, renown",
+   "rewardText": "28 emerald, Draxis's trust, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 7,
    "difficulty": 3,
    "after": "chain_ironvale_3",
@@ -10118,9 +10857,15 @@
    "reward": [
     "give:minecraft:emerald*34",
     "trust:draxis:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "34 emerald, Draxis's trust, renown",
+   "rewardText": "34 emerald, Draxis's trust, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4,
    "after": "chain_ironvale_4",
@@ -10160,9 +10905,15 @@
     "renown:+2",
     "give:minecraft:totem_of_undying*2",
     "give:minecraft:enchanted_golden_apple",
-    "flag:chain_ironvale_done"
+    "flag:chain_ironvale_done",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "40 emerald, Draxis's trust, renown, 2 totem of undying, 1 enchanted golden apple",
+   "rewardText": "40 emerald, Draxis's trust, renown, 2 totem of undying, 1 enchanted golden apple, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5,
    "after": "chain_ironvale_5",
@@ -10214,9 +10965,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:sola:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Sola's trust, renown",
+   "rewardText": "16 emerald, Sola's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1,
    "if": "alive:sola || flag:side_sunreach"
@@ -10280,9 +11033,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:sola:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Sola's trust, renown",
+   "rewardText": "16 emerald, Sola's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1,
    "after": "chain_sunreach_1",
@@ -10307,9 +11062,12 @@
    "reward": [
     "give:minecraft:emerald*22",
     "trust:sola:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "22 emerald, Sola's trust, renown",
+   "rewardText": "22 emerald, Sola's trust, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 5,
    "difficulty": 2,
    "after": "chain_sunreach_2",
@@ -10374,9 +11132,13 @@
    "reward": [
     "give:minecraft:emerald*28",
     "trust:sola:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "28 emerald, Sola's trust, renown",
+   "rewardText": "28 emerald, Sola's trust, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 1 golden apple",
    "minArc": 7,
    "difficulty": 3,
    "after": "chain_sunreach_3",
@@ -10401,9 +11163,14 @@
    "reward": [
     "give:minecraft:emerald*34",
     "trust:sola:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "34 emerald, Sola's trust, renown",
+   "rewardText": "34 emerald, Sola's trust, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4,
    "after": "chain_sunreach_4",
@@ -10471,9 +11238,15 @@
     "renown:+2",
     "give:minecraft:totem_of_undying*2",
     "give:minecraft:enchanted_golden_apple",
-    "flag:chain_sunreach_done"
+    "flag:chain_sunreach_done",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "40 emerald, Sola's trust, renown, 2 totem of undying, 1 enchanted golden apple",
+   "rewardText": "40 emerald, Sola's trust, renown, 2 totem of undying, 1 enchanted golden apple, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5,
    "after": "chain_sunreach_5",
@@ -10498,9 +11271,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:brine:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Brine's trust, renown",
+   "rewardText": "16 emerald, Brine's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1,
    "if": "alive:brine || flag:fleet_joined"
@@ -10564,9 +11339,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:brine:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Brine's trust, renown",
+   "rewardText": "16 emerald, Brine's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 7,
    "difficulty": 1,
    "after": "chain_fleet_1",
@@ -10618,9 +11395,12 @@
    "reward": [
     "give:minecraft:emerald*22",
     "trust:brine:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "22 emerald, Brine's trust, renown",
+   "rewardText": "22 emerald, Brine's trust, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 7,
    "difficulty": 2,
    "after": "chain_fleet_2",
@@ -10645,9 +11425,14 @@
    "reward": [
     "give:minecraft:emerald*28",
     "trust:brine:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "28 emerald, Brine's trust, renown",
+   "rewardText": "28 emerald, Brine's trust, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3,
    "after": "chain_fleet_3",
@@ -10712,9 +11497,14 @@
    "reward": [
     "give:minecraft:emerald*34",
     "trust:brine:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "34 emerald, Brine's trust, renown",
+   "rewardText": "34 emerald, Brine's trust, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4,
    "after": "chain_fleet_4",
@@ -10754,9 +11544,15 @@
     "renown:+2",
     "give:minecraft:totem_of_undying*2",
     "give:minecraft:enchanted_golden_apple",
-    "flag:chain_fleet_done"
+    "flag:chain_fleet_done",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "40 emerald, Brine's trust, renown, 2 totem of undying, 1 enchanted golden apple",
+   "rewardText": "40 emerald, Brine's trust, renown, 2 totem of undying, 1 enchanted golden apple, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5,
    "after": "chain_fleet_5",
@@ -10808,9 +11604,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:corr:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Corr's trust, renown",
+   "rewardText": "16 emerald, Corr's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 11,
    "difficulty": 1,
    "if": "alive:corr"
@@ -10874,9 +11672,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:corr:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Corr's trust, renown",
+   "rewardText": "16 emerald, Corr's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 11,
    "difficulty": 1,
    "after": "chain_mandate_1",
@@ -10901,9 +11701,12 @@
    "reward": [
     "give:minecraft:emerald*22",
     "trust:corr:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4"
    ],
-   "rewardText": "22 emerald, Corr's trust, renown",
+   "rewardText": "22 emerald, Corr's trust, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot",
    "minArc": 11,
    "difficulty": 2,
    "after": "chain_mandate_2",
@@ -10968,9 +11771,14 @@
    "reward": [
     "give:minecraft:emerald*28",
     "trust:corr:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "28 emerald, Corr's trust, renown",
+   "rewardText": "28 emerald, Corr's trust, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 11,
    "difficulty": 3,
    "after": "chain_mandate_3",
@@ -10995,9 +11803,14 @@
    "reward": [
     "give:minecraft:emerald*34",
     "trust:corr:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "34 emerald, Corr's trust, renown",
+   "rewardText": "34 emerald, Corr's trust, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 11,
    "difficulty": 4,
    "after": "chain_mandate_4",
@@ -11065,9 +11878,15 @@
     "renown:+2",
     "give:minecraft:totem_of_undying*2",
     "give:minecraft:enchanted_golden_apple",
-    "flag:chain_mandate_done"
+    "flag:chain_mandate_done",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "40 emerald, Corr's trust, renown, 2 totem of undying, 1 enchanted golden apple",
+   "rewardText": "40 emerald, Corr's trust, renown, 2 totem of undying, 1 enchanted golden apple, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5,
    "after": "chain_mandate_5",
@@ -11132,9 +11951,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:ivy:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Ivy's trust, renown",
+   "rewardText": "16 emerald, Ivy's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 1,
    "difficulty": 1,
    "if": "true"
@@ -11158,9 +11979,11 @@
    "reward": [
     "give:minecraft:emerald*16",
     "trust:ivy:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*6",
+    "give:minecraft:cooked_beef*6"
    ],
-   "rewardText": "16 emerald, Ivy's trust, renown",
+   "rewardText": "16 emerald, Ivy's trust, renown, 6 iron ingot, 6 cooked beef",
    "minArc": 3,
    "difficulty": 1,
    "after": "chain_hamlets_1",
@@ -11212,9 +12035,13 @@
    "reward": [
     "give:minecraft:emerald*22",
     "trust:ivy:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*9",
+    "give:minecraft:cooked_beef*8",
+    "give:minecraft:gold_ingot*4",
+    "give:minecraft:arrow*16"
    ],
-   "rewardText": "22 emerald, Ivy's trust, renown",
+   "rewardText": "22 emerald, Ivy's trust, renown, 9 iron ingot, 8 cooked beef, 4 gold ingot, 16 arrow",
    "minArc": 5,
    "difficulty": 2,
    "after": "chain_hamlets_2",
@@ -11239,9 +12066,14 @@
    "reward": [
     "give:minecraft:emerald*28",
     "trust:ivy:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*12",
+    "give:minecraft:cooked_beef*10",
+    "give:minecraft:gold_ingot*6",
+    "give:minecraft:arrow*24",
+    "give:minecraft:golden_apple*1"
    ],
-   "rewardText": "28 emerald, Ivy's trust, renown",
+   "rewardText": "28 emerald, Ivy's trust, renown, 12 iron ingot, 10 cooked beef, 6 gold ingot, 24 arrow, 1 golden apple",
    "minArc": 7,
    "difficulty": 3,
    "after": "chain_hamlets_3",
@@ -11306,9 +12138,15 @@
    "reward": [
     "give:minecraft:emerald*34",
     "trust:ivy:+5",
-    "renown:+2"
+    "renown:+2",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "34 emerald, Ivy's trust, renown",
+   "rewardText": "34 emerald, Ivy's trust, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4,
    "after": "chain_hamlets_4",
@@ -11376,9 +12214,15 @@
     "renown:+2",
     "give:minecraft:totem_of_undying*2",
     "give:minecraft:enchanted_golden_apple",
-    "flag:chain_hamlets_done"
+    "flag:chain_hamlets_done",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "40 emerald, Ivy's trust, renown, 2 totem of undying, 1 enchanted golden apple",
+   "rewardText": "40 emerald, Ivy's trust, renown, 2 totem of undying, 1 enchanted golden apple, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5,
    "after": "chain_hamlets_5",
@@ -11428,9 +12272,14 @@
    "reward": [
     "give:minecraft:emerald*40",
     "give:minecraft:totem_of_undying",
-    "renown:+4"
+    "renown:+4",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "40 emerald, 1 totem of undying, renown",
+   "rewardText": "40 emerald, 1 totem of undying, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -11478,9 +12327,15 @@
    "reward": [
     "give:minecraft:emerald*46",
     "give:minecraft:totem_of_undying",
-    "renown:+4"
+    "renown:+4",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "46 emerald, 1 totem of undying, renown",
+   "rewardText": "46 emerald, 1 totem of undying, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -11529,9 +12384,15 @@
     "give:minecraft:emerald*52",
     "give:minecraft:totem_of_undying",
     "renown:+4",
-    "give:minecraft:netherite_ingot"
+    "give:minecraft:netherite_ingot",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "52 emerald, 1 totem of undying, renown, 1 netherite ingot",
+   "rewardText": "52 emerald, 1 totem of undying, renown, 1 netherite ingot, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -11579,9 +12440,15 @@
    "reward": [
     "give:minecraft:emerald*58",
     "give:minecraft:totem_of_undying",
-    "renown:+4"
+    "renown:+4",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "58 emerald, 1 totem of undying, renown",
+   "rewardText": "58 emerald, 1 totem of undying, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 9,
    "difficulty": 4
   },
@@ -11629,9 +12496,15 @@
    "reward": [
     "give:minecraft:emerald*64",
     "give:minecraft:totem_of_undying",
-    "renown:+4"
+    "renown:+4",
+    "give:minecraft:iron_ingot*15",
+    "give:minecraft:cooked_beef*12",
+    "give:minecraft:gold_ingot*8",
+    "give:minecraft:arrow*32",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*2"
    ],
-   "rewardText": "64 emerald, 1 totem of undying, renown",
+   "rewardText": "64 emerald, 1 totem of undying, renown, 15 iron ingot, 12 cooked beef, 8 gold ingot, 32 arrow, 1 golden apple, 2 diamond",
    "minArc": 10,
    "difficulty": 4
   },
@@ -11680,9 +12553,15 @@
     "give:minecraft:emerald*70",
     "give:minecraft:totem_of_undying",
     "renown:+4",
-    "give:minecraft:netherite_ingot"
+    "give:minecraft:netherite_ingot",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "70 emerald, 1 totem of undying, renown, 1 netherite ingot",
+   "rewardText": "70 emerald, 1 totem of undying, renown, 1 netherite ingot, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 10,
    "difficulty": 5
   },
@@ -11730,9 +12609,14 @@
    "reward": [
     "give:minecraft:emerald*76",
     "give:minecraft:totem_of_undying",
-    "renown:+4"
+    "renown:+4",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "76 emerald, 1 totem of undying, renown",
+   "rewardText": "76 emerald, 1 totem of undying, renown, 18 iron ingot, 14 cooked beef, 10 gold ingot, 1 golden apple, 3 diamond",
    "minArc": 10,
    "difficulty": 5
   },
@@ -11780,9 +12664,15 @@
    "reward": [
     "give:minecraft:emerald*82",
     "give:minecraft:totem_of_undying",
-    "renown:+4"
+    "renown:+4",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "82 emerald, 1 totem of undying, renown",
+   "rewardText": "82 emerald, 1 totem of undying, renown, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 10,
    "difficulty": 5
   },
@@ -11831,9 +12721,15 @@
     "give:minecraft:emerald*88",
     "give:minecraft:totem_of_undying",
     "renown:+4",
-    "give:minecraft:netherite_ingot"
+    "give:minecraft:netherite_ingot",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:arrow*40",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "88 emerald, 1 totem of undying, renown, 1 netherite ingot",
+   "rewardText": "88 emerald, 1 totem of undying, renown, 1 netherite ingot, 18 iron ingot, 14 cooked beef, 10 gold ingot, 40 arrow, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5
   },
@@ -11881,9 +12777,14 @@
    "reward": [
     "give:minecraft:emerald*94",
     "give:minecraft:totem_of_undying",
-    "renown:+4"
+    "renown:+4",
+    "give:minecraft:iron_ingot*18",
+    "give:minecraft:cooked_beef*14",
+    "give:minecraft:gold_ingot*10",
+    "give:minecraft:golden_apple*1",
+    "give:minecraft:diamond*3"
    ],
-   "rewardText": "94 emerald, 1 totem of undying, renown",
+   "rewardText": "94 emerald, 1 totem of undying, renown, 18 iron ingot, 14 cooked beef, 10 gold ingot, 1 golden apple, 3 diamond",
    "minArc": 11,
    "difficulty": 5
   }

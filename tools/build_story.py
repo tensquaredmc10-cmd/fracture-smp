@@ -39,6 +39,8 @@ chars.update(quests.characters())
 chars.update(story_chapters.CHARACTERS)
 chars.update(story_dims.CHARACTERS)
 chars.setdefault("marlo", {"name": "Marlo the Merchant", "color": "green"})
+chars.setdefault("juno", {"name": "Juno of the Notice Board", "skin": "fracture:citizen_b", "color": "aqua"})
+chars.setdefault("rook", {"name": "Rook the Arms Dealer", "skin": "fracture:outlaw", "color": "dark_red"})
 import skins as _skins
 for cid in chars:
     if cid in _skins.CHARACTERS:

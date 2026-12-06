@@ -27,6 +27,7 @@ public final class StoryEvents {
                 // Death message in chat, exactly like a player's ("X was slain by You using [Sword]").
                 entity.getServer().getPlayerManager().broadcast(f.getDamageTracker().getDeathMessage(), false);
                 Ranks.onKill(entity.getServer(), f, source.getAttacker());
+                if (f.hostile && source.getAttacker() instanceof net.minecraft.server.network.ServerPlayerEntity) com.fracturesmp.shop.DailyQuests.onKill(entity.getServer());
                 f.dropBattleLoot();
                 StoryDirector.onFighterDeath(entity.getServer(), f, source.getAttacker());
                 return;
