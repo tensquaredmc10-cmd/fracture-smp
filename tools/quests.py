@@ -149,7 +149,7 @@ LOOT_R = random.Random(777)
 def bonus_loot(difficulty):
     """Normal loot on top of every quest's reward: iron first (the weekly tax), food, and better things for hard quests."""
     d = max(1, min(5, difficulty))
-    out = [f"give:minecraft:iron_ingot*{3 + 3 * d}", f"give:minecraft:cooked_beef*{4 + 2 * d}"]
+    out = [f"give:minecraft:cooked_beef*{4 + 2 * d}"]
     if d >= 2: out.append(f"give:minecraft:gold_ingot*{2 * d}")
     if d >= 2 and LOOT_R.random() < 0.5: out.append(f"give:minecraft:arrow*{8 * d}")
     if d >= 3: out.append("give:minecraft:golden_apple*1")
