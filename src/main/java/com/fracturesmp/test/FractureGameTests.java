@@ -36,7 +36,7 @@ public class FractureGameTests implements FabricGameTest {
 
     @GameTest(templateName = EMPTY_STRUCTURE)
     public void storyDataLoads(TestContext ctx) {
-        ctx.assertTrue(StoryData.arcCount() == 13, "expected 13 arcs, got " + StoryData.arcCount());
+        ctx.assertTrue(StoryData.arcCount() == 20, "expected 20 arcs, got " + StoryData.arcCount());
         for (int i = 1; i <= 13; i++) ctx.assertTrue(StoryData.steps(i).size() > 5, "arc " + i + " has too few steps");
         ctx.assertTrue(StoryData.ending("liberator") != null && StoryData.ending("architect") != null, "endings missing");
         StoryState s = new StoryState();
