@@ -1,54 +1,66 @@
 {
-  "1": [
-    "Reset 1. They built a king. The king built walls.",
-    "Walls make people stop moving. People who stop moving stop growing.",
-    "I pulled the switch. \u2014 A."
-  ],
-  "2": [
-    "Reset 1, day 40. Everyone started over with nothing.",
-    "Within a week, someone was charging tax again."
-  ],
-  "3": [
-    "Reset 2. I made the border grow when an empire falls.",
-    "If the world only gets bigger when they break, maybe they will learn to let go."
-  ],
-  "4": [
-    "They didn't learn. They learned to break each other faster."
-  ],
-  "5": [
-    "Reset 3. I hid weapons in the ruins. Railguns. Cannons.",
-    "Whoever finds them first will have to decide what kind of person they are."
-  ],
-  "6": [
-    "Every reset, a hero appears. Every reset, the hero becomes the next wall."
-  ],
-  "7": [
-    "I stopped playing in Reset 2. I just watch now, in a plain skin, from a quiet farm.",
-    "Nobody suspects the villager-faced player who never fights."
-  ],
-  "8": [
-    "Reset 4. One player survived the reset. Mara.",
-    "I did not plan for that. Maybe it is a sign."
-  ],
-  "9": [
-    "The cannons at the Edge were built by the Reset 4 emperor.",
-    "He fired them once. Then the server reset on him."
-  ],
-  "10": [
-    "The switch is under spawn. It always was.",
-    "Every emperor stood on top of it and never looked down."
-  ],
-  "11": [
-    "The test was never who is strongest.",
-    "The test is what you do when you are."
-  ],
-  "12": [
-    "If you are reading this, you made it to the Core.",
-    "Five keys open the switch. One player can end the cycle, or start it again."
-  ],
-  "13": [
-    "My name is Ansel. I built Untraceable.",
-    "I am still here. I have always been here.",
-    "Come and find me, if you want the truth."
-  ]
+ "1": [
+  "Reset 1. They built a king. The king built walls.",
+  "Walls make people stop moving. People who stop moving stop growing.",
+  "I pulled the switch. — A."
+ ],
+ "2": [
+  "Reset 1, day 40. Everyone started over with nothing.",
+  "Within a week, someone was charging tax again."
+ ],
+ "3": [
+  "Reset 2. I made the border grow when an empire falls.",
+  "If the world only gets bigger when they break, maybe they will learn to let go."
+ ],
+ "4": [
+  "They didn't learn. They learned to break each other faster."
+ ],
+ "5": [
+  "Reset 3. I hid weapons in the ruins. Railguns. Cannons.",
+  "Whoever finds them first will have to decide what kind of person they are."
+ ],
+ "6": [
+  "Every reset, a hero appears. Every reset, the hero becomes the next wall."
+ ],
+ "7": [
+  "I stopped playing in Reset 2. I just watch now, in a plain skin, from a quiet farm.",
+  "Nobody suspects the villager-faced player who never fights."
+ ],
+ "8": [
+  "Reset 4. One player survived the reset. Mara.",
+  "I did not plan for that. Maybe it is a sign."
+ ],
+ "9": [
+  "The cannons at the Edge were built by the Reset 4 emperor.",
+  "He fired them once. Then the server reset on him."
+ ],
+ "10": [
+  "The switch is under spawn. It always was.",
+  "Every emperor stood on top of it and never looked down."
+ ],
+ "11": [
+  "The test was never who is strongest.",
+  "The test is what you do when you are."
+ ],
+ "12": [
+  "If you are reading this, you made it to the Core.",
+  "Five keys open the switch. One player can end the cycle, or start it again."
+ ],
+ "13": [
+  "My name is Ansel. I built Untraceable.",
+  "I am still here. I have always been here.",
+  "Come and find me, if you want the truth."
+ ],
+ "14": [
+  "Before Reset 1 there was another world. It burned, and I built Untraceable on its ashes.",
+  "I kept one thing from it: the forge underneath. Every weapon I hid, I made there.",
+  "The heart still burns. It will make anything you carry stronger than anything I ever allowed up top.",
+  "Use it once. Then ask yourself why I never did."
+ ],
+ "15": [
+  "From the far shore you can see every reset at once.",
+  "The void remembers what the border forgets. I came here to watch, not to play.",
+  "Every engine that eats a world feeds on hearts of crying obsidian. I know, because I drew the first one, and it frightened me.",
+  "Break the hearts and the hunger stops."
+ ]
 }

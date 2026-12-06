@@ -54,6 +54,7 @@ public final class Structures {
         r.center = c;
         r.top = c;
         Style st = style(styleName);
+        if (DimStructures.build(w, type, c, r)) return r;
         switch (type) {
             case "arena" -> arena(w, c, size, st, false, r);
             case "room" -> arena(w, c, size, st, true, r);

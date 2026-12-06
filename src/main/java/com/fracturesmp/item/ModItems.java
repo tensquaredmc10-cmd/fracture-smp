@@ -30,6 +30,9 @@ public final class ModItems {
     public static final Item VAULT_KEY = reg("vault_key", new Item(new Item.Settings().maxCount(5).rarity(Rarity.RARE)));
     public static final Item RAILGUN_PART = reg("railgun_part", new Item(new Item.Settings().maxCount(16)));
     public static final Item CROWN_LEDGER = reg("crown_ledger", new Item(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item EMBER_KEY = reg("ember_key", new Item(new Item.Settings().maxCount(1).rarity(Rarity.RARE).fireproof()));
+    public static final Item FORGE_HEART = reg("forge_heart", new ForgeHeartItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC).fireproof()
+            .component(net.minecraft.component.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)));
 
     private static Item reg(String name, Item item) {
         Registry.register(Registries.ITEM, FractureMod.id(name), item);

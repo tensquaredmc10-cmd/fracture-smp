@@ -309,6 +309,380 @@
    ]
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 8.5: Below the Forge",
+   "pause": 80
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "That vault isn't the bottom.",
+    "There's a gate under my forge, older than the first reset. I built on top of it because nothing burns hotter.",
+    "It's sealed with heat. Only a key forged in the Nether opens it."
+   ],
+   "choices": [],
+   "if": "alive:tess"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Deep under the forge floor, something hums with heat."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "undergate",
+   "name": "undergate",
+   "size": 10,
+   "style": "spawn",
+   "place": "forge",
+   "offset": [
+    0,
+    -16,
+    -30
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Find the sealed gate deep under the forge (north side)",
+   "radius": 6,
+   "height": 8,
+   "place": "undergate"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "A gate of crying obsidian, sealed with sculk and black glass.",
+    "It's warm. Something on the other side is still burning."
+   ],
+   "choices": []
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Interlude: The Cinder Keep",
+   "pause": 80
+  },
+  {
+   "type": "dialogue",
+   "speaker": "tess",
+   "lines": [
+    "The old keepers hid the key in a keep of black stone, in the Nether.",
+    "Right under where the forge stands. Divide the forge's coordinates by eight."
+   ],
+   "choices": [],
+   "if": "alive:tess"
+  },
+  {
+   "type": "build",
+   "structure": "cinder_keep",
+   "name": "cinder_keep",
+   "size": 10,
+   "style": "spawn",
+   "items": [
+    "fracture:ember_key"
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "dim": "nether"
+  },
+  {
+   "type": "reach",
+   "hint": "Find the Cinder Keep in the Nether (the forge's coordinates divided by 8)",
+   "radius": 12,
+   "height": 12,
+   "place": "cinder_keep",
+   "dim": "nether"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "varn",
+     "tier": "champion",
+     "kit": "sword_shield",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "ashbound",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "ashbound",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Varn guards the Ember Key. Mind the edge: it's a long way down to the lava.",
+   "win": [],
+   "place": "cinder_keep",
+   "dim": "nether"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "varn",
+   "lines": [
+    "Take it, then. That gate was never meant to stay shut.",
+    "Just know the forge down there doesn't care who feeds it."
+   ],
+   "choices": [],
+   "do": [
+    "escape:varn"
+   ]
+  },
+  {
+   "type": "collect",
+   "hint": "Take the Ember Key from the altar in the keep",
+   "item": "fracture:ember_key",
+   "count": 1,
+   "take": false
+  },
+  {
+   "type": "reach",
+   "hint": "Bring the Ember Key to the sealed gate under the forge",
+   "radius": 5,
+   "height": 8,
+   "place": "undergate"
+  },
+  {
+   "type": "do",
+   "do": [
+    "take:fracture:ember_key",
+    "msg:The key melts into the lock. The sculk peels back like burnt paper."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "uw_hall",
+   "name": "uw_hall",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "dim": "underworld"
+  },
+  {
+   "type": "build",
+   "structure": "uw_ruins",
+   "name": "uw_ruins",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    70,
+    0,
+    -40
+   ],
+   "dim": "underworld"
+  },
+  {
+   "type": "build",
+   "structure": "uw_forge",
+   "name": "uw_forge",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    -20,
+    0,
+    -135
+   ],
+   "dim": "underworld"
+  },
+  {
+   "type": "secret",
+   "name": "Heart of the First Forge",
+   "structure": "uw_vault",
+   "size": 4,
+   "style": "spawn",
+   "items": [
+    "fracture:forge_heart",
+    "fracture:lore_page#14"
+   ],
+   "do": [
+    "page:14",
+    "flag:forge_heart"
+   ],
+   "at": [
+    -78,
+    0,
+    -128
+   ],
+   "dim": "underworld"
+  },
+  {
+   "type": "do",
+   "do": [
+    "tp:underworld:uw_hall.top"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Interlude: The Underworld",
+   "pause": 80
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:No sky. No wind. The air tastes like a forge that never cooled."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Explore the dead town to the east",
+   "radius": 10,
+   "height": 8,
+   "place": "uw_ruins",
+   "dim": "underworld"
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "ashbound",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 3,
+     "yield": false
+    },
+    {
+     "char": "ashbound",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "The Ashbound still guard their town.",
+   "win": [],
+   "place": "uw_ruins",
+   "dim": "underworld"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Houses. A smithy. People lived down here once.",
+    "Every door faces the same way: toward the heat."
+   ],
+   "choices": []
+  },
+  {
+   "type": "reach",
+   "hint": "Follow the heat to the First Forge",
+   "radius": 14,
+   "height": 12,
+   "place": "uw_forge",
+   "dim": "underworld"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "forgekeeper",
+   "lines": [
+    "You came through the gate. So the keeper above is dead, or foolish.",
+    "This forge made every weapon the Architect ever hid. It was never meant for a player's hand.",
+    "Turn back, or be melted down with the rest."
+   ],
+   "choices": []
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "forgekeeper",
+     "tier": "champion",
+     "kit": "mace",
+     "count": 1,
+     "yield": true
+    },
+    {
+     "char": "ashbound",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "The Forgekeeper hits like the forge itself. Don't stand still.",
+   "win": [],
+   "place": "uw_forge",
+   "dim": "underworld"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "forgekeeper",
+   "lines": [
+    "...So the cycle sends another one.",
+    "The heart is still here. Find it, if you have the patience. Most never do."
+   ],
+   "choices": [
+    {
+     "text": "Let him keep his forge.",
+     "do": [
+      "spare:forgekeeper",
+      "flag:forgekeeper_spared",
+      "renown:+5"
+     ]
+    },
+    {
+     "text": "End him.",
+     "do": [
+      "kill:forgekeeper",
+      "fear:+5"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Somewhere in the walls of the First Forge, one cracked brick doesn't match the rest."
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "When you're ready, return to the gate in the arrival hall",
+   "radius": 4,
+   "height": 8,
+   "place": "uw_hall",
+   "offset": [
+    0,
+    0,
+    15
+   ],
+   "dim": "underworld"
+  },
+  {
+   "type": "do",
+   "do": [
+    "tp:overworld:undergate.top",
+    "flag:underworld_seen"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The gate seals behind you. The forge above feels small now."
+   ]
+  },
+  {
    "type": "chat",
    "speaker": "riven",
    "text": "Nice toy. I'll take it.",

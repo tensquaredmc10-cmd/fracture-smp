@@ -12,5 +12,7 @@
   "item.fracture.lore_page": "Lore Page",
   "item.fracture.vault_key": "Vault Key",
   "item.fracture.railgun_part": "Railgun Part",
-  "item.fracture.crown_ledger": "The Crown Ledger"
+  "item.fracture.crown_ledger": "The Crown Ledger",
+  "item.fracture.ember_key": "Ember Key",
+  "item.fracture.forge_heart": "Heart of the First Forge"
 }

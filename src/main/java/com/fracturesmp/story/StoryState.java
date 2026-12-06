@@ -71,6 +71,7 @@ public class StoryState extends PersistentState {
         public String name;
         public List<String> ops = new ArrayList<>();
         public int arc;
+        public String dim = "overworld";
     }
 
     public static class Relay {
@@ -194,6 +195,7 @@ public class StoryState extends PersistentState {
             t.putString("item", s.item);
             t.putString("name", s.name);
             t.putInt("arc", s.arc);
+            t.putString("dim", s.dim);
             t.put("ops", writeStrings(s.ops));
             sec.add(t);
         }
@@ -260,6 +262,7 @@ public class StoryState extends PersistentState {
             x.item = t.getString("item");
             x.name = t.getString("name");
             x.arc = t.getInt("arc");
+            x.dim = t.contains("dim") ? t.getString("dim") : "overworld";
             List<String> ops = new ArrayList<>();
             Set<String> tmp = new HashSet<>();
             NbtList opsNbt = t.getList("ops", NbtElement.STRING_TYPE);

@@ -85,6 +85,7 @@ public final class Ops {
                 Strikes.bombard(world, c, Integer.parseInt(b[0]), b.length > 1 ? Integer.parseInt(b[1]) : 10);
             }
             case "ending" -> Endings.run(server, s, arg);
+            case "tp" -> teleport(server, s, arg);
             case "removegiver" -> {
                 UUID gid = s.givers.remove(arg);
                 if (gid != null) {
@@ -129,13 +130,33 @@ public final class Ops {
         return new ItemStack(item, count);
     }
 
+    /** tp:dim:place  - moves every player to a story place in another dimension (or back). */
+    private static void teleport(MinecraftServer server, StoryState s, String arg) {
+        if (StoryDirector.testing()) return;
+        int i = arg.indexOf(':');
+        if (i < 0) return;
+        String dim = arg.substring(0, i), place = arg.substring(i + 1);
+        net.minecraft.util.math.BlockPos at = s.places.get(place);
+        if (at == null) return;
+        ServerWorld w = Dims.world(server, dim);
+        double x = at.getX() + 0.5, y = at.getY() + 0.1, z = at.getZ() + 0.5;
+        for (net.minecraft.server.network.ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+            p.teleport(w, x, y, z, p.getYaw(), p.getPitch());
+            p.fallDistance = 0;
+            p.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.RESISTANCE, 100, 4));
+        }
+        w.playSound(null, x, y, z, net.minecraft.sound.SoundEvents.BLOCK_PORTAL_TRAVEL, net.minecraft.sound.SoundCategory.MASTER, 0.4f, 1.4f);
+    }
+
     private static FighterEntity find(MinecraftServer server, StoryState s, String who) {
-        ServerWorld world = server.getOverworld();
         UUID id = s.surrendered.get(who);
         if (id == null) id = s.npcs.get(who);
         if (id == null) return null;
-        Entity e = world.getEntity(id);
-        return e instanceof FighterEntity f ? f : null;
+        for (ServerWorld world : server.getWorlds()) { // story characters can be in any dimension
+            Entity e = world.getEntity(id);
+            if (e instanceof FighterEntity f) return f;
+        }
+        return null;
     }
 
     private static void kill(MinecraftServer server, StoryState s, String who) {
