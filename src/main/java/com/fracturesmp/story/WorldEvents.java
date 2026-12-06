@@ -92,7 +92,7 @@ public final class WorldEvents {
             int y = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos top = new BlockPos(x, y, z);
             BlockState under = w.getBlockState(top.down());
-            if (w.getBlockState(top).isAir() && (under.isBurnable() || under.isOpaqueFullCube())) {
+            if (w.getBlockState(top).isAir() && (under.isBurnable() || under.isSolidBlock(w, top.down()))) {
                 w.setBlockState(top, Blocks.FIRE.getDefaultState());
                 lit++;
             }
