@@ -441,10 +441,9 @@ public final class BotLife {
     /** A cobweb between this fighter's eyes and the target (including one it stands in), or null. */
     public static BlockPos webInTheWay(FighterEntity f, ServerWorld sw, LivingEntity t) {
         if (f.getEyePos().squaredDistanceTo(t.getEyePos()) > 36) return null;
-        for (BlockPos p : new BlockPos[]{f.getBlockPos(), f.getBlockPos().up()}) {
-            if (sw.getBlockState(p).isOf(Blocks.COBWEB)) return p;
-        }
-        var hit = sw.raycast(new net.minecraft.world.RaycastContext(f.getEyePos(), t.getBoundingBox().getCenter(),
+        BlockPos eye = BlockPos.ofFloored(f.getEyePos()); // a web around your head blocks your swing, one at your feet doesn't
+        if (sw.getBlockState(eye).isOf(Blocks.COBWEB)) return eye;
+        var hit = sw.raycast(new net.minecraft.world.RaycastContext(f.getEyePos(), t.getEyePos(),
                 net.minecraft.world.RaycastContext.ShapeType.OUTLINE, net.minecraft.world.RaycastContext.FluidHandling.NONE, f));
         if (hit.getType() == net.minecraft.util.hit.HitResult.Type.BLOCK && sw.getBlockState(hit.getBlockPos()).isOf(Blocks.COBWEB)) return hit.getBlockPos();
         return null;
