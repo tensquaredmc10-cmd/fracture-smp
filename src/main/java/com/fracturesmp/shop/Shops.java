@@ -35,8 +35,19 @@ public final class Shops {
 
     public static final String MARLO = "marlo";
 
-    /** Spawn Marlo at the market once the Crossroads is built. */
+    public static final String ARMS = "arms";
+    public static final String DAILY = "daily";
+
+    /** Spawn the traders when their region is built: Marlo and Juno (notice board) at the Crossroads, Rook the arms dealer at the Edge. */
     public static void onRegionBuilt(MinecraftServer server, String region) {
+        if ("crossroads".equals(region)) {
+            marlo(server);
+            npc(server, "crossroads", -60, 28, "juno", DAILY, 180f);
+        }
+        if ("edge".equals(region)) npc(server, "edge", 14, 10, "rook", ARMS, 90f);
+    }
+
+    private static void marlo(MinecraftServer server) {
         if (!"crossroads".equals(region)) return;
         StoryState s = StoryState.get(server);
         if (s.flags.contains("shop_spawned_marlo")) return;
@@ -55,8 +66,118 @@ public final class Shops {
         s.markDirty();
     }
 
+    private static void npc(MinecraftServer server, String region, int dx, int dz, String who, String shop, float yaw) {
+        StoryState s = StoryState.get(server);
+        String flag = "shop_spawned_" + who;
+        if (s.flags.contains(flag)) return;
+        ServerWorld w = server.getOverworld();
+        BlockPos c = Regions.center(s, Regions.get(region));
+        BlockPos at = w.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, new BlockPos(c.getX() + dx, 0, c.getZ() + dz));
+        FighterEntity f = createMerchant(w);
+        if (f == null) return;
+        f.refreshPositionAndAngles(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0f);
+        f.setup(who, "grunt", ARMS.equals(shop) ? "sword" : "merchant", false, false, 0, s.arc, null, s);
+        f.passive = true;
+        f.shop = shop;
+        f.setPersistent();
+        w.spawnEntity(f);
+        s.flags.add(flag);
+        s.markDirty();
+    }
+
     private static FighterEntity createMerchant(ServerWorld w) {
         return ModEntities.FIGHTER.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
+    }
+
+    /** What this trader sells (and buys). */
+    public static TradeOfferList offersFor(World w, int arc, String shop) {
+        if (ARMS.equals(shop)) return arms(w);
+        TradeOfferList o = offers(w, arc);
+        buyBack(o);
+        exchange(o);
+        return o;
+    }
+
+    /** Marlo buys your loot: old gear and spare drops for iron (or diamonds for diamond gear). */
+    private static void buyBack(TradeOfferList o) {
+        sellFor(o, Items.IRON_SWORD, 1, Items.IRON_INGOT, 1);
+        sellFor(o, Items.IRON_AXE, 1, Items.IRON_INGOT, 1);
+        sellFor(o, Items.IRON_PICKAXE, 1, Items.IRON_INGOT, 1);
+        sellFor(o, Items.IRON_HELMET, 1, Items.IRON_INGOT, 2);
+        sellFor(o, Items.IRON_CHESTPLATE, 1, Items.IRON_INGOT, 4);
+        sellFor(o, Items.IRON_LEGGINGS, 1, Items.IRON_INGOT, 3);
+        sellFor(o, Items.IRON_BOOTS, 1, Items.IRON_INGOT, 2);
+        sellFor(o, Items.CHAINMAIL_HELMET, 1, Items.IRON_INGOT, 1);
+        sellFor(o, Items.CHAINMAIL_CHESTPLATE, 1, Items.IRON_INGOT, 2);
+        sellFor(o, Items.CHAINMAIL_LEGGINGS, 1, Items.IRON_INGOT, 2);
+        sellFor(o, Items.CHAINMAIL_BOOTS, 1, Items.IRON_INGOT, 1);
+        sellFor(o, Items.STONE_SWORD, 2, Items.IRON_INGOT, 1);
+        sellFor(o, Items.SHIELD, 1, Items.IRON_INGOT, 1);
+        sellFor(o, Items.BOW, 1, Items.IRON_INGOT, 1);
+        sellFor(o, Items.CROSSBOW, 1, Items.IRON_INGOT, 2);
+        sellFor(o, Items.DIAMOND_SWORD, 1, Items.DIAMOND, 1);
+        sellFor(o, Items.DIAMOND_AXE, 1, Items.DIAMOND, 1);
+        sellFor(o, Items.DIAMOND_HELMET, 1, Items.DIAMOND, 2);
+        sellFor(o, Items.DIAMOND_CHESTPLATE, 1, Items.DIAMOND, 4);
+        sellFor(o, Items.DIAMOND_LEGGINGS, 1, Items.DIAMOND, 3);
+        sellFor(o, Items.DIAMOND_BOOTS, 1, Items.DIAMOND, 2);
+        sellFor(o, Items.ARROW, 32, Items.IRON_INGOT, 1);
+        sellFor(o, Items.COBWEB, 8, Items.IRON_INGOT, 1);
+        sellFor(o, Items.COBBLESTONE, 64, Items.IRON_INGOT, 1);
+        sellFor(o, Items.COOKED_BEEF, 16, Items.IRON_INGOT, 1);
+        sellFor(o, Items.ROTTEN_FLESH, 32, Items.IRON_INGOT, 1);
+        sellFor(o, Items.BONE, 16, Items.IRON_INGOT, 1);
+        sellFor(o, Items.STRING, 16, Items.IRON_INGOT, 1);
+        sellFor(o, Items.GUNPOWDER, 8, Items.IRON_INGOT, 2);
+        sellFor(o, Items.ENDER_PEARL, 4, Items.EMERALD, 1);
+        sellFor(o, Items.GOLDEN_APPLE, 1, Items.IRON_INGOT, 3);
+        sellFor(o, Items.TOTEM_OF_UNDYING, 1, Items.EMERALD, 12);
+    }
+
+    /** Money changer: trade between iron, gold, emeralds and diamonds (buying is always a little dearer than selling). */
+    private static void exchange(TradeOfferList o) {
+        sellFor(o, Items.IRON_INGOT, 4, Items.EMERALD, 1);
+        sellFor(o, Items.EMERALD, 1, Items.IRON_INGOT, 3);
+        sellFor(o, Items.IRON_INGOT, 10, Items.DIAMOND, 1);
+        sellFor(o, Items.DIAMOND, 1, Items.IRON_INGOT, 8);
+        sellFor(o, Items.EMERALD, 3, Items.DIAMOND, 1);
+        sellFor(o, Items.DIAMOND, 1, Items.EMERALD, 2);
+        sellFor(o, Items.GOLD_INGOT, 3, Items.IRON_INGOT, 2);
+        sellFor(o, Items.IRON_INGOT, 2, Items.GOLD_INGOT, 2);
+        sellFor(o, Items.IRON_BLOCK, 1, Items.DIAMOND, 1);
+    }
+
+    /** Rook the arms dealer (the Edge, late game): TNT minecarts and fireworks. Expensive on purpose. */
+    private static TradeOfferList arms(World w) {
+        TradeOfferList o = new TradeOfferList();
+        add(o, 20, new ItemStack(Items.TNT_MINECART));
+        o.add(new TradeOffer(new TradedItem(Items.EMERALD, 64), java.util.Optional.of(new TradedItem(Items.DIAMOND, 4)), new ItemStack(Items.TNT_MINECART, 4), 9999, 0, 0f));
+        add(o, 6, new ItemStack(Items.RAIL, 16));
+        add(o, 5, new ItemStack(Items.ACTIVATOR_RAIL, 4));
+        add(o, 4, new ItemStack(Items.FLINT_AND_STEEL));
+        add(o, 16, new ItemStack(Items.TNT, 4));
+        add(o, 14, book(w, Enchantments.FLAME, 1));
+        add(o, 12, rocket(3, 3, false));
+        add(o, 28, rocket(2, 1, true));
+        o.add(new TradeOffer(new TradedItem(Items.EMERALD, 48), java.util.Optional.of(new TradedItem(Items.DIAMOND, 2)), rocket(8, 1, true), 9999, 0, 0f));
+        add(o, 18, new ItemStack(Items.CROSSBOW));
+        return o;
+    }
+
+    /** Flight rockets, or crossbow rockets packed with explosions. */
+    private static ItemStack rocket(int count, int flight, boolean combat) {
+        ItemStack r = new ItemStack(Items.FIREWORK_ROCKET, count);
+        java.util.List<net.minecraft.component.type.FireworkExplosionComponent> boom = new java.util.ArrayList<>();
+        if (combat) for (int i = 0; i < 3; i++)
+            boom.add(new net.minecraft.component.type.FireworkExplosionComponent(net.minecraft.component.type.FireworkExplosionComponent.Type.LARGE_BALL,
+                    it.unimi.dsi.fastutil.ints.IntList.of(0xFF3B1F, 0xFFC21F), it.unimi.dsi.fastutil.ints.IntList.of(0xFFFFFF), true, true));
+        r.set(DataComponentTypes.FIREWORKS, new net.minecraft.component.type.FireworksComponent(flight, boom));
+        return r;
+    }
+
+    /** The player gives count x what, and gets n x pay. */
+    private static void sellFor(TradeOfferList o, Item what, int count, Item pay, int n) {
+        o.add(new TradeOffer(new TradedItem(what, count), new ItemStack(pay, n), 9999, 0, 0f));
     }
 
     /** The current stock: base goods always, more unlocks with each part of the story. */
