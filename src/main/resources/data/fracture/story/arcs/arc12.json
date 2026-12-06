@@ -398,6 +398,160 @@
    ]
   },
   {
+   "type": "title",
+   "text": "",
+   "sub": "Chapter 12.2: The Far Shore",
+   "pause": 80
+  },
+  {
+   "type": "dialogue",
+   "speaker": "mara",
+   "lines": [
+    "Ansel watched every reset from somewhere none of us could reach.",
+    "My notes call it the far shore, past the void. If anyone knows how to kill an engine that eats worlds, it's him."
+   ],
+   "choices": [],
+   "if": "alive:mara"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:A rift has torn open just outside the Crossroads."
+   ]
+  },
+  {
+   "type": "build",
+   "structure": "rift",
+   "name": "rift",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    40,
+    0,
+    -40
+   ],
+   "region": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "reach",
+   "hint": "Step into the rift outside the Crossroads",
+   "radius": 3,
+   "height": 8,
+   "place": "rift"
+  },
+  {
+   "type": "build",
+   "structure": "observatory",
+   "name": "far_shore",
+   "size": 10,
+   "style": "spawn",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "region": [
+    2200,
+    0
+   ],
+   "dim": "end"
+  },
+  {
+   "type": "do",
+   "do": [
+    "tp:end:far_shore.top"
+   ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "The Far Shore",
+   "pause": 80
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Endless black. One island, lit like a lighthouse."
+   ]
+  },
+  {
+   "type": "fight",
+   "enemies": [
+    {
+     "char": "voidwarden",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2,
+     "yield": false
+    },
+    {
+     "char": "voidwarden",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false
+    }
+   ],
+   "allies": [],
+   "hint": "Void Wardens. Stay near the middle: the edge is a long way down.",
+   "win": [],
+   "place": "far_shore",
+   "dim": "end"
+  },
+  {
+   "type": "reach",
+   "hint": "Enter the observatory",
+   "radius": 5,
+   "height": 8,
+   "place": "far_shore",
+   "dim": "end"
+  },
+  {
+   "type": "do",
+   "do": [
+    "give:fracture:lore_page#15",
+    "page:15"
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Hundreds of notes. Every reset, every war, every name.",
+    "On the last page: a sketch of the Hollow Engine, and four hearts of crying obsidian."
+   ],
+   "choices": []
+  },
+  {
+   "type": "reach",
+   "hint": "Step onto the return pad (south edge of the island)",
+   "radius": 2,
+   "height": 4,
+   "place": "far_shore",
+   "offset": [
+    0,
+    0,
+    19
+   ],
+   "dim": "end"
+  },
+  {
+   "type": "do",
+   "do": [
+    "tp:overworld:rift.top",
+    "flag:far_shore_seen"
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The rift closes behind you."
+   ]
+  },
+  {
    "type": "do",
    "do": [
     "msg:The coalition marches on the Hollow Waste. The Engine's cult is waiting."

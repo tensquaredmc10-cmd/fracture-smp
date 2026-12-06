@@ -54,6 +54,12 @@ public final class StoryDirector {
     /** Test harness only: a fake hero and an autopilot that plays the script (1 = first choices, 2 = last choices). */
     public static ServerPlayerEntity testHero = null;
     public static int autopilot = 0;
+    private static final java.util.Set<String> SPATIAL = java.util.Set.of("reach", "fight", "battle", "rescue", "destroy", "clues", "await_build");
+
+    /** True while the story is being driven by a test (no real player to teleport between dimensions). */
+    public static boolean testing() {
+        return autopilot > 0 || testHero != null;
+    }
 
     // =================================================================== main loop
 
@@ -72,11 +78,7 @@ public final class StoryDirector {
         if (!s.started || s.finished) return;
         ServerPlayerEntity hero = testHero != null ? testHero : server.getPlayerManager().getPlayer(s.hero);
         if (hero == null || !hero.isAlive()) return;
-        ServerWorld world = server.getOverworld();
-        if (hero.getEntityWorld() != world) {
-            if (ticks % 100 == 0) hero.sendMessage(Text.literal("The story waits for you in the Overworld.").formatted(Formatting.GRAY), true);
-            return;
-        }
+        ServerWorld overworld = server.getOverworld();
         for (int guard = 0; guard < 40; guard++) {
             if (s.finished) return;
             if (s.arc > StoryData.arcCount()) {
@@ -85,11 +87,19 @@ public final class StoryDirector {
             }
             JsonArray steps = StoryData.steps(s.arc);
             if (s.step >= steps.size()) {
-                endArc(server, world, s);
+                endArc(server, overworld, s);
                 return;
             }
             JsonObject step = steps.get(s.step).getAsJsonObject();
             String type = Json.str(step, "type", "do");
+            // Steps can happen in another dimension ("dim": nether / end / underworld). Steps that need the hero
+            // somewhere wait until the hero is in that dimension; everything else plays wherever the hero is.
+            String dim = Json.str(step, "dim", "overworld");
+            ServerWorld world = Dims.world(server, dim);
+            if (SPATIAL.contains(type) && hero.getEntityWorld() != world && autopilot == 0 && testHero == null) {
+                if (ticks % 100 == 0) hero.sendMessage(Text.literal("The story continues in " + Dims.name(dim) + ".").formatted(Formatting.GRAY), true);
+                return;
+            }
             if (!s.entered && !"if".equals(type) && step.has("if") && !Conditions.test(s, Json.str(step, "if", "true"))) {
                 go(s, s.step + 1); // this step doesn't apply to the choices made so far
                 continue;
@@ -222,6 +232,7 @@ public final class StoryDirector {
                 sec.item = loot.isEmpty() ? "minecraft:air" : Registries.ITEM.getId(loot.get(0).getItem()).toString();
                 sec.name = Json.str(step, "name", "a secret");
                 sec.arc = s.arc;
+                sec.dim = Json.str(step, "dim", "overworld");
                 for (JsonElement e : Json.arr(step, "do")) sec.ops.add(e.getAsString());
                 sec.ops.add("flag:secret_" + sec.name.toLowerCase().replace(' ', '_'));
                 if (r.chest != null) s.secrets.add(sec);
@@ -783,11 +794,11 @@ public final class StoryDirector {
 
     private static void tickSecrets(MinecraftServer server, StoryState s) {
         if (s.secrets.isEmpty()) return;
-        ServerWorld w = server.getOverworld();
         Iterator<StoryState.Secret> it = s.secrets.iterator();
         List<StoryState.Secret> found = new ArrayList<>();
         while (it.hasNext()) {
             StoryState.Secret sec = it.next();
+            ServerWorld w = Dims.world(server, sec.dim);
             if (s.started && s.arc > sec.arc + 1) { // secrets can be missed: the ruin collapses after the next arc
                 if (w.isChunkLoaded(sec.pos.getX() >> 4, sec.pos.getZ() >> 4)) {
                     BlockEntity be = w.getBlockEntity(sec.pos);
@@ -846,6 +857,9 @@ public final class StoryDirector {
     // ------------------------------------------------------------------- positions
 
     public static BlockPos ground(ServerWorld w, int x, int z, int dy) {
+        // other dimensions have fixed building levels: the pieces there carve and build their own floors
+        if (w.getRegistryKey() == net.minecraft.world.World.NETHER || w.getRegistryKey() == net.minecraft.world.World.END) return new BlockPos(x, 70 + dy, z);
+        if (w.getRegistryKey() == Dims.UNDERWORLD) return new BlockPos(x, 20 + dy, z);
         w.getChunk(x >> 4, z >> 4);
         int y = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
         return new BlockPos(x, y + dy, z);
@@ -875,7 +889,12 @@ public final class StoryDirector {
         }
         int[] r = region(s, step);
         int[] at = Json.ints(step, "at", 0, 0, 0);
-        return ground(w, s.anchor.getX() + r[0] + at[0], s.anchor.getZ() + r[1] + at[2], at[1]);
+        int x = s.anchor.getX() + r[0] + at[0], z = s.anchor.getZ() + r[1] + at[2];
+        if (w.getRegistryKey() == net.minecraft.world.World.NETHER) { // nether coordinates are an eighth of the overworld's
+            x = Math.floorDiv(x, 8);
+            z = Math.floorDiv(z, 8);
+        }
+        return ground(w, x, z, at[1]);
     }
 
     private static List<ItemStack> items(JsonObject step) {

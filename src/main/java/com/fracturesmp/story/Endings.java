@@ -41,7 +41,7 @@ public final class Endings {
                 "Named players killed by your hand: " + s.namedKills,
                 "Characters dead: " + s.dead.size(),
                 "Fear " + s.fear + "  Renown " + s.renown + "  Crown " + s.crown,
-                "Secrets found: " + s.count("secret_") + "   Lore pages: " + s.count("page_") + "/13   Vault keys: " + s.count("key_") + "/5"
+                "Secrets found: " + s.count("secret_") + "   Lore pages: " + s.count("page_") + "/15   Vault keys: " + s.count("key_") + "/5"
         };
         for (String l : lines) server.getPlayerManager().broadcast(Text.literal("  " + l).formatted(Formatting.GRAY), false);
     }

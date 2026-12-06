@@ -210,6 +210,28 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** The story's other dimensions exist and their set pieces build, with chests where the story expects them. */
+    @GameTest(maxTicks = 100)
+    public void dimensionsBuild(TestContext ctx) {
+        var server = ctx.getWorld().getServer();
+        ServerWorld uw = server.getWorld(com.fracturesmp.story.Dims.UNDERWORLD);
+        ctx.assertTrue(uw != null, "the Underworld dimension is missing");
+        BlockPos base = new BlockPos(5000, 20, 5000);
+        var hall = com.fracturesmp.story.Structures.build(uw, "uw_hall", base, 10, "spawn");
+        var forge = com.fracturesmp.story.Structures.build(uw, "uw_forge", base.add(-20, 0, -135), 10, "spawn");
+        var vault = com.fracturesmp.story.Structures.build(uw, "uw_vault", base.add(-78, 0, -128), 4, "spawn");
+        ctx.assertTrue(uw.getBlockState(hall.top).isAir(), "the arrival hall must be open");
+        ctx.assertTrue(vault.chest != null && uw.getBlockState(vault.chest).isOf(Blocks.CHEST), "the heart vault needs its chest");
+        ctx.assertTrue(uw.getBlockState(forge.center.up(5)).isOf(Blocks.CRYING_OBSIDIAN), "the First Forge anvil is missing");
+        ServerWorld nether = server.getWorld(net.minecraft.world.World.NETHER);
+        var keep = com.fracturesmp.story.Structures.build(nether, "cinder_keep", new BlockPos(600, 70, 600), 10, "spawn");
+        ctx.assertTrue(keep.chest != null && nether.getBlockState(keep.chest).isOf(Blocks.CHEST), "the Cinder Keep needs its key chest");
+        ServerWorld end = server.getWorld(net.minecraft.world.World.END);
+        var shore = com.fracturesmp.story.Structures.build(end, "observatory", new BlockPos(2200, 70, 0), 10, "spawn");
+        ctx.assertTrue(!end.getBlockState(shore.center.down()).isAir(), "the Far Shore needs ground");
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(maxTicks = 20)
     public void ranksAndTotems(TestContext ctx) {

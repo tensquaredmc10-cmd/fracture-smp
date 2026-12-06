@@ -73,7 +73,8 @@ public final class Ranks {
             java.util.Map.entry("silas", 5), java.util.Map.entry("brine", 5), java.util.Map.entry("hexel", 5), java.util.Map.entry("glitch", 5),
             java.util.Map.entry("talon", 4), java.util.Map.entry("orrin", 4), java.util.Map.entry("ivy", 4), java.util.Map.entry("tess", 4),
             java.util.Map.entry("quill", 4), java.util.Map.entry("bolt", 4), java.util.Map.entry("ember_a", 4), java.util.Map.entry("ember_b", 4),
-            java.util.Map.entry("garrick", 3));
+            java.util.Map.entry("garrick", 3),
+            java.util.Map.entry("varn", 5), java.util.Map.entry("forgekeeper", 7));
 
     /**
      * The skill rank a fighter gets. Generic soldiers, bandits and raiders roll on a curve centred on HT5-LT4:

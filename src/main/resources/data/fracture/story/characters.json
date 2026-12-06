@@ -360,5 +360,27 @@
     "name": "Marlo the Merchant",
     "color": "green",
     "skin": "fracture:marlo"
+  },
+  "varn": {
+    "name": "Varn the Cinder Warden",
+    "skin": "fracture:cultist_seer",
+    "color": "red"
+  },
+  "forgekeeper": {
+    "name": "The Forgekeeper",
+    "skin": "fracture:smith_dov",
+    "color": "gold"
+  },
+  "ashbound": {
+    "name": "Ashbound",
+    "skin": "fracture:cultist",
+    "color": "dark_gray",
+    "generic": true
+  },
+  "voidwarden": {
+    "name": "Void Warden",
+    "skin": "fracture:enforcer",
+    "color": "dark_purple",
+    "generic": true
   }
 }
