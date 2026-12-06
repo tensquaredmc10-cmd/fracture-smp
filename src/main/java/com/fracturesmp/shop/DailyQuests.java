@@ -85,7 +85,7 @@ public final class DailyQuests {
 
     /** Talking to Juno: hand in whatever is finished, then show the board. */
     public static void talk(ServerPlayerEntity p, FighterEntity npc) {
-        MinecraftServer server = p.getServer();
+        MinecraftServer server = p.getEntityWorld().getServer();
         StoryState s = StoryState.get(server);
         int d = day(server);
         s.flags.removeIf(f -> (f.startsWith("_daily:") || f.startsWith("_dk:")) && !f.startsWith("_daily:" + d + ":") && !f.startsWith("_dk:" + d + ":"));
