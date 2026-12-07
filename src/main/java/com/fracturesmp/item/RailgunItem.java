@@ -91,7 +91,8 @@ public class RailgunItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, net.minecraft.component.type.TooltipDisplayComponent display, java.util.function.Consumer<Text> tooltip, TooltipType type) {
-        tooltip.accept(Text.literal("Hold 1.5 s, release to fire (120 blocks)").formatted(Formatting.GRAY));
+        tooltip.accept(Text.literal("Hold to aim through the scope; release once charged (1.5 s) to fire").formatted(Formatting.GRAY));
+        tooltip.accept(Text.literal("Range 120 blocks").formatted(Formatting.GRAY));
         tooltip.accept(Text.literal("Costs 4 TNT. 20 s reload.").formatted(Formatting.DARK_GRAY));
     }
 }
