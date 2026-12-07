@@ -252,8 +252,7 @@ public final class BotChat {
     public static void heard(ServerPlayerEntity p, String text, boolean spoken) {
         text = text == null ? "" : text.trim();
         if (text.isEmpty() || text.startsWith("/")) return;
-        boolean th = thai(text);
-        THAI.put(p.getUuid(), th);
+        boolean th = false; // bots always answer in English (Thai is still understood)
         if (!Humanity.ENABLED) return;
         ServerWorld w = (ServerWorld) p.getWorld();
         List<FighterEntity> near = w.getEntitiesByClass(FighterEntity.class, p.getBoundingBox().expand(32), f -> f.isAlive() && !f.charId.isEmpty());
