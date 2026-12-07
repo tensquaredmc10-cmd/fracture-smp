@@ -427,7 +427,12 @@ public class FractureGameTests implements FabricGameTest {
     public void botChatUnderstands(TestContext ctx) {
         String[][] cases = {{"please don't kill me", "beg"}, {"ez noob", "insult"}, {"gg wp", "gg"}, {"hello there", "greet"},
                 {"อย่าฆ่าเลย", "beg"}, {"กากจริง", "insult"}, {"จีจี", "gg"}, {"สวัสดีครับ", "greet"}, {"ช่วยด้วย", "help"},
-                {"มาสู้กัน", "threat"}, {"555", "laugh"}, {"what is this place", "default"}};
+                {"มาสู้กัน", "threat"}, {"555", "laugh"}, {"where are you going?", "question"}, {"yo", "greet"},
+                {"Yo bro... you bring entire army to kill me, just to fall and make me rise", "speech"},
+                {"and so the journey continues, alone, in the cold dark of the nether tonight", "narrate"},
+                {"please please don't kill me i have a whole base to finish building", "beg"},
+                {"you brought your whole army?", "question"}, {"why are there so many of you", "question"},
+                {"nice armor bro", "compliment"}, {"i'm not lagging, it's you", "topic"}};
         for (String[] c : cases) {
             String got = com.fracturesmp.entity.BotChat.intent(c[0]);
             ctx.assertTrue(got.equals(c[1]), "'" + c[0] + "' should be " + c[1] + " but was " + got);
