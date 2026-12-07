@@ -7,9 +7,9 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
 
 /** Client -> server: buy offer #index from trader entity (all = as many as you can afford). */
-public record TradeBuyPayload(int entity, int index, boolean all) implements CustomPayload {
+public record TradeBuyPayload(int entity, int index, int all) implements CustomPayload {
     public static final CustomPayload.Id<TradeBuyPayload> ID = new CustomPayload.Id<>(FractureMod.id("tradebuy"));
-    public static final PacketCodec<RegistryByteBuf, TradeBuyPayload> CODEC = PacketCodec.tuple(PacketCodecs.INTEGER, TradeBuyPayload::entity, PacketCodecs.INTEGER, TradeBuyPayload::index, PacketCodecs.BOOL, TradeBuyPayload::all, TradeBuyPayload::new);
+    public static final PacketCodec<RegistryByteBuf, TradeBuyPayload> CODEC = PacketCodec.tuple(PacketCodecs.INTEGER, TradeBuyPayload::entity, PacketCodecs.INTEGER, TradeBuyPayload::index, PacketCodecs.INTEGER, TradeBuyPayload::all, TradeBuyPayload::new);
 
     @Override
     public Id<? extends CustomPayload> getId() {
