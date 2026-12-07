@@ -73,6 +73,7 @@ public final class Humanity {
         if (target != h.lastTarget) {
             h.lastTarget = target;
             h.hesitate = Math.max(2, 14 - f.rank) + f.getRandom().nextInt(6);
+            if (target instanceof PlayerEntity p) BotChat.event(f, p, "spot", 0.35);
         }
         if (h.hesitate > 0) {
             h.hesitate--;
@@ -84,8 +85,9 @@ public final class Humanity {
         Personality pe = of(f);
         double jump = pe.mood == Mood.RUDE ? 0.05 : pe == Personality.CAUTIOUS ? 0.015 : 0.03;
         if (d > 3.2 && d < 9 && f.isOnGround() && f.getRandom().nextDouble() < jump) f.humanJump(); // sprint-jumping in
-        if (!h.lowSaid && f.getHealth() < f.getMaxHealth() * 0.3F && target instanceof PlayerEntity) {
+        if (!h.lowSaid && f.getHealth() < f.getMaxHealth() * 0.3F && target instanceof PlayerEntity p) {
             h.lowSaid = true;
+            BotChat.event(f, p, "low", 0.6);
         }
         return false;
     }
@@ -115,15 +117,17 @@ public final class Humanity {
     }
 
     public static void onHurt(FighterEntity f, DamageSource src, float amount) {
-        if (!(src.getAttacker() instanceof PlayerEntity)) return;
+        if (!(src.getAttacker() instanceof PlayerEntity p)) return;
         H h = f.human;
         if (h.mercy > 0) {
             h.mercy = 0;
             h.tilt += 2;
+            BotChat.event(f, p, "betrayed", 1.0);
             return;
         }
         if (amount >= 6F) {
             h.tilt++;
+            BotChat.event(f, p, "hurt", 0.25);
         }
     }
 }
