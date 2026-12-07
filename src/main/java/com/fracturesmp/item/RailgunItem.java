@@ -23,7 +23,7 @@ import net.minecraft.world.World;
 
 import java.util.List;
 
-/** Handheld Railgun: hold to charge (1.5 s), release to fire a TNT-driven slug up to 120 blocks. 4 TNT, 20 s reload. */
+/** Handheld Railgun: hold to aim through a scope and charge (1.5 s), release to fire a TNT-driven slug up to 120 blocks. 4 TNT, 20 s reload. */
 public class RailgunItem extends Item {
     public static final int CHARGE = 30;
 
@@ -90,7 +90,8 @@ public class RailgunItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("Hold 1.5 s, release to fire (120 blocks)").formatted(Formatting.GRAY));
+        tooltip.add(Text.literal("Hold to aim through the scope; release once charged (1.5 s) to fire").formatted(Formatting.GRAY));
+        tooltip.add(Text.literal("Range 120 blocks").formatted(Formatting.GRAY));
         tooltip.add(Text.literal("Costs 4 TNT. 20 s reload.").formatted(Formatting.DARK_GRAY));
     }
 }
