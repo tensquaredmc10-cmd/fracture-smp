@@ -372,7 +372,7 @@ public class FractureGameTests {
     }
 
     /** Fighters understand what you say in English and Thai. */
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
+    @GameTest(maxTicks = 20)
     public void botChatUnderstands(TestContext ctx) {
         String[][] cases = {{"please don't kill me", "beg"}, {"ez noob", "insult"}, {"gg wp", "gg"}, {"hello there", "greet"},
                 {"อย่าฆ่าเลย", "beg"}, {"กากจริง", "insult"}, {"จีจี", "gg"}, {"สวัสดีครับ", "greet"}, {"ช่วยด้วย", "help"},
