@@ -37,6 +37,7 @@ jobs:
           xvfb-run -a -s "-screen 0 1280x720x24" gradle runClienttest ${{ steps.v.outputs.args }} || true
           ls -la build/clienttest/screenshots || true
           test -f build/clienttest/screenshots/dialogue_5.png
+          cat build/clienttest/screenshots/voice.txt || true
       - name: Publish screenshots
         if: always()
         uses: softprops/action-gh-release@v2
@@ -44,4 +45,6 @@ jobs:
           tag_name: client-${{ github.run_number }}
           name: Client test ${{ github.run_number }}
           prerelease: true
-          files: build/clienttest/screenshots/*.png
+          files: |
+            build/clienttest/screenshots/*.png
+            build/clienttest/screenshots/voice.txt
