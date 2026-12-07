@@ -81,11 +81,11 @@ public final class UiKit {
 
     public static void playClick(float pitch) {
         net.minecraft.client.MinecraftClient.getInstance().getSoundManager().play(
-                net.minecraft.client.sound.PositionedSoundInstance.master(net.minecraft.sound.SoundEvents.UI_BUTTON_CLICK.value(), pitch, 0.35f));
+                net.minecraft.client.sound.PositionedSoundInstance.ui(net.minecraft.sound.SoundEvents.UI_BUTTON_CLICK.value(), pitch, 0.35f));
     }
 
     public static void playTick() {
         net.minecraft.client.MinecraftClient.getInstance().getSoundManager().play(
-                net.minecraft.client.sound.PositionedSoundInstance.master(net.minecraft.sound.SoundEvents.BLOCK_NOTE_BLOCK_HAT.value(), 1.8f, 0.08f));
+                net.minecraft.client.sound.PositionedSoundInstance.ui(net.minecraft.sound.SoundEvents.BLOCK_NOTE_BLOCK_HAT.value(), 1.8f, 0.08f));
     }
 }
