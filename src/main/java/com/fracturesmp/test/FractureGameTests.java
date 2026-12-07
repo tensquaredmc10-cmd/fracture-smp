@@ -422,19 +422,6 @@ public class FractureGameTests implements FabricGameTest {
         ctx.complete();
     }
 
-    /** Fighters understand what you say in English and Thai. */
-    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
-    public void botChatUnderstands(TestContext ctx) {
-        String[][] cases = {{"please don't kill me", "beg"}, {"ez noob", "insult"}, {"gg wp", "gg"}, {"hello there", "greet"},
-                {"อย่าฆ่าเลย", "beg"}, {"กากจริง", "insult"}, {"จีจี", "gg"}, {"สวัสดีครับ", "greet"}, {"ช่วยด้วย", "help"},
-                {"มาสู้กัน", "threat"}, {"555", "laugh"}, {"what is this place", "default"}};
-        for (String[] c : cases) {
-            String got = com.fracturesmp.entity.BotChat.intent(c[0]);
-            ctx.assertTrue(got.equals(c[1]), "'" + c[0] + "' should be " + c[1] + " but was " + got);
-        }
-        ctx.complete();
-    }
-
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 20)
     public void ranksAndTotems(TestContext ctx) {

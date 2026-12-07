@@ -17,10 +17,6 @@ public class FractureClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((ctx, tick) -> CinemaOverlay.render(ctx));
         ClientPlayNetworking.registerGlobalReceiver(com.fracturesmp.net.TradePayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new TradeScreen(payload))));
-        VoiceInput.register();
-        VoiceHud.register();
-        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(VoiceHud::tick);
-        net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((ctx, tick) -> VoiceHud.render(ctx));
         ClientPlayNetworking.registerGlobalReceiver(DialoguePayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new DialogueScreen(payload.json()))));
     }

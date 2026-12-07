@@ -34,15 +34,12 @@ public class FractureMod implements ModInitializer {
         com.fracturesmp.story.WorldEvents.register();
         com.fracturesmp.story.GodFight.register();
         com.fracturesmp.story.ForgeSmith.register();
-        com.fracturesmp.entity.BotChat.register();
         PayloadTypeRegistry.playC2S().register(ChoicePayload.ID, ChoicePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(com.fracturesmp.net.TradePayload.ID, com.fracturesmp.net.TradePayload.CODEC);
         PayloadTypeRegistry.playC2S().register(com.fracturesmp.net.TradeBuyPayload.ID, com.fracturesmp.net.TradeBuyPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(com.fracturesmp.net.VoicePayload.ID, com.fracturesmp.net.VoicePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(com.fracturesmp.net.TradeBuyPayload.ID, (payload, context) ->
                 context.server().execute(() -> com.fracturesmp.shop.TradeService.buy(context.player(), payload)));
-        ServerPlayNetworking.registerGlobalReceiver(com.fracturesmp.net.VoicePayload.ID, (payload, context) ->
-                context.server().execute(() -> com.fracturesmp.entity.BotChat.heard(context.player(), payload.text(), true)));
+
         ServerPlayNetworking.registerGlobalReceiver(ChoicePayload.ID, (payload, context) ->
                 context.server().execute(() -> StoryDirector.onChoice(context.player(), payload.index())));
 

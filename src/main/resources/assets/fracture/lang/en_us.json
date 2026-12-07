@@ -16,7 +16,5 @@
   "item.fracture.ember_key": "Ember Key",
   "item.fracture.forge_heart": "Heart of the First Forge",
   "item.fracture.codex": "The Untraceable Codex",
-  "entity.fracture.camera": "Camera",
-  "key.fracture.talk": "Talk (voice)",
-  "category.fracture": "Untraceable SMP"
+  "entity.fracture.camera": "Camera"
 }
