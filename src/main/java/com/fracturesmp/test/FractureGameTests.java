@@ -389,6 +389,18 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Every mod item has an item definition, or it shows up as the purple-and-black missing texture. */
+    @GameTest(maxTicks = 20)
+    public void everyItemHasAModel(TestContext ctx) {
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        for (var id : net.minecraft.registry.Registries.ITEM.getIds()) {
+            if (!id.getNamespace().equals("fracture")) continue;
+            if (FractureGameTests.class.getResource("/assets/fracture/items/" + id.getPath() + ".json") == null) missing.add(id.getPath());
+        }
+        ctx.assertTrue(missing.isEmpty(), "items without a model definition: " + missing);
+        ctx.complete();
+    }
+
     /** Ranks are skill, not gear: generic fighters average HT5-LT4, LT3+ is rare, only Riven reaches HT1; totems are rare. */
     @GameTest(maxTicks = 20)
     public void ranksAndTotems(TestContext ctx) {
