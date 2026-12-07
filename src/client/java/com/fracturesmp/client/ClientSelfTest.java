@@ -44,7 +44,7 @@ public final class ClientSelfTest {
             b.add(row[2] == null ? net.minecraft.item.ItemStack.EMPTY : new net.minecraft.item.ItemStack((net.minecraft.item.Item) row[2], (int) row[3]));
             r.add(new net.minecraft.item.ItemStack((net.minecraft.item.Item) row[4], (int) row[5]));
         }
-        return new TradeScreen(new com.fracturesmp.net.TradePayload("{\"entity\":0,\"name\":\"Rook\",\"skin\":\"fracture:rook\",\"color\":11141120,\"role\":\"Arms Dealer\"}", a, b, r));
+        return new TradeScreen(new com.fracturesmp.net.TradePayload("{\"entity\":0,\"name\":\"Rook\",\"skin\":\"fracture:kael\",\"color\":11141120,\"role\":\"Arms Dealer\"}", a, b, r));
     }
 
     private static void tick(MinecraftClient mc) {
