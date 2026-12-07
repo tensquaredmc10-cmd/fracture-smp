@@ -28,9 +28,12 @@ public final class Endings {
             p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal("Ending " + Json.str(e, "number", "?") + " of " + StoryData.endings().size()).formatted(Formatting.GRAY)));
         }
         server.getPlayerManager().broadcast(Text.literal("========== " + title + " ==========").formatted(Formatting.GOLD, Formatting.BOLD), false);
-        if (e != null) for (String line : Json.lines(e, "lines")) server.getPlayerManager().broadcast(Text.literal(line).formatted(Formatting.YELLOW), false);
+        if (e != null) for (String line : Json.lines(e, "lines")) server.getPlayerManager().broadcast(Text.literal(fill(s, line)).formatted(Formatting.YELLOW), false);
+        // whoever you brought back at the Forge is part of how it ends
+        if (e != null && e.has("revived") && revived(s) != null)
+            server.getPlayerManager().broadcast(Text.literal(fill(s, Json.str(e, "revived", ""))).formatted(Formatting.GOLD, Formatting.ITALIC), false);
         if ("fallen".equals(id)) recap(server, s);
-        if (e != null && e.has("server")) server.getPlayerManager().broadcast(Text.literal("[Untraceable] " + Json.str(e, "server", "")).formatted(Formatting.DARK_RED), false);
+        if (e != null && e.has("server")) server.getPlayerManager().broadcast(Text.literal("[Untraceable] " + fill(s, Json.str(e, "server", ""))).formatted(Formatting.DARK_RED), false);
         boolean seasonOne = e == null || Json.num(e, "season", 1) == 1;
         if (seasonOne && !"fallen".equals(id) && StoryData.arcCount() >= 14) {
             s.flags.add("_s2_pending");
@@ -40,6 +43,17 @@ public final class Endings {
             server.getPlayerManager().broadcast(Text.literal("Your story is over. Run /fracture echo to begin again as an Echo.").formatted(Formatting.DARK_GRAY), false);
         }
         Echo.record(s);
+    }
+
+    /** The character the Forge brought back, if any. */
+    public static String revived(StoryState s) {
+        for (String f : s.flags) if (f.startsWith("revived_")) return f.substring(8);
+        return null;
+    }
+
+    public static String fill(StoryState s, String text) {
+        String r = revived(s);
+        return text.replace("{revived}", r == null ? "them" : Characters.name(r));
     }
 
     private static void recap(MinecraftServer server, StoryState s) {
