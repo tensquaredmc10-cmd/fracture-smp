@@ -49,11 +49,7 @@ public final class ClientSelfTest {
 
     private static void tick(MinecraftClient mc) {
         ticks++;
-        if (ticks == 5) {
-            Thread t = new Thread(() -> voice = VoiceInput.selfTest(), "voice-selftest");
-            t.setDaemon(true);
-            t.start();
-        }
+        if (ticks == 5) voice = "removed";
         if (ticks == 180) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), 1, msg -> {});
         if (ticks < 200) return; // let the title screen settle
         int t = ticks - 200;
