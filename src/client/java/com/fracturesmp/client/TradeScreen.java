@@ -81,9 +81,9 @@ public class TradeScreen extends Screen {
 
     // ------------------------------------------------------------------ layout
 
-    private int leftW() { return Math.min(170, this.width / 3); }
-    private int listX() { return leftW() + 36; }
-    private int listW() { return Math.min(360, this.width - listX() - 24); }
+    private int leftW() { return Math.min(150, this.width / 4); }
+    private int listX() { return leftW() + 40; }
+    private int listW() { return Math.min(380, this.width - listX() - 20); }
     private int listY() { return 54; }
     private int rowH() { return 26; }
     private int visibleRows() { return Math.max(1, (this.height - listY() - 40) / rowH()); }
@@ -234,10 +234,10 @@ public class TradeScreen extends Screen {
             UiKit.item(ctx, this.textRenderer, r.get(i), ox + 12, cy);
             if (over && mouseX >= ox + 12 && mouseX < ox + 28) tip = r.get(i);
             String label = r.get(i).getName().getString();
-            int right = can ? 0 : this.textRenderer.getWidth("CAN'T AFFORD") + 12;
+            int right = 30;
             label = this.textRenderer.trimToWidth(label, w - (ox + 34 - rx) - right - 8);
             UiKit.text(ctx, this.textRenderer, label, ox + 34, cy + 4, UiKit.alpha(can ? 0xFFEDEAF2 : 0xFF8A8590, ra));
-            if (!can) UiKit.text(ctx, this.textRenderer, "CAN'T AFFORD", rx + w - right, cy + 4, UiKit.alpha(0xFFD0433A, ra));
+            if (!can) UiKit.text(ctx, this.textRenderer, "\u2716", rx + w - 16, cy + 4, UiKit.alpha(0xFFD0433A, ra));
             else if (over) UiKit.text(ctx, this.textRenderer, "BUY", rx + w - 26, cy + 4, UiKit.alpha(UiKit.GOLD, ra));
         }
         if (list.size() > visibleRows()) {
@@ -247,7 +247,7 @@ public class TradeScreen extends Screen {
             ctx.fill(x + w + 4, listY(), x + w + 6, listY() + trackH, 0x33FFFFFF);
             ctx.fill(x + w + 4, ty, x + w + 6, ty + thumb, 0xFF000000 | color);
         }
-        UiKit.text(ctx, this.textRenderer, "Click to buy  •  Shift-click to buy a stack  •  Esc to leave", listX(), H - 12, UiKit.alpha(UiKit.MUTED, in));
+        UiKit.text(ctx, this.textRenderer, "Click: buy   Shift-click: buy a stack   Esc: leave", listX(), H - 12, UiKit.alpha(UiKit.MUTED, in));
         super.render(ctx, mouseX, mouseY, delta);
         if (!tip.isEmpty()) UiKit.itemTooltip(ctx, this.textRenderer, tip, mouseX, mouseY);
     }
