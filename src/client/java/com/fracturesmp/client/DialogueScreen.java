@@ -59,16 +59,19 @@ public class DialogueScreen extends Screen {
     private int textX() { return portraitX() + portraitSize() + 22; }
     private int textW() { return Math.min(440, this.width - textX() - 28); }
     private int nameY() { return portraitY() - 2; }
-    private int rowW() { return Math.min(300, this.width - 60); }
-    /** Rows shrink when there are many choices (the final choice can have 8) so they always fit between the bars. */
-    private boolean compact() { return portraitY() - 24 - choices.size() * 25 < bar() + 6; }
+    /** Choice cards sit between the top bar and the speaker's name; with many choices they shrink, then split into two columns. */
+    private int avail() { return nameY() - 8 - (bar() + 6); }
+    private boolean compact() { return choices.size() * 25 > avail(); }
     private int rowH() { return compact() ? 16 : 20; }
     private int gap() { return compact() ? 3 : 5; }
-    private int rowX() { return this.width - rowW() - 28; }
+    private int step() { return rowH() + gap(); }
+    private int cols() { return choices.size() > 3 && choices.size() * step() > avail() ? 2 : 1; }
+    private int perCol() { return (choices.size() + cols() - 1) / cols(); }
+    private int rowW() { return cols() == 2 ? (this.width - 56 - 8) / 2 : Math.min(300, this.width - 60); }
+    private int rowX(int i) { return cols() == 2 ? 28 + (i / perCol()) * (rowW() + 8) : this.width - rowW() - 28; }
     private int rowY(int i) {
-        int step = rowH() + gap();
-        int top = Math.max(bar() + 6, portraitY() - 24 - choices.size() * step);
-        return top + i * step;
+        int top = Math.max(bar() + 6, nameY() - 8 - perCol() * step());
+        return top + (i % perCol()) * step();
     }
 
     private boolean lineDone() { return shown >= lines.get(line).length(); }
@@ -121,7 +124,7 @@ public class DialogueScreen extends Screen {
     private int rowAt(double mx, double my) {
         if (!choosing()) return -1;
         for (int i = 0; i < choices.size(); i++) {
-            int x = rowX(), y = rowY(i);
+            int x = rowX(i), y = rowY(i);
             if (mx >= x && mx < x + rowW() && my >= y && my < y + rowH()) return i;
         }
         return -1;
@@ -236,7 +239,7 @@ public class DialogueScreen extends Screen {
                 float ca = UiKit.ease((choiceAge + delta - i * 3) / 8f);
                 if (ca <= 0) continue;
                 boolean hot = i == hover && canChoose;
-                int x = rowX() + Math.round((1 - ca) * 30) - (hot ? 6 : 0), y = rowY(i), w = rowW(), h = rowH();
+                int x = rowX(i) + Math.round((1 - ca) * 30) - (hot ? 6 : 0), y = rowY(i), w = rowW(), h = rowH();
                 ctx.fillGradient(x, y, x + w, y + h, UiKit.alpha(hot ? 0xEE1E1A26 : 0xCC0E0C12, ca), UiKit.alpha(hot ? 0xEE141019 : 0xCC08070B, ca));
                 ctx.fill(x, y, x + 2, y + h, UiKit.alpha(hot ? 0xFF000000 | color : 0x66FFFFFF, ca));
                 if (hot) UiKit.rule(ctx, x, x + w, y + h - 1, color, ca);
