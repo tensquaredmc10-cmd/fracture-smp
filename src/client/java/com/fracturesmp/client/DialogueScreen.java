@@ -211,13 +211,18 @@ public class DialogueScreen extends Screen {
         UiKit.big(ctx, this.textRenderer, name.toUpperCase(), tx, ny, 1.6f, UiKit.alpha(0xFF000000 | color, in));
         UiKit.rule(ctx, tx - 6, tx + Math.max(160, Math.min(textW(), (int) (this.textRenderer.getWidth(name) * 1.6f) + 120)), ny + 17, color, in);
 
-        // typed text
+        // typed text (while hovering a choice that doesn't fit its card, its full wording shows here instead)
         String full = lines.get(line);
-        String part = full.substring(0, Math.min(full.length(), (int) shown));
+        boolean preview = false;
+        if (choosing() && hover >= 0 && hover < choices.size() && this.textRenderer.getWidth(choices.get(hover)) > rowW() - 36) {
+            full = "\u25B8 " + choices.get(hover);
+            preview = true;
+        }
+        String part = preview ? full : full.substring(0, Math.min(full.length(), (int) shown));
         List<OrderedText> wrapped = this.textRenderer.wrapLines(StringVisitable.plain(part), textW());
         int ty = ny + 25;
         for (int i = 0; i < wrapped.size() && i < 6; i++)
-            ctx.drawTextWithShadow(this.textRenderer, wrapped.get(i), tx, ty + i * 12, UiKit.alpha(0xFFEDEAF2, in));
+            ctx.drawTextWithShadow(this.textRenderer, wrapped.get(i), tx, ty + i * 12, UiKit.alpha(preview ? UiKit.GOLD : 0xFFEDEAF2, in));
         if (lineDone() && !choosing() && (age / 8) % 2 == 0)
             UiKit.text(ctx, this.textRenderer, "▸", tx + 2 + (wrapped.isEmpty() ? 0 : this.textRenderer.getWidth(wrapped.get(wrapped.size() - 1))), ty + (Math.max(1, wrapped.size()) - 1) * 12, 0xFF000000 | color);
 
