@@ -41,14 +41,11 @@ public final class ClientSelfTest {
     }
 
     private static final float[][] ANGLES = {};
-    private static boolean voiceSaved = false;
 
     public static void register() {
         if (!Boolean.getBoolean("fracture.clienttest")) return;
         ClientTickEvents.END_CLIENT_TICK.register(ClientSelfTest::tick);
     }
-
-    private static volatile String voice = null;
 
     static TradeScreen sampleTrade() {
         java.util.List<net.minecraft.item.ItemStack> a = new java.util.ArrayList<>(), b = new java.util.ArrayList<>(), r = new java.util.ArrayList<>();
@@ -70,7 +67,6 @@ public final class ClientSelfTest {
 
     private static void tick(MinecraftClient mc) {
         ticks++;
-        if (ticks == 5) voice = "removed";
         if (ticks == 180) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), msg -> {});
         if (ticks < 200) return; // let the title screen settle
         int t = ticks - 200;
@@ -83,17 +79,6 @@ public final class ClientSelfTest {
         }
         if (scene > SCENES.length) {
             int p = t - (SCENES.length + 1) * 80;
-            if (voice == null && p < 3000) return; // wait for the speech model test
-            if (p >= 0 && voice != null && !voiceSaved) {
-                voiceSaved = true;
-                try {
-                    java.nio.file.Path dir = mc.runDirectory.toPath().resolve("screenshots");
-                    java.nio.file.Files.createDirectories(dir);
-                    java.nio.file.Files.writeString(dir.resolve("voice.txt"), voice);
-                } catch (Exception ignored) {
-                }
-                com.fracturesmp.FractureMod.LOG.info("Voice self-test: {}", voice);
-            }
             int idx = p / 20;
             if (idx < ANGLES.length) {
                 if (p % 20 == 0) mc.setScreen(new PanoramaShot(ANGLES[idx][0], ANGLES[idx][1]));
