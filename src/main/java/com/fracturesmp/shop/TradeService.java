@@ -63,7 +63,7 @@ public final class TradeService {
         if (pay.index() < 0 || pay.index() >= list.size()) return;
         TradeOffer o = list.get(pay.index());
         ItemStack out = o.getSellItem();
-        int max = pay.all() ? Math.max(1, out.getMaxCount() / Math.max(1, out.getCount())) : 1;
+        int max = pay.all() != 0 ? Math.max(1, out.getMaxCount() / Math.max(1, out.getCount())) : 1;
         int done = 0;
         while (done < max && afford(p, o.getFirstBuyItem(), o.getSecondBuyItem())) {
             take(p, o.getFirstBuyItem());

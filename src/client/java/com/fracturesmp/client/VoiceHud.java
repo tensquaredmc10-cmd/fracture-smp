@@ -21,7 +21,7 @@ public final class VoiceHud {
         if (mc.currentScreen == null) return TALK.isPressed();
         if (!(mc.currentScreen instanceof DialogueScreen)) return false;
         InputUtil.Key k = KeyBindingHelper.getBoundKeyOf(TALK);
-        return k.getCategory() == InputUtil.Type.KEYSYM && InputUtil.isKeyPressed(mc.getWindow().getHandle(), k.getCode());
+        return k.getCategory() == InputUtil.Type.KEYSYM && GLFW.glfwGetKey(mc.getWindow().getHandle(), k.getCode()) == GLFW.GLFW_PRESS;
     }
 
     public static void tick(MinecraftClient mc) {

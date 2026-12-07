@@ -51,6 +51,12 @@ public class TradeScreen extends Screen {
         for (int i = 0; i < 3; i++) if (!tabs.get(i).isEmpty()) { tab = i; break; }
     }
 
+    private static boolean shift() {
+        long h = MinecraftClient.getInstance().getWindow().getHandle();
+        return org.lwjgl.glfw.GLFW.glfwGetKey(h, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT) == org.lwjgl.glfw.GLFW.GLFW_PRESS
+                || org.lwjgl.glfw.GLFW.glfwGetKey(h, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT) == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+    }
+
     private static boolean currency(ItemStack st) {
         for (Item it : CURRENCY) if (st.isOf(it)) return true;
         return false;
@@ -134,7 +140,7 @@ public class TradeScreen extends Screen {
         if (k >= 0) {
             int idx = rows().get(k);
             if (affordable(idx)) {
-                ClientPlayNetworking.send(new TradeBuyPayload(entity, idx, hasShiftDown()));
+                ClientPlayNetworking.send(new TradeBuyPayload(entity, idx, shift() ? 1 : 0));
                 flashRow = k;
                 flashAge = 10;
                 UiKit.playClick(1.6f);
