@@ -249,7 +249,7 @@ public final class BotChat {
     // ------------------------------------------------------------------ hearing
 
     /** The player typed something. Nearby fighters may answer and react, depending on what it means and what's going on. */
-    public static void heard(ServerPlayerEntity p, String text, boolean spoken) {
+    public static void heard(ServerPlayerEntity p, String text) {
         text = text == null ? "" : text.trim();
         if (text.isEmpty() || text.startsWith("/")) return;
         boolean th = false; // bots always answer in English (Thai is still understood)
@@ -440,7 +440,7 @@ public final class BotChat {
             }
             due.forEach(Runnable::run);
         });
-        ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> heard(sender, message.getContent().getString(), false));
+        ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> heard(sender, message.getContent().getString()));
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity instanceof FighterEntity f && source.getAttacker() instanceof PlayerEntity p) event(f, p, "died", 0.45);
             if (source.getAttacker() instanceof FighterEntity f && entity instanceof LivingEntity) {
