@@ -13,8 +13,17 @@ public class FractureClient implements ClientModInitializer {
         ClientSelfTest.register();
         EntityRendererRegistry.register(ModEntities.CAMERA, net.minecraft.client.render.entity.EmptyEntityRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(com.fracturesmp.net.CinemaPayload.ID, (payload, context) ->
-                context.client().execute(() -> CinemaOverlay.set(payload.on() == 1, payload.subtitle())));
-        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(com.fracturesmp.FractureMod.id("cinema"), (ctx, tick) -> CinemaOverlay.render(ctx));
+                context.client().execute(() -> {
+                    if (payload.on() == 2) {
+                        CinemaCamera.play(payload.subtitle());
+                        CinemaOverlay.set(true, "");
+                    } else {
+                        if (payload.on() == 0) CinemaCamera.stop();
+                        CinemaOverlay.set(payload.on() == 1, payload.subtitle());
+                    }
+                }));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(CinemaCamera::tick);
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(com.fracturesmp.FractureMod.id("cinema"), (ctx, tick) -> CinemaOverlay.render(ctx, tick.getTickProgress(true)));
         ClientPlayNetworking.registerGlobalReceiver(com.fracturesmp.net.TradePayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new TradeScreen(payload))));
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(com.fracturesmp.FractureMod.id("railgun"), (ctx, tick) -> RailgunHud.render(ctx));

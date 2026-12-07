@@ -31,6 +31,8 @@ public final class Cinema {
     record Shot(Vec3d from, Vec3d to, Vec3d look, int ticks, String text) {}
 
     private static List<Shot> shots = null;
+    private static String path = "";
+    private static int elapsed = 0;
     private static int shot = 0, t = 0;
     private static ArmorStandEntity cam = null;
     private static final Map<UUID, Vec3d> held = new HashMap<>();
@@ -60,6 +62,8 @@ public final class Cinema {
         shots = list;
         shot = 0;
         t = 0;
+        elapsed = 0;
+        path = pathJson(list);
         cam = new ArmorStandEntity(ModEntities.CAMERA, w);
         cam.setInvisible(true);
         cam.setNoGravity(true);
@@ -72,9 +76,35 @@ public final class Cinema {
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
             held.put(p.getUuid(), p.getEntityPos());
             p.setInvulnerable(true);
-            p.setCameraEntity(cam);
-            ServerPlayNetworking.send(p, new CinemaPayload(1, first.text()));
+            p.setCameraEntity(cam); // keeps the chunks around the shot loaded for this player
+            ServerPlayNetworking.send(p, new CinemaPayload(2, path));
         }
+    }
+
+    /** The whole camera path, sent once: each client flies it smoothly on its own. */
+    private static String pathJson(List<Shot> list) {
+        JsonObject o = new JsonObject();
+        o.addProperty("offset", 0);
+        com.google.gson.JsonArray arr = new com.google.gson.JsonArray();
+        for (Shot sh : list) {
+            JsonObject s = new JsonObject();
+            s.add("from", vec(sh.from()));
+            s.add("to", vec(sh.to()));
+            s.add("look", vec(sh.look()));
+            s.addProperty("ticks", sh.ticks());
+            s.addProperty("text", sh.text());
+            arr.add(s);
+        }
+        o.add("shots", arr);
+        return o.toString();
+    }
+
+    private static com.google.gson.JsonArray vec(Vec3d v) {
+        com.google.gson.JsonArray a = new com.google.gson.JsonArray();
+        a.add(v.x);
+        a.add(v.y);
+        a.add(v.z);
+        return a;
     }
 
     private static void place(Vec3d pos, Vec3d look) {
@@ -101,21 +131,18 @@ public final class Cinema {
             if (hold == null) {
                 held.put(p.getUuid(), p.getEntityPos());
                 p.setInvulnerable(true);
-                ServerPlayNetworking.send(p, new CinemaPayload(1, sh.text()));
+                p.setCameraEntity(cam);
+                ServerPlayNetworking.send(p, new CinemaPayload(2, path.replaceFirst("\"offset\":0", "\"offset\":" + elapsed)));
                 continue;
             }
             if (p.getCameraEntity() != cam) p.setCameraEntity(cam);
             p.setVelocity(Vec3d.ZERO);
             if (p.getEntityPos().squaredDistanceTo(hold) > 0.25) p.requestTeleport(hold.x, hold.y, hold.z);
         }
+        elapsed++;
         if (++t > sh.ticks()) {
             t = 0;
-            if (++shot >= shots.size()) {
-                stop(server);
-                return;
-            }
-            String text = shots.get(shot).text();
-            for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) ServerPlayNetworking.send(p, new CinemaPayload(1, text));
+            if (++shot >= shots.size()) stop(server);
         }
     }
 

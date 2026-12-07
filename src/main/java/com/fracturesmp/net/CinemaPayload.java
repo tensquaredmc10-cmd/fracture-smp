@@ -6,7 +6,7 @@ import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
 
-/** Server -> client: cutscene letterbox on/off (on = 1) and the subtitle shown in the lower bar. */
+/** Server -> client: cutscene off (0), bars with a subtitle (1), or a whole camera path to fly (2, JSON in the text field). */
 public record CinemaPayload(int on, String subtitle) implements CustomPayload {
     public static final CustomPayload.Id<CinemaPayload> ID = new CustomPayload.Id<>(FractureMod.id("cinema"));
     public static final PacketCodec<RegistryByteBuf, CinemaPayload> CODEC =
