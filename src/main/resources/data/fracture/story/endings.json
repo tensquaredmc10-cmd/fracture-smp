@@ -166,6 +166,7 @@
   "season": 1
  },
  "quench": {
+  "revived": "{revived} helps you carry the broken hammer out of the Forge. Neither of you looks back.",
   "number": "15",
   "season": 2,
   "title": "The Quench",
@@ -179,6 +180,7 @@
   "server": "The Forge is cold."
  },
  "bearer": {
+  "revived": "{revived} watches you lift the hammer. \"Just don't forget who you brought back,\" they say.",
   "number": "16",
   "season": 2,
   "title": "The Bearer",
@@ -192,6 +194,7 @@
   "server": "Reset #7 is scheduled."
  },
  "reforge": {
+  "revived": "When Reset #7 wakes up, {revived} is the first one to say your name.",
   "number": "17",
   "season": 2,
   "title": "The Reforging",
@@ -205,6 +208,7 @@
   "server": "Reset #7. Everyone remembers."
  },
  "sacrifice": {
+  "revived": "{revived} is the only one who still remembers you. They never tell anyone how they came back.",
   "number": "19",
   "season": 2,
   "title": "The Last Reset",
@@ -219,6 +223,7 @@
   "server": "Player [you] left the game."
  },
  "chunkban": {
+  "revived": "{revived} seals the last edge of the chunk with you. \"Two signatures,\" they grin. \"Make it official.\"",
   "number": "20",
   "season": 2,
   "title": "Chunk-Banned",
@@ -232,7 +237,36 @@
   ],
   "server": "Untraceable SMP: owner not found."
  },
+ "duo": {
+  "number": "21",
+  "season": 2,
+  "title": "Two at the Anvil",
+  "selectable": true,
+  "cond": "flag:_forge_revived",
+  "choice": "Share the Forge with {revived}. Two keepers, so no one ever rules alone.",
+  "lines": [
+   "You hand {revived} the second hammer. It was always meant to be held by two.",
+   "Every world from now on needs both of you to agree. Some days you don't. The server survives anyway.",
+   "Untraceable finally has something it never had: a conscience."
+  ],
+  "server": "Untraceable SMP: 2 admins online."
+ },
+ "debt": {
+  "number": "22",
+  "season": 2,
+  "title": "The Debt",
+  "selectable": true,
+  "cond": "flag:_forge_revived",
+  "choice": "Let {revived} pay the price instead of you.",
+  "lines": [
+   "\"You gave me a second life,\" {revived} says. \"Let me spend it on something.\"",
+   "Before you can stop them, they step onto the anvil. The Forge takes their second life and goes quiet forever.",
+   "No more resets. No more owners. You walk out alone, and you remember them every single day."
+  ],
+  "server": "Player {revived} left the game."
+ },
  "unwritten": {
+  "revived": "Of all the names written back, {revived}'s is the only one written twice.",
   "number": "18",
   "season": 2,
   "title": "The Unwritten",

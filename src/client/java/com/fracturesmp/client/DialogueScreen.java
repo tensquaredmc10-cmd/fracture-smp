@@ -60,9 +60,16 @@ public class DialogueScreen extends Screen {
     private int textW() { return Math.min(440, this.width - textX() - 28); }
     private int nameY() { return portraitY() - 2; }
     private int rowW() { return Math.min(300, this.width - 60); }
-    private int rowH() { return 20; }
+    /** Rows shrink when there are many choices (the final choice can have 8) so they always fit between the bars. */
+    private boolean compact() { return portraitY() - 24 - choices.size() * 25 < bar() + 6; }
+    private int rowH() { return compact() ? 16 : 20; }
+    private int gap() { return compact() ? 3 : 5; }
     private int rowX() { return this.width - rowW() - 28; }
-    private int rowY(int i) { return portraitY() - 24 - (choices.size() - i) * (rowH() + 5); }
+    private int rowY(int i) {
+        int step = rowH() + gap();
+        int top = Math.max(bar() + 6, portraitY() - 24 - choices.size() * step);
+        return top + i * step;
+    }
 
     private boolean lineDone() { return shown >= lines.get(line).length(); }
     private boolean atEnd() { return line >= lines.size() - 1 && lineDone(); }
@@ -233,10 +240,11 @@ public class DialogueScreen extends Screen {
                 ctx.fill(x, y, x + 2, y + h, UiKit.alpha(hot ? 0xFF000000 | color : 0x66FFFFFF, ca));
                 if (hot) UiKit.rule(ctx, x, x + w, y + h - 1, color, ca);
                 // number badge
-                ctx.fill(x + 8, y + 4, x + 20, y + h - 4, UiKit.alpha(hot ? UiKit.GOLD : 0x55D9A441, ca));
-                UiKit.text(ctx, this.textRenderer, String.valueOf(i + 1), x + 11, y + 6, UiKit.alpha(UiKit.INK, ca));
+                int ly = y + (h - 8) / 2;
+                ctx.fill(x + 8, ly - 2, x + 20, ly + 9, UiKit.alpha(hot ? UiKit.GOLD : 0x55D9A441, ca));
+                UiKit.text(ctx, this.textRenderer, String.valueOf(i + 1), x + 11, ly, UiKit.alpha(UiKit.INK, ca));
                 String label = this.textRenderer.trimToWidth(choices.get(i), w - 36);
-                UiKit.text(ctx, this.textRenderer, label, x + 28, y + 6, UiKit.alpha(canChoose ? (hot ? 0xFFFFFFFF : 0xFFCFCBD6) : 0xFF6E6A75, ca));
+                UiKit.text(ctx, this.textRenderer, label, x + 28, ly, UiKit.alpha(canChoose ? (hot ? 0xFFFFFFFF : 0xFFCFCBD6) : 0xFF6E6A75, ca));
             }
         }
         super.render(ctx, mouseX, mouseY, delta);

@@ -16,7 +16,7 @@ public final class ClientSelfTest {
             "{\"name\":\"Inquisitor Silas\",\"skin\":\"fracture:silas\",\"color\":170,\"lines\":[\"Wait! WAIT! I am not the Puppeteer! I've been HUNTING him!\"],\"choices\":[\"I believe you, Silas.\",\"Liar. End of the line.\",\"Lock him up until I'm sure.\"],\"canChoose\":true}",
             "{\"name\":\"Queen Sola\",\"skin\":\"fracture:sola\",\"color\":16777045,\"lines\":[\"Don't listen to the brute. Sunreach pays better than Ironvale bleeds.\"],\"choices\":[],\"canChoose\":true}",
             "{\"name\":\"Nobody\",\"skin\":\"fracture:mara\",\"color\":5592405,\"lines\":[\"You found me. Nobody ever finds me. My name is Mara. I survived Reset #4.\"],\"choices\":[],\"canChoose\":false}",
-            "{\"name\":\"Riven\",\"skin\":\"hero\",\"color\":11141290,\"lines\":[\"I'm what you'd be without anyone.\"],\"choices\":[\"Fight.\",\"Lower your weapon.\"],\"canChoose\":true}"
+            "{\"name\":\"Riven\",\"skin\":\"hero\",\"color\":11141290,\"lines\":[\"I'm what you'd be without anyone.\"],\"choices\":[\"Fight.\",\"Lower your weapon.\",\"Walk away and never come back.\",\"Ask him what he remembers.\",\"Offer him a place beside you.\",\"Say nothing.\",\"Draw the blade halfway.\",\"Laugh.\"],\"canChoose\":true}"
     };
 
     /** Renders the title panorama at a fixed angle so CI can check the cube faces line up. */

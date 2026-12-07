@@ -440,7 +440,7 @@ public final class StoryDirector {
                 if (!Json.bool(end, "selectable", false)) continue;
                 if (Json.num(end, "season", 1) != season) continue;
                 JsonObject ch = new JsonObject();
-                ch.addProperty("text", Json.str(end, "choice", Json.str(end, "title", e.getKey())));
+                ch.addProperty("text", Endings.fill(s, Json.str(end, "choice", Json.str(end, "title", e.getKey()))));
                 ch.addProperty("if", Json.str(end, "cond", "true"));
                 JsonArray d = new JsonArray();
                 d.add("ending:" + e.getKey());
