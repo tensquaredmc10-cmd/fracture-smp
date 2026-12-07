@@ -98,6 +98,12 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     public boolean waterBucket, lavaBucket;
     public net.minecraft.util.math.BlockPos home;
     public final BotLife.State life = new BotLife.State();
+    /** Personality, hesitation, mercy, tilt: see Humanity. */
+    public final Humanity.H human = new Humanity.H();
+
+    public void humanJump() {
+        if (isOnGround()) jump();
+    }
 
     // abilities
     public boolean canPearl, canMace, canPotion, canCrossbow, canTrident, canTnt, canMedic, dodgesDives, followsPearls, axeBreaker;
@@ -317,6 +323,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         boolean forced = source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY);
         if (passive && !forced) return false;
         if (surrendered && !forced) return false;
+        if (!getWorld().isClient) Humanity.onHurt(this, source, amount);
         if (yields && !forced && totemStock <= 0 && !getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)
                 && getHealth() - amount <= 3.0F && !getWorld().isClient) {
             surrender();
@@ -348,11 +355,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             return net.minecraft.util.ActionResult.success(getWorld().isClient);
         }
         if (!shop.isEmpty()) {
-            if (player instanceof ServerPlayerEntity sp && customer == null) {
-                offers = com.fracturesmp.shop.Shops.offersFor(getWorld(), StoryState.get(sp.getServer()).arc, shop);
-                setCustomer(sp);
-                sendOffers(sp, getDisplayName(), 0);
-            }
+            if (player instanceof ServerPlayerEntity sp) com.fracturesmp.shop.TradeService.open(sp, this);
             return net.minecraft.util.ActionResult.success(getWorld().isClient);
         }
         if (!questGiver.isEmpty()) {
@@ -467,6 +470,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             fallDistance = 0;
         }
         BotLife.everyTick(this, sw);
+        Humanity.crouchTick(this);
 
         if (passive || surrendered) {
             if (ambientIdle >= 0 && ++ambientIdle > 1200) {
@@ -486,13 +490,15 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
         if (baitTicks <= 0) manageOffhand();
 
-        LivingEntity t = findTarget(sw);
+        LivingEntity t = Humanity.filterTarget(this, findTarget(sw));
         setTarget(t);
+        boolean hesitating = Humanity.tick(this, sw, t);
         if (t == null) {
             if (canMedic) medicTick(sw, null);
             BotLife.noTarget(this, sw);
             return;
         }
+        if (hesitating) return;
         double dist = distanceTo(t);
         getLookControl().lookAt(t, 40f, 40f);
         lookAtEntity(t, 30f, 30f);
@@ -956,6 +962,10 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     @Override
     public boolean tryAttack(Entity target) {
         if (!(getWorld() instanceof ServerWorld sw)) return false;
+        if (Humanity.whiff(this)) { // even good players miss sometimes
+            swingHand(Hand.MAIN_HAND);
+            return false;
+        }
         float dmg = (float) getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE);
         DamageSource src = getDamageSources().mobAttack(this);
         ItemStack weapon = getMainHandStack();

@@ -41,25 +41,68 @@ public final class ClientSelfTest {
     }
 
     private static final float[][] ANGLES = {};
+    private static boolean voiceSaved = false;
 
     public static void register() {
         if (!Boolean.getBoolean("fracture.clienttest")) return;
         ClientTickEvents.END_CLIENT_TICK.register(ClientSelfTest::tick);
     }
 
+    private static volatile String voice = null;
+
+    static TradeScreen sampleTrade() {
+        java.util.List<net.minecraft.item.ItemStack> a = new java.util.ArrayList<>(), b = new java.util.ArrayList<>(), r = new java.util.ArrayList<>();
+        Object[][] rows = {
+                {net.minecraft.item.Items.EMERALD, 12, null, 0, net.minecraft.item.Items.DIAMOND_SWORD, 1},
+                {net.minecraft.item.Items.EMERALD, 64, net.minecraft.item.Items.DIAMOND, 4, net.minecraft.item.Items.TNT_MINECART, 4},
+                {net.minecraft.item.Items.EMERALD, 48, net.minecraft.item.Items.DIAMOND, 2, net.minecraft.item.Items.FIREWORK_ROCKET, 8},
+                {net.minecraft.item.Items.EMERALD, 6, null, 0, net.minecraft.item.Items.GOLDEN_APPLE, 1},
+                {net.minecraft.item.Items.IRON_SWORD, 1, null, 0, net.minecraft.item.Items.IRON_INGOT, 1},
+                {net.minecraft.item.Items.IRON_INGOT, 16, null, 0, net.minecraft.item.Items.DIAMOND, 1},
+        };
+        for (Object[] row : rows) {
+            a.add(new net.minecraft.item.ItemStack((net.minecraft.item.Item) row[0], (int) row[1]));
+            b.add(row[2] == null ? net.minecraft.item.ItemStack.EMPTY : new net.minecraft.item.ItemStack((net.minecraft.item.Item) row[2], (int) row[3]));
+            r.add(new net.minecraft.item.ItemStack((net.minecraft.item.Item) row[4], (int) row[5]));
+        }
+        return new TradeScreen(new com.fracturesmp.net.TradePayload("{\"entity\":0,\"name\":\"Rook\",\"skin\":\"fracture:rook\",\"color\":11141120,\"role\":\"Arms Dealer\"}", a, b, r));
+    }
+
     private static void tick(MinecraftClient mc) {
         ticks++;
+        if (ticks == 5) {
+            Thread t = new Thread(() -> voice = VoiceInput.selfTest(), "voice-selftest");
+            t.setDaemon(true);
+            t.start();
+        }
         if (ticks == 180) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), msg -> {});
         if (ticks < 200) return; // let the title screen settle
         int t = ticks - 200;
         int scene = t / 80;
-        if (scene >= SCENES.length) {
+        if (scene == SCENES.length) {
             int p = t - SCENES.length * 80;
+            if (p == 0) mc.setScreen(sampleTrade());
+            if (p == 30) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "trade.png", mc.getFramebuffer(), msg -> {});
+            return;
+        }
+        if (scene > SCENES.length) {
+            int p = t - (SCENES.length + 1) * 80;
+            if (voice == null && p < 3000) return; // wait for the speech model test
+            if (p >= 0 && voice != null && !voiceSaved) {
+                voiceSaved = true;
+                try {
+                    java.nio.file.Path dir = mc.runDirectory.toPath().resolve("screenshots");
+                    java.nio.file.Files.createDirectories(dir);
+                    java.nio.file.Files.writeString(dir.resolve("voice.txt"), voice);
+                } catch (Exception ignored) {
+                }
+                com.fracturesmp.FractureMod.LOG.info("Voice self-test: {}", voice);
+            }
             int idx = p / 20;
             if (idx < ANGLES.length) {
                 if (p % 20 == 0) mc.setScreen(new PanoramaShot(ANGLES[idx][0], ANGLES[idx][1]));
                 if (p % 20 == 15) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "panorama_" + idx + ".png", mc.getFramebuffer(), msg -> {});
-            } else if (p == ANGLES.length * 20 + 10) mc.scheduleStop();
+            } else if (p >= ANGLES.length * 20 + 10) mc.scheduleStop();
             return;
         }
         if (t % 80 == 0) mc.setScreen(new DialogueScreen(SCENES[scene]));

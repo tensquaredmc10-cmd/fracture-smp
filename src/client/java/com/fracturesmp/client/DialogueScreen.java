@@ -7,7 +7,6 @@ import com.google.gson.JsonParser;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.StringVisitable;
 import net.minecraft.text.Text;
@@ -17,7 +16,7 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Text box with a portrait, typed-out lines and choice buttons. */
+/** Cinematic dialogue: letterbox, a glowing portrait, the speaker's name, typed-out lines and animated choice cards. */
 public class DialogueScreen extends Screen {
     private final String name;
     private final Identifier skin;
@@ -28,8 +27,8 @@ public class DialogueScreen extends Screen {
     private final int offset;
     private int line = 0;
     private float shown = 0;
-    private boolean buttonsUp = false;
     private boolean answered = false;
+    private int age = 0, choiceAge = -1, hover = -1, lastTyped = 0;
 
     public DialogueScreen(String json) {
         super(Text.literal("Dialogue"));
@@ -38,7 +37,7 @@ public class DialogueScreen extends Screen {
         this.skin = FighterRenderer.skinTexture(o.get("skin").getAsString());
         int nc = o.get("color").getAsInt();
         int r = (nc >> 16) & 255, g = (nc >> 8) & 255, b = nc & 255;
-        if (r * 0.3 + g * 0.59 + b * 0.11 < 110) { // too dark to read on the box: lift toward white
+        if (r * 0.3 + g * 0.59 + b * 0.11 < 110) { // too dark to read: lift toward white
             r = r + (255 - r) / 2; g = g + (255 - g) / 2; b = b + (255 - b) / 2;
         }
         this.color = (r << 16) | (g << 8) | b;
@@ -51,43 +50,43 @@ public class DialogueScreen extends Screen {
         this.offset = o.has("offset") ? o.get("offset").getAsInt() : 0;
     }
 
-    private int boxX() { return 20; }
-    private int boxW() { return this.width - 40; }
-    private int boxH() { return 88; }
-    private int boxY() { return this.height - boxH() - 16; }
+    // ------------------------------------------------------------------ layout
 
-    private boolean lineDone() {
-        return shown >= lines.get(line).length();
-    }
+    private int bar() { return Math.max(18, this.height / 10); }
+    private int portraitSize() { return Math.min(84, this.height / 4); }
+    private int portraitX() { return 28; }
+    private int portraitY() { return this.height - bar() - portraitSize() - 14; }
+    private int textX() { return portraitX() + portraitSize() + 22; }
+    private int textW() { return Math.min(440, this.width - textX() - 28); }
+    private int nameY() { return portraitY() - 2; }
+    private int rowW() { return Math.min(300, this.width - 60); }
+    private int rowH() { return 20; }
+    private int rowX() { return this.width - rowW() - 28; }
+    private int rowY(int i) { return portraitY() - 24 - (choices.size() - i) * (rowH() + 5); }
 
-    private boolean atEnd() {
-        return line >= lines.size() - 1 && lineDone();
-    }
+    private boolean lineDone() { return shown >= lines.get(line).length(); }
+    private boolean atEnd() { return line >= lines.size() - 1 && lineDone(); }
+    private boolean choosing() { return atEnd() && !choices.isEmpty(); }
 
     @Override
     public void tick() {
         super.tick();
-        if (!lineDone()) shown += 2.0F;
-        if (atEnd() && !buttonsUp && !choices.isEmpty()) showChoices();
-    }
-
-    private void showChoices() {
-        buttonsUp = true;
-        int bw = Math.min(320, boxW() - 40);
-        int x = (this.width - bw) / 2;
-        int y = boxY() - 8 - choices.size() * 24;
-        for (int i = 0; i < choices.size(); i++) {
-            final int idx = i;
-            ButtonWidget b = ButtonWidget.builder(Text.literal((i + 1) + ". " + choices.get(i)), btn -> choose(idx))
-                    .dimensions(x, y + i * 24, bw, 20).build();
-            b.active = canChoose;
-            this.addDrawableChild(b);
+        age++;
+        if (!lineDone()) {
+            shown += 1.6F;
+            if ((int) shown / 3 != lastTyped) {
+                lastTyped = (int) shown / 3;
+                UiKit.playTick();
+            }
         }
+        if (choosing() && choiceAge < 0) choiceAge = 0;
+        if (choiceAge >= 0) choiceAge++;
     }
 
     private void choose(int idx) {
         if (answered || !canChoose) return;
         answered = true;
+        UiKit.playClick(0.8f);
         ClientPlayNetworking.send(new ChoicePayload(offset + idx));
         this.close();
     }
@@ -100,6 +99,7 @@ public class DialogueScreen extends Screen {
         if (line < lines.size() - 1) {
             line++;
             shown = 0;
+            UiKit.playClick(1.4f);
             return;
         }
         if (choices.isEmpty()) {
@@ -111,9 +111,22 @@ public class DialogueScreen extends Screen {
         }
     }
 
+    private int rowAt(double mx, double my) {
+        if (!choosing()) return -1;
+        for (int i = 0; i < choices.size(); i++) {
+            int x = rowX(), y = rowY(i);
+            if (mx >= x && mx < x + rowW() && my >= y && my < y + rowH()) return i;
+        }
+        return -1;
+    }
+
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (super.mouseClicked(mouseX, mouseY, button)) return true;
+        int r = rowAt(mouseX, mouseY);
+        if (r >= 0) {
+            choose(r);
+            return true;
+        }
         advance();
         return true;
     }
@@ -121,11 +134,20 @@ public class DialogueScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (keyCode == GLFW.GLFW_KEY_SPACE || keyCode == GLFW.GLFW_KEY_ENTER) {
-            advance();
+            if (choosing() && canChoose && hover >= 0) choose(hover);
+            else advance();
             return true;
         }
-        if (buttonsUp && canChoose && keyCode >= GLFW.GLFW_KEY_1 && keyCode < GLFW.GLFW_KEY_1 + choices.size()) {
+        if (choosing() && canChoose && keyCode >= GLFW.GLFW_KEY_1 && keyCode < GLFW.GLFW_KEY_1 + choices.size()) {
             choose(keyCode - GLFW.GLFW_KEY_1);
+            return true;
+        }
+        if (choosing() && (keyCode == GLFW.GLFW_KEY_UP || keyCode == GLFW.GLFW_KEY_W)) {
+            hover = hover <= 0 ? choices.size() - 1 : hover - 1;
+            return true;
+        }
+        if (choosing() && (keyCode == GLFW.GLFW_KEY_DOWN || keyCode == GLFW.GLFW_KEY_S)) {
+            hover = (hover + 1) % choices.size();
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
@@ -152,42 +174,71 @@ public class DialogueScreen extends Screen {
 
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        // no blur: keep the world visible behind the dialogue
+        // the world stays visible: the screen draws its own vignette
     }
+
+    // ------------------------------------------------------------------ drawing
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
-        int x = boxX(), y = boxY(), w = boxW(), h = boxH();
-        ctx.fill(x, y, x + w, y + h, 0xD0101014);
-        int border = 0xFF000000 | color;
-        ctx.fill(x, y, x + w, y + 1, border);
-        ctx.fill(x, y + h - 1, x + w, y + h, border);
-        ctx.fill(x, y, x + 1, y + h, border);
-        ctx.fill(x + w - 1, y, x + w, y + h, border);
+        float t = age + delta;
+        float in = UiKit.ease(t / 10f);
+        int W = this.width, H = this.height, bar = bar();
 
-        // portrait: the face (and hat layer) of the character's skin
-        int ps = 64, px = x + 12, py = y + (h - ps) / 2;
-        ctx.fill(px - 2, py - 2, px + ps + 2, py + ps + 2, border);
-        ctx.drawTexture(skin, px, py, ps, ps, 8.0F, 8.0F, 8, 8, 64, 64);
-        ctx.drawTexture(skin, px, py, ps, ps, 40.0F, 8.0F, 8, 8, 64, 64);
+        // vignette rising from the bottom, and letterbox bars sliding in
+        ctx.fillGradient(0, H / 3, W, H, 0x00000000, UiKit.alpha(0xEE000000, in));
+        int barNow = Math.round(bar * in);
+        ctx.fill(0, 0, W, barNow, 0xFF000000);
+        ctx.fill(0, H - barNow, W, H, 0xFF000000);
+        UiKit.rule(ctx, 0, W, H - barNow, color, in * 0.6f);
 
-        // name tag
-        ctx.fill(x + 8, y - 14, x + 16 + this.textRenderer.getWidth(name), y, 0xD0101014);
-        ctx.drawTextWithShadow(this.textRenderer, Text.literal(name), x + 12, y - 11, 0xFF000000 | color);
+        // portrait
+        int ps = portraitSize(), px = portraitX(), py = portraitY() + Math.round((1 - in) * 12);
+        UiKit.portrait(ctx, skin, px, py, ps, color, in);
+
+        // name + rule
+        int tx = textX(), ny = nameY();
+        UiKit.big(ctx, this.textRenderer, name.toUpperCase(), tx, ny, 1.6f, UiKit.alpha(0xFF000000 | color, in));
+        UiKit.rule(ctx, tx - 6, tx + Math.max(160, Math.min(textW(), (int) (this.textRenderer.getWidth(name) * 1.6f) + 120)), ny + 17, color, in);
 
         // typed text
         String full = lines.get(line);
         String part = full.substring(0, Math.min(full.length(), (int) shown));
-        int tx = px + ps + 14, ty = y + 12, tw = x + w - tx - 12;
-        List<OrderedText> wrapped = this.textRenderer.wrapLines(StringVisitable.plain(part), tw);
-        for (int i = 0; i < wrapped.size() && i < 6; i++) ctx.drawTextWithShadow(this.textRenderer, wrapped.get(i), tx, ty + i * 11, 0xFFFFFFFF);
+        List<OrderedText> wrapped = this.textRenderer.wrapLines(StringVisitable.plain(part), textW());
+        int ty = ny + 25;
+        for (int i = 0; i < wrapped.size() && i < 6; i++)
+            ctx.drawTextWithShadow(this.textRenderer, wrapped.get(i), tx, ty + i * 12, UiKit.alpha(0xFFEDEAF2, in));
+        if (lineDone() && !choosing() && (age / 8) % 2 == 0)
+            UiKit.text(ctx, this.textRenderer, "▸", tx + 2 + (wrapped.isEmpty() ? 0 : this.textRenderer.getWidth(wrapped.get(wrapped.size() - 1))), ty + (Math.max(1, wrapped.size()) - 1) * 12, 0xFF000000 | color);
 
-        String hint;
-        if (!atEnd()) hint = "Click / Space  (" + (line + 1) + "/" + lines.size() + ")";
-        else if (choices.isEmpty()) hint = "Click / Space to continue";
-        else hint = canChoose ? "Choose (1-" + choices.size() + ")" : "Waiting for the protagonist to choose...";
-        ctx.drawTextWithShadow(this.textRenderer, Text.literal(hint), x + w - 8 - this.textRenderer.getWidth(hint), y + h - 12, 0xFF9A9AA0);
+        // progress pips
+        int pipY = H - bar + (bar - 4) / 2;
+        for (int i = 0; i < lines.size(); i++) {
+            int c = i < line ? 0x99FFFFFF : i == line ? 0xFF000000 | color : 0x33FFFFFF;
+            ctx.fill(W - 28 - (lines.size() - i) * 10, pipY, W - 28 - (lines.size() - i) * 10 + 6, pipY + 4, UiKit.alpha(c, in));
+        }
+        String hint = choosing() ? (canChoose ? "1-" + choices.size() + "  or click" : "Waiting for the protagonist...") : "SPACE / CLICK";
+        UiKit.text(ctx, this.textRenderer, hint, 28, pipY - 2, UiKit.alpha(UiKit.MUTED, in));
 
+        // choice cards
+        if (choosing()) {
+            int mh = rowAt(mouseX, mouseY);
+            if (mh >= 0) hover = mh;
+            for (int i = 0; i < choices.size(); i++) {
+                float ca = UiKit.ease((choiceAge + delta - i * 3) / 8f);
+                if (ca <= 0) continue;
+                boolean hot = i == hover && canChoose;
+                int x = rowX() + Math.round((1 - ca) * 30) - (hot ? 6 : 0), y = rowY(i), w = rowW(), h = rowH();
+                ctx.fillGradient(x, y, x + w, y + h, UiKit.alpha(hot ? 0xEE1E1A26 : 0xCC0E0C12, ca), UiKit.alpha(hot ? 0xEE141019 : 0xCC08070B, ca));
+                ctx.fill(x, y, x + 2, y + h, UiKit.alpha(hot ? 0xFF000000 | color : 0x66FFFFFF, ca));
+                if (hot) UiKit.rule(ctx, x, x + w, y + h - 1, color, ca);
+                // number badge
+                ctx.fill(x + 8, y + 4, x + 20, y + h - 4, UiKit.alpha(hot ? UiKit.GOLD : 0x55D9A441, ca));
+                UiKit.text(ctx, this.textRenderer, String.valueOf(i + 1), x + 11, y + 6, UiKit.alpha(UiKit.INK, ca));
+                String label = this.textRenderer.trimToWidth(choices.get(i), w - 36);
+                UiKit.text(ctx, this.textRenderer, label, x + 28, y + 6, UiKit.alpha(canChoose ? (hot ? 0xFFFFFFFF : 0xFFCFCBD6) : 0xFF6E6A75, ca));
+            }
+        }
         super.render(ctx, mouseX, mouseY, delta);
     }
 }
