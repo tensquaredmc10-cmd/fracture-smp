@@ -322,6 +322,7 @@ public class FractureGameTests implements FabricGameTest {
         FighterEntity axer = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 2));
         axer.setup("raider", "elite", "sword", true, false, 3, 3, null, state);
         axer.setPrimary(new net.minecraft.item.ItemStack(net.minecraft.item.Items.IRON_AXE)); // its brain re-equips the primary every tick
+        axer.setAiDisabled(true); // this test is about the shield, not about where the axe-wielder wanders
         blocker.equipStack(net.minecraft.entity.EquipmentSlot.OFFHAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.SHIELD));
         blocker.setYaw(0F); blocker.setHeadYaw(0F); blocker.setBodyYaw(0F); // facing +z, toward the axe
         blocker.setCurrentHand(net.minecraft.util.Hand.OFF_HAND);
@@ -333,6 +334,7 @@ public class FractureGameTests implements FabricGameTest {
             blocker.setYaw(0F); blocker.setHeadYaw(0F); blocker.setBodyYaw(0F);
             ctx.assertTrue(blocker.isBlocking(), "the fighter should be blocking before the axe hit");
             axer.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.IRON_AXE));
+            axer.refreshPositionAndAngles(blocker.getX(), blocker.getY(), blocker.getZ() + 2, 180F, 0F); // squarely in front of the shield
             float hp = blocker.getHealth();
             boolean hurt = blocker.damage(w.getDamageSources().mobAttack(axer), 6F);
             ctx.assertTrue(!hurt && blocker.getHealth() == hp, "the axe hit on the shield should be blocked");
