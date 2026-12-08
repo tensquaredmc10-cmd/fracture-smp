@@ -91,7 +91,7 @@ public final class FractureCommands {
             return 1;
         }
         String[] lines = {
-                "Arc " + s.arc + " / 13" + (s.finished ? "  (ended: " + s.ending + ")" : ""),
+                "Arc " + s.arc + " / " + StoryData.ARC_COUNT + (s.finished ? "  (ended: " + s.ending + ")" : ""),
                 "Fear " + s.fear + "   Renown " + s.renown + "   Crown " + s.crown,
                 "Named kills: " + s.namedKills + "   Dead: " + String.join(", ", s.dead),
                 "Lore pages " + s.count("page_") + "/13   Vault keys " + s.count("key_") + "/5   Secrets " + s.count("secret_"),

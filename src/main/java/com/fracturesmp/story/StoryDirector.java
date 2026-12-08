@@ -214,12 +214,7 @@ public final class StoryDirector {
     private static void enter(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step, String type) {
         switch (type) {
             case "title" -> {
-                for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
-                    p.networkHandler.sendPacket(new TitleFadeS2CPacket(15, 70, 20));
-                    p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal(Json.str(step, "text", "")).formatted(Formatting.GOLD, Formatting.BOLD)));
-                    p.networkHandler.sendPacket(new SubtitleS2CPacket(Text.literal(Json.str(step, "sub", "")).formatted(Formatting.YELLOW)));
-                }
-                w.playSound(null, hero.getX(), hero.getY(), hero.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.MASTER, 0.6f, 0.8f);
+                // Arc and chapter names are no longer shown on screen: they gave away what was coming.
                 if (s.flags.remove("_recap")) recap(server, s);
             }
             case "chat" -> {
@@ -508,7 +503,6 @@ public final class StoryDirector {
         }
         if (pick < 0 || pick >= shownChoices.size()) return null;
         JsonObject c = shownChoices.get(pick);
-        server.getPlayerManager().broadcast(Text.literal("> " + Json.str(c, "text", "")).formatted(Formatting.AQUA), false);
         Ops.run(server, s, Json.arr(c, "do"));
         Ops.run(server, s, Json.arr(step, "do"));
         if (s.finished) return null;
