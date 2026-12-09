@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.fracturesmp.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SpawnReasonMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

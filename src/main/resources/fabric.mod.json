@@ -28,6 +28,7 @@
   },
   "icon": "assets/fracture/icon.png",
   "mixins": [
+    "fracture.mixins.json",
     {
       "config": "fracture.client.mixins.json",
       "environment": "client"

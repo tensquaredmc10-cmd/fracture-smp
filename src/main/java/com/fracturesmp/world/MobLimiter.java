@@ -19,7 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Keeps vanilla hostile mobs rare: only a few (config mobCap, default 4) around each player at a time,
+ * Keeps naturally spawned vanilla hostile mobs rare: only a few (config mobCap, default 4) around each player at a time
+ * (trial chambers, dungeon spawners, spawn eggs and commands are never affected),
  * so the world stays quiet and the story's fighters are the real threat.
  * Bosses, raids, named or persistent mobs and the mod's own fighters are never touched.
  */
@@ -64,6 +65,7 @@ public final class MobLimiter {
     static boolean counts(Entity e) {
         if (!(e instanceof MobEntity m) || !(e instanceof Monster) || e instanceof FighterEntity) return false;
         if (m.isPersistent() || m.hasCustomName()) return false;
+        if (!m.getCommandTags().contains("fracture_natural")) return false; // spawners, trial chambers, eggs, commands: leave alone
         if (e instanceof WitherEntity || e instanceof EnderDragonEntity || e instanceof WardenEntity || e instanceof ElderGuardianEntity) return false;
         if (e instanceof RaiderEntity r && r.getRaid() != null) return false;
         return true;

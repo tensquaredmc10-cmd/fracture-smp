@@ -455,7 +455,15 @@ public class FractureGameTests {
         named.setCustomName(net.minecraft.text.Text.literal("Bones"));
         var fighter = ModEntities.FIGHTER.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
         var cow = net.minecraft.entity.EntityType.COW.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
+        var here = ctx.getAbsolutePos(new BlockPos(1, 1, 1));
+        zombie.initialize(w, w.getLocalDifficulty(here), net.minecraft.entity.SpawnReason.NATURAL, null);
+        var trial = net.minecraft.entity.EntityType.ZOMBIE.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
+        trial.initialize(w, w.getLocalDifficulty(here), net.minecraft.entity.SpawnReason.TRIAL_SPAWNER, null);
+        var caged = net.minecraft.entity.EntityType.SKELETON.create(w, net.minecraft.entity.SpawnReason.TRIGGERED);
+        caged.initialize(w, w.getLocalDifficulty(here), net.minecraft.entity.SpawnReason.SPAWNER, null);
         ctx.assertTrue(com.fracturesmp.world.MobLimiter.isLimited(zombie), "a natural zombie should be limited");
+        ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(trial), "trial chamber mobs must be left alone");
+        ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(caged), "dungeon spawner mobs must be left alone");
         ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(named), "named mobs must be left alone");
         ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(fighter), "story fighters must never be limited");
         ctx.assertTrue(!com.fracturesmp.world.MobLimiter.isLimited(cow), "animals must never be limited");
