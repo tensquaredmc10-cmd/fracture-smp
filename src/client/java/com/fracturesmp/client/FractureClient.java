@@ -27,6 +27,8 @@ public class FractureClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(com.fracturesmp.net.TradePayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new TradeScreen(payload))));
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(com.fracturesmp.FractureMod.id("railgun"), (ctx, tick) -> RailgunHud.render(ctx));
+        SoundSpy.register();
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(com.fracturesmp.FractureMod.id("soundspy"), (ctx, tick) -> SoundSpy.render(ctx));
         ClientPlayNetworking.registerGlobalReceiver(DialoguePayload.ID, (payload, context) ->
                 context.client().execute(() -> context.client().setScreen(new DialogueScreen(payload.json()))));
     }
