@@ -30,7 +30,7 @@ public final class WorldEvents {
 
     private record Meteor(ServerWorld w, Vec3d target, int delay) {}
 
-    private static int quake = 0;
+    private static int quake = 0, quakeLength = 0;
     private static final List<Meteor> meteors = new ArrayList<>();
 
     public static void register() {
@@ -40,12 +40,18 @@ public final class WorldEvents {
     private static void tick(MinecraftServer server) {
         if (quake > 0) {
             quake--;
+            int elapsed = quakeLength - quake;
             Random r = server.getOverworld().random;
             for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
-                if (quake % 3 == 0 && p.isOnGround())
+                if (quake % 3 == 0 && p.isOnGround()) {
                     p.addVelocity((r.nextDouble() - 0.5) * 0.12, 0.04, (r.nextDouble() - 0.5) * 0.12);
-                p.knockedBack = true;
-                if (quake % 20 == 0) p.getEntityWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_WARDEN_EMERGE, SoundCategory.AMBIENT, 0.6f, 0.5f);
+                    p.knockedBack = true; // only sync on an actual shove, so movement doesn't rubber-band
+                }
+                // one deep rumble every 4 seconds (it is a long sound: playing it every second stacked into a hiss)
+                if (elapsed % 80 == 1) p.getEntityWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_WARDEN_EMERGE, SoundCategory.AMBIENT, 0.45f, 0.55f);
+                // and short low thuds from the ground around you in between
+                if (elapsed % 17 == 9 && r.nextBoolean())
+                    p.getEntityWorld().playSound(null, p.getX() + r.nextInt(13) - 6, p.getY() - 2, p.getZ() + r.nextInt(13) - 6, SoundEvents.BLOCK_DEEPSLATE_BREAK, SoundCategory.AMBIENT, 0.6f, 0.5f);
                 if (quake % 6 == 0 && p.getEntityWorld() instanceof ServerWorld sw)
                     sw.spawnParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX() + r.nextInt(17) - 8, p.getY(), p.getZ() + r.nextInt(17) - 8, 2, 0.5, 0.1, 0.5, 0.01);
             }
@@ -71,6 +77,7 @@ public final class WorldEvents {
     }
 
     public static void quake(int ticks) {
+        if (ticks > quake) quakeLength = ticks;
         quake = Math.max(quake, ticks);
     }
 
