@@ -20,29 +20,84 @@ public final class SoundSpy {
     private record Hit(String id, String cat, long at) {}
     private static final List<Hit> hits = new ArrayList<>();
 
+    private static java.io.BufferedWriter log;
+    private static long started;
+    public static int total = 0;
+
     public static void heard(SoundInstance s) {
         if (!on) return;
         try {
             String id = s.getId().toString();
             String cat = s.getCategory().getName();
+            long now = System.currentTimeMillis();
+            total++;
             synchronized (hits) {
-                hits.add(new Hit(id, cat, System.currentTimeMillis()));
+                hits.add(new Hit(id, cat, now));
                 if (hits.size() > 2000) hits.remove(0);
+            }
+            if (log != null) {
+                log.write(String.format("%8.2fs  %-8s %s  at %.1f %.1f %.1f%n", (now - started) / 1000.0, cat, id, s.getX(), s.getY(), s.getZ()));
+                if (total % 20 == 0) log.flush();
             }
         } catch (Throwable ignored) {
         }
     }
 
+    /** Switches the detector on/off. While on, every sound also goes into logs/fracture-sounds.txt. */
+    public static String toggle() {
+        on = !on;
+        synchronized (hits) {
+            hits.clear();
+        }
+        try {
+            if (on) {
+                java.nio.file.Path f = MinecraftClient.getInstance().runDirectory.toPath().resolve("logs").resolve("fracture-sounds.txt");
+                java.nio.file.Files.createDirectories(f.getParent());
+                log = java.nio.file.Files.newBufferedWriter(f);
+                started = System.currentTimeMillis();
+                total = 0;
+                log.write("Untraceable sound detector. Seconds since start, category, sound, position.\n");
+                return "Sound detector ON. Every sound is listed top-right and saved to logs/fracture-sounds.txt. Press F7 (or /fracturesounds) again to stop.";
+            } else if (log != null) {
+                log.flush();
+                log.close();
+                log = null;
+            }
+        } catch (Exception e) {
+            return "Sound detector " + (on ? "ON" : "OFF") + " (couldn't write the log file: " + e.getMessage() + ")";
+        }
+        return "Sound detector OFF. The list is saved in your Minecraft folder: logs/fracture-sounds.txt (" + total + " sounds).";
+    }
+
+    public static net.minecraft.client.option.KeyBinding KEY;
+
+    public static void tick(MinecraftClient mc) {
+        while (KEY != null && KEY.wasPressed()) {
+            String msg = toggle();
+            if (mc.player != null) mc.player.sendMessage(Text.literal(msg), false);
+            else com.fracturesmp.FractureMod.LOG.info(msg);
+        }
+    }
+
+    /** CI: does the hook actually see sounds on this Minecraft version? */
+    public static String selfTest() {
+        boolean was = on;
+        on = true;
+        int before = total;
+        UiKit.playClick(1f);
+        int after = total;
+        on = was;
+        return after > before ? "soundspy=ok" : "soundspy=NOT HOOKED";
+    }
+
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> dispatcher.register(
                 ClientCommandManager.literal("fracturesounds").executes(ctx -> {
-                    on = !on;
-                    synchronized (hits) {
-                        hits.clear();
-                    }
-                    ctx.getSource().sendFeedback(Text.literal(on ? "Sound detector ON: every sound from the last 6 seconds is listed top-right. Run /fracturesounds again to turn it off." : "Sound detector OFF."));
+                    ctx.getSource().sendFeedback(Text.literal(toggle()));
                     return 1;
                 })));
+        KEY = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(new net.minecraft.client.option.KeyBinding("key.fracture.soundspy", net.minecraft.client.util.InputUtil.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_F7, "category.fracture"));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(SoundSpy::tick);
     }
 
     public static void render(DrawContext ctx) {

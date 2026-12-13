@@ -67,6 +67,7 @@ public final class ClientSelfTest {
 
     private static void tick(MinecraftClient mc) {
         ticks++;
+        if (ticks == 40) com.fracturesmp.FractureMod.LOG.info("Sound detector self-test: {}", SoundSpy.selfTest());
         if (ticks == 180) ScreenshotRecorder.saveScreenshot(mc.runDirectory, "title_screen.png", mc.getFramebuffer(), msg -> {});
         if (ticks < 200) return; // let the title screen settle
         int t = ticks - 200;
