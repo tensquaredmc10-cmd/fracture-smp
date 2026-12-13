@@ -19,6 +19,8 @@ public final class SoundSpy {
     static boolean on = false;
     private record Hit(String id, String cat, long at) {}
     private static final List<Hit> hits = new ArrayList<>();
+    /** Every sound started while the detector is on, so we can show which ones are STILL playing (long or looping sounds). */
+    private static final java.util.Map<SoundInstance, Long> live = new java.util.WeakHashMap<>();
 
     private static java.io.BufferedWriter log;
     private static long started;
@@ -35,6 +37,9 @@ public final class SoundSpy {
                 hits.add(new Hit(id, cat, now));
                 if (hits.size() > 2000) hits.remove(0);
             }
+            synchronized (live) {
+                live.put(s, now);
+            }
             if (log != null) {
                 log.write(String.format("%8.2fs  %-8s %s  at %.1f %.1f %.1f%n", (now - started) / 1000.0, cat, id, s.getX(), s.getY(), s.getZ()));
                 if (total % 20 == 0) log.flush();
@@ -48,6 +53,9 @@ public final class SoundSpy {
         on = !on;
         synchronized (hits) {
             hits.clear();
+        }
+        synchronized (live) {
+            live.clear();
         }
         try {
             if (on) {
@@ -122,6 +130,37 @@ public final class SoundSpy {
             int w = tr.getWidth(line);
             ctx.fill(W - 8 - w, y - 2, W - 2, y + 10, 0xAA000000);
             ctx.drawTextWithShadow(tr, Text.literal(line), W - 4 - w, y, list.get(i).getKey().startsWith("hostile") ? 0xFFFF6E6E : 0xFFE8E8E8);
+            y += 11;
+        }
+        // sounds still playing right now, however long ago they started
+        Map<String, long[]> playing = new LinkedHashMap<>();
+        var sm = MinecraftClient.getInstance().getSoundManager();
+        synchronized (live) {
+            live.entrySet().removeIf(e -> !sm.isPlaying(e.getKey()));
+            for (var e : live.entrySet()) {
+                String k;
+                try {
+                    k = e.getKey().getCategory().getName() + "  " + e.getKey().getId();
+                } catch (Throwable t) {
+                    continue;
+                }
+                long[] v = playing.computeIfAbsent(k, x -> new long[2]);
+                v[0]++;
+                v[1] = Math.max(v[1], now - e.getValue());
+            }
+        }
+        y += 4;
+        String head = "Playing now (" + playing.size() + ")";
+        ctx.fill(W - 8 - tr.getWidth(head), y - 2, W - 2, y + 10, 0xAA000000);
+        ctx.drawTextWithShadow(tr, Text.literal(head), W - 4 - tr.getWidth(head), y, 0xFF7AD2FF);
+        y += 12;
+        List<Map.Entry<String, long[]>> pl = new ArrayList<>(playing.entrySet());
+        pl.sort((a2, b2) -> Long.compare(b2.getValue()[1], a2.getValue()[1]));
+        for (int i = 0; i < pl.size() && i < 10; i++) {
+            String line = pl.get(i).getValue()[0] + "x  " + pl.get(i).getKey() + "  (" + (pl.get(i).getValue()[1] / 1000) + "s)";
+            int w = tr.getWidth(line);
+            ctx.fill(W - 8 - w, y - 2, W - 2, y + 10, 0xAA000000);
+            ctx.drawTextWithShadow(tr, Text.literal(line), W - 4 - w, y, pl.get(i).getKey().startsWith("hostile") ? 0xFFFF6E6E : 0xFFE8E8E8);
             y += 11;
         }
     }
