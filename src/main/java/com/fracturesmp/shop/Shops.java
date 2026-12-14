@@ -210,6 +210,7 @@ public final class Shops {
             add(o, 18, book(w, Enchantments.PROTECTION, 4));
             add(o, 18, book(w, Enchantments.SHARPNESS, 5));
             add(o, 12, book(w, Enchantments.UNBREAKING, 3));
+            utilityBooks(w, o);
             add(o, 6, potion(Items.SPLASH_POTION, Potions.STRONG_STRENGTH));
             add(o, 5, potion(Items.SPLASH_POTION, Potions.STRONG_SWIFTNESS));
             add(o, 6, new ItemStack(Items.WIND_CHARGE, 8));
@@ -220,6 +221,7 @@ public final class Shops {
             add(o, 24, book(w, Enchantments.MENDING, 1));
             add(o, 10, book(w, Enchantments.FEATHER_FALLING, 4));
             add(o, 14, book(w, Enchantments.BLAST_PROTECTION, 4));
+            combatBooks(w, o);
             add(o, 32, new ItemStack(Items.TOTEM_OF_UNDYING));
         }
         // ---- from Arc 8: endgame
@@ -229,6 +231,47 @@ public final class Shops {
             add(o, 40, new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
         }
         return o;
+    }
+
+    /** The book library, part 1 (from Arc 3): tools, armour and bows. */
+    private static void utilityBooks(World w, TradeOfferList o) {
+        add(o, 14, book(w, Enchantments.EFFICIENCY, 5));
+        add(o, 20, book(w, Enchantments.FORTUNE, 3));
+        add(o, 14, book(w, Enchantments.SILK_TOUCH, 1));
+        add(o, 16, book(w, Enchantments.LOOTING, 3));
+        add(o, 12, book(w, Enchantments.FIRE_PROTECTION, 4));
+        add(o, 12, book(w, Enchantments.PROJECTILE_PROTECTION, 4));
+        add(o, 10, book(w, Enchantments.RESPIRATION, 3));
+        add(o, 6, book(w, Enchantments.AQUA_AFFINITY, 1));
+        add(o, 10, book(w, Enchantments.DEPTH_STRIDER, 3));
+        add(o, 12, book(w, Enchantments.POWER, 5));
+        add(o, 8, book(w, Enchantments.PUNCH, 2));
+        add(o, 16, book(w, Enchantments.INFINITY, 1));
+        add(o, 8, book(w, Enchantments.LURE, 3));
+        add(o, 8, book(w, Enchantments.LUCK_OF_THE_SEA, 3));
+        add(o, 10, book(w, Enchantments.QUICK_CHARGE, 3));
+        add(o, 10, book(w, Enchantments.MULTISHOT, 1));
+        add(o, 10, book(w, Enchantments.PIERCING, 4));
+    }
+
+    /** The book library, part 2 (from Arc 5): fighting enchantments, including the mace ones. */
+    private static void combatBooks(World w, TradeOfferList o) {
+        add(o, 16, book(w, Enchantments.FIRE_ASPECT, 2));
+        add(o, 12, book(w, Enchantments.KNOCKBACK, 2));
+        add(o, 10, book(w, Enchantments.SWEEPING_EDGE, 3));
+        add(o, 10, book(w, Enchantments.SMITE, 5));
+        add(o, 10, book(w, Enchantments.BANE_OF_ARTHROPODS, 5));
+        add(o, 16, book(w, Enchantments.THORNS, 3));
+        add(o, 14, book(w, Enchantments.FROST_WALKER, 2));
+        add(o, 14, book(w, Enchantments.SOUL_SPEED, 3));
+        add(o, 18, book(w, Enchantments.SWIFT_SNEAK, 3));
+        add(o, 12, book(w, Enchantments.LOYALTY, 3));
+        add(o, 14, book(w, Enchantments.RIPTIDE, 3));
+        add(o, 16, book(w, Enchantments.CHANNELING, 1));
+        add(o, 12, book(w, Enchantments.IMPALING, 5));
+        add(o, 26, book(w, Enchantments.DENSITY, 5));
+        add(o, 26, book(w, Enchantments.BREACH, 4));
+        add(o, 30, book(w, Enchantments.WIND_BURST, 3));
     }
 
     /** Version-specific extras (spears on 1.21.11). */
