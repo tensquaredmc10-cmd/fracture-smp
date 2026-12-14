@@ -155,7 +155,7 @@ public final class Shops {
         add(o, 5, new ItemStack(Items.ACTIVATOR_RAIL, 4));
         add(o, 4, new ItemStack(Items.FLINT_AND_STEEL));
         add(o, 16, new ItemStack(Items.TNT, 4));
-        add(o, 14, book(w, Enchantments.FLAME, 1));
+        addBook(o, 14, book(w, Enchantments.FLAME, 1));
         add(o, 12, rocket(3, 3, false));
         add(o, 28, rocket(2, 1, true));
         o.add(new TradeOffer(new TradedItem(Items.EMERALD, 48), java.util.Optional.of(new TradedItem(Items.DIAMOND, 2)), rocket(8, 1, true), 9999, 0, 0f));
@@ -207,9 +207,9 @@ public final class Shops {
         if (arc >= 3) {
             add(o, 6, new ItemStack(Items.DIAMOND));
             add(o, 14, new ItemStack(Items.DIAMOND_SWORD));
-            add(o, 18, book(w, Enchantments.PROTECTION, 4));
-            add(o, 18, book(w, Enchantments.SHARPNESS, 5));
-            add(o, 12, book(w, Enchantments.UNBREAKING, 3));
+            addBook(o, 18, book(w, Enchantments.PROTECTION, 4));
+            addBook(o, 18, book(w, Enchantments.SHARPNESS, 5));
+            addBook(o, 12, book(w, Enchantments.UNBREAKING, 3));
             utilityBooks(w, o);
             add(o, 6, potion(Items.SPLASH_POTION, Potions.STRONG_STRENGTH));
             add(o, 5, potion(Items.SPLASH_POTION, Potions.STRONG_SWIFTNESS));
@@ -218,9 +218,9 @@ public final class Shops {
         }
         // ---- from Arc 5: rare goods
         if (arc >= 5) {
-            add(o, 24, book(w, Enchantments.MENDING, 1));
-            add(o, 10, book(w, Enchantments.FEATHER_FALLING, 4));
-            add(o, 14, book(w, Enchantments.BLAST_PROTECTION, 4));
+            addBook(o, 24, book(w, Enchantments.MENDING, 1));
+            addBook(o, 10, book(w, Enchantments.FEATHER_FALLING, 4));
+            addBook(o, 14, book(w, Enchantments.BLAST_PROTECTION, 4));
             combatBooks(w, o);
             add(o, 32, new ItemStack(Items.TOTEM_OF_UNDYING));
         }
@@ -235,42 +235,42 @@ public final class Shops {
 
     /** The book library, part 1 (from Arc 3): tools, armour and bows. */
     private static void utilityBooks(World w, TradeOfferList o) {
-        add(o, 14, book(w, Enchantments.EFFICIENCY, 5));
-        add(o, 20, book(w, Enchantments.FORTUNE, 3));
-        add(o, 14, book(w, Enchantments.SILK_TOUCH, 1));
-        add(o, 16, book(w, Enchantments.LOOTING, 3));
-        add(o, 12, book(w, Enchantments.FIRE_PROTECTION, 4));
-        add(o, 12, book(w, Enchantments.PROJECTILE_PROTECTION, 4));
-        add(o, 10, book(w, Enchantments.RESPIRATION, 3));
-        add(o, 6, book(w, Enchantments.AQUA_AFFINITY, 1));
-        add(o, 10, book(w, Enchantments.DEPTH_STRIDER, 3));
-        add(o, 12, book(w, Enchantments.POWER, 5));
-        add(o, 8, book(w, Enchantments.PUNCH, 2));
-        add(o, 16, book(w, Enchantments.INFINITY, 1));
-        add(o, 8, book(w, Enchantments.LURE, 3));
-        add(o, 8, book(w, Enchantments.LUCK_OF_THE_SEA, 3));
-        add(o, 10, book(w, Enchantments.QUICK_CHARGE, 3));
-        add(o, 10, book(w, Enchantments.MULTISHOT, 1));
-        add(o, 10, book(w, Enchantments.PIERCING, 4));
+        addBook(o, 14, book(w, Enchantments.EFFICIENCY, 5));
+        addBook(o, 20, book(w, Enchantments.FORTUNE, 3));
+        addBook(o, 14, book(w, Enchantments.SILK_TOUCH, 1));
+        addBook(o, 16, book(w, Enchantments.LOOTING, 3));
+        addBook(o, 12, book(w, Enchantments.FIRE_PROTECTION, 4));
+        addBook(o, 12, book(w, Enchantments.PROJECTILE_PROTECTION, 4));
+        addBook(o, 10, book(w, Enchantments.RESPIRATION, 3));
+        addBook(o, 6, book(w, Enchantments.AQUA_AFFINITY, 1));
+        addBook(o, 10, book(w, Enchantments.DEPTH_STRIDER, 3));
+        addBook(o, 12, book(w, Enchantments.POWER, 5));
+        addBook(o, 8, book(w, Enchantments.PUNCH, 2));
+        addBook(o, 16, book(w, Enchantments.INFINITY, 1));
+        addBook(o, 8, book(w, Enchantments.LURE, 3));
+        addBook(o, 8, book(w, Enchantments.LUCK_OF_THE_SEA, 3));
+        addBook(o, 10, book(w, Enchantments.QUICK_CHARGE, 3));
+        addBook(o, 10, book(w, Enchantments.MULTISHOT, 1));
+        addBook(o, 10, book(w, Enchantments.PIERCING, 4));
     }
 
     /** The book library, part 2 (from Arc 5): fighting enchantments, including the mace ones. */
     private static void combatBooks(World w, TradeOfferList o) {
-        add(o, 16, book(w, Enchantments.FIRE_ASPECT, 2));
-        add(o, 12, book(w, Enchantments.KNOCKBACK, 2));
-        add(o, 10, book(w, Enchantments.SWEEPING_EDGE, 3));
-        add(o, 10, book(w, Enchantments.SMITE, 5));
-        add(o, 10, book(w, Enchantments.BANE_OF_ARTHROPODS, 5));
-        add(o, 16, book(w, Enchantments.THORNS, 3));
-        add(o, 14, book(w, Enchantments.FROST_WALKER, 2));
-        add(o, 14, book(w, Enchantments.SOUL_SPEED, 3));
-        add(o, 18, book(w, Enchantments.SWIFT_SNEAK, 3));
-        add(o, 12, book(w, Enchantments.LOYALTY, 3));
-        add(o, 14, book(w, Enchantments.RIPTIDE, 3));
-        add(o, 16, book(w, Enchantments.CHANNELING, 1));
-        add(o, 12, book(w, Enchantments.IMPALING, 5));
-        add(o, 26, book(w, Enchantments.DENSITY, 5));
-        add(o, 26, book(w, Enchantments.BREACH, 4));
+        addBook(o, 16, book(w, Enchantments.FIRE_ASPECT, 2));
+        addBook(o, 12, book(w, Enchantments.KNOCKBACK, 2));
+        addBook(o, 10, book(w, Enchantments.SWEEPING_EDGE, 3));
+        addBook(o, 10, book(w, Enchantments.SMITE, 5));
+        addBook(o, 10, book(w, Enchantments.BANE_OF_ARTHROPODS, 5));
+        addBook(o, 16, book(w, Enchantments.THORNS, 3));
+        addBook(o, 14, book(w, Enchantments.FROST_WALKER, 2));
+        addBook(o, 14, book(w, Enchantments.SOUL_SPEED, 3));
+        addBook(o, 18, book(w, Enchantments.SWIFT_SNEAK, 3));
+        addBook(o, 12, book(w, Enchantments.LOYALTY, 3));
+        addBook(o, 14, book(w, Enchantments.RIPTIDE, 3));
+        addBook(o, 16, book(w, Enchantments.CHANNELING, 1));
+        addBook(o, 12, book(w, Enchantments.IMPALING, 5));
+        addBook(o, 26, book(w, Enchantments.DENSITY, 5));
+        addBook(o, 26, book(w, Enchantments.BREACH, 4));
         // level I (players combine books for the level they like), and deliberately expensive: it is a mace-tier advantage
         add2(o, 48, Items.DIAMOND, 4, book(w, Enchantments.WIND_BURST, 1));
     }
@@ -286,6 +286,13 @@ public final class Shops {
         if (sell.isEmpty()) return;
         // 9999 uses: effectively unlimited stock; no price multiplier, so prices never change
         o.add(new TradeOffer(new TradedItem(Items.EMERALD, Math.min(64, emeralds)), sell, 9999, 0, 0f));
+    }
+
+    /** Enchanted books are expensive: 2.5x the old emerald price, plus 1-4 diamonds depending on how strong the book is. */
+    private static void addBook(TradeOfferList o, int base, ItemStack sell) {
+        int emeralds = Math.min(64, Math.round(base * 2.5f));
+        int diamonds = base <= 10 ? 1 : base <= 16 ? 2 : base <= 20 ? 3 : 4;
+        add2(o, emeralds, Items.DIAMOND, diamonds, sell);
     }
 
     private static void add2(TradeOfferList o, int emeralds, Item second, int count, ItemStack sell) {
