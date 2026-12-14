@@ -272,7 +272,8 @@ public final class Shops {
         add(o, 12, book(w, Enchantments.IMPALING, 5));
         add(o, 26, book(w, Enchantments.DENSITY, 5));
         add(o, 26, book(w, Enchantments.BREACH, 4));
-        add(o, 12, book(w, Enchantments.WIND_BURST, 1)); // level I: players pick their own level by combining books
+        // level I (players combine books for the level they like), and deliberately expensive: it is a mace-tier advantage
+        add2(o, 48, Items.DIAMOND, 4, book(w, Enchantments.WIND_BURST, 1));
     }
 
     /** Version-specific extras (spears on 1.21.11). */
@@ -289,6 +290,11 @@ public final class Shops {
         if (sell.isEmpty()) return;
         // 9999 uses: effectively unlimited stock; no price multiplier, so prices never change
         o.add(new TradeOffer(new TradedItem(Items.EMERALD, Math.min(64, emeralds)), sell, 9999, 0, 0f));
+    }
+
+    private static void add2(TradeOfferList o, int emeralds, Item second, int count, ItemStack sell) {
+        if (sell.isEmpty()) return;
+        o.add(new TradeOffer(new TradedItem(Items.EMERALD, Math.min(64, emeralds)), java.util.Optional.of(new TradedItem(second, count)), sell, 9999, 0, 0f));
     }
 
     private static ItemStack potion(Item item, RegistryEntry<Potion> p) {
