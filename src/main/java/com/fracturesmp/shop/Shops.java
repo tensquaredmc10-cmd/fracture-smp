@@ -272,7 +272,7 @@ public final class Shops {
         add(o, 12, book(w, Enchantments.IMPALING, 5));
         add(o, 26, book(w, Enchantments.DENSITY, 5));
         add(o, 26, book(w, Enchantments.BREACH, 4));
-        add(o, 30, book(w, Enchantments.WIND_BURST, 3));
+        add(o, 12, book(w, Enchantments.WIND_BURST, 1)); // level I: players pick their own level by combining books
     }
 
     /** Version-specific extras (spears on 1.21.11). */
