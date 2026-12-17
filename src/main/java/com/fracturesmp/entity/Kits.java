@@ -44,7 +44,7 @@ public final class Kits {
         }
         if (!"assassin".equals(kit)) {
             int armourLevel = champion ? g + 1 : elite ? g : g - 1; // -1 chain, 0 iron, 1 diamond, 2+ netherite
-            if (armourLevel >= 2) armor(f, w, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, champion ? 4 : 3);
+            if (armourLevel >= 2) armor(f, w, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, 4); // netherite always comes with Prot IV, so it is never weaker than diamond Prot IV
             else if (armourLevel == 1) armor(f, w, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, champion ? 2 : 1 + g);
             else if (armourLevel == 0) armor(f, w, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, elite ? 1 : 0);
             else armor(f, w, Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.CHAINMAIL_BOOTS, 0);
