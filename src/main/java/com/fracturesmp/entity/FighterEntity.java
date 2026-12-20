@@ -467,10 +467,16 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         chargeCd--;
 
         if (pendingTeleport != null && --teleportTicks <= 0) {
-            requestTeleport(pendingTeleport.x, pendingTeleport.y, pendingTeleport.z);
+            Vec3d safe = safeLanding(sw, pendingTeleport);
+            if (safe == null) safe = getEntityPos(); // the pearl hit a wall it can't fit into: wasted, like a bad throw
+            requestTeleport(safe.x, safe.y, safe.z);
             sw.playSound(null, getX(), getY(), getZ(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.HOSTILE, 1f, 1f);
             pendingTeleport = null;
             fallDistance = 0;
+        }
+        if (age % 10 == 0 && isInsideWall()) { // stuck in a wall (a bad pearl, a block placed on top): climb out like a player would
+            Vec3d out = safeLanding(sw, getEntityPos());
+            if (out != null) requestTeleport(out.x, out.y, out.z);
         }
         BotLife.everyTick(this, sw);
         Humanity.crouchTick(this);
@@ -1188,6 +1194,22 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     }
 
     // ------------------------------------------------------------------ techniques
+
+    /** Where a pearl can actually put this fighter: never inside blocks. Searches a little up and around, else null. */
+    private Vec3d safeLanding(ServerWorld sw, Vec3d dest) {
+        net.minecraft.util.math.Box box = getBoundingBox();
+        double ox = getX(), oy = getY(), oz = getZ();
+        int[][] offs = {{0,0},{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1},{2,0},{-2,0},{0,2},{0,-2}};
+        for (int dy : new int[]{0, 1, 2, -1, 3}) {
+            for (int[] o : offs) {
+                double x = Math.floor(dest.x) + 0.5 + o[0], y = Math.floor(dest.y) + dy, z = Math.floor(dest.z) + 0.5 + o[1];
+                if (o[0] == 0 && o[1] == 0 && dy == 0) { x = dest.x; y = dest.y; z = dest.z; }
+                net.minecraft.util.math.Box b = box.offset(x - ox, y - oy, z - oz);
+                if (sw.isSpaceEmpty(this, b) && !sw.containsFluid(b)) return new Vec3d(x, y, z);
+            }
+        }
+        return null;
+    }
 
     private void pearlTo(ServerWorld sw, LivingEntity t, boolean behind) {
         Vec3d look = t.getRotationVec(1f).multiply(1, 0, 1).normalize();
