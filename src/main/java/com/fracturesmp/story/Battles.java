@@ -89,7 +89,10 @@ public final class Battles {
         boolean won;
         String status;
         double dx = hero.getX() - (c.getX() + 0.5), dz = hero.getZ() - (c.getZ() + 0.5);
-        boolean onPoint = dx * dx + dz * dz <= radius * radius && Math.abs(hero.getY() - c.getY()) < 6;
+        // Generous zone for the hero: wind-charge jumps and knockback keep counting (2x the flag radius + 4 across, 30 up, 8 down).
+        int zone = radius * 2 + 4;
+        double dy = hero.getY() - c.getY();
+        boolean onPoint = dx * dx + dz * dz <= zone * zone && dy < 30 && dy > -8;
         switch (mode) {
             case "survive" -> {
                 int left = Math.max(0, seconds - s.timer / 20);
