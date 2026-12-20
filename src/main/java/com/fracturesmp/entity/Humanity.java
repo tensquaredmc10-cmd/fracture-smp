@@ -40,6 +40,7 @@ public final class Humanity {
         public long lastChat;
         boolean lowSaid;
         public int dash;
+        public int distracted, flinch, overrun;
     }
 
     public static Personality of(FighterEntity f) {
@@ -83,6 +84,31 @@ public final class Humanity {
         }
         double d = f.distanceTo(target);
         Personality pe = of(f);
+        // Flinch: a big hit makes them stop for a moment, like a player whose screen just shook.
+        if (h.flinch > 0) { h.flinch--; f.getNavigation().stop(); return true; }
+        // Distracted: looking at the wrong thing (another fight, the chat, their hotbar) for a second.
+        if (h.distracted > 0) {
+            h.distracted--;
+            f.getNavigation().stop();
+            if (h.distracted % 8 == 0) {
+                double a = f.getRandom().nextDouble() * Math.PI * 2;
+                h.lookX = f.getX() + Math.cos(a) * 6; h.lookY = f.getEyeY() - 1; h.lookZ = f.getZ() + Math.sin(a) * 6;
+            }
+            f.getLookControl().lookAt(h.lookX, h.lookY, h.lookZ, 20f, 20f);
+            return true;
+        }
+        if (d > 5 && d < 14 && f.getRandom().nextDouble() < (pe == Personality.TRYHARD ? 0.0008 : pe == Personality.CHILL ? 0.003 : 0.0018) * (1 + h.tilt * 0.3)) {
+            h.distracted = 10 + f.getRandom().nextInt(16);
+            return true;
+        }
+        // Overrun: sprinting in too hot and running past you instead of stopping to swing.
+        if (h.overrun > 0) {
+            h.overrun--;
+            net.minecraft.util.math.Vec3d v = f.getVelocity();
+            if (f.isOnGround() && v.horizontalLengthSquared() > 0.01 && v.horizontalLengthSquared() < 0.12) f.setVelocity(v.x * 1.15, v.y, v.z * 1.15);
+        } else if (d < 2.5 && f.isSprinting() && f.getRandom().nextDouble() < (pe.mood == Mood.RUDE ? 0.02 : 0.008)) {
+            h.overrun = 6 + f.getRandom().nextInt(5);
+        }
         double jump = pe.mood == Mood.RUDE ? 0.05 : pe == Personality.CAUTIOUS ? 0.015 : 0.03;
         if (d > 3.2 && d < 9 && f.isOnGround() && f.getRandom().nextDouble() < jump) f.humanJump(); // sprint-jumping in
         if (!h.lowSaid && f.getHealth() < f.getMaxHealth() * 0.3F && target instanceof PlayerEntity p) {
@@ -125,6 +151,7 @@ public final class Humanity {
             BotChat.event(f, p, "betrayed", 1.0);
             return;
         }
+        if (ENABLED && amount >= 5F && f.getRandom().nextDouble() < 0.35) h.flinch = 3 + f.getRandom().nextInt(5);
         if (amount >= 6F) {
             h.tilt++;
             BotChat.event(f, p, "hurt", 0.25);

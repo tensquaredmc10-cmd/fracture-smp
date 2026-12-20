@@ -569,12 +569,9 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         // Player habits beyond the sword: potting up, running to heal, cobwebs, lava, pillaring, digging.
         if (BotLife.combat(this, sw, t, dist)) return;
 
-        // Dodge a falling mace user (adaptive counter to the hero's mace habit).
-        if (dodgesDives && t.fallDistance > 2.5F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5) {
-            Vec3d away = getPos().subtract(t.getPos()).multiply(1, 0, 1).normalize().multiply(0.7);
-            setVelocity(away.x, 0.25, away.z);
-            velocityModified = true;
-        }
+        // Dodge a falling mace user, like a player who saw it coming: only if you've been spamming the mace lately,
+        // one dash per dive, a human reaction delay, and a real chance to misread it. Steep, close dives are too fast to read.
+        if (dodgesDives) diveDodge(t);
 
         // Ranged and utility options.
         if (canCrossbow && dist > 7 && dist < 32 && shotCd <= 0) shootCrossbow(sw, t, dist);
@@ -1034,11 +1031,56 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         lastTargetAbsorption = abs;
     }
 
+    private int dodgeCd, dodgeReact = -1;
+    /** Recent mace dives per player (game time), shared by every fighter, one entry per dive. */
+    private static final java.util.Map<java.util.UUID, java.util.ArrayDeque<Long>> MACE_DIVES = new java.util.HashMap<>();
+
+    static int recentMaceDives(LivingEntity p, long now) {
+        var q = MACE_DIVES.get(p.getUuid());
+        if (q == null) return 0;
+        while (!q.isEmpty() && now - q.peekFirst() > 3600) q.pollFirst(); // the last 3 minutes
+        return q.size();
+    }
+
+    private void diveDodge(LivingEntity t) {
+        if (dodgeCd > 0) dodgeCd--;
+        boolean incoming = t.fallDistance > 2.5F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5
+                && t.getMainHandStack().isOf(Items.MACE);
+        if (!incoming) { dodgeReact = -1; return; }
+        if (dodgeReact < 0) {
+            if (dodgeCd > 0 || recentMaceDives(t, getWorld().getTime()) < 3) return;
+            double read = "champion".equals(tier) ? 0.6 : "elite".equals(tier) ? 0.45 : 0.3;
+            if (Humanity.ENABLED) {
+                read -= Math.min(0.2, human.tilt * 0.05); // tilted players misread things
+                if (Humanity.of(this) == Humanity.Personality.TRYHARD) read += 0.1;
+                if (Humanity.of(this) == Humanity.Personality.CHILL) read -= 0.1;
+            } else read = 1.0;
+            if (random.nextDouble() >= read) { dodgeCd = 30; return; } // didn't see it coming this dive
+            dodgeReact = ("champion".equals(tier) ? 3 : 5) + random.nextInt(5);
+            return;
+        }
+        if (dodgeReact > 0) { dodgeReact--; return; }
+        dodgeReact = -1;
+        dodgeCd = 60 + random.nextInt(40);
+        boolean tooFast = t.getVelocity().y < -1.3 || t.getY() - getY() < 2.6;
+        if (tooFast) return; // reacted too late
+        Vec3d away = getPos().subtract(t.getPos()).multiply(1, 0, 1);
+        if (away.lengthSquared() < 1.0E-4) away = new Vec3d(random.nextDouble() - 0.5, 0, random.nextDouble() - 0.5);
+        double side = random.nextBoolean() ? 1 : -1; // dash back and a bit to the side, never the same way twice
+        away = away.normalize().add(new Vec3d(-away.normalize().z, 0, away.normalize().x).multiply(0.5 * side)).normalize().multiply(0.6);
+        setVelocity(away.x, 0.22, away.z);
+        velocityModified = true;
+    }
+
     private void recordHabits(ServerWorld sw, LivingEntity t) {
         if (!(t instanceof ServerPlayerEntity p) || age % 20 != 0) return;
         StoryState s = StoryState.get(sw.getServer());
         if (p.isBlocking()) s.habit("block");
-        if (p.fallDistance > 3 && p.getMainHandStack().isOf(Items.MACE)) s.habit("mace");
+        if (p.fallDistance > 3 && p.getMainHandStack().isOf(Items.MACE)) {
+            var q = MACE_DIVES.computeIfAbsent(p.getUuid(), k -> new java.util.ArrayDeque<>());
+            long now = sw.getTime();
+            if (q.isEmpty() || now - q.peekLast() > 40) { q.addLast(now); s.habit("mace"); } // one dive counts once, not once per fighter
+        }
     }
 
     // ------------------------------------------------------------------ techniques
