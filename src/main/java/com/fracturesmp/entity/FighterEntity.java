@@ -571,6 +571,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
         // Dodge a falling mace user, like a player who saw it coming: only if you've been spamming the mace lately,
         // one dash per dive, a human reaction delay, and a real chance to misread it. Steep, close dives are too fast to read.
+        if (dodgeRun > 0) { dodgeRunTick(t); return; } // sprinting out from under the slam
         if (dodgesDives) diveDodge(t);
 
         // Ranged and utility options.
@@ -1031,7 +1032,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         lastTargetAbsorption = abs;
     }
 
-    private int dodgeCd, dodgeReact = -1;
+    private int dodgeCd, dodgeReact = -1, dodgeRun;
+    private double dodgeX, dodgeZ;
     /** Recent mace dives per player (game time), shared by every fighter, one entry per dive. */
     private static final java.util.Map<java.util.UUID, java.util.ArrayDeque<Long>> MACE_DIVES = new java.util.HashMap<>();
 
@@ -1042,9 +1044,17 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         return q.size();
     }
 
+    private void dodgeRunTick(LivingEntity t) {
+        dodgeRun--;
+        setSprinting(true);
+        getLookControl().lookAt(t, 30f, 30f); // keeps watching you while it runs, like a player backing off
+        if (getNavigation().isIdle()) getNavigation().startMovingTo(dodgeX, getY(), dodgeZ, 1.05); // player sprint speed, no superhuman burst
+        if (dodgeRun == 0) getNavigation().stop();
+    }
+
     private void diveDodge(LivingEntity t) {
         if (dodgeCd > 0) dodgeCd--;
-        boolean incoming = t.fallDistance > 2.5F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5
+        boolean incoming = t.fallDistance > 1.0F && t.getY() > getY() + 2 && horizontalDistance(t) < 4.5
                 && t.getMainHandStack().isOf(Items.MACE);
         if (!incoming) { dodgeReact = -1; return; }
         if (dodgeReact < 0) {
@@ -1066,10 +1076,14 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         if (tooFast) return; // reacted too late
         Vec3d away = getPos().subtract(t.getPos()).multiply(1, 0, 1);
         if (away.lengthSquared() < 1.0E-4) away = new Vec3d(random.nextDouble() - 0.5, 0, random.nextDouble() - 0.5);
-        double side = random.nextBoolean() ? 1 : -1; // dash back and a bit to the side, never the same way twice
-        away = away.normalize().add(new Vec3d(-away.normalize().z, 0, away.normalize().x).multiply(0.5 * side)).normalize().multiply(0.6);
-        setVelocity(away.x, 0.22, away.z);
-        velocityModified = true;
+        double side = random.nextBoolean() ? 1 : -1; // run back and a bit to the side, never the same way twice
+        Vec3d n = away.normalize();
+        away = n.add(new Vec3d(-n.z, 0, n.x).multiply(0.6 * side)).normalize();
+        dodgeX = getX() + away.x * 6;
+        dodgeZ = getZ() + away.z * 6;
+        dodgeRun = 12 + random.nextInt(8);
+        setSprinting(true);
+        getNavigation().startMovingTo(dodgeX, getY(), dodgeZ, 1.05); // player sprint speed, no superhuman burst
     }
 
     private void recordHabits(ServerWorld sw, LivingEntity t) {
