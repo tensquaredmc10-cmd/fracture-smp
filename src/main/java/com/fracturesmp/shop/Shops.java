@@ -203,6 +203,14 @@ public final class Shops {
         add(o, 7, new ItemStack(Items.IRON_LEGGINGS));
         add(o, 4, new ItemStack(Items.IRON_BOOTS));
         extraEarly(o);
+        // ---- Wind Burst unlocks early, right after the Hexel part (any choice): normal price, or swap a Heavy Core for it
+        MinecraftServer sv = w.getServer();
+        boolean windBurst = arc >= 5 || (sv != null && StoryState.get(sv).flags.contains("_windburst_unlocked"));
+        if (windBurst) {
+            if (arc < 5) add2(o, 48, Items.DIAMOND, 4, book(w, Enchantments.WIND_BURST, 1)); // from Arc 5 it is in the combat books
+            ItemStack wb = book(w, Enchantments.WIND_BURST, 1);
+            if (!wb.isEmpty()) o.add(new TradeOffer(new TradedItem(Items.HEAVY_CORE, 1), wb, 9999, 0, 0f));
+        }
         // ---- from Arc 3: diamond-tier gear and PvP books
         if (arc >= 3) {
             add(o, 6, new ItemStack(Items.DIAMOND));

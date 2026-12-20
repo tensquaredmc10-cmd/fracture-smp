@@ -478,6 +478,12 @@ public class FractureGameTests implements FabricGameTest {
         boolean books = com.fracturesmp.shop.Shops.offers(w, 9).stream().anyMatch(o -> o.getSellItem().isOf(net.minecraft.item.Items.ENCHANTED_BOOK)
                 && o.getSellItem().contains(net.minecraft.component.DataComponentTypes.STORED_ENCHANTMENTS));
         ctx.assertTrue(books, "enchanted books are missing their enchantments");
+        StoryState wbState = StoryState.get(w.getServer());
+        boolean hadWb = !wbState.flags.add("_windburst_unlocked");
+        boolean coreTrade = com.fracturesmp.shop.Shops.offers(w, 2).stream().anyMatch(o -> o.getOriginalFirstBuyItem().isOf(net.minecraft.item.Items.HEAVY_CORE)
+                && o.getSellItem().isOf(net.minecraft.item.Items.ENCHANTED_BOOK));
+        if (!hadWb) wbState.flags.remove("_windburst_unlocked");
+        ctx.assertTrue(coreTrade, "after the Hexel part a heavy core buys Wind Burst");
         FighterEntity m = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 2, 0));
         m.setup("marlo", "grunt", "merchant", false, false, 0, 1, null, StoryState.get(w.getServer()));
         m.shop = "marlo";

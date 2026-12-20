@@ -322,6 +322,13 @@
    "name": "raid"
   },
   {
+   "type": "do",
+   "do": [
+    "flag:_windburst_unlocked",
+    "msg:Marlo now sells Wind Burst. Pay with emeralds + diamonds, or trade him a Heavy Core."
+   ]
+  },
+  {
    "type": "wait",
    "ticks": 300
   },
