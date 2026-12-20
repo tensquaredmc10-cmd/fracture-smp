@@ -22,6 +22,49 @@ public final class Endings {
         com.fracturesmp.FractureMod.LOG.info("Ending reached: {} (arc {})", id, s.arc);
         s.finished = true;
         s.markDirty();
+        if ("tyrant".equals(id) && tyrantShot(server, s)) {
+            Cinema.after(() -> announce(server, s, id, e, title)); // the title card waits until the camera has pulled back
+            return;
+        }
+        announce(server, s, id, e, title);
+    }
+
+    /**
+     * The Tyrant's moment: a quiet close-up on you, then a slow pull-back and rise until you are small on the throne.
+     * No text, no music cue: room to laugh.
+     */
+    private static boolean tyrantShot(MinecraftServer server, StoryState s) {
+        ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
+        if (hero == null) return false;
+        float yaw = hero.getYaw() * (float) Math.PI / 180f;
+        int fx = (int) Math.round(-Math.sin(yaw) * 3), fz = (int) Math.round(Math.cos(yaw) * 3); // in front of you, facing you
+        if (fx == 0 && fz == 0) fz = 3;
+        int bx = fx * 4, bz = fz * 4;
+        JsonObject step = new JsonObject();
+        com.google.gson.JsonArray shots = new com.google.gson.JsonArray();
+        shots.add(shot(fx, 0, fz, fx, 0, fz, 0, 0, 0, 90)); // eye level, on your face
+        shots.add(shot(fx, 0, fz, bx, 11, bz, 0, 0, 0, 160));
+        step.add("shots", shots);
+        Cinema.start(server, (net.minecraft.server.world.ServerWorld) hero.getEntityWorld(), s, hero, step);
+        return Cinema.playing();
+    }
+
+    private static JsonObject shot(int fx, int fy, int fz, int tx, int ty, int tz, int lx, int ly, int lz, int ticks) {
+        JsonObject o = new JsonObject();
+        o.add("from", ints(fx, fy, fz));
+        o.add("to", ints(tx, ty, tz));
+        o.add("look", ints(lx, ly, lz));
+        o.addProperty("ticks", ticks);
+        return o;
+    }
+
+    private static com.google.gson.JsonArray ints(int... v) {
+        com.google.gson.JsonArray a = new com.google.gson.JsonArray();
+        for (int i : v) a.add(i);
+        return a;
+    }
+
+    private static void announce(MinecraftServer server, StoryState s, String id, JsonObject e, String title) {
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
             p.networkHandler.sendPacket(new TitleFadeS2CPacket(20, 140, 40));
             p.networkHandler.sendPacket(new TitleS2CPacket(Text.literal(title).formatted(Formatting.GOLD)));

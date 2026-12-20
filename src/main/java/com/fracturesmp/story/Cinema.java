@@ -37,6 +37,14 @@ public final class Cinema {
     private static ArmorStandEntity cam = null;
     private static final Map<UUID, Vec3d> held = new HashMap<>();
 
+    /** Things to do when the current cutscene ends (e.g. an ending's title card after its last shot). */
+    private static final List<Runnable> after = new ArrayList<>();
+
+    public static void after(Runnable r) {
+        if (shots == null) r.run();
+        else after.add(r);
+    }
+
     public static boolean playing() {
         return shots != null;
     }
@@ -158,5 +166,8 @@ public final class Cinema {
         if (cam != null) cam.discard();
         cam = null;
         shots = null;
+        List<Runnable> todo = new ArrayList<>(after);
+        after.clear();
+        for (Runnable r : todo) r.run();
     }
 }
