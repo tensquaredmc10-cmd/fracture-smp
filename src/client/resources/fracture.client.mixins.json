@@ -3,6 +3,7 @@
   "package": "com.fracturesmp.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "CinemaCameraMixin",
     "LogoDrawerMixin",
     "MenuBackgroundMixin",
     "RailgunScopeMixin",

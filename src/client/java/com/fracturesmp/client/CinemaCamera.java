@@ -109,6 +109,17 @@ public final class CinemaCamera {
         return new int[]{0, 0};
     }
 
+    /** The shot playing at (fractional) time t, and the exact time inside it. */
+    private static double[] atD(double t) {
+        int start = 0;
+        for (int i = 0; i < shots.size(); i++) {
+            Shot s = shots.get(i);
+            if (t < start + s.len() || i == shots.size() - 1) return new double[]{i, MathHelper.clamp(t - start, 0, s.len() - 1)};
+            start += s.len();
+        }
+        return new double[]{0, 0};
+    }
+
     private static double ease(double u, boolean in, boolean out) {
         u = MathHelper.clamp(u, 0, 1);
         if (in && out) return u * u * u * (u * (u * 6 - 15) + 10);      // smootherstep: soft start and stop
@@ -117,18 +128,35 @@ public final class CinemaCamera {
         return u;
     }
 
-    /** Camera position and look point at global tick t (with a faint handheld drift). */
-    private static Vec3d[] sample(int t) {
-        int[] a = at(t);
-        Shot s = shots.get(a[0]);
-        double u = s.len() <= 1 ? 1 : a[1] / (double) (s.len() - 1);
+    /** Camera position and look point at global time t, exact to the frame (with a faint handheld drift). */
+    private static Vec3d[] sample(double t) {
+        double[] a = atD(t);
+        int i = (int) a[0];
+        Shot s = shots.get(i);
+        double u = s.len() <= 1 ? 1 : a[1] / (s.len() - 1);
         double e = ease(u, !s.joinPrev(), !s.joinNext());
         Vec3d pos = s.from().lerp(s.to(), e);
         Vec3d look = s.look();
-        if (s.joinPrev()) look = shots.get(a[0] - 1).look().lerp(s.look(), ease(u, true, true));
+        if (s.joinPrev()) look = shots.get(i - 1).look().lerp(s.look(), ease(u, true, true));
         double d = t * 0.05;
         pos = pos.add(Math.sin(d * 1.3) * 0.05, Math.sin(d * 0.9) * 0.035, Math.cos(d * 1.1) * 0.05);
         return new Vec3d[]{pos, look};
+    }
+
+    /** Armor stand eye height: the camera sits this far above the path point, as it always has. */
+    private static final double EYE = 1.7775;
+
+    /**
+     * For the camera mixin: where the camera is this very frame, and its yaw/pitch. Worked out per frame from the path
+     * itself instead of blending two ticks, so it never steps, never lags behind, and never spins at the yaw seam.
+     */
+    public static double[] frame() {
+        if (!active || shots.isEmpty()) return null;
+        MinecraftClient mc = MinecraftClient.getInstance();
+        float delta = mc.getRenderTickCounter().getTickDelta(true);
+        Vec3d[] p = sample(Math.min(time + delta, total - 1));
+        float[] r = angles(p[0], p[1]);
+        return new double[]{p[0].x, p[0].y + EYE, p[0].z, r[0], r[1]};
     }
 
     private static void place(int t0, int t1) {
@@ -139,6 +167,7 @@ public final class CinemaCamera {
             a = b;
             ra = rb;
         }
+        rb[0] = ra[0] + MathHelper.wrapDegrees(rb[0] - ra[0]); // never spin the long way round at the yaw seam
         setPrev(a[0], ra);
         cam.setPosition(b[0].x, b[0].y, b[0].z);
         cam.setYaw(rb[0]);
