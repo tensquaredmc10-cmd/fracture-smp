@@ -205,7 +205,7 @@ public final class Shops {
         extraEarly(o);
         // ---- Wind Burst unlocks early, right after the Hexel part (any choice): normal price, or swap a Heavy Core for it
         MinecraftServer sv = w.getServer();
-        boolean windBurst = arc >= 5 || (sv != null && StoryState.get(sv).flags.contains("_windburst_unlocked"));
+        boolean windBurst = arc >= 5 || (sv != null && windBurstUnlocked(StoryState.get(sv)));
         if (windBurst) {
             if (arc < 5) add2(o, 48, Items.DIAMOND, 4, book(w, Enchantments.WIND_BURST, 1)); // from Arc 5 it is in the combat books
             ItemStack wb = book(w, Enchantments.WIND_BURST, 1);
@@ -288,6 +288,14 @@ public final class Shops {
     }
 
     private static void extraMid(TradeOfferList o) {
+    }
+
+    /** Unlocked once the story is past the Hexel part, also for worlds that got there before this update. */
+    private static boolean windBurstUnlocked(StoryState s) {
+        if (s.flags.contains("_windburst_unlocked") || s.arc > 2) return true;
+        if (s.arc < 2) return false;
+        int raid = com.fracturesmp.story.StoryData.label(2, "raid");
+        return raid >= 0 && s.step > raid;
     }
 
     private static void add(TradeOfferList o, int emeralds, ItemStack sell) {
