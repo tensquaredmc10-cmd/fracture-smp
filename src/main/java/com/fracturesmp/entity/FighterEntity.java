@@ -89,6 +89,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     private PlayerEntity customer;
     private net.minecraft.village.TradeOfferList offers;
     private int eating = 0, gapCd = 0;
+    /** Fraction of max health at which this bot eats a gapple: about half (0.45 to 0.55). */
+    private final float gapAt = 0.45F + (float) Math.random() * 0.1F;
     private boolean preGapped = false;
     public int healPotions = 0;
     public int splashPotions = 0;
@@ -532,14 +534,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             }
             return;
         }
-        // Like a real PvP player: re-gap whenever the absorption is gone and they've taken damage,
-        // chain gaps back to back when really low, and pre-gap before engaging.
-        // Low ranks only panic-eat; good players re-gap the moment absorption is gone and pre-gap before engaging.
-        boolean critical = getHealth() < (rank >= 6 ? 10 : 7);
-        boolean regap = rank >= 4 && getAbsorptionAmount() < 1F && getHealth() < getMaxHealth() - 4;
-        boolean preFight = rank >= 5 && !preGapped && dist < 22 && dist > 12; // far enough to finish chewing before contact
-        if (gapples > 0 && drinking <= 0 && (critical || (gapCd <= 0 && (regap || preFight)))) {
-            if (preFight) preGapped = true;
+        // Gap at about half health, like a player: each bot has its own threshold around 5 hearts.
+        if (gapples > 0 && drinking <= 0 && gapCd <= 0 && getHealth() <= getMaxHealth() * gapAt) {
             gapples--;
             gapCd = 40;
             eating = 32;
