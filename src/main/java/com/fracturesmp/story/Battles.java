@@ -83,6 +83,7 @@ public final class Battles {
             Entity e = w.getEntity(id);
             return e instanceof FighterEntity f && (!f.isAlive() || f.surrendered);
         });
+        StoryDirector.keepFightFindable(w, s, hero);
         int alive = s.fightHostiles.size();
 
         if (s.timer % 20 == 0 || StoryDirector.autopilot > 0) reinforce(w, s, hero, step, c, false);
