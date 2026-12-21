@@ -609,11 +609,46 @@ public final class StoryDirector {
         if (s.fightHostiles.isEmpty()) s.flags.add("_empty_fight");
     }
 
+    private static final java.util.Map<UUID, Integer> missingTicks = new java.util.HashMap<>(), farTicks = new java.util.HashMap<>();
+
+    /**
+     * Nobody can hide forever: an enemy that has vanished (unloaded, fell out of the world, despawned) for 10 s is dropped
+     * from the count; one that is far off or out of sight for 15 s comes back to the fight; and the last few glow so you
+     * can find them.
+     */
+    static void keepFightFindable(ServerWorld w, StoryState s, ServerPlayerEntity hero) {
+        int left = s.fightHostiles.size();
+        for (UUID id : new ArrayList<>(s.fightHostiles)) {
+            Entity e = w.getEntity(id);
+            if (e == null) {
+                int m = missingTicks.merge(id, 1, Integer::sum);
+                if (m > 200) { s.fightHostiles.remove(id); missingTicks.remove(id); farTicks.remove(id); }
+                continue;
+            }
+            missingTicks.remove(id);
+            if (!(e instanceof FighterEntity f) || !f.isAlive()) continue;
+            if (left <= 2 && w.getTime() % 40 == 0)
+                f.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.GLOWING, 100, 0, false, false));
+            double d2 = f.squaredDistanceTo(hero);
+            boolean lost = d2 > 40 * 40 || (left <= 2 && d2 > 20 * 20 && !f.canSee(hero));
+            int far = lost ? farTicks.merge(id, 1, Integer::sum) : 0;
+            if (!lost) farTicks.remove(id);
+            if (far > 300) {
+                farTicks.remove(id);
+                double a = w.random.nextDouble() * Math.PI * 2;
+                Vec3d p = placeOn(w, new Vec3d(hero.getX() + Math.cos(a) * 10, 0, hero.getZ() + Math.sin(a) * 10), (int) hero.getY());
+                f.requestTeleport(p.x, p.y, p.z);
+                f.setTarget(hero);
+            }
+        }
+    }
+
     private static Integer updateFight(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero, JsonObject step) {
         s.fightHostiles.removeIf(id -> {
             Entity e = w.getEntity(id);
             return e instanceof FighterEntity f && (f.surrendered || !f.isAlive());
         });
+        keepFightFindable(w, s, hero);
         if (!s.fightHostiles.isEmpty()) {
             if (s.timer % 60 == 0) hero.sendMessage(Text.literal("Enemies remaining: " + s.fightHostiles.size()).formatted(Formatting.RED), true);
             return null;
@@ -678,7 +713,7 @@ public final class StoryDirector {
         return f;
     }
 
-    private static Vec3d placeOn(ServerWorld w, Vec3d p, int nearY) {
+    static Vec3d placeOn(ServerWorld w, Vec3d p, int nearY) {
         w.getChunk(((int) Math.floor(p.x)) >> 4, ((int) Math.floor(p.z)) >> 4);
         int top = w.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(p.x), (int) Math.floor(p.z));
         if (Math.abs(top - nearY) <= 10) nearY = top;
