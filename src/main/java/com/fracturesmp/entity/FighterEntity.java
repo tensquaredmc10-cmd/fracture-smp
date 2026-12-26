@@ -587,15 +587,15 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
         // Ranged and utility options.
         if (canSpear && !spear.isEmpty() && isOnGround() && dist > 6 && dist < 16 && chargeCd <= 0 && !diving
-                && drinking <= 0 && canSee(t) && Math.abs(t.getY() - getY()) < 2.5) {
+                && drinking <= 0 && canSee(t) && Math.abs(t.getY() - getY()) < 2.5 && Tactics.mayCommit(this, sw, t)) {
             startCharge(sw, t);
             return;
         }
         if (canCrossbow && dist > 7 && dist < 32 && shotCd <= 0) shootCrossbow(sw, t, dist);
         if (canTrident && dist > 6 && dist < 24 && throwCd <= 0) throwTrident(sw, t, dist);
         if (canPotion && splashPotions > 0 && dist > 3.5 && dist < 9 && potionCd <= 0) throwSplash(sw, t, dist);
-        if (canPearl && pearls > 0 && dist > 14 && pearlCd <= 0) pearlTo(sw, t, true);
-        if (canMace && windCharges > 0 && isOnGround() && dist > 3.5 && dist < 10 && diveCd <= 0) maceDive(sw, t);
+        if (canPearl && pearls > 0 && dist > 14 && pearlCd <= 0 && Tactics.mayCommit(this, sw, t)) pearlTo(sw, t, true);
+        if (canMace && windCharges > 0 && isOnGround() && dist > 3.5 && dist < 10 && diveCd <= 0 && Tactics.mayCommit(this, sw, t)) maceDive(sw, t);
         if (diving && !isOnGround()) {
             // in the air: steer toward the target like a player aiming the slam, and smash the moment it's in reach on the way down
             Vec3d to = t.getEntityPos().subtract(getEntityPos()).multiply(1, 0, 1);
