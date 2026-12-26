@@ -198,7 +198,7 @@ public class FractureGameTests {
             int bridged = 0;
             for (int x = -2; x <= 2; x++) for (int z = -1; z <= 1; z++)
                 if (w.getBlockState(ctx.getAbsolutePos(new BlockPos(x, 5, z))).isOf(Blocks.COBBLESTONE)) bridged++;
-            ctx.assertTrue(bridged >= 2, "the fighter did not bridge the gap (" + bridged + " blocks placed, " + bot.blocks + " left)");
+            ctx.assertTrue(bridged >= 2, "the fighter did not bridge the gap (" + bridged + " blocks placed, " + bot.blocks + " left) at " + ctx.getRelativePos(bot.getBlockPos()) + " alive=" + bot.isAlive() + " " + bot.spearDebug());
             ctx.complete();
         });
     }

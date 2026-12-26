@@ -169,6 +169,7 @@ final class Builder {
 
     /** Its path to you stops short (a gap, a wall): no point charging, build or go round instead. */
     static boolean blocked(FighterEntity f) {
+        if (cds(f).active > 0) return true; // busy bridging or pillaring
         Path path = f.getNavigation().getCurrentPath();
         return path != null && !path.reachesTarget();
     }
