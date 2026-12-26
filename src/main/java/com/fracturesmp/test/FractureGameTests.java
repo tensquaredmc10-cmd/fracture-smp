@@ -97,6 +97,46 @@ public class FractureGameTests {
         });
     }
 
+    /** Six fighters on one target don't all swarm it: a few fight up close, the rest hold a ring and wait their turn. */
+    @GameTest(maxTicks = 260, environment = "fracture:bots")
+    public void squadTakesTurns(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos o = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        for (int cx = (o.getX() >> 4) - 1; cx <= (o.getX() >> 4) + 1; cx++)
+            for (int cz = (o.getZ() >> 4) - 1; cz <= (o.getZ() >> 4) + 1; cz++) w.setChunkForced(cx, cz, true);
+        for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) {
+            ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+            for (int y = 1; y <= 4; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
+        }
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity target = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        target.setup("talon", "grunt", "sword", false, false, 0, 1, null, state);
+        target.setAiDisabled(true);
+        target.setInvulnerable(true);
+        java.util.List<FighterEntity> squad = new java.util.ArrayList<>();
+        for (int i = 0; i < 6; i++) {
+            FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(i % 2 == 0 ? -8 : 8, 1, -6 + i * 2));
+            f.setup("talon", "elite", "sword", true, false, 2, 4, null, state);
+            f.setTarget(target);
+            squad.add(f);
+        }
+        int[] worst = {0};
+        ctx.waitAndRun(120, () -> {
+            for (FighterEntity f : squad) f.setTarget(target);
+        });
+        for (int k = 0; k < 6; k++) {
+            ctx.waitAndRun(140 + k * 15, () -> {
+                int close = 0;
+                for (FighterEntity f : squad) if (f.isAlive() && f.squaredDistanceTo(target) < 3.5 * 3.5) close++;
+                worst[0] = Math.max(worst[0], close);
+            });
+        }
+        ctx.waitAndRun(240, () -> {
+            ctx.assertTrue(worst[0] <= 4, "too many fighters swarmed the target at once: " + worst[0]);
+            ctx.complete();
+        });
+    }
+
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
     @GameTest(maxTicks = 200, environment = "fracture:bots")
     public void botEatsGapple(TestContext ctx) {
