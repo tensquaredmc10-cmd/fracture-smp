@@ -23,7 +23,7 @@ import java.util.WeakHashMap;
 final class Builder {
     private Builder() {}
 
-    private static final class Cds { int roof, wall, bridge; boolean crouching; }
+    private static final class Cds { int roof, wall, bridge, active; boolean crouching; BlockPos goal; }
 
     private static final Map<FighterEntity, Cds> CDS = new WeakHashMap<>();
 
@@ -104,10 +104,22 @@ final class Builder {
      */
     static boolean bridgeOrPillar(FighterEntity f, ServerWorld sw, LivingEntity t, double dist) {
         Cds c = cds(f);
-        if (c.bridge > 0 || f.rank < 3 || f.blocks <= 0 || dist > 24) return false;
-        Path path = f.getNavigation().getCurrentPath();
-        if (path == null || path.reachesTarget()) return false; // it can walk there (or isn't trying to)
-        if (!Tactics.mayCommit(f, sw, t)) return false; // not its turn: it waits in the ring
+        if (f.rank < 3 || f.blocks <= 0 || dist > 24) { c.active = 0; return false; }
+        boolean continuing = c.active > 0;
+        if (continuing) {
+            c.active--;
+            if (c.bridge > 0) { // between blocks: keep edging out onto the last one, don't walk back
+                f.getNavigation().stop();
+                if (c.goal != null) f.getMoveControl().moveTo(c.goal.getX() + 0.5, c.goal.getY(), c.goal.getZ() + 0.5, 0.5);
+                f.getLookControl().lookAt(t, 30f, 30f);
+                return true;
+            }
+        } else {
+            if (c.bridge > 0) return false;
+            Path path = f.getNavigation().getCurrentPath();
+            if (path == null || path.reachesTarget()) return false; // it can walk there (or isn't trying to)
+            if (!Tactics.mayCommit(f, sw, t)) return false; // not its turn: it waits in the ring
+        }
         double dx = t.getX() - f.getX(), dz = t.getZ() - f.getZ(), h = Math.sqrt(dx * dx + dz * dz);
         double above = t.getY() - f.getY();
         // you're up on something they can't climb: pillar up beside you
@@ -119,21 +131,29 @@ final class Builder {
             f.getJumpControl().setActive();
             f.setPosition(f.getX(), feet.getY() + 1.0, f.getZ());
             place(f, sw, feet, 400);
+            c.goal = null;
+            c.active = 10;
             return true;
         }
         // a gap between you: bridge toward you
-        if (h < 2 || Math.abs(above) > 3 || !f.isOnGround()) return false;
+        if (h < 2 || Math.abs(above) > 3 || !f.isOnGround()) return continuing; // mid-step on the bridge: hold on
         int sx = (int) Math.round(dx / h), sz = (int) Math.round(dz / h);
         if (sx == 0 && sz == 0) return false;
         BlockPos at = f.getBlockPos();
         BlockPos front = at.add(sx, 0, sz), under = front.down();
         if (!free(sw, front) || !free(sw, front.up())) return false;
         if (!free(sw, under)) {
-            // solid ground ahead: just step on, nothing to bridge
+            // solid ground ahead (or the block it just placed): walk on
+            if (continuing) {
+                f.getNavigation().stop();
+                f.getMoveControl().moveTo(front.getX() + 0.5, front.getY(), front.getZ() + 0.5, 0.6);
+                c.goal = front;
+                return true;
+            }
             return false;
         }
         boolean gap = free(sw, under.down()) && free(sw, under.down(2));
-        if (!gap) return false;
+        if (!gap) { c.active = 0; return false; }
         c.bridge = 5;
         f.getNavigation().stop();
         f.setSprinting(false);
@@ -142,6 +162,8 @@ final class Builder {
         f.getLookControl().lookAt(under.getX() + 0.5, under.getY() + 0.5, under.getZ() + 0.5);
         place(f, sw, under, 600);
         f.getMoveControl().moveTo(front.getX() + 0.5, front.getY(), front.getZ() + 0.5, 0.5);
+        c.goal = front;
+        c.active = 12;
         return true;
     }
 
