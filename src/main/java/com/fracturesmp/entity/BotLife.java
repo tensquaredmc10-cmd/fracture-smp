@@ -361,7 +361,7 @@ public final class BotLife {
     public static boolean combat(FighterEntity f, ServerWorld sw, LivingEntity t, double dist) {
         State st = f.life;
         if (st.foodEat > 0) {
-            runFrom(f, t);
+            runFrom(f, sw, t);
             return true;
         }
         if (tryPot(f, sw, t, dist)) return false;
@@ -373,7 +373,7 @@ public final class BotLife {
         if (st.retreat <= 0 && st.retreatCd <= 0 && f.rank >= 3 && f.getHealth() < 8 && !totemSafe && canHeal) st.retreat = 220;
         if (st.retreat > 0) {
             st.retreat--;
-            if (f.getHealth() >= 16 || st.retreat == 0 || !canHeal) {
+            if (f.getHealth() >= 16 || st.retreat == 0 || !canHeal || (t.getHealth() <= 6F && f.getHealth() >= 10F)) { // healed, or you're weak: back in
                 st.retreat = 0;
                 st.retreatCd = 400;
                 return false;
@@ -386,7 +386,7 @@ public final class BotLife {
                 st.eatCd = 60;
                 f.equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.COOKED_BEEF));
             }
-            runFrom(f, t);
+            runFrom(f, sw, t);
             return true;
         }
 
@@ -469,7 +469,13 @@ public final class BotLife {
         return Math.sqrt(dx * dx + dz * dz);
     }
 
-    private static void runFrom(FighterEntity f, LivingEntity t) {
+    private static void runFrom(FighterEntity f, ServerWorld sw, LivingEntity t) {
+        Vec3d friends = Tactics.retreatPoint(f, sw, t); // run to your friends, not just away
+        if (friends != null) {
+            f.setSprinting(true);
+            f.getNavigation().startMovingTo(friends.x, friends.y, friends.z, 1.04);
+            return;
+        }
         Vec3d away = f.getPos().subtract(t.getPos()).multiply(1, 0, 1);
         if (away.lengthSquared() < 1.0E-4) away = new Vec3d(1, 0, 0);
         Vec3d to = f.getPos().add(away.normalize().multiply(10));
