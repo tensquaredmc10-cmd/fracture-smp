@@ -548,6 +548,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             gapples--;
             gapCd = 40;
             eating = 32;
+            Builder.coverWall(this, sw, t); // wall up while chewing
             equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_APPLE, Math.min(64, gapples + 1)));
             return;
         }
@@ -573,6 +574,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
             healPotions--;
             healCd = 200;
             drinking = 32;
+            Builder.coverWall(this, sw, t); // wall up while drinking
             equipStack(EquipmentSlot.MAINHAND, PotionContentsComponent.createStack(Items.POTION, Potions.HEALING));
             return;
         }
@@ -580,6 +582,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         // Player habits beyond the sword: potting up, running to heal, cobwebs, lava, pillaring, digging.
         if (BotLife.combat(this, sw, t, dist)) return;
 
+        Builder.tick(this);
+        Builder.maceRoof(this, sw, t); // a roof over their head when you dive at them
         // Dodge a falling mace user, like a player who saw it coming: only if you've been spamming the mace lately,
         // one dash per dive, a human reaction delay, and a real chance to misread it. Steep, close dives are too fast to read.
         if (dodgeRun > 0) { dodgeRunTick(t); return; } // sprinting out from under the slam
@@ -655,6 +659,9 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         boolean jabbing = isSpear(getMainHandStack());
         double holdAt = jabbing ? 3.9 : 2.8;
         // HT1 reads cooldowns perfectly: never inside your reach while your swing is charged and theirs isn't.
+        // Can't walk to you: bridge the gap or pillar up (see Builder).
+        if (Builder.bridgeOrPillar(this, sw, t, dist)) return;
+        Builder.stopCrouching(this);
         // Team play: take turns, flank, hold a ring, walk round shields (see Tactics).
         Vec3d tac = Tactics.moveTo(this, sw, t, dist);
         if (tac != null) {

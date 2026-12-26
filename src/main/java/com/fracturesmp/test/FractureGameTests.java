@@ -141,6 +141,68 @@ public class FractureGameTests {
         });
     }
 
+    /** A fighter you dive at with a mace slaps a block over its head. */
+    @GameTest(maxTicks = 200, environment = "fracture:bots")
+    public void botRoofsMace(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos o = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        for (int cx = (o.getX() >> 4) - 1; cx <= (o.getX() >> 4) + 1; cx++)
+            for (int cz = (o.getZ() >> 4) - 1; cz <= (o.getZ() >> 4) + 1; cz++) w.setChunkForced(cx, cz, true);
+        for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) {
+            ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+            for (int y = 1; y <= 14; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
+        }
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity bot = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        bot.setup("talon", "champion", "sword", true, false, 3, 6, null, state);
+        bot.blocks = 32;
+        FighterEntity diver = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 9, 0));
+        diver.setup("draxis", "grunt", "sword", false, false, 0, 1, null, state);
+        diver.setAiDisabled(true);
+        diver.setInvulnerable(true);
+        diver.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.MACE));
+        bot.setTarget(diver);
+        BlockPos head = ctx.getAbsolutePos(new BlockPos(0, 3, 0));
+        ctx.waitAndRun(30, () -> {
+            boolean roof = false;
+            for (int y = 2; y <= 4; y++) for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
+                if (w.getBlockState(ctx.getAbsolutePos(new BlockPos(x, y, z))).isOf(Blocks.COBBLESTONE)) roof = true;
+            ctx.assertTrue(roof, "no roof over the fighter's head when a mace came down (blocks left " + bot.blocks + ")");
+            ctx.complete();
+        });
+    }
+
+    /** A fighter that can't walk to you bridges the gap. */
+    @GameTest(maxTicks = 200, environment = "fracture:bots")
+    public void botBridgesGap(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        BlockPos o = ctx.getAbsolutePos(BlockPos.ORIGIN);
+        for (int cx = (o.getX() >> 4) - 1; cx <= (o.getX() >> 4) + 1; cx++)
+            for (int cz = (o.getZ() >> 4) - 1; cz <= (o.getZ() >> 4) + 1; cz++) w.setChunkForced(cx, cz, true);
+        for (int x = -8; x <= 8; x++) for (int z = -2; z <= 2; z++) {
+            for (int y = 0; y <= 8; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
+            if (Math.abs(x) >= 3) ctx.setBlockState(new BlockPos(x, 5, z), Blocks.STONE); // two ledges, a 5-wide gap, a long drop
+        }
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity bot = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(-5, 6, 0));
+        bot.setup("talon", "champion", "sword", true, false, 3, 6, null, state);
+        bot.blocks = 32;
+        bot.pearls = 0;
+        bot.canPearl = false;
+        FighterEntity target = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(5, 6, 0));
+        target.setup("draxis", "grunt", "sword", false, false, 0, 1, null, state);
+        target.setAiDisabled(true);
+        target.setInvulnerable(true);
+        bot.setTarget(target);
+        ctx.waitAndRun(160, () -> {
+            int bridged = 0;
+            for (int x = -2; x <= 2; x++) for (int z = -1; z <= 1; z++)
+                if (w.getBlockState(ctx.getAbsolutePos(new BlockPos(x, 5, z))).isOf(Blocks.COBBLESTONE)) bridged++;
+            ctx.assertTrue(bridged >= 2, "the fighter did not bridge the gap (" + bridged + " blocks placed, " + bot.blocks + " left)");
+            ctx.complete();
+        });
+    }
+
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
     @GameTest(maxTicks = 200, environment = "fracture:bots")
     public void botEatsGapple(TestContext ctx) {
