@@ -145,6 +145,12 @@ final class Builder {
         return true;
     }
 
+    /** Its path to you stops short (a gap, a wall): no point charging, build or go round instead. */
+    static boolean blocked(FighterEntity f) {
+        Path path = f.getNavigation().getCurrentPath();
+        return path != null && !path.reachesTarget();
+    }
+
     /** Stand up again once there's nothing to bridge. */
     static void stopCrouching(FighterEntity f) {
         Cds c = cds(f);

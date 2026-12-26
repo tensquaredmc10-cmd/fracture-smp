@@ -591,7 +591,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
 
         // Ranged and utility options.
         if (canSpear && !spear.isEmpty() && isOnGround() && dist > 6 && dist < 16 && chargeCd <= 0 && !diving
-                && drinking <= 0 && canSee(t) && Math.abs(t.getY() - getY()) < 2.5 && Tactics.mayCommit(this, sw, t)) {
+                && drinking <= 0 && canSee(t) && Math.abs(t.getY() - getY()) < 2.5 && Tactics.mayCommit(this, sw, t) && !Builder.blocked(this)) {
             startCharge(sw, t);
             return;
         }
