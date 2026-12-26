@@ -370,7 +370,7 @@ public final class BotLife {
         // ---- heal & retreat
         boolean totemSafe = f.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING);
         boolean canHeal = f.gapples > 0 || f.healPotions > 0 || f.food > 0;
-        if (st.retreat <= 0 && st.retreatCd <= 0 && f.rank >= 3 && f.getHealth() < 8 && !totemSafe && canHeal) st.retreat = 220;
+        if (st.retreat <= 0 && st.retreatCd <= 0 && f.rank >= 3 && f.getHealth() < 8 && !totemSafe && canHeal) { st.retreat = 220; Builder.coverWall(f, sw, t); } // wall up and run
         if (st.retreat > 0) {
             st.retreat--;
             if (f.getHealth() >= 16 || st.retreat == 0 || !canHeal || (t.getHealth() <= 6F && f.getHealth() >= 10F)) { // healed, or you're weak: back in
