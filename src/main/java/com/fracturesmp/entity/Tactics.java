@@ -83,6 +83,12 @@ final class Tactics {
         for (int i = 0; i < group.size(); i++) p.slots.put(group.get(i).getUuid(), new Slot(attack, start + step * i));
     }
 
+    /** Big committing moves (mace dive, spear charge, pearl in) are for whoever's turn it is, not the ones waiting. */
+    static boolean mayCommit(FighterEntity f, ServerWorld sw, LivingEntity t) {
+        Slot s = plan(sw, t).slots.get(f.getUuid());
+        return s == null || s.attack();
+    }
+
     /**
      * Where this fighter should go instead of straight at you, or null to fight normally (it's an attacker in position,
      * or you came to it).
