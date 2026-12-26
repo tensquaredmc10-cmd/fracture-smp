@@ -113,6 +113,9 @@ public class FractureGameTests {
         target.setup("talon", "grunt", "sword", false, false, 0, 1, null, state);
         target.setAiDisabled(true);
         target.setInvulnerable(true);
+        // keep it at full health, so the squad doesn't (rightly) gang up on a weak target
+        target.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.RESISTANCE, 20 * 60, 4));
+        target.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.REGENERATION, 20 * 60, 4));
         java.util.List<FighterEntity> squad = new java.util.ArrayList<>();
         for (int i = 0; i < 6; i++) {
             FighterEntity f = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(i % 2 == 0 ? -8 : 8, 1, -6 + i * 2));
@@ -127,6 +130,7 @@ public class FractureGameTests {
         for (int k = 0; k < 6; k++) {
             ctx.waitAndRun(140 + k * 15, () -> {
                 int close = 0;
+                if (target.getHealth() <= 7F) return; // weak target: more may commit, by design
                 for (FighterEntity f : squad) if (f.isAlive() && f.squaredDistanceTo(target) < 3.5 * 3.5) close++;
                 worst[0] = Math.max(worst[0], close);
             });
