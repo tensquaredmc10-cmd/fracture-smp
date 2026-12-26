@@ -655,6 +655,24 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         boolean jabbing = isSpear(getMainHandStack());
         double holdAt = jabbing ? 3.9 : 2.8;
         // HT1 reads cooldowns perfectly: never inside your reach while your swing is charged and theirs isn't.
+        // Team play: take turns, flank, hold a ring, walk round shields (see Tactics).
+        Vec3d tac = Tactics.moveTo(this, sw, t, dist);
+        if (tac != null) {
+            double dx = tac.x - getX(), dz = tac.z - getZ(), dd = dx * dx + dz * dz;
+            if (dd > 2.25) {
+                setSprinting(dd > 25);
+                getNavigation().startMovingTo(tac.x, tac.y, tac.z, dd > 25 ? 1.0 + 0.04 * sk : 0.85);
+            } else {
+                getNavigation().stop();
+                if (--strafeSwitch <= 0) {
+                    strafeSwitch = 30 + random.nextInt(40);
+                    strafeDir = random.nextBoolean() ? 1 : -1;
+                }
+                getMoveControl().strafeTo(0F, 0.22F * strafeDir);
+            }
+            getLookControl().lookAt(t, 30f, 30f);
+            if (!inReach(t)) return;
+        }
         boolean spacing = !jabbing && rank >= 5 && attackCooldown > 3 && targetReady && dist < (rank >= 10 ? 4.3 : 3.6) && burstTicks <= 0;
         if (spacing) {
             getNavigation().stop();
