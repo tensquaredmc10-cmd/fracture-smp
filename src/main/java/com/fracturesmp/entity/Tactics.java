@@ -110,7 +110,7 @@ final class Tactics {
             if (f.rank >= 3 && dist > 4.5 && dist < 18) return tp.add(Math.cos(s.angle()) * 2.0, 0, Math.sin(s.angle()) * 2.0);
             return null;
         }
-        if (dist < 3.2) return null; // you walked into it: fight
+        // waiting its turn: it keeps to the ring (it still swings back if you come into its reach)
         long now = sw.getTime();
         Long at = SPOT_TIME.get(f.getUuid());
         Vec3d spot = SPOTS.get(f.getUuid());
