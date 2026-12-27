@@ -67,6 +67,8 @@ public class RailgunItem extends Item {
         Vec3d start = p.getEyePos();
         Vec3d dir = p.getRotationVec(1f);
         Vec3d hit = null;
+        java.util.Set<Entity> pierced = new java.util.HashSet<>();
+        Vec3d lastBody = null;
         for (double d = 1.0; d <= 120.0; d += 0.5) {
             Vec3d pt = start.add(dir.multiply(d));
             BlockPos bp = BlockPos.ofFloored(pt);
@@ -75,23 +77,30 @@ public class RailgunItem extends Item {
                 break;
             }
             List<Entity> es = sw.getOtherEntities(p, new Box(pt.subtract(0.45, 0.45, 0.45), pt.add(0.45, 0.45, 0.45)),
-                    e -> e instanceof LivingEntity && e.isAlive());
+                    e -> e instanceof LivingEntity && e.isAlive() && !pierced.contains(e));
             if (!es.isEmpty()) {
-                es.get(0).damage(sw.getDamageSources().playerAttack(p), 14.0F);
-                hit = pt;
-                break;
+                // the slug goes straight through armour (and up to 3 bodies in a line)
+                Entity e = es.get(0);
+                pierced.add(e);
+                lastBody = pt;
+                e.damage(sw.getDamageSources().sonicBoom(p), 22.0F);
+                sw.spawnParticles(ParticleTypes.SONIC_BOOM, pt.x, pt.y, pt.z, 1, 0, 0, 0, 0);
+                if (pierced.size() >= 3) {
+                    hit = pt;
+                    break;
+                }
             }
             if (((int) (d * 2)) % 3 == 0) sw.spawnParticles(ParticleTypes.ELECTRIC_SPARK, pt.x, pt.y, pt.z, 2, 0.02, 0.02, 0.02, 0);
         }
-        if (hit == null) hit = start.add(dir.multiply(120));
+        if (hit == null) hit = lastBody != null ? lastBody : start.add(dir.multiply(120)); // blows up on the last body it went through
         sw.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, SoundCategory.PLAYERS, 3f, 0.5f);
-        sw.createExplosion(p, hit.x, hit.y, hit.z, 3.0F, World.ExplosionSourceType.TNT);
+        sw.createExplosion(p, hit.x, hit.y, hit.z, 4.0F, World.ExplosionSourceType.TNT);
     }
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
         tooltip.add(Text.literal("Hold to aim through the scope; release once charged (1.5 s) to fire").formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("Range 120 blocks").formatted(Formatting.GRAY));
+        tooltip.add(Text.literal("Range 120 blocks. 11 hearts through armour, pierces up to 3 targets").formatted(Formatting.GRAY));
         tooltip.add(Text.literal("Costs 4 TNT. 20 s reload.").formatted(Formatting.DARK_GRAY));
     }
 }
