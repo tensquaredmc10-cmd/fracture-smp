@@ -192,6 +192,55 @@
    "place": "burning_town"
   },
   {
+   "type": "build",
+   "structure": "arena",
+   "name": "m17_refuge",
+   "at": [
+    -90,
+    0,
+    -250
+   ],
+   "size": 10,
+   "style": "spawn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The last family in the burning town is trapped behind the smoke. There's a refuge to the north."
+   ]
+  },
+  {
+   "type": "escort",
+   "id": "s17_town",
+   "char": "rescue_civ",
+   "to_place": "m17_refuge",
+   "hint": "Lead the survivor out of the fire to the refuge to the north.",
+   "ambush": [
+    {
+     "char": "ashborn",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 2
+    },
+    {
+     "char": "ashborn",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 1
+    }
+   ],
+   "ambush_text": "Ashborn come out of the smoke, torches lit.",
+   "success": "The survivor makes it to the refuge, coughing but alive.",
+   "lost": "The smoke takes them.",
+   "pass": [
+    "renown:+8",
+    "flag:town_saved"
+   ],
+   "fail": [
+    "renown:-8"
+   ]
+  },
+  {
    "type": "title",
    "text": "",
    "sub": "Ashfall 17.1: The Cinder Road",
@@ -340,6 +389,41 @@
    "place": "ashfall_2"
   },
   {
+   "type": "puzzle",
+   "id": "s17_kiln",
+   "place": "ashfall_2",
+   "offset": [
+    0,
+    0,
+    6
+   ],
+   "symbols": [
+    "Ash",
+    "Magma",
+    "Coal",
+    "Blaze"
+   ],
+   "order": [
+    "Coal",
+    "Blaze",
+    "Magma",
+    "Ash"
+   ],
+   "mistakes": 3,
+   "clue": [
+    "Scratched into the kiln wall, an Ashborn prayer:",
+    "\"Coal feeds the blaze. The blaze melts the stone to magma. The magma cools to ash, and the ash feeds the sky.\""
+   ],
+   "hint": "Close the kiln's vents in the order of the prayer",
+   "success": "The kiln groans and goes cold. Far away, the sky stops raining fire.",
+   "alarm": "The vents roar open. The sky burns brighter.",
+   "pass": [
+    "flag:kiln_shut",
+    "renown:+3"
+   ],
+   "fail": []
+  },
+  {
    "type": "title",
    "text": "",
    "sub": "Ashfall 17.3: The Pyre Captain",
@@ -420,6 +504,60 @@
    "place": "ashfall_3"
   },
   {
+   "type": "build",
+   "structure": "arena",
+   "name": "m17_village",
+   "at": [
+    120,
+    0,
+    -40
+   ],
+   "size": 10,
+   "style": "spawn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:An Ashborn runner breaks away with a lit torch, heading for the next village."
+   ]
+  },
+  {
+   "type": "chase",
+   "id": "s17_torch",
+   "char": "ashborn",
+   "place": "m17_village",
+   "route": [
+    [
+     -70,
+     20
+    ],
+    [
+     -45,
+     10
+    ],
+    [
+     -20,
+     4
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "seconds": 90,
+   "pearls": 1,
+   "hint": "Catch the torch-runner before he reaches the village!",
+   "success": "You knock the torch into the dirt. The village never knows how close it came.",
+   "escaped": "Behind you, the village goes up in flames.",
+   "pass": [
+    "renown:+5"
+   ],
+   "fail": [
+    "renown:-5",
+    "flag:village_burned"
+   ]
+  },
+  {
    "type": "title",
    "text": "",
    "sub": "Chapter 17.3: The Caldera",
@@ -449,7 +587,15 @@
    "do": [
     "meteors:caldera:8",
     "quake:80"
-   ]
+   ],
+   "if": "!flag:kiln_shut"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The caldera is quiet. With the kiln cold, no fire falls here."
+   ],
+   "if": "flag:kiln_shut"
   },
   {
    "type": "cutscene",
@@ -569,6 +715,32 @@
     0,
     9
    ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Interlude: Ashes",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Rain, finally. The burned hills hiss and steam."
+   ]
+  },
+  {
+   "type": "chat",
+   "speaker": "rescue_civ",
+   "text": "My daughter asked who carried her out of the fire. I said a ghost. She wants to meet the ghost.",
+   "if": "flag:town_saved"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Somewhere to the north, a village is just a black ring in the grass."
+   ],
+   "if": "flag:village_burned"
   }
- ]
+ ],
+ "_s2_missions_v1": true
 }

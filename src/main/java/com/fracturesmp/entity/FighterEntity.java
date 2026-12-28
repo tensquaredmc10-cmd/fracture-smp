@@ -66,6 +66,10 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     public String kit = "sword";
     public boolean hostile = true;
     public boolean passive = false;
+    /** Driven by a story mission (patrol, escort, chase): no AI of its own. */
+    public boolean scripted = false;
+    /** A scripted passive character was hit by a player (a guard who notices, a runner who's caught). */
+    public boolean alerted = false;
     public boolean yields = false;
     public boolean surrendered = false;
     /** -1 = a normal fighter; >= 0 = only here to talk, leaves after a minute of silence. */
@@ -324,6 +328,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     @Override
     public boolean damage(ServerWorld world, DamageSource source, float amount) {
         boolean forced = source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY);
+        if (passive && scripted && source.getAttacker() instanceof PlayerEntity) alerted = true;
         if (passive && !forced) return false;
         if (surrendered && !forced) return false;
         if (!getEntityWorld().isClient()) Humanity.onHurt(this, source, amount);
@@ -483,6 +488,7 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
         BotLife.everyTick(this, sw);
         Humanity.crouchTick(this);
 
+        if (scripted && !surrendered) return; // a mission moves it
         if (passive || surrendered) {
             if (ambientIdle >= 0 && ++ambientIdle > 1200) {
                 sw.spawnParticles(net.minecraft.particle.ParticleTypes.POOF, getX(), getY() + 1, getZ(), 12, 0.3, 0.5, 0.3, 0.02);

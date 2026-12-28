@@ -219,6 +219,42 @@
    ]
   },
   {
+   "type": "do",
+   "do": [
+    "msg:The Remnant marches behind you. One of them freezes at the edge of the broken road."
+   ]
+  },
+  {
+   "type": "escort",
+   "id": "s19_road",
+   "char": "remnant",
+   "to_place": "march_1",
+   "hint": "Get the frozen Remnant marcher across the broken road to the battlefield.",
+   "ambush": [
+    {
+     "char": "seam_warden",
+     "tier": "elite",
+     "kit": "sword",
+     "count": 2
+    },
+    {
+     "char": "seam_warden",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 1
+    }
+   ],
+   "ambush_text": "Seam wardens step out of the cracks in the air.",
+   "success": "\"I'm okay. I'm okay. Keep going.\"",
+   "lost": "The road takes another one.",
+   "pass": [
+    "flag:road_crossed"
+   ],
+   "fail": [
+    "renown:-3"
+   ]
+  },
+  {
    "type": "reach",
    "hint": "March to the battlefield: The Broken Road",
    "radius": 12,
@@ -411,6 +447,54 @@
    "choices": []
   },
   {
+   "type": "do",
+   "do": [
+    "msg:You stand on the spire and think about everyone who got you here."
+   ]
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The family from the sweep, safe in a cellar that will be gone tomorrow."
+   ],
+   "if": "flag:family_saved"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Hollis, who stopped arresting people for a book."
+   ],
+   "if": "flag:hollis_talked"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Brine, who still owes you a ship."
+   ],
+   "if": "flag:brine_saved"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:A town that didn't burn."
+   ],
+   "if": "flag:town_saved"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:A village that did."
+   ],
+   "if": "flag:village_burned"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Old Tomas and his bees."
+   ],
+   "if": "alive:old_tomas"
+  },
+  {
    "type": "secret",
    "name": "Seam Relic",
    "structure": "ruin",
@@ -450,5 +534,6 @@
    "height": 8,
    "place": "forge_rift"
   }
- ]
+ ],
+ "_s2_missions_v1": true
 }

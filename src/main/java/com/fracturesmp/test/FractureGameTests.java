@@ -238,6 +238,79 @@ public class FractureGameTests {
         ctx.complete();
     }
 
+    /** Every story step is a known type, every character it names exists, and every jump goes to a real label. */
+    @GameTest
+    public void storyScriptsValid(TestContext ctx) {
+        java.util.Set<String> types = java.util.Set.of("title", "chat", "wait", "cutscene", "godfight", "label", "build", "secret", "npc", "do",
+                "goto", "if", "ending", "dialogue", "ending_select", "revive", "fight", "battle", "collect", "reach", "rescue", "destroy", "clues",
+                "gear", "await_build", "stealth", "escort", "puzzle", "defend", "chase");
+        java.util.Set<String> voices = java.util.Set.of("narrator", "you", "unknown", "system", "voice", "server", "");
+        StringBuilder bad = new StringBuilder();
+        for (int arc = 1; arc <= StoryData.arcCount(); arc++) {
+            com.google.gson.JsonArray steps = StoryData.steps(arc);
+            for (int i = 0; i < steps.size(); i++) {
+                com.google.gson.JsonObject st = steps.get(i).getAsJsonObject();
+                String type = st.has("type") ? st.get("type").getAsString() : "do";
+                if (!types.contains(type)) bad.append(" arc").append(arc).append("#").append(i).append(" type ").append(type);
+                checkNames(st, arc, i, voices, bad);
+                for (String key : new String[]{"pass_goto", "fail_goto"}) jumps(st, key, arc, i, bad);
+                if (st.has("choices")) for (var c : st.getAsJsonArray("choices")) for (String key : new String[]{"goto", "pass_goto", "fail_goto"}) jumps(c.getAsJsonObject(), key, arc, i, bad);
+            }
+        }
+        ctx.assertTrue(bad.length() == 0, "story script problems:" + bad);
+        ctx.complete();
+    }
+
+    private static void jumps(com.google.gson.JsonObject o, String key, int arc, int i, StringBuilder bad) {
+        if (o.has(key) && StoryData.label(arc, o.get(key).getAsString()) >= Integer.MAX_VALUE / 2)
+            bad.append(" arc").append(arc).append("#").append(i).append(" missing label ").append(o.get(key).getAsString());
+    }
+
+    private static void checkNames(com.google.gson.JsonElement e, int arc, int i, java.util.Set<String> voices, StringBuilder bad) {
+        if (e.isJsonArray()) for (var x : e.getAsJsonArray()) checkNames(x, arc, i, voices, bad);
+        if (!e.isJsonObject()) return;
+        for (var en : e.getAsJsonObject().entrySet()) {
+            if ((en.getKey().equals("char") || en.getKey().equals("speaker")) && en.getValue().isJsonPrimitive()) {
+                String who = en.getValue().getAsString();
+                if (!voices.contains(who) && StoryData.character(who) == null) bad.append(" arc").append(arc).append("#").append(i).append(" unknown character ").append(who);
+            } else checkNames(en.getValue(), arc, i, voices, bad);
+        }
+    }
+
+    /** A lever puzzle opens when the levers go in the clue's order, and resets on a wrong lever. */
+    @GameTest(maxTicks = 200, environment = "fracture:missions")
+    public void leverPuzzleWorks(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) {
+            ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+            for (int y = 1; y <= 4; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
+        }
+        StoryState s = new StoryState();
+        BlockPos c = ctx.getAbsolutePos(new BlockPos(0, 1, 0));
+        s.places.put("ptest", c);
+        FakePlayer hero = FakePlayer.get(w);
+        com.google.gson.JsonObject step = com.google.gson.JsonParser.parseString(
+                "{\"type\":\"puzzle\",\"id\":\"ptest\",\"place\":\"ptest\",\"symbols\":[\"A\",\"B\",\"C\"],\"order\":[\"C\",\"A\",\"B\"],\"mistakes\":3}").getAsJsonObject();
+        com.fracturesmp.story.Missions.enter(w.getServer(), w, s, hero, step, "puzzle");
+        BlockPos[] lever = new BlockPos[3];
+        for (int i = 0; i < 3; i++) lever[i] = c.add(i * 2 - 2, 1, -1).south();
+        java.util.function.IntConsumer pull = i -> {
+            var st = w.getBlockState(lever[i]);
+            ctx.assertTrue(st.isOf(Blocks.LEVER), "no lever at " + lever[i]);
+            w.setBlockState(lever[i], st.with(net.minecraft.block.LeverBlock.POWERED, true));
+        };
+        Integer r;
+        pull.accept(0); // wrong first lever: resets
+        r = com.fracturesmp.story.Missions.update(w.getServer(), w, s, hero, step, "puzzle");
+        ctx.assertTrue(r == null && !w.getBlockState(lever[0]).get(net.minecraft.block.LeverBlock.POWERED), "a wrong lever didn't reset the puzzle");
+        for (int i : new int[]{2, 0, 1}) {
+            pull.accept(i);
+            r = com.fracturesmp.story.Missions.update(w.getServer(), w, s, hero, step, "puzzle");
+        }
+        ctx.assertTrue(r != null && s.flags.contains("ptest_ok"), "the puzzle didn't open with the right order");
+        ctx.complete();
+    }
+
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
     @GameTest(maxTicks = 200, environment = "fracture:bots")
     public void botEatsGapple(TestContext ctx) {

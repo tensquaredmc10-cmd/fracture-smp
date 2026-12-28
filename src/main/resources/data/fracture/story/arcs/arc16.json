@@ -153,6 +153,88 @@
    ]
   },
   {
+   "type": "stealth",
+   "id": "s16_board",
+   "place": "raider_ship",
+   "hint": "Sneak across the deck to the captain's cabin (the white sparks). Lightning lights you up, so move between flashes.",
+   "goal": [
+    4,
+    0,
+    0
+   ],
+   "radius": 2,
+   "sight": 11,
+   "guards": [
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "at": [
+      -3,
+      0,
+      -2
+     ],
+     "route": [
+      [
+       -4,
+       -2
+      ],
+      [
+       3,
+       -2
+      ]
+     ]
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "at": [
+      2,
+      0,
+      2
+     ],
+     "route": [
+      [
+       3,
+       2
+      ],
+      [
+       -4,
+       2
+      ]
+     ]
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "route": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "spotted": "\"Boarders! All hands!\"",
+   "success": "The captain's cabin is empty. On the table: a trident and a map of the drowned vault.",
+   "pass": [
+    "give:minecraft:trident*1",
+    "renown:+3"
+   ],
+   "fail": []
+  },
+  {
    "type": "fight",
    "enemies": [
     {
@@ -173,7 +255,8 @@
    "allies": [],
    "hint": "Storm raiders. Watch the tridents.",
    "win": [],
-   "place": "raider_ship"
+   "place": "raider_ship",
+   "if": "!flag:s16_board_ok && !flag:s16_board_failed"
   },
   {
    "type": "title",
@@ -299,6 +382,44 @@
    "place": "tide_1"
   },
   {
+   "type": "chat",
+   "speaker": "brine",
+   "text": "My sloop's holed and I'm cut off on the breakwater! Get me to the docks before they finish the job!",
+   "if": "alive:brine"
+  },
+  {
+   "type": "escort",
+   "id": "s16_brine",
+   "char": "brine",
+   "to_place": "tide_dock",
+   "if": "alive:brine",
+   "hint": "Get Captain Brine back to the Tide Courts' docks alive.",
+   "ambush": [
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "count": 2
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 2
+    }
+   ],
+   "ambush_text": "Raiders climbing out of the surf. They want Brine!",
+   "success": "Brine stumbles onto the dock, laughing. \"Owe you a ship.\"",
+   "lost": "Brine goes under with his sloop.",
+   "pass": [
+    "trust:brine:+15",
+    "flag:brine_saved"
+   ],
+   "fail": [
+    "renown:-5"
+   ]
+  },
+  {
    "type": "title",
    "text": "",
    "sub": "Tide 16.2: Boarding Party",
@@ -365,6 +486,56 @@
    "perWave": 3,
    "ring": 20,
    "place": "tide_2"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The harbor master says the storm fleet will hit the docks first. You have a minute to build."
+   ]
+  },
+  {
+   "type": "defend",
+   "id": "s16_harbor",
+   "place": "tide_dock",
+   "char": "dockhand_rui",
+   "core": [
+    0,
+    0,
+    0
+   ],
+   "prep": 50,
+   "seconds": 100,
+   "every": 20,
+   "give": [
+    "minecraft:cobblestone*64",
+    "minecraft:oak_planks*64",
+    "minecraft:cobweb*8"
+   ],
+   "waves": [
+    {
+     "char": "tide_sailor",
+     "tier": "elite",
+     "kit": "trident",
+     "count": 2
+    },
+    {
+     "char": "tide_sailor",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 1
+    }
+   ],
+   "hint": "Wall in the harbor master (the glowing dockhand), then keep him alive for 100 seconds.",
+   "start": "Sails out of the rain. Here they come!",
+   "success": "The raiders pull back into the storm. The docks are still standing.",
+   "lost": "The harbor master falls. The docks burn behind you.",
+   "pass": [
+    "flag:harbor_held",
+    "renown:+5"
+   ],
+   "fail": [
+    "renown:-5"
+   ]
   },
   {
    "type": "title",
@@ -520,6 +691,20 @@
      ]
     },
     {
+     "text": "[Renown 35] \"Your sea told you I'd come. Did it tell you we win together?\"",
+     "check": "renown>=35",
+     "pass": [
+      "flag:neris_ally",
+      "trust:neris:+25",
+      "renown:+5"
+     ],
+     "fail": [
+      "flag:neris_enemy"
+     ],
+     "pass_text": "Neris smiles for the first time. \"It did.\"",
+     "fail_text": "Neris draws her blade. \"The sea doesn't take orders from landwalkers.\""
+    },
+    {
      "text": "Your fleet is next.",
      "do": [
       "flag:neris_enemy"
@@ -562,6 +747,47 @@
    "do": [
     "msg:To the east, the sky is orange. The Ashborn are moving."
    ]
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Interlude: Low Tide",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:The storm passes. The harbor smells of salt and smoke. Somebody is playing a fiddle badly."
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "brine",
+   "lines": [
+    "When I was a boy I thought the sea was the edge of the world.",
+    "Now I know the world has an edge, and it's worse than the sea. Drink?"
+   ],
+   "choices": [
+    {
+     "text": "One drink.",
+     "do": [
+      "trust:brine:+5"
+     ]
+    },
+    {
+     "text": "No time.",
+     "do": []
+    }
+   ],
+   "if": "flag:brine_saved && alive:brine"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Brine's mooring is empty. The fiddler plays something slow for him."
+   ],
+   "if": "flag:s16_brine_failed"
   }
- ]
+ ],
+ "_s2_missions_v1": true
 }

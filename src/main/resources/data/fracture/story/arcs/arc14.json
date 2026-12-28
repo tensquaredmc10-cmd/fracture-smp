@@ -294,6 +294,114 @@
    ]
   },
   {
+   "type": "build",
+   "structure": "arena",
+   "name": "m14_streets",
+   "at": [
+    -60,
+    0,
+    40
+   ],
+   "size": 22,
+   "style": "law"
+  },
+  {
+   "type": "reach",
+   "hint": "Slip into the streets the enforcers are sweeping (south-west of the landing)",
+   "radius": 6,
+   "height": 8,
+   "place": "m14_streets",
+   "offset": [
+    0,
+    0,
+    -9
+   ]
+  },
+  {
+   "type": "stealth",
+   "id": "s14_sweep",
+   "place": "m14_streets",
+   "hint": "Cross the street to the Remnant's back door (the white sparks) without the enforcers seeing you. Crouch, stay behind them, keep to the dark.",
+   "goal": [
+    0,
+    0,
+    9
+   ],
+   "radius": 2,
+   "sight": 13,
+   "guards": [
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "at": [
+      -6,
+      0,
+      -3
+     ],
+     "route": [
+      [
+       -7,
+       -3
+      ],
+      [
+       7,
+       -3
+      ]
+     ]
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "at": [
+      6,
+      0,
+      2
+     ],
+     "route": [
+      [
+       7,
+       2
+      ],
+      [
+       -7,
+       2
+      ]
+     ]
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "at": [
+      0,
+      0,
+      6
+     ],
+     "route": [
+      [
+       -4,
+       6
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    }
+   ],
+   "spotted": "\"Unregistered! Get them!\"",
+   "success": "You slip through the back door. Nobody saw a thing.",
+   "pass": [
+    "renown:+3",
+    "msg:The Remnant hears that someone walked through the sweep like a ghost."
+   ],
+   "fail": [
+    "fear:+3"
+   ]
+  },
+  {
    "type": "fight",
    "enemies": [
     {
@@ -314,7 +422,8 @@
    "allies": [],
    "hint": "Ledger enforcers. They ask questions after.",
    "win": [],
-   "at": "hero"
+   "at": "hero",
+   "if": "!flag:s14_sweep_ok && !flag:s14_sweep_failed"
   },
   {
    "type": "title",
@@ -393,7 +502,23 @@
     "Unregistered. Or registered under a lie. Either way, you're coming with me.",
     "Funny. I feel like I've arrested you before."
    ],
-   "choices": []
+   "choices": [
+    {
+     "text": "[Renown 25] \"Look around, Captain. Nobody here wants this.\"",
+     "check": "renown>=25",
+     "pass": [
+      "flag:hollis_talked",
+      "trust:hollis:+15",
+      "renown:+5"
+     ],
+     "pass_text": "Hollis looks at his guards. One by one, they lower their weapons.",
+     "fail_text": "Hollis laughs. \"Nice speech. Take them.\""
+    },
+    {
+     "text": "Draw your sword.",
+     "do": []
+    }
+   ]
   },
   {
    "type": "fight",
@@ -416,7 +541,8 @@
    "allies": [],
    "hint": "Hollis yields when he's beaten.",
    "win": [],
-   "place": "checkpoint"
+   "place": "checkpoint",
+   "if": "!flag:hollis_talked"
   },
   {
    "type": "dialogue",
@@ -440,7 +566,30 @@
       "fear:+10"
      ]
     }
-   ]
+   ],
+   "if": "!flag:hollis_talked"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "hollis",
+   "lines": [
+    "I've arrested you before. I'm sure of it. Five resets, maybe six.",
+    "I'm done dragging people out of their homes for a book. Go. I didn't see you."
+   ],
+   "choices": [
+    {
+     "text": "Come with us, then.",
+     "do": [
+      "flag:hollis_ally",
+      "trust:hollis:+10"
+     ]
+    },
+    {
+     "text": "Stay out of my way.",
+     "do": []
+    }
+   ],
+   "if": "flag:hollis_talked"
   },
   {
    "type": "title",
@@ -520,6 +669,47 @@
    "perWave": 3,
    "ring": 20,
    "place": "sweep_1"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "old_tomas",
+   "lines": [
+    "A family hid in a cellar through the whole sweep. The enforcers will be back for them.",
+    "Walk them to our cellar. Stay close. They can't fight."
+   ],
+   "choices": [],
+   "if": "alive:old_tomas"
+  },
+  {
+   "type": "escort",
+   "id": "s14_family",
+   "char": "citizen_b",
+   "to_place": "remnant_cellar",
+   "hint": "Lead the family to the Remnant's cellar (south-west). Stay close, they follow you.",
+   "ambush": [
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 1
+    }
+   ],
+   "ambush_text": "Enforcers! They're going for the family!",
+   "success": "The cellar door shuts behind them. They're safe.",
+   "lost": "The family didn't make it.",
+   "pass": [
+    "renown:+5",
+    "flag:family_saved"
+   ],
+   "fail": [
+    "renown:-5"
+   ]
   },
   {
    "type": "title",
@@ -611,6 +801,55 @@
     "Then that's where I'm going."
    ],
    "choices": []
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Interlude: The Cellar",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Night in the Remnant's cellar. Somebody lights a candle. Nobody talks about the sweep."
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "old_tomas",
+   "lines": [
+    "When I was young, before the first reset, I kept bees. I don't remember my wife's face.",
+    "But I remember the bees. Isn't that a stupid thing to keep?"
+   ],
+   "choices": [
+    {
+     "text": "It's not stupid. It's yours.",
+     "do": [
+      "trust:old_tomas:+5"
+     ]
+    },
+    {
+     "text": "What do you remember about the resets?",
+     "do": [
+      "trust:old_tomas:+2"
+     ]
+    }
+   ],
+   "if": "alive:old_tomas"
+  },
+  {
+   "type": "chat",
+   "speaker": "citizen_b",
+   "text": "You walked us through the sweep. My kids will remember your face, even if nobody else does.",
+   "if": "flag:family_saved"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:One bunk in the cellar stays empty. The family from the sweep never came."
+   ],
+   "if": "flag:s14_family_failed"
   }
- ]
+ ],
+ "_s2_missions_v1": true
 }

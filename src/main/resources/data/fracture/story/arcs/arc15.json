@@ -175,6 +175,38 @@
    "place": "archive"
   },
   {
+   "type": "puzzle",
+   "id": "s15_archive",
+   "place": "archive",
+   "symbols": [
+    "Ink",
+    "Seam",
+    "Ash",
+    "Tide"
+   ],
+   "order": [
+    "Ash",
+    "Tide",
+    "Ink",
+    "Seam"
+   ],
+   "mistakes": 3,
+   "clue": [
+    "A clerk's note is pinned by the levers:",
+    "\"Open it the way the world ended. First the fire that burned spawn. Then the sea that drowned the fleet.",
+    "Then the ink that wrote us down. Last, the tear that never closes.\""
+   ],
+   "hint": "Pull the four levers in the order from the clerk's note",
+   "success": "The shelves slide apart without a sound. No guards come.",
+   "alarm": "Wrong again. Bells ring somewhere above you.",
+   "pass": [
+    "renown:+3"
+   ],
+   "fail": [
+    "flag:archive_alarm"
+   ]
+  },
+  {
    "type": "fight",
    "enemies": [
     {
@@ -193,9 +225,10 @@
     }
    ],
    "allies": [],
-   "hint": "Archive guards.",
+   "hint": "The alarm brought the archive guards.",
    "win": [],
-   "place": "archive"
+   "place": "archive",
+   "if": "flag:s15_archive_failed"
   },
   {
    "type": "dialogue",
@@ -401,6 +434,45 @@
    ]
   },
   {
+   "type": "do",
+   "do": [
+    "msg:A clerk bolts out of the archive with your face on a wanted page. He's running for the registry."
+   ]
+  },
+  {
+   "type": "chase",
+   "id": "s15_courier",
+   "char": "citizen_c",
+   "place": "registry",
+   "route": [
+    [
+     -60,
+     -40
+    ],
+    [
+     -35,
+     -10
+    ],
+    [
+     -15,
+     5
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "seconds": 100,
+   "pearls": 1,
+   "hint": "Catch the courier before he reaches the registry (hit him or get right next to him)!",
+   "success": "You grab the courier by the collar. The wanted page goes in the fire.",
+   "escaped": "The courier slams the registry door behind him. Sallow knows you're coming.",
+   "pass": [
+    "flag:registrar_unwarned"
+   ],
+   "fail": []
+  },
+  {
    "type": "reach",
    "hint": "Confront the Registrar in the registry hall",
    "radius": 10,
@@ -478,9 +550,24 @@
      "kit": "sword_shield",
      "count": 3,
      "yield": false
+    },
+    {
+     "char": "ledger_guard",
+     "tier": "elite",
+     "kit": "crossbow",
+     "count": 2,
+     "yield": false,
+     "if": "flag:s15_courier_failed"
     }
    ],
-   "allies": [],
+   "allies": [
+    {
+     "char": "hollis",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "if": "flag:hollis_ally"
+    }
+   ],
    "hint": "Registrar Sallow throws potions and hides behind guards.",
    "win": [],
    "place": "registry"
@@ -538,6 +625,40 @@
    ],
    "choices": [],
    "if": "alive:wren"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Interlude: The Names",
+   "pause": 50
+  },
+  {
+   "type": "dialogue",
+   "speaker": "wren",
+   "lines": [
+    "I copied every crossed-out name. Four thousand, two hundred and six.",
+    "I read them out loud last night. It took until sunrise. Somebody should say them once."
+   ],
+   "choices": [
+    {
+     "text": "Read me one.",
+     "do": [
+      "trust:wren:+5"
+     ]
+    },
+    {
+     "text": "Names won't stop the reset.",
+     "do": []
+    }
+   ],
+   "if": "alive:wren"
+  },
+  {
+   "type": "chat",
+   "speaker": "wren",
+   "text": "Hollis came by. He brought bread and didn't say a word. I think that was an apology.",
+   "if": "flag:hollis_talked && alive:wren"
   }
- ]
+ ],
+ "_s2_missions_v1": true
 }

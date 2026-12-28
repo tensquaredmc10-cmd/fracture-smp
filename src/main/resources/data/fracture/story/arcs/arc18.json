@@ -110,6 +110,87 @@
    "pause": 60
   },
   {
+   "type": "stealth",
+   "id": "s18_mass",
+   "place": "cathedral",
+   "hint": "The eclipse makes it dark. Sneak past the singing choristers to the altar (the white sparks).",
+   "goal": [
+    0,
+    0,
+    -6
+   ],
+   "radius": 2,
+   "sight": 12,
+   "guards": [
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "at": [
+      -4,
+      0,
+      0
+     ],
+     "route": [
+      [
+       -5,
+       2
+      ],
+      [
+       -5,
+       -4
+      ]
+     ]
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "at": [
+      4,
+      0,
+      -2
+     ],
+     "route": [
+      [
+       5,
+       -4
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "mace",
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "route": [
+      [
+       -3,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    }
+   ],
+   "spotted": "The singing stops. Every head turns.",
+   "success": "You reach the altar in the middle of a hymn. Nobody turned around.",
+   "pass": [
+    "renown:+3"
+   ],
+   "fail": []
+  },
+  {
    "type": "fight",
    "enemies": [
     {
@@ -130,7 +211,8 @@
    "allies": [],
    "hint": "The Choir does not like questions.",
    "win": [],
-   "place": "cathedral"
+   "place": "cathedral",
+   "if": "!flag:s18_mass_ok && !flag:s18_mass_failed"
   },
   {
    "type": "dialogue",
@@ -212,6 +294,30 @@
    ]
   },
   {
+   "type": "dialogue",
+   "speaker": "vey",
+   "lines": [
+    "You walked into my mass unseen. Or you broke down my door. Either way, you're here.",
+    "Sing with us, or I'll sing over you."
+   ],
+   "choices": [
+    {
+     "text": "[Renown 45] Hum the tune back to him. You've heard it every reset.",
+     "check": "renown>=45",
+     "pass": [
+      "flag:vey_talked",
+      "trust:vey:+20"
+     ],
+     "pass_text": "Vey stops. His hands shake. \"You know it. You KNOW it.\"",
+     "fail_text": "Your voice cracks. Vey's song turns sharp."
+    },
+    {
+     "text": "Fight.",
+     "do": []
+    }
+   ]
+  },
+  {
    "type": "fight",
    "enemies": [
     {
@@ -226,13 +332,15 @@
      "tier": "elite",
      "kit": "sword_shield",
      "count": 2,
-     "yield": false
+     "yield": false,
+     "if": "!flag:s18_mass_ok"
     }
    ],
    "allies": [],
    "hint": "Vey sings while he fights. The song hurts.",
    "win": [],
-   "place": "cathedral"
+   "place": "cathedral",
+   "if": "!flag:vey_talked"
   },
   {
    "type": "dialogue",
@@ -416,6 +524,119 @@
    "place": "mass_2"
   },
   {
+   "type": "build",
+   "structure": "arena",
+   "name": "m18_camp",
+   "at": [
+    -120,
+    0,
+    60
+   ],
+   "size": 14,
+   "style": "spawn"
+  },
+  {
+   "type": "reach",
+   "hint": "The Remnant has made camp south-west of the cathedral. Get there",
+   "radius": 6,
+   "height": 8,
+   "place": "m18_camp"
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Choristers are coming down the hill for the Remnant camp. Build what you can."
+   ]
+  },
+  {
+   "type": "defend",
+   "id": "s18_camp",
+   "place": "m18_camp",
+   "char": "old_tomas",
+   "core": [
+    0,
+    0,
+    0
+   ],
+   "if": "alive:old_tomas",
+   "prep": 45,
+   "seconds": 110,
+   "every": 22,
+   "give": [
+    "minecraft:cobblestone*64",
+    "minecraft:cobblestone*64",
+    "minecraft:cobweb*8"
+   ],
+   "waves": [
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2
+    },
+    {
+     "char": "chorister",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 1
+    }
+   ],
+   "hint": "Fortify the camp, then keep Old Tomas (glowing) alive for 110 seconds.",
+   "start": "Candles on the hill. Here they come.",
+   "success": "The choristers fall back into the dark. The camp holds.",
+   "lost": "Old Tomas falls with his back to the fire.",
+   "pass": [
+    "flag:camp_held",
+    "trust:old_tomas:+10"
+   ],
+   "fail": [
+    "renown:-5"
+   ]
+  },
+  {
+   "type": "defend",
+   "id": "s18_camp",
+   "place": "m18_camp",
+   "char": "remnant",
+   "core": [
+    0,
+    0,
+    0
+   ],
+   "if": "dead:old_tomas",
+   "prep": 45,
+   "seconds": 110,
+   "every": 22,
+   "give": [
+    "minecraft:cobblestone*64",
+    "minecraft:cobblestone*64",
+    "minecraft:cobweb*8"
+   ],
+   "waves": [
+    {
+     "char": "chorister",
+     "tier": "elite",
+     "kit": "sword_shield",
+     "count": 2
+    },
+    {
+     "char": "chorister",
+     "tier": "grunt",
+     "kit": "crossbow",
+     "count": 1
+    }
+   ],
+   "hint": "Fortify the camp, then keep the Remnant's keeper (glowing) alive for 110 seconds.",
+   "success": "The choristers fall back. The camp holds.",
+   "lost": "The keeper falls.",
+   "pass": [
+    "flag:camp_held"
+   ],
+   "fail": [
+    "renown:-5"
+   ]
+  },
+  {
    "type": "title",
    "text": "",
    "sub": "Chapter 18.4: The Remnant Gathers",
@@ -440,7 +661,79 @@
      "text": "This is mine to finish alone.",
      "do": []
     }
+   ],
+   "if": "alive:old_tomas"
+  },
+  {
+   "type": "dialogue",
+   "speaker": "remnant",
+   "lines": [
+    "Tomas is gone. He'd want us to keep going. So we're coming with you."
+   ],
+   "choices": [
+    {
+     "text": "Then we go together.",
+     "do": [
+      "flag:remnant_trusted"
+     ]
+    },
+    {
+     "text": "Stay here. Live.",
+     "do": []
+    }
+   ],
+   "if": "dead:old_tomas"
+  },
+  {
+   "type": "chat",
+   "speaker": "citizen_b",
+   "text": "My family's here because of you. We're coming too.",
+   "if": "flag:family_saved"
+  },
+  {
+   "type": "chat",
+   "speaker": "brine",
+   "text": "Brought a boat. Don't ask how I carried it.",
+   "if": "flag:brine_saved && alive:brine"
+  },
+  {
+   "type": "chat",
+   "speaker": "hollis",
+   "text": "Thought you could use someone who knows how the Ledger fights.",
+   "if": "flag:hollis_ally && alive:hollis"
+  },
+  {
+   "type": "title",
+   "text": "",
+   "sub": "Interlude: The Night Before",
+   "pause": 50
+  },
+  {
+   "type": "do",
+   "do": [
+    "msg:Nobody sleeps. Someone has found an old guitar. The Remnant sits around the fire and tells each other what they remember."
+   ]
+  },
+  {
+   "type": "dialogue",
+   "speaker": "you",
+   "lines": [
+    "Tomorrow, the Seam. Then whatever is behind it.",
+    "If I'm the last unfinished name... maybe that's the point."
+   ],
+   "choices": [
+    {
+     "text": "Sit with the others until morning.",
+     "do": [
+      "renown:+2"
+     ]
+    },
+    {
+     "text": "Walk out alone and look at the stars.",
+     "do": []
+    }
    ]
   }
- ]
+ ],
+ "_s2_missions_v1": true
 }
