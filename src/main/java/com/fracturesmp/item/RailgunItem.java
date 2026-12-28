@@ -64,6 +64,9 @@ public class RailgunItem extends Item {
         return true;
     }
 
+    /** Direct-hit damage: 13 hearts, through armour and Protection. Enough to kill a full-health fighter even with gapple absorption. */
+    public static final float SLUG_DAMAGE = 26.0F;
+
     private static void fire(ServerWorld sw, PlayerEntity p) {
         Vec3d start = p.getEyePos();
         Vec3d dir = p.getRotationVec(1f);
@@ -84,7 +87,7 @@ public class RailgunItem extends Item {
                 Entity e = es.get(0);
                 pierced.add(e);
                 lastBody = pt;
-                e.damage(sw, sw.getDamageSources().sonicBoom(p), 22.0F);
+                e.damage(sw, sw.getDamageSources().sonicBoom(p), RailgunItem.SLUG_DAMAGE);
                 sw.spawnParticles(ParticleTypes.SONIC_BOOM, pt.x, pt.y, pt.z, 1, 0, 0, 0, 0);
                 if (pierced.size() >= 3) {
                     hit = pt;
