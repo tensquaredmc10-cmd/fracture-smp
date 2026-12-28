@@ -94,7 +94,38 @@ public final class Shops {
         TradeOfferList o = offers(w, arc);
         buyBack(o);
         exchange(o);
+        if (arc >= 11) netherite(o);
         return o;
+    }
+
+    /**
+     * From Arc 11 netherite is money: Marlo buys it and sells it, pays for netherite gear in ingots,
+     * and keeps a few premium goods priced in netherite.
+     */
+    private static void netherite(TradeOfferList o) {
+        // exchange
+        sellFor(o, Items.NETHERITE_INGOT, 1, Items.EMERALD, 40);
+        sellFor(o, Items.EMERALD, 60, Items.NETHERITE_INGOT, 1);
+        sellFor(o, Items.NETHERITE_INGOT, 1, Items.DIAMOND, 14);
+        sellFor(o, Items.DIAMOND, 20, Items.NETHERITE_INGOT, 1);
+        // sell your netherite
+        sellFor(o, Items.NETHERITE_SCRAP, 1, Items.EMERALD, 9);
+        sellFor(o, Items.NETHERITE_SWORD, 1, Items.NETHERITE_INGOT, 1);
+        sellFor(o, Items.NETHERITE_AXE, 1, Items.NETHERITE_INGOT, 1);
+        sellFor(o, Items.NETHERITE_PICKAXE, 1, Items.NETHERITE_INGOT, 1);
+        sellFor(o, Items.NETHERITE_HELMET, 1, Items.NETHERITE_INGOT, 1);
+        sellFor(o, Items.NETHERITE_CHESTPLATE, 1, Items.NETHERITE_INGOT, 1);
+        sellFor(o, Items.NETHERITE_LEGGINGS, 1, Items.NETHERITE_INGOT, 1);
+        sellFor(o, Items.NETHERITE_BOOTS, 1, Items.NETHERITE_INGOT, 1);
+        // premium goods, priced in netherite
+        payNetherite(o, 1, new ItemStack(Items.TOTEM_OF_UNDYING, 2));
+        payNetherite(o, 1, new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 2));
+        payNetherite(o, 1, new ItemStack(Items.WIND_CHARGE, 64));
+        payNetherite(o, 2, new ItemStack(Items.HEAVY_CORE));
+    }
+
+    private static void payNetherite(TradeOfferList o, int ingots, ItemStack sell) {
+        o.add(new TradeOffer(new TradedItem(Items.NETHERITE_INGOT, ingots), sell, 9999, 0, 0f));
     }
 
     /** Marlo buys your loot: old gear and spare drops for iron (or diamonds for diamond gear). */
