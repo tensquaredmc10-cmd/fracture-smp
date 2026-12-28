@@ -32,6 +32,11 @@ public final class ModItems {
     public static final Item CROWN_LEDGER = reg("crown_ledger", Item::new, new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON));
     public static final Item CODEX = reg("codex", CodexItem::new, new Item.Settings().maxCount(1).rarity(Rarity.RARE));
     public static final Item EMBER_KEY = reg("ember_key", Item::new, new Item.Settings().maxCount(1).rarity(Rarity.RARE).fireproof());
+    // orbital strike rods (from the Orbital Railgun Nuke mod), sold by Rook from Arc 12
+    public static final Item ARROW_SHOT = reg("arrow_shot", st -> new com.fracturesmp.item.strike.StrikeRodItem(st, com.fracturesmp.item.strike.ShotType.ARROW), new Item.Settings().maxDamage(1).rarity(Rarity.EPIC));
+    public static final Item THUNDER_SHOT = reg("thunder_shot", st -> new com.fracturesmp.item.strike.StrikeRodItem(st, com.fracturesmp.item.strike.ShotType.THUNDER), new Item.Settings().maxDamage(1).rarity(Rarity.EPIC));
+    public static final Item TNT_CART_STACK_SHOT = reg("tnt_cart_stack_shot", st -> new com.fracturesmp.item.strike.StrikeRodItem(st, com.fracturesmp.item.strike.ShotType.TNT_STACK), new Item.Settings().maxDamage(1).rarity(Rarity.EPIC));
+    public static final Item TNT_CART_NUKE_SHOT = reg("tnt_cart_nuke_shot", st -> new com.fracturesmp.item.strike.StrikeRodItem(st, com.fracturesmp.item.strike.ShotType.TNT_NUKE), new Item.Settings().maxDamage(1).rarity(Rarity.EPIC));
     public static final Item FORGE_HEART = reg("forge_heart", ForgeHeartItem::new, new Item.Settings().maxCount(1).rarity(Rarity.EPIC).fireproof()
             .component(net.minecraft.component.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true));
 

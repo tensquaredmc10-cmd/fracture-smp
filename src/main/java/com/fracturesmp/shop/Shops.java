@@ -90,7 +90,7 @@ public final class Shops {
 
     /** What this trader sells (and buys). */
     public static TradeOfferList offersFor(World w, int arc, String shop) {
-        if (ARMS.equals(shop)) return arms(w);
+        if (ARMS.equals(shop)) return arms(w, arc);
         TradeOfferList o = offers(w, arc);
         buyBack(o);
         exchange(o);
@@ -178,7 +178,7 @@ public final class Shops {
     }
 
     /** Rook the arms dealer (the Edge, late game): TNT minecarts and fireworks. Expensive on purpose. */
-    private static TradeOfferList arms(World w) {
+    private static TradeOfferList arms(World w, int arc) {
         TradeOfferList o = new TradeOfferList();
         add(o, 20, new ItemStack(Items.TNT_MINECART));
         o.add(new TradeOffer(new TradedItem(Items.EMERALD, 64), java.util.Optional.of(new TradedItem(Items.DIAMOND, 4)), new ItemStack(Items.TNT_MINECART, 4), 9999, 0, 0f));
@@ -191,6 +191,13 @@ public final class Shops {
         add(o, 28, rocket(2, 1, true));
         o.add(new TradeOffer(new TradedItem(Items.EMERALD, 48), java.util.Optional.of(new TradedItem(Items.DIAMOND, 2)), rocket(8, 1, true), 9999, 0, 0f));
         add(o, 18, new ItemStack(Items.CROSSBOW));
+        // after the Mandate (Arc 12+): orbital strike rods, one use each
+        if (arc >= 12) {
+            add(o, 32, new ItemStack(com.fracturesmp.item.ModItems.ARROW_SHOT));
+            o.add(new TradeOffer(new TradedItem(Items.EMERALD, 48), java.util.Optional.of(new TradedItem(Items.DIAMOND, 4)), new ItemStack(com.fracturesmp.item.ModItems.THUNDER_SHOT), 9999, 0, 0f));
+            payNetherite(o, 2, new ItemStack(com.fracturesmp.item.ModItems.TNT_CART_STACK_SHOT));
+            payNetherite(o, 6, new ItemStack(com.fracturesmp.item.ModItems.TNT_CART_NUKE_SHOT));
+        }
         return o;
     }
 

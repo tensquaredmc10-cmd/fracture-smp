@@ -19,5 +19,9 @@
   "entity.fracture.camera": "Camera",
   "key.fracture.soundspy": "Sound detector (toggle)",
   "category.fracture": "Untraceable SMP",
-  "key.category.fracture.main": "Untraceable SMP"
+  "key.category.fracture.main": "Untraceable SMP",
+  "item.fracture.arrow_shot": "Arrow Shot",
+  "item.fracture.thunder_shot": "Thunder Shot",
+  "item.fracture.tnt_cart_stack_shot": "TNT Cart Stack Shot",
+  "item.fracture.tnt_cart_nuke_shot": "TNT Cart Nuke Shot"
 }

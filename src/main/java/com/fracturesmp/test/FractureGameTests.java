@@ -227,6 +227,38 @@ public class FractureGameTests {
         });
     }
 
+    /** Rook sells the four orbital strike rods after the Mandate, not before. */
+    @GameTest(maxTicks = 200, environment = "fracture:bots")
+    public void rookSellsStrikes(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        java.util.function.Function<Integer, Integer> count = arc -> (int) com.fracturesmp.shop.Shops.offersFor(w, arc, com.fracturesmp.shop.Shops.ARMS).stream()
+                .filter(o -> o.getSellItem().getItem() instanceof com.fracturesmp.item.strike.StrikeRodItem).count();
+        ctx.assertTrue(count.apply(11) == 0, "strike rods on sale before Arc 12");
+        ctx.assertTrue(count.apply(12) == 4, "Rook should sell all 4 strike rods from Arc 12, sells " + count.apply(12));
+        ctx.complete();
+    }
+
+    /** A Thunder Shot actually hurts what's under it. */
+    @GameTest(maxTicks = 200, environment = "fracture:bots")
+    public void thunderShotHits(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) {
+            ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+            for (int y = 1; y <= 6; y++) ctx.setBlockState(new BlockPos(x, y, z), Blocks.AIR);
+        }
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity victim = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        victim.setup("talon", "grunt", "sword", true, false, 0, 1, null, state);
+        victim.setAiDisabled(true);
+        BlockPos at = ctx.getAbsolutePos(new BlockPos(0, 1, 0));
+        ctx.waitAndRun(2, () -> com.fracturesmp.item.strike.Strikes.launch(w, new net.minecraft.util.math.Vec3d(at.getX() + 0.5, at.getY(), at.getZ() + 0.5),
+                java.util.UUID.randomUUID(), com.fracturesmp.item.strike.ShotType.THUNDER));
+        ctx.waitAndRun(60, () -> {
+            ctx.assertTrue(!victim.isAlive() || victim.getHealth() < victim.getMaxHealth(), "the Thunder Shot didn't hurt anything");
+            ctx.complete();
+        });
+    }
+
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
     @GameTest(maxTicks = 200, environment = "fracture:bots")
     public void botEatsGapple(TestContext ctx) {
