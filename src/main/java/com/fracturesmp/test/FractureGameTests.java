@@ -258,6 +258,30 @@ public class FractureGameTests implements FabricGameTest {
         });
     }
 
+    /** A railgun slug kills a full-health fighter in netherite Protection IV that has gapple absorption. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200, batchId = "bots")
+    public void railgunSlugKills(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity victim = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        victim.setup("talon", "champion", "sword", true, false, 6, 10, null, state);
+        victim.setAiDisabled(true);
+        victim.totemStock = 0;
+        victim.equipStack(net.minecraft.entity.EquipmentSlot.OFFHAND, net.minecraft.item.ItemStack.EMPTY);
+        victim.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.ABSORPTION, 2400, 0));
+        FighterEntity shooter = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(2, 1, 0));
+        shooter.setup("draxis", "grunt", "sword", false, false, 0, 1, null, state);
+        shooter.setAiDisabled(true);
+        ctx.waitAndRun(5, () -> {
+            float before = victim.getHealth() + victim.getAbsorptionAmount();
+            victim.damage(w.getDamageSources().sonicBoom(shooter), com.fracturesmp.item.RailgunItem.SLUG_DAMAGE);
+            ctx.assertTrue(!victim.isAlive() || victim.getHealth() <= 0F,
+                    "the slug left a full-health, armoured fighter alive: " + before + " -> " + (victim.getHealth() + victim.getAbsorptionAmount()));
+            ctx.complete();
+        });
+    }
+
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
     @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200, batchId = "bots")
     public void botEatsGapple(TestContext ctx) {
