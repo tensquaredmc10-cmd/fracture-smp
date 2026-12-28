@@ -27,6 +27,7 @@ public class FractureMod implements ModInitializer {
     public void onInitialize() {
         ModEntities.register();
         ModItems.register();
+        com.fracturesmp.item.strike.Strikes.init();
 
         PayloadTypeRegistry.playS2C().register(DialoguePayload.ID, DialoguePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(com.fracturesmp.net.CinemaPayload.ID, com.fracturesmp.net.CinemaPayload.CODEC);
