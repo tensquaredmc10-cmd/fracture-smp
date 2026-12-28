@@ -67,7 +67,8 @@ public final class StoryDirector {
         server.getPlayerManager().broadcast(Text.literal("— Season 2 —").formatted(Formatting.DARK_RED, Formatting.BOLD), false);
         com.fracturesmp.FractureMod.LOG.info("Season 2 begins");
     }
-    private static final java.util.Set<String> SPATIAL = java.util.Set.of("reach", "fight", "battle", "rescue", "destroy", "clues", "await_build");
+    private static final java.util.Set<String> SPATIAL = java.util.Set.of("reach", "fight", "battle", "rescue", "destroy", "clues", "await_build",
+            "stealth", "escort", "puzzle", "defend", "chase");
 
     /** True while the story is being driven by a test (no real player to teleport between dimensions). */
     public static boolean testing() {
@@ -306,6 +307,7 @@ public final class StoryDirector {
                 if (!hint.isEmpty()) hero.sendMessage(Text.literal(hint).formatted(Formatting.GOLD), false);
             }
             case "dialogue", "ending_select", "revive" -> sendDialogue(server, s, step, type);
+            case "stealth", "escort", "puzzle", "defend", "chase" -> Missions.enter(server, w, s, hero, step, type);
             default -> {
             }
         }
@@ -369,6 +371,12 @@ public final class StoryDirector {
                 Ops.run(server, s, Json.arr(step, "win"));
                 return s.finished ? null : -1;
             }
+            case "stealth":
+            case "escort":
+            case "puzzle":
+            case "defend":
+            case "chase":
+                return Missions.update(server, w, s, hero, step, type);
             case "collect":
                 return updateCollect(s, hero, step);
             case "reach":
@@ -503,9 +511,19 @@ public final class StoryDirector {
         if (pick < 0 || pick >= shownChoices.size()) return null;
         JsonObject c = shownChoices.get(pick);
         Ops.run(server, s, Json.arr(c, "do"));
+        String target = Json.str(c, "goto", "");
+        if (c.has("check")) {
+            // a persuasion choice: it works only if your standing is high enough ("[Renown 30] Talk him down.")
+            boolean ok = Conditions.test(s, Json.str(c, "check", "true"));
+            Ops.run(server, s, Json.arr(c, ok ? "pass" : "fail"));
+            String said = Json.str(c, ok ? "pass_text" : "fail_text", ok ? "It works." : "It doesn't work.");
+            ServerPlayerEntity h = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
+            if (h != null) h.sendMessage(Text.literal(said).formatted(ok ? Formatting.GREEN : Formatting.RED), false);
+            String t = Json.str(c, ok ? "pass_goto" : "fail_goto", "");
+            if (!t.isEmpty()) target = t;
+        }
         Ops.run(server, s, Json.arr(step, "do"));
         if (s.finished) return null;
-        String target = Json.str(c, "goto", "");
         return target.isEmpty() ? -1 : StoryData.label(s.arc, target);
     }
 
