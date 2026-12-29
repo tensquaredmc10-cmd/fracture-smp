@@ -59,7 +59,7 @@ final class Tactics {
         long now = sw.getTime();
         Plan p = PLANS.get(t.getUuid());
         if (p != null && now - p.time < 10) return p;
-        Plan old = p;
+        Plan prev = p;
         if (PLANS.size() > 64) PLANS.values().removeIf(old -> now - old.time > 200);
         p = new Plan();
         p.time = now;
@@ -69,8 +69,8 @@ final class Tactics {
         int cap = vulnerable(t) ? 5 : 3;
         // whoever already has a turn keeps it (no swapping places every half second), then the closest fill the gaps
         List<FighterEntity> attackers = new ArrayList<>();
-        if (old != null) for (FighterEntity f : squad) {
-            Slot was = old.slots.get(f.getUuid());
+        if (prev != null) for (FighterEntity f : squad) {
+            Slot was = prev.slots.get(f.getUuid());
             if (was != null && was.attack() && attackers.size() < cap) attackers.add(f);
         }
         for (FighterEntity f : squad) if (attackers.size() < cap && !attackers.contains(f)) attackers.add(f);
