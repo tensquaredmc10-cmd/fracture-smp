@@ -327,6 +327,17 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     @Override
     public boolean damage(DamageSource source, float amount) {
         boolean forced = source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY);
+        // explosions hit fighters like players: scaled by difficulty (Hard x1.5), so an instacart that one-taps a
+        // fully geared player on Hard one-taps a fully geared fighter too
+        if (source.isIn(DamageTypeTags.IS_EXPLOSION) && !forced) {
+            switch (getWorld().getDifficulty()) {
+                case PEACEFUL -> amount = 0F;
+                case EASY -> amount = Math.min(amount / 2F + 1F, amount);
+                case HARD -> amount = amount * 1.5F;
+                default -> {
+                }
+            }
+        }
         if (passive && scripted && source.getAttacker() instanceof PlayerEntity) alerted = true;
         if (passive && !forced) return false;
         if (surrendered && !forced) return false;
