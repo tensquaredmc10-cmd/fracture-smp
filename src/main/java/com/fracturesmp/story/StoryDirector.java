@@ -127,6 +127,16 @@ public final class StoryDirector {
                 go(s, s.step + 1); // this step doesn't apply to the choices made so far
                 continue;
             }
+            // the dead don't talk: their chat lines are skipped, and a choice they'd have offered is offered by the narrator
+            if (("chat".equals(type) || "dialogue".equals(type)) && deadSpeaker(s, step)) {
+                JsonArray ch = step.has("choices") ? step.getAsJsonArray("choices") : null;
+                if ("chat".equals(type) || ch == null || ch.isEmpty()) {
+                    if (!s.entered) {
+                        go(s, s.step + 1);
+                        continue;
+                    }
+                } else step = voiceless(step);
+            }
             if (!s.entered) {
                 s.entered = true;
                 s.timer = 0;
@@ -753,6 +763,25 @@ public final class StoryDirector {
         s.surrendered.put(f.charId, f.getUuid());
         s.markDirty();
         server.getPlayerManager().broadcast(Characters.styledName(f.charId).append(Text.literal(" yields.").formatted(Formatting.GRAY)), false);
+    }
+
+    private static final java.util.Set<String> VOICES = java.util.Set.of("", "narrator", "you", "unknown", "system", "voice", "server");
+
+    /** A named character who has died is the speaker (and the step isn't written for their death). */
+    private static boolean deadSpeaker(StoryState s, JsonObject step) {
+        String who = Json.str(step, "speaker", "");
+        if (VOICES.contains(who) || Characters.generic(who) || StoryData.character(who) == null || s.alive(who)) return false;
+        return !Json.str(step, "if", "").contains("dead:" + who);
+    }
+
+    private static JsonObject voiceless(JsonObject step) {
+        JsonObject c = step.deepCopy();
+        String who = Json.str(step, "speaker", "");
+        c.addProperty("speaker", "narrator");
+        JsonArray lines = new JsonArray();
+        lines.add(Characters.name(who) + " would have had something to say here. Now it's on you.");
+        c.add("lines", lines);
+        return c;
     }
 
     /** Called when any fighter dies. */
