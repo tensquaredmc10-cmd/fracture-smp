@@ -511,5 +511,11 @@
     "skin": "fracture:citizen_a",
     "color": "green",
     "generic": true
+  },
+  "quartermaster": {
+    "name": "Sable the Quartermaster",
+    "skin": "fracture:outlaw",
+    "color": "gold",
+    "bio": "Followed the war east with two wagons: one of Marlo's stock, one of Rook's. Prices are prices."
   }
 }

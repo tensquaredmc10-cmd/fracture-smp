@@ -12,6 +12,25 @@
    "pause": 80
   },
   {
+   "type": "build",
+   "structure": "arena",
+   "name": "s2_post",
+   "at": [
+    -250,
+    0,
+    450
+   ],
+   "size": 10,
+   "style": "spawn"
+  },
+  {
+   "type": "do",
+   "do": [
+    "tradepost:s2_post",
+    "msg:A trading post has opened about 300 blocks east of where Season 2 began. Sable sells everything Marlo and Rook do."
+   ]
+  },
+  {
    "type": "title",
    "text": "",
    "sub": "Chapter 15.1: The Paper City",
