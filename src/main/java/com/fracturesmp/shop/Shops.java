@@ -88,9 +88,34 @@ public final class Shops {
         return ModEntities.FIGHTER.create(w);
     }
 
+    /** Season 2 trading post: Marlo's goods and Rook's arms in one place, out east where Season 2 happens. */
+    public static final String POST = "quartermaster";
+
+    public static void tradingPost(MinecraftServer server, BlockPos near) {
+        StoryState s = StoryState.get(server);
+        if (near == null || s.flags.contains("shop_spawned_quartermaster")) return;
+        ServerWorld w = server.getOverworld();
+        BlockPos at = w.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, near);
+        FighterEntity f = createMerchant(w);
+        if (f == null) return;
+        f.refreshPositionAndAngles(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180f, 0f);
+        f.setup(POST, "grunt", "merchant", false, false, 0, s.arc, null, s);
+        f.passive = true;
+        f.shop = POST;
+        f.setPersistent();
+        w.spawnEntity(f);
+        s.flags.add("shop_spawned_quartermaster");
+        s.markDirty();
+    }
+
     /** What this trader sells (and buys). */
     public static TradeOfferList offersFor(World w, int arc, String shop) {
         if (ARMS.equals(shop)) return arms(w, arc);
+        if (POST.equals(shop)) {
+            TradeOfferList o = offersFor(w, arc, MARLO);
+            o.addAll(arms(w, arc));
+            return o;
+        }
         TradeOfferList o = offers(w, arc);
         buyBack(o);
         exchange(o);

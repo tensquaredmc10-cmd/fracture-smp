@@ -46,6 +46,7 @@ public final class Ops {
         ServerWorld world = server.getOverworld();
         switch (key) {
             case "flag" -> s.flags.add(arg);
+            case "tradepost" -> com.fracturesmp.shop.Shops.tradingPost(server, s.places.get(arg));
             case "unflag" -> s.flags.remove(arg);
             case "trust" -> {
                 String[] t = arg.split(":");

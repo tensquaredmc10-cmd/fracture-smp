@@ -290,6 +290,9 @@ public class FractureGameTests implements FabricGameTest {
                 .filter(o -> o.getSellItem().getItem() instanceof com.fracturesmp.item.strike.StrikeRodItem).count();
         ctx.assertTrue(count.apply(11) == 0, "strike rods on sale before Arc 12");
         ctx.assertTrue(count.apply(12) == 4, "Rook should sell all 4 strike rods from Arc 12, sells " + count.apply(12));
+        var post = com.fracturesmp.shop.Shops.offersFor(w, 15, com.fracturesmp.shop.Shops.POST);
+        ctx.assertTrue(post.stream().anyMatch(o -> o.getSellItem().getItem() instanceof com.fracturesmp.item.strike.StrikeRodItem)
+                && post.stream().anyMatch(o -> o.getSellItem().isOf(net.minecraft.item.Items.ENCHANTED_BOOK)), "Sable's trading post should have both Marlo's and Rook's goods");
         ctx.complete();
     }
 
