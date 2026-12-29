@@ -59,6 +59,7 @@ final class Tactics {
         long now = sw.getTime();
         Plan p = PLANS.get(t.getUuid());
         if (p != null && now - p.time < 10) return p;
+        Plan old = p;
         if (PLANS.size() > 64) PLANS.values().removeIf(old -> now - old.time > 200);
         p = new Plan();
         p.time = now;
@@ -66,8 +67,15 @@ final class Tactics {
                 f -> f.isAlive() && !f.passive && !f.surrendered && f.getTarget() == t && f.life.retreat <= 0));
         squad.sort(Comparator.comparingDouble(f -> f.squaredDistanceTo(t)));
         int cap = vulnerable(t) ? 5 : 3;
-        List<FighterEntity> attackers = new ArrayList<>(squad.subList(0, Math.min(cap, squad.size())));
-        List<FighterEntity> waiters = new ArrayList<>(squad.subList(Math.min(cap, squad.size()), squad.size()));
+        // whoever already has a turn keeps it (no swapping places every half second), then the closest fill the gaps
+        List<FighterEntity> attackers = new ArrayList<>();
+        if (old != null) for (FighterEntity f : squad) {
+            Slot was = old.slots.get(f.getUuid());
+            if (was != null && was.attack() && attackers.size() < cap) attackers.add(f);
+        }
+        for (FighterEntity f : squad) if (attackers.size() < cap && !attackers.contains(f)) attackers.add(f);
+        List<FighterEntity> waiters = new ArrayList<>();
+        for (FighterEntity f : squad) if (!attackers.contains(f)) waiters.add(f);
         spread(p, t, attackers, true);
         spread(p, t, waiters, false);
         PLANS.put(t.getUuid(), p);
