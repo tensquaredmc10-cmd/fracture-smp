@@ -99,6 +99,9 @@ public final class StoryDirector {
             return;
         }
         if (!s.started || s.finished) return;
+        // Sable's trading post opens once Season 2 reaches Arc 15 (also for worlds that were already past that point)
+        if (s.flags.contains("season2") && s.arc >= 15 && !s.flags.contains("shop_spawned_quartermaster") && server.getTicks() % 100 == 0)
+            openTradingPost(server, s);
         ServerPlayerEntity hero = testHero != null ? testHero : server.getPlayerManager().getPlayer(s.hero);
         if (hero == null || !hero.isAlive()) return;
         ServerWorld overworld = server.getOverworld();
@@ -1006,6 +1009,17 @@ public final class StoryDirector {
     private static int[] region(StoryState s, JsonObject step) {
         int[] arcRegion = Json.ints(StoryData.arc(s.arc), "region", 0, 0);
         return Json.ints(step, "region", arcRegion[0], arcRegion[1]);
+    }
+
+    private static void openTradingPost(MinecraftServer server, StoryState s) {
+        ServerWorld w = server.getOverworld();
+        BlockPos c = ground(w, s.anchor.getX() + 3500, s.anchor.getZ(), 0); // ~300 blocks east of where Season 2 begins
+        Structures.Result r = Structures.build(w, "arena", c, 10, "spawn");
+        s.places.put("s2_post", r.center);
+        com.fracturesmp.shop.Shops.tradingPost(server, r.center);
+        s.markDirty();
+        server.getPlayerManager().broadcast(Text.literal("A trading post has opened about 300 blocks east of where Season 2 began. Sable sells everything Marlo and Rook do.")
+                .formatted(Formatting.GOLD), false);
     }
 
     public static BlockPos regionCenter(ServerWorld w, StoryState s) {
