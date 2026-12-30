@@ -262,8 +262,8 @@ public final class WarFight {
         op(ops, cx - 8, base + 6, 0, glow);
 
         // ---- his fortress (east)
-        int fx1 = 185, fx2 = 250, fz = 45, wallH = 14;
-        int fb = height(215, 0);
+        int fx1 = 155, fx2 = 220, fz = 45, wallH = 14;
+        int fb = height(185, 0);
         for (int x = fx1 - 4; x <= fx2 + 4; x++) for (int z = -fz - 4; z <= fz + 4; z++) {
             for (int y = fb + 1; y <= fb + 30; y++) op(ops, x, y, z, air);
             op(ops, x, fb, z, floor);
@@ -288,19 +288,19 @@ public final class WarFight {
             op(ops, c[0], fb + 24, c[1], soul);
         }
         // the keep and the throne
-        for (int x = 225; x <= 245; x++) for (int z = -15; z <= 15; z++) {
-            boolean shell = x == 225 || x == 245 || Math.abs(z) == 15;
-            for (int y = 1; y <= 20; y++) if (shell && !(x == 225 && Math.abs(z) <= 2 && y <= 6)) op(ops, x, fb + y, z, bricks);
+        for (int x = 195; x <= 215; x++) for (int z = -15; z <= 15; z++) {
+            boolean shell = x == 195 || x == 215 || Math.abs(z) == 15;
+            for (int y = 1; y <= 20; y++) if (shell && !(x == 195 && Math.abs(z) <= 2 && y <= 6)) op(ops, x, fb + y, z, bricks);
             op(ops, x, fb + 21, z, tiles);
         }
-        box(ops, 222, fb + 21, -3, 226, fb + 21, 3, gold);
-        op(ops, 223, fb + 22, 0, Blocks.POLISHED_BLACKSTONE_STAIRS.getDefaultState());
-        for (int z = -14; z <= 14; z += 7) op(ops, 226, fb + 22, z, soul);
-        for (int x = fx1 + 6; x < 222; x += 8) for (int z = -fz + 6; z <= fz - 6; z += 12) op(ops, x, fb + 1, z, Blocks.SOUL_CAMPFIRE.getDefaultState());
+        box(ops, 192, fb + 21, -3, 196, fb + 21, 3, gold);
+        op(ops, 193, fb + 22, 0, Blocks.POLISHED_BLACKSTONE_STAIRS.getDefaultState());
+        for (int z = -14; z <= 14; z += 7) op(ops, 196, fb + 22, z, soul);
+        for (int x = fx1 + 6; x < 192; x += 8) for (int z = -fz + 6; z <= fz - 6; z += 12) op(ops, x, fb + 1, z, Blocks.SOUL_CAMPFIRE.getDefaultState());
 
         // ---- cover in no man's land: broken walls
         for (int k = 0; k < 34; k++) {
-            int x = -150 + r.nextInt(300), z = -55 + r.nextInt(110), len = 4 + r.nextInt(7);
+            int x = -150 + r.nextInt(285), z = -55 + r.nextInt(110), len = 4 + r.nextInt(7);
             boolean alongZ = r.nextBoolean();
             for (int i = 0; i < len; i++) {
                 int wx = alongZ ? x : x + i, wz = alongZ ? z + i : z;
@@ -312,14 +312,14 @@ public final class WarFight {
         }
         // dead trees
         for (int k = 0; k < 40; k++) {
-            int x = -200 + r.nextInt(380), z = -65 + r.nextInt(130), hh = height(x, z), tall = 4 + r.nextInt(4);
+            int x = -200 + r.nextInt(340), z = -65 + r.nextInt(130), hh = height(x, z), tall = 4 + r.nextInt(4);
             for (int y = 1; y <= tall; y++) op(ops, x, hh + y, z, Blocks.DARK_OAK_LOG.getDefaultState());
             int bx = r.nextBoolean() ? 1 : -1;
             op(ops, x + bx, hh + tall - 1, z, Blocks.DARK_OAK_LOG.getDefaultState());
             op(ops, x, hh + tall, z + bx, Blocks.DARK_OAK_LOG.getDefaultState());
         }
         // lamps across the field so the fight is never pitch dark
-        for (int x = -200; x <= 180; x += 24) for (int z = -60; z <= 60; z += 24) {
+        for (int x = -200; x <= 136; x += 24) for (int z = -60; z <= 60; z += 24) {
             int hh = height(x, z);
             for (int y = 1; y <= 3; y++) op(ops, x, hh + y, z, cwall);
             op(ops, x, hh + 4, z, lantern);
@@ -369,7 +369,7 @@ public final class WarFight {
             com.google.gson.JsonObject step = com.google.gson.JsonParser.parseString(
                     "{\"place\":\"war_valley\",\"dim\":\"forge\",\"shots\":["
                             + "{\"from\":[-250,45,-80],\"to\":[-40,55,-95],\"look\":[0,5,0],\"ticks\":170,\"text\":\"The Last War.\"},"
-                            + "{\"from\":[120,32,-60],\"to\":[170,26,-30],\"look\":[215,14,0],\"ticks\":150,\"text\":\"His fortress. His army. Every enemy this server ever had.\"},"
+                            + "{\"from\":[90,32,-60],\"to\":[140,26,-30],\"look\":[185,14,0],\"ticks\":150,\"text\":\"His fortress. His army. Every enemy this server ever had.\"},"
                             + "{\"from\":[-190,14,10],\"to\":[-205,6,4],\"look\":[-150,4,0],\"ticks\":110,\"text\":\"And you. Alone.\"}]}").getAsJsonObject();
             Cinema.start(server, w, s, hero, step);
             say(server, Characters.name("smith"), "You want the hammer? Then win a war for it. Everyone you ever beat, all at once.", Formatting.DARK_RED);
@@ -405,10 +405,10 @@ public final class WarFight {
         double hx = hero.getX() - v.getX(), hz = hero.getZ() - v.getZ();
         double sx, sz;
         if (flank) {
-            sx = MathHelper.clamp(hx + 20 + r.nextInt(50), -230, 200);
+            sx = MathHelper.clamp(hx + 20 + r.nextInt(50), -230, 170);
             sz = r.nextBoolean() ? 62 + r.nextInt(8) : -(62 + r.nextInt(8));
         } else {
-            sx = MathHelper.clamp(hx + 55 + r.nextInt(35), -200, 182);
+            sx = MathHelper.clamp(hx + 55 + r.nextInt(35), -200, 150);
             sz = MathHelper.clamp(hz - 35 + r.nextInt(70), -65, 65);
         }
         for (int i = 0; i < n && spawned < ARMY + 400; i++) {
@@ -491,7 +491,7 @@ public final class WarFight {
     private static void descend(MinecraftServer server, ServerWorld w, StoryState s, ServerPlayerEntity hero) {
         title(hero, "THE ARMY BREAKS", "The Smith comes down himself.");
         say(server, Characters.name("smith"), "...Fine. I'll do it myself. Like the first day.", Formatting.DARK_RED);
-        BlockPos gate = new BlockPos(v.getX() + 175, v.getY() + height(175, 0) + 1, v.getZ());
+        BlockPos gate = new BlockPos(v.getX() + 145, v.getY() + height(145, 0) + 1, v.getZ());
         LightningEntity bolt = net.minecraft.entity.EntityType.LIGHTNING_BOLT.create(w);
         if (bolt != null) {
             bolt.refreshPositionAfterTeleport(Vec3d.ofBottomCenter(gate));
