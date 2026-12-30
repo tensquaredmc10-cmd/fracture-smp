@@ -525,6 +525,18 @@ public final class ForgeSmith {
 
     // ------------------------------------------------------------------ the way back
 
+    /** Solid ground with room to stand at (x, z), loading the chunk first so it's never the void. */
+    static BlockPos safeGround(ServerWorld w, BlockPos near) {
+        w.getChunk(near.getX() >> 4, near.getZ() >> 4); // an unloaded chunk has no heightmap: that's how you ended up in the void
+        BlockPos top = w.getTopPosition(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, near);
+        if (top.getY() <= w.getBottomY() + 1) {
+            BlockPos floor = near.withY(Math.max(near.getY(), 64));
+            w.setBlockState(floor.down(), Blocks.STONE.getDefaultState()); // nothing there at all: give them something to stand on
+            return floor;
+        }
+        return top;
+    }
+
     public static void travel(ServerPlayerEntity p) {
         MinecraftServer server = server(p);
         StoryState s = StoryState.get(server);
@@ -534,10 +546,13 @@ public final class ForgeSmith {
         }
         ServerWorld forge = Dims.world(server, "forge");
         if (world(p) == forge) {
-            BlockPos back = s.places.getOrDefault("forge_return", BlockPos.ORIGIN);
+            // back to where you came from: your last /forge spot, else the rift you walked through at the Seam
             ServerWorld ow = server.getOverworld();
-            if (back.equals(BlockPos.ORIGIN)) back = ow.getTopPosition(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, BlockPos.ORIGIN);
-            teleport(p, ow, Vec3d.ofBottomCenter(back));
+            BlockPos back = s.places.get("forge_return");
+            if (back == null) back = s.places.get("forge_rift");
+            if (back == null) back = s.places.get("seam_spire");
+            if (back == null) back = s.anchor;
+            teleport(p, ow, Vec3d.ofBottomCenter(safeGround(ow, back)));
         } else {
             BlockPos top = s.places.get("true_forge.top");
             BlockPos center = s.places.get("true_forge");
