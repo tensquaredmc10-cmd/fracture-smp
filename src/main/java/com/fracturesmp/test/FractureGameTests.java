@@ -315,7 +315,7 @@ public class FractureGameTests {
     }
 
     /** The finale boss takes a fraction of each hit and never more than the cap; the war's battlefield plans cleanly. */
-    @GameTest(maxTicks = 200, environment = "fracture:bots")
+    @GameTest(maxTicks = 200, environment = "fracture:missions")
     public void bossToughness(TestContext ctx) {
         ServerWorld w = ctx.getWorld();
         for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
