@@ -25,7 +25,7 @@ import java.util.UUID;
  *  - Smart retreats: a hurt fighter runs to its friends (a medic first), not just straight away from you.
  * The cap on attackers is what keeps a 1v30 winnable: smarter, not more at once.
  */
-final class Tactics {
+public final class Tactics {
     private Tactics() {}
 
     /** The finale war: more of them at once, and anyone may mace-dive. Pure chaos. */
