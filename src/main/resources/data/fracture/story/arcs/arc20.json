@@ -138,7 +138,7 @@
   {
    "type": "title",
    "text": "",
-   "sub": "Chapter 20.2: The God of the Server",
+   "sub": "Chapter 20.2: The Last War",
    "pause": 60
   },
   {
@@ -168,9 +168,7 @@
    "dim": "forge"
   },
   {
-   "type": "godfight",
-   "place": "true_forge",
-   "dim": "forge"
+   "type": "war"
   },
   {
    "type": "do",

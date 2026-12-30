@@ -68,6 +68,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     public boolean passive = false;
     /** Driven by a story mission (patrol, escort, chase): no AI of its own. */
     public boolean scripted = false;
+    /** Boss toughness: share of each hit it actually takes, and the most one hit can do (0 = no cap). */
+    public float damageTaken = 1F, hitCap = 0F;
     /** A scripted passive character was hit by a player (a guard who notices, a runner who's caught). */
     public boolean alerted = false;
     public boolean yields = false;
@@ -327,6 +329,8 @@ public class FighterEntity extends HostileEntity implements net.minecraft.villag
     @Override
     public boolean damage(DamageSource source, float amount) {
         boolean forced = source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY);
+        if (!forced && damageTaken < 1F) amount *= damageTaken;
+        if (!forced && hitCap > 0F) amount = Math.min(amount, hitCap);
         // explosions hit fighters like players: scaled by difficulty (Hard x1.5), so an instacart that one-taps a
         // fully geared player on Hard one-taps a fully geared fighter too
         if (source.isIn(DamageTypeTags.IS_EXPLOSION) && !forced) {

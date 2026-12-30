@@ -28,6 +28,9 @@ import java.util.UUID;
 final class Tactics {
     private Tactics() {}
 
+    /** The finale war: more of them at once, and anyone may mace-dive. Pure chaos. */
+    public static boolean warMode = false;
+
     private record Slot(boolean attack, double angle) {}
 
     private static final class Plan {
@@ -66,7 +69,7 @@ final class Tactics {
         List<FighterEntity> squad = new ArrayList<>(sw.getEntitiesByClass(FighterEntity.class, t.getBoundingBox().expand(28),
                 f -> f.isAlive() && !f.passive && !f.surrendered && f.getTarget() == t && f.life.retreat <= 0));
         squad.sort(Comparator.comparingDouble(f -> f.squaredDistanceTo(t)));
-        int cap = vulnerable(t) ? 5 : 3;
+        int cap = warMode ? (vulnerable(t) ? 12 : 8) : vulnerable(t) ? 5 : 3;
         // whoever already has a turn keeps it (no swapping places every half second), then the closest fill the gaps
         List<FighterEntity> attackers = new ArrayList<>();
         if (prev != null) for (FighterEntity f : squad) {
@@ -93,6 +96,7 @@ final class Tactics {
 
     /** Big committing moves (mace dive, spear charge, pearl in) are for whoever's turn it is, not the ones waiting. */
     static boolean mayCommit(FighterEntity f, ServerWorld sw, LivingEntity t) {
+        if (warMode) return true;
         Slot s = plan(sw, t).slots.get(f.getUuid());
         return s == null || s.attack();
     }

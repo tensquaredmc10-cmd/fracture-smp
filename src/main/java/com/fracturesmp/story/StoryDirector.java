@@ -340,6 +340,14 @@ public final class StoryDirector {
                 return s.timer >= Json.num(step, "ticks", 100) ? -1 : null;
             case "cutscene":
                 return Cinema.playing() ? null : -1;
+            case "war":
+                if (s.flags.contains("_godfight_done")) return -1;
+                if (testing()) {
+                    WarFight.skip(s);
+                    return -1;
+                }
+                if (!WarFight.active()) WarFight.start(server, s, hero);
+                return WarFight.tick(server, s, hero) ? -1 : null;
             case "godfight":
                 if (s.flags.contains("_godfight_done")) return -1;
                 if (!GodFight.active()) {

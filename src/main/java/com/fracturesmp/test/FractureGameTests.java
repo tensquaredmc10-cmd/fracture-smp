@@ -301,7 +301,7 @@ public class FractureGameTests implements FabricGameTest {
     public void storyScriptsValid(TestContext ctx) {
         java.util.Set<String> types = java.util.Set.of("title", "chat", "wait", "cutscene", "godfight", "label", "build", "secret", "npc", "do",
                 "goto", "if", "ending", "dialogue", "ending_select", "revive", "fight", "battle", "collect", "reach", "rescue", "destroy", "clues",
-                "gear", "await_build", "stealth", "escort", "puzzle", "defend", "chase");
+                "gear", "await_build", "stealth", "escort", "puzzle", "defend", "chase", "war");
         java.util.Set<String> voices = java.util.Set.of("narrator", "you", "unknown", "system", "voice", "server", "");
         StringBuilder bad = new StringBuilder();
         for (int arc = 1; arc <= StoryData.arcCount(); arc++) {
@@ -367,6 +367,28 @@ public class FractureGameTests implements FabricGameTest {
         }
         ctx.assertTrue(r != null && s.flags.contains("ptest_ok"), "the puzzle didn't open with the right order");
         ctx.complete();
+    }
+
+    /** The finale boss takes a fraction of each hit and never more than the cap; the war's battlefield plans cleanly. */
+    @GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 200, batchId = "bots")
+    public void bossToughness(TestContext ctx) {
+        ServerWorld w = ctx.getWorld();
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) ctx.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);
+        StoryState state = StoryState.get(w.getServer());
+        FighterEntity victim = ctx.spawnEntity(ModEntities.FIGHTER, new BlockPos(0, 1, 0));
+        victim.setup("talon", "champion", "sword", true, false, 6, 20, null, state);
+        victim.setAiDisabled(true);
+        victim.damageTaken = 0.45F;
+        victim.hitCap = 10F;
+        int ops = com.fracturesmp.story.WarFight.dryRun();
+        ctx.waitAndRun(5, () -> {
+            float before = victim.getHealth();
+            victim.damage(w.getDamageSources().generic(), 100F);
+            float lost = before - victim.getHealth();
+            ctx.assertTrue(victim.isAlive() && lost <= 10.01F, "the boss took " + lost + " from one huge hit");
+            ctx.assertTrue(ops > 20000, "the war fortresses planned only " + ops + " blocks");
+            ctx.complete();
+        });
     }
 
     /** A hurt fighter eats a golden apple like a player: Absorption + Regeneration, one fewer gap. */
