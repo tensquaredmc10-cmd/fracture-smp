@@ -507,9 +507,8 @@ public final class WarFight {
         g.hitCap = 10F;          // and no single hit (or nuke) does more than 5 hearts
         g.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 20 * 3600, 0, false, false));
         g.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 20 * 3600, 0, false, false));
-        EntityAttributeInstance scale = g.getAttributeInstance(SCALE);
-        if (scale != null) scale.setBaseValue(1.8);
         g.setTarget(hero);
+        com.fracturesmp.entity.Tactics.warMode = false;   // one on one now
         boss = g.getUuid();
         bar.setName(Text.literal(Characters.name("smith")));
         bar.setColor(BossBar.Color.PURPLE);
@@ -533,13 +532,9 @@ public final class WarFight {
             Vec3d p = StoryDirector.placeOn(w, new Vec3d(hero.getX() + 12, 0, hero.getZ()), (int) hero.getY());
             g.requestTeleport(p.x, p.y, p.z);
         }
-        // his honour guard keeps dropping in: mace divers
-        if (++bossTimer >= 900) {
-            bossTimer = 0;
-            spawnSquad(server, w, s, hero, 5, true);
-            say(server, Characters.name("smith"), "Guards!", Formatting.DARK_RED);
-        }
-        if (t % 10 == 0) w.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME, g.getX(), g.getY() + 2.5, g.getZ(), 4, 0.6, 1.0, 0.6, 0.01);
+        // a true 1v1: nobody else on the field
+        if (t % 20 == 0) for (var o : w.getEntitiesByClass(FighterEntity.class, hero.getBoundingBox().expand(300), f -> f != g && f.getCommandTags().contains(TAG))) o.discard();
+        if (t % 10 == 0) w.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME, g.getX(), g.getY() + 1.2, g.getZ(), 3, 0.35, 0.6, 0.35, 0.01);
         return false;
     }
 
