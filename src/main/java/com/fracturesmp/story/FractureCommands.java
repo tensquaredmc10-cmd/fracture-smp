@@ -77,6 +77,16 @@ public final class FractureCommands {
                                     ctx.getSource().sendFeedback(() -> Text.literal("Jumped to Arc " + n + "."), true);
                                     return 1;
                                 })))
+                        .then(CommandManager.literal("war").requires(src -> src.hasPermissionLevel(2)).executes(ctx -> {
+                            StoryState st = StoryState.get(ctx.getSource().getServer());
+                            if (!st.flags.contains("_godfight_done")) {
+                                ctx.getSource().sendError(Text.literal("Finish the story first: the Last War is its finale."));
+                                return 0;
+                            }
+                            WarFight.replay(ctx.getSource().getServer(), ctx.getSource().getPlayerOrThrow());
+                            ctx.getSource().sendFeedback(() -> Text.literal("The Forge remembers the Last War..."), true);
+                            return 1;
+                        }))
                         .then(CommandManager.literal("reset").requires(src -> src.hasPermissionLevel(2)).executes(ctx -> {
                             StoryState.get(ctx.getSource().getServer()).clear();
                             ctx.getSource().sendFeedback(() -> Text.literal("Story reset."), true);

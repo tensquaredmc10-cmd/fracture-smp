@@ -44,6 +44,26 @@ public final class WarFight {
     private static final String TAG = "fracture_war";
     private static final int HALF_X = 260, HALF_Z = 105;
 
+    /** /fracture war: replay the Last War in a finished world (no story changes, nothing to lose). */
+    private static boolean replaying = false;
+
+    public static void replay(MinecraftServer server, ServerPlayerEntity hero) {
+        StoryState s = StoryState.get(server);
+        if (active()) return;
+        replaying = true;
+        s.flags.remove("_war_armed");
+        start(server, s, hero);
+    }
+
+    /** Drives a replay (the story isn't running it). */
+    public static void replayTick(MinecraftServer server) {
+        if (!replaying || !active()) return;
+        StoryState s = StoryState.get(server);
+        ServerPlayerEntity hero = s.hero == null ? null : server.getPlayerManager().getPlayer(s.hero);
+        if (hero == null) return;
+        if (tick(server, s, hero)) replaying = false;
+    }
+
     private static int phase = 0; // 0 off, 1 building, 2 intro, 3 army, 4 the Smith, 5 won
     private static int t, spawned, killed, column, bossTimer, lostTicks;
     private static BlockPos v;
@@ -121,7 +141,7 @@ public final class WarFight {
         if (bar != null) bar.clearPlayers();
         com.fracturesmp.entity.Tactics.warMode = false;
         phase = 0;
-        s.flags.add("_godfight_done");
+        if (!replaying) s.flags.add("_godfight_done");
         s.markDirty();
         BlockPos top = s.places.get("true_forge.top");
         if (top != null && hero != null) ForgeSmith.teleport(hero, w, Vec3d.ofBottomCenter(top).add(0, 0.1, 0));
