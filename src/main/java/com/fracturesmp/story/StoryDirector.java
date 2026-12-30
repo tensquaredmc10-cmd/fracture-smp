@@ -80,6 +80,7 @@ public final class StoryDirector {
 
     public static void tick(MinecraftServer server) {
         ticks++;
+        WarFight.replayTick(server);
         Strikes.tick(server);
         com.fracturesmp.world.BuildQueue.tick(server);
         com.fracturesmp.world.Regions.tick(server, ticks);
